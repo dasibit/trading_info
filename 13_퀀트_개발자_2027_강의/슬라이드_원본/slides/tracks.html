@@ -1,0 +1,12 @@
+<section id="tracks" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §2 + 보강</p><h2>두 갈래 트랙: 실행과 리서치</h2></div>
+<table class=""><tr class="h"><th style="width:18%"></th><th style="width:41%">트랙 A: 실행·저지연</th><th style="width:41%">트랙 B: 리서치·시뮬레이션</th></tr>
+<tr><td>만드는 것</td><td>피드 핸들러, 주문 게이트웨이, 매칭 시뮬레이터</td><td>고처리량 데이터 파이프라인, 백테스터, 가격 라이브러리</td></tr>
+<tr><td>기술</td><td>C++23, Linux, NIC, ITCH·OUCH·FIX, 락프리, p99.9</td><td>Python, Polars, C++, 리플레이, 가격·리스크 도구</td></tr>
+<tr><td>일하는 곳</td><td>마켓메이커, HFT</td><td>펀드, 자기자본 거래 데스크</td></tr>
+<tr><td>성패 기준</td><td>마이크로초가 체결을 가른다</td><td>리서처가 믿고 공유하는 결과</td></tr>
+<tr><td>맞는 사람 <b>(보강)</b></td><td>프로파일러와 패킷 캡처가 재미있는 사람</td><td>데이터 정합성과 API 설계가 재미있는 사람</td></tr>
+</table><p>혼합형도 있다. Jump Trading, Optiver Pricing Data 같은 직무는 리서치 표면은 Python, 그 아래는 C++, 운영은 Linux다.</p><div class="rule"><p class="rl">원칙</p><p class="rt">주력 트랙은 하나만 고르고, 반대쪽은 Python과 C++ 경계를 넘나들며 디버깅할 만큼 익힌다.</p></div>
+
+<aside>퀀트 개발자는 하나의 직업이 아닙니다. 교재나 프로젝트를 고르기 전에 거래 스택의 어느 쪽을 맡고 싶은지부터 정해야 합니다. 수강생에게 물어보세요. 최근에 가장 즐거웠던 디버깅이 메모리·지연 문제였나요, 데이터 정합성 문제였나요? 답이 트랙의 힌트가 됩니다.</aside>
+</section>

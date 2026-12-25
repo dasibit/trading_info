@@ -1,0 +1,11 @@
+{"v":5,"createdOnFiles":{"v":1,"at":"2026-12-24T13:27:08Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},"title":"퀀트 개발자 되기 2027 강의 자료","cover":"cover",
+"order":["cover","map","p1","demand","sample","tracks","p2","cppstd","latency","cppcore","scan","tail","spsc","spscwhy","perf","pandas3","pystack","exchange","itch","gap","netskill","p3","math","bs","iv","lob","ofi","sim","p4","trials","dsr","bugs","purge","design","p5","proj1","proj2","repo","interview","day","crash","knight","roadmap","skip","korea","ready","fixes","sources"],
+"sections":{
+"s0":{"description":"강의 범위와 원문 대응 관계를 안내한다","start":"cover"},
+"s1":{"description":"채용 공고가 요구하는 역량과 두 갈래 트랙을 확인한다","start":"p1"},
+"s2":{"description":"C++, 락프리, Python, 네트워크로 이어지는 시스템 스택을 배운다","start":"p2"},
+"s3":{"description":"옵션 가격 계산과 호가창, 주문 흐름을 이해한다","start":"p3"},
+"s4":{"description":"다중 시행과 누수를 막는 백테스트를 설계한다","start":"p4"},
+"s5":{"description":"포트폴리오, 면접, 운영, 18개월 로드맵으로 마무리한다","start":"p5"}},
+"faces":{"ibm-plex-sans-kr":{"family":"IBM Plex Sans KR","href":"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap"},"jetbrains-mono":{"family":"JetBrains Mono","href":"https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&display=swap"}},
+"designSystems":[]}

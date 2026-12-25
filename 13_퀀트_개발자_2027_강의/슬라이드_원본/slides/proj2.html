@@ -1,0 +1,6 @@
+<section id="proj2" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §11</p><h2>포트폴리오 프로젝트 4–6: 리서치와 운영</h2></div>
+<div class="row" style="flex:1"><div class="card b"><p class="k">프로젝트 4 · Python</p><h3>Purged 워크포워드 누수 연구</h3><p>실제 주식·선물 데이터를 Parquet와 Polars로 다룬다. 표준 k-fold와 shift하지 않은 지표가 Sharpe를 얼마나 부풀리는지 수치로 보인다.</p><div style="flex:1"></div><p class="g">증명할 것</p><p><b>Purged CV와 DSR 적용 전후 비교</b></p></div><div class="card b"><p class="k">프로젝트 5 · C++ / SIMD</p><h3>Black-Scholes, Greeks, MC 가격기</h3><p>유럽형 가격, 해석적 Greeks, 뉴턴-랩슨 내재변동성, 이항 트리, 분산 감소 몬테카를로를 구현한다.</p><div style="flex:1"></div><p class="g">증명할 것</p><p><b>세 엔진의 교차 검증, 만기 직전 경계 테스트</b></p></div><div class="card b"><p class="k">프로젝트 6 · Python / C++</p><h3>리스크 가드가 있는 모의 거래 OMS</h3><p>Alpaca나 LEAN에 연결한다. 상태 기계(NEW → ACK → PARTIAL → FILL/CANCEL), 최대 명목 금액과 팻핑거 검사, 킬 스위치를 만든다.</p><div style="flex:1"></div><p class="g">증명할 것</p><p><b>강제 종료 후 재시작했을 때의 주문 대사</b></p></div></div><p><b>보강</b>: 상태 기계에는 REJECT와, 취소 요청과 체결이 엇갈리는 경우도 넣어야 한다. 정상 경로만 시험하면 놓치기 쉽다.</p>
+
+<aside>트랙 A라면 1, 2, 6번을, 트랙 B라면 3, 4, 5번을 먼저 권합니다. 이 배분은 제 제안입니다. 6번의 상태 기계는 면접에서 이야깃거리가 많습니다. 취소를 보냈는데 그 사이에 체결 통보가 먼저 오면 어떻게 할 것인가 같은 질문에 자기 코드로 답할 수 있기 때문입니다. 실제 자금이 아니라 모의 계좌로만 진행하세요.</aside>
+</section>

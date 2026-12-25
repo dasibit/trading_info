@@ -1,0 +1,23 @@
+<section id="follow" lang="ko">
+<h2>나흘 치 숫자로 네 줄을 따라가 본다</h2>
+<p class="lead">첫날 종가를 보고 사고, 셋째 날 종가를 보고 판다. 1만 달러, 수수료 0.1%</p>
+<div class="body" style="margin-top:36px"><table class="airy" style="font-size:28px">
+<tr><th style="width:5%">날</th><th style="width:6%">종가</th><th style="width:11%">가격 움직임</th><th style="width:16%">종가를 보고 한 결정</th><th style="width:10%">오늘 보유</th><th style="width:25%">올바른 계산</th><th style="width:27%">shift(1)을 뺀 계산</th></tr>
+<tr><td>1일</td><td>100</td><td></td><td>사자</td><td>현금</td><td>$10,000</td><td>$10,000</td></tr>
+<tr><td>2일</td><td>110</td><td>+10.0%</td><td>계속 보유</td><td>보유</td><td>+10% - 0.1% → $10,990</td><td>+10% → $11,000</td></tr>
+<tr><td>3일</td><td>99</td><td>-10.0%</td><td>팔자</td><td>보유</td><td>-10% → $9,891</td><td>팔았다고 침, -0.1% → $10,989</td></tr>
+<tr><td>4일</td><td>105</td><td>+6.1%</td><td>현금 유지</td><td>현금</td><td>-0.1% → <b><span style="color:#0B6B5D">$9,881</span></b></td><td><b><span style="color:#BF4A16">$10,989</span></b></td></tr>
+</table>
+</div>
+<div class="easy"><p><b>쉽게 말하면</b> 실제로는 119달러를 잃은 매매다. 틀린 계산은 셋째 날의 하락을 미리 알고 피한 것으로 쳐서 989달러를 벌었다고 보고한다.</p></div>
+<p class="src">설명을 위해 만든 가격. 금액은 1달러 단위로 반올림</p>
+<aside>칠판에 표를 그리고 한 칸씩 함께 채우면 좋습니다.
+
+둘째 날: 첫날 저녁에 사기로 했으니 둘째 날의 10% 상승을 얻고, 산 비용 0.1%를 냅니다. 10,000에 1.099를 곱해 10,990입니다.
+
+셋째 날: 아직 들고 있으므로 10% 하락을 그대로 맞습니다. 10,990에 0.9를 곱해 9,891입니다. 팔자는 결정은 셋째 날 종가를 본 뒤에 합니다.
+
+넷째 날: 판 비용 0.1%만 냅니다. 가격이 6.1% 올랐지만 이미 현금입니다. 9,881입니다.
+
+틀린 계산은 셋째 날 종가를 보고 내린 “팔자”를 셋째 날 아침으로 당깁니다. 그래서 하락을 피한 것처럼 나옵니다.</aside>
+</section>

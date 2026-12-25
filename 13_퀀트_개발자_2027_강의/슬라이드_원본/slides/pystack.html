@@ -1,0 +1,12 @@
+<section id="pystack" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §5</p><h2>Python 스택의 계층과 경계</h2></div>
+<table class="md"><tr class="h"><th style="width:22%">계층</th><th style="width:34%">도구</th><th style="width:44%">경계에서 지킬 것</th></tr>
+<tr><td>틱 저장</td><td>Parquet + DuckDB</td><td>열 단위 I/O</td></tr>
+<tr><td>피처 준비</td><td>Polars / NumPy</td><td>벡터화 연산</td></tr>
+<tr><td>통계·ML</td><td>SciPy / statsmodels</td><td>신호 평가</td></tr>
+<tr><td>시뮬레이션 커널</td><td>C++ (pybind11)</td><td>핫 루프는 여기에만</td></tr>
+<tr><td>검증</td><td>pytest + mypy</td><td>CI 가드레일</td></tr>
+</table><p>Parquet 위의 Polars와 DuckDB는 멀티코어 틱·바 파이프라인의 표준이 됐다. pybind11이나 nanobind를 다루면 리서처는 Python에 머물고, C++ 엔진은 Python 루프 비용 없이 초당 수백만 건의 호가 이벤트를 재생한다.</p><div class="rule"><p class="rl">원칙</p><p class="rt">리서치 API는 Python, 촘촘한 이벤트 루프는 C++. 같은 시드와 테스트에서 양쪽 결과가 같아야 한다.</p></div>
+
+<aside>트랙 B의 핵심 슬라이드입니다. 경계를 넘을 때 비용이 생긴다는 점을 강조하세요. 이벤트마다 Python 콜백을 부르면 C++로 옮긴 의미가 없어집니다. 배열이나 배치 단위로 넘기고, 오래 도는 C++ 구간에서는 GIL을 풀어야 합니다. pybind11은 생태계가 넓고, nanobind는 바이너리 크기와 호출 비용을 줄이는 데 초점을 둡니다.</aside>
+</section>

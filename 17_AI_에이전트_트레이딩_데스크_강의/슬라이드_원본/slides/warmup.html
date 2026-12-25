@@ -1,0 +1,27 @@
+<section id="warmup" lang="ko">
+<h2>준비 데이터 200일을 빼면 결론이 뒤집힌다</h2>
+<p class="lead">규칙과 기간은 같고, 시작일 이전 가격을 줬는지만 다르다</p>
+<p class="lab " style="left:128px;top:345px;width:296px;text-align:right;font-size:28px;line-height:42px">이전 가격까지 제공</p>
+<div style="position:absolute;left:448px;top:330px;width:900px;height:72px;background:#0B6B5D"></div>
+<p class="lab " style="left:1368px;top:343px;font-size:32px;line-height:46px;font-weight:700;color:#0B6B5D">$750,576</p>
+<p class="lab " style="left:128px;top:453px;width:296px;text-align:right;font-size:28px;line-height:42px">그냥 보유</p>
+<div style="position:absolute;left:448px;top:438px;width:690px;height:72px;background:#44544E"></div>
+<p class="lab " style="left:1158px;top:451px;font-size:32px;line-height:46px;font-weight:700;color:#44544E">$575,410</p>
+<p class="lab " style="left:128px;top:561px;width:296px;text-align:right;font-size:28px;line-height:42px">10년치만 제공</p>
+<div style="position:absolute;left:448px;top:546px;width:294px;height:72px;background:#BF4A16"></div>
+<p class="lab " style="left:762px;top:559px;font-size:32px;line-height:46px;font-weight:700;color:#BF4A16">$245,103</p>
+
+<div style="position:absolute;left:128px;top:690px;width:1664px;display:flex;gap:64px">
+<div style="width:800px"><h3>평균을 구할 수 없으면 현금이 된다</h3><p style="margin-top:10px">첫 200일 동안 비트코인은 832달러에서 2,502달러로 올랐고 규칙은 전부 놓쳤다.</p></div>
+<div style="width:800px"><h3>오류 메시지는 나오지 않는다</h3><p style="margin-top:10px">플레이북에 “시작일 전 200일 가격을 포함한다”라고 적어야 막을 수 있다.</p></div>
+</div>
+<div class="easy"><p><b>쉽게 말하면</b> 200일 평균은 가격이 200개 모여야 처음 나온다. 그전에는 판단할 수 없어 계속 쉰다.</p></div>
+<p class="src">Bitstamp 일봉, 2016-12-21 ~ 2026-12-22, 수수료 0.1%. 직접 실험</p>
+<aside>이 부분은 원문에 없고 재현하다가 발견했습니다. 원문대로 “10년치 일봉”만 구해서 돌리면 결과는 24만 달러이고 그냥 보유보다 못합니다. 원문 숫자는 시작일 이전 가격까지 있어야 나옵니다.
+
+이유는 이동평균입니다. 200일이 쌓이기 전에는 평균이 없고, 코드가 이를 현금으로 처리합니다. 하필 그 200일에 가격이 세 배가 되었습니다.
+
+여기 숫자는 첫 매수 수수료까지 낸 실습 코드 기준이라 앞의 숫자와 조금 다릅니다.
+
+질문: 에이전트가 이 결과를 가져왔다면 “규칙이 나쁘다”고 결론 내리지 않았을까요?</aside>
+</section>

@@ -1,0 +1,17 @@
+<section id="c09" lang="ko">
+<div class="head">
+<p class="eye">3부 운영 · 09 집행과 킬스위치</p>
+<h2>모든 주문은 우회할 수 없는 벽을 지난다</h2>
+</div>
+<div class="stage" style="height:420px">
+<svg width="1664" height="420" viewBox="0 0 1664 420" style="position:absolute;left:0;top:0" aria-label="목표 비중에서 주문 쪼개기, 리스크 월, 모의투자 계좌로 이어지고, 리스크 월에서 킬스위치로 갈라지는 흐름"><defs><marker id="m9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5960"/></marker><marker id="m9r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B0361A"/></marker></defs><g fill="none" stroke="#4A5960" stroke-width="3"><path d="M340 115H424" marker-end="url(#m9)"/><path d="M770 115H854" marker-end="url(#m9)"/><path d="M1200 115H1284" marker-end="url(#m9)"/></g><path d="M1030 210V282" fill="none" stroke="#B0361A" stroke-width="4" marker-end="url(#m9r)"/></svg>
+<div class="box " style="left:0px;top:20px;width:340px;height:190px"><p class="name">목표 비중 확인</p><p>형식, 시각, 서명 검사</p></div><div class="box " style="left:430px;top:20px;width:340px;height:190px"><p class="name">주문 쪼개기</p><p>시간·거래량에 맞춰 분할</p></div><div class="box bad" style="left:860px;top:20px;width:340px;height:190px"><p class="name">리스크 월</p><p>낙폭, 금액, 속도, 시세</p></div><div class="box " style="left:1290px;top:20px;width:374px;height:190px"><p class="name">모의투자 계좌</p><p>체결과 실제 비용 기록</p></div>
+<div class="box bad" style="left:700px;top:290px;width:660px;height:120px"><p class="name" style="color:#B0361A">킬스위치: 미체결 주문 전부 취소</p><p>먼저 취소하고, 질문은 나중에</p></div>
+<p class="lab" style="left:0;top:310px;width:600px;font-weight:700;color:#10202B;font-size:28px">이 경로의 AI 호출은 0번입니다</p>
+</div>
+<div class="row">
+<div class="card" style="padding:28px 32px"><p class="tag">작동 조건</p><p>일일 손실 한도, 시세 30초 지연, 주문 급증, 장부 불일치</p></div>
+<div class="card" style="padding:28px 32px"><p class="tag">멱등 키</p><p>주문마다 고유 번호를 붙여 재전송해도 두 번 체결되지 않게 함</p></div>
+</div>
+<aside>킬스위치는 지루하고 단순해야 합니다. 누구도 설득해서 끌 수 없어야 합니다. 시세가 30초 넘게 멈추면 이유를 따지지 않고 미체결 주문부터 취소합니다. 멱등 키는 결제 시스템을 만들어 본 분이라면 익숙하실 겁니다. 응답이 끊겼을 때 재시도해도 한 번만 처리되게 하는 장치입니다. 한 가지 보완할 점이 있습니다. 주문을 취소해도 이미 보유한 종목은 남습니다. 보유분을 어떻게 할지는 따로 규칙을 정해야 합니다.</aside>
+</section>

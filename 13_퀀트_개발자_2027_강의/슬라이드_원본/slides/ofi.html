@@ -1,0 +1,10 @@
+<section id="ofi" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §8 + 보강</p><h2>주문 흐름 불균형과 역선택</h2></div>
+<div class="row" style="gap:48px"><div class="col"><p class="f">ΔP<sub>k</sub> ≈ β · OFI<sub>k</sub> + ε<sub>k</sub></p><p>Cont, Kukanov, Stoikov의 연구: 짧은 구간의 가격 변화는 단순 거래량보다 <b>주문 흐름 불균형(OFI)</b>에 선형으로 반응한다. OFI는 최우선 매수·매도 호가에서 생긴 수요와 공급의 순변화다.</p></div>
+<div class="col"><h3>OFI 계산 (보강)</h3><p>최우선 매수 잔량 증가, 매도 잔량 감소 → <b>+</b></p><p>최우선 매수 잔량 감소, 매도 잔량 증가 → <b>−</b></p><p>호가 가격이 바뀌면 새 잔량이나 이전 잔량 전체를 반영한다.</p></div></div><table class=""><tr class="h"><th style="width:22%">주문 방식</th><th style="width:26%">얻는 것</th><th style="width:52%">치르는 것</th></tr>
+<tr><td>수동적 지정가</td><td>스프레드</td><td>역선택: 가격이 불리하게 움직이기 직전에 가장 빨리 체결된다</td></tr>
+<tr><td>공격적 시장가</td><td>확실한 체결</td><td>스프레드의 절반과 시장 충격</td></tr>
+</table><div class="rule"><p class="rl">해석 주의</p><p class="rt">이 관계는 같은 구간 안에서 성립하는 설명이다. 다음 구간을 예측하는 신호인지는 따로 검증해야 한다.</p></div>
+<p class="src">논문: Cont, Kukanov, Stoikov, “The Price Impact of Order Book Events”, arXiv:1011.6402</p>
+<aside>역선택은 꼭 이해하고 넘어가야 합니다. 내 매수 주문이 유난히 빨리 체결됐다면, 상대가 곧 가격이 내려갈 것을 알았을 가능성이 있습니다. 마지막 해석 주의는 제가 추가했습니다. 논문의 회귀식은 동시점 관계입니다. 이것을 곧바로 예측 신호라고 생각하면 백테스트에서 룩어헤드 버그로 이어지기 쉽습니다.</aside>
+</section>

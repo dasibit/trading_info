@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>뇌가 당신의 돈을 잃게 만드는 15가지 방법</title>
+<style>*{box-sizing:border-box}h1,h2,h3,h4,p,ul,ol,pre,figure,table{margin:0}
+.v-wrap{width:min(100%,1280px);margin:0 auto 24px;aspect-ratio:16/9;overflow:hidden;position:relative;box-shadow:0 1px 6px #0004}
+.v-in{width:1920px;height:1080px;transform-origin:0 0;position:absolute;left:0;top:0}
+.v-in>section{position:relative;width:1920px;height:1080px;overflow:hidden}
+.v-in aside{display:none}</style>
+<style>:root {
+  --ink:#111B34; --paper:#F1F4F9; --card:#FCFDFF; --tint:#DDE5F3;
+  --loss:#1D4ED8; --gain:#C8281E; --soft:#4C5872;
+  --onink:#EEF2FB; --onink-soft:#B9C4DE; --loss-l:#8FB2FF; --gain-l:#FF9A8F;
+}
+body { font-family:'IBM Plex Sans KR', Arial, sans-serif; color:var(--ink); }
+section { background:var(--paper); padding:104px 128px 128px; box-sizing:border-box; display:flex; flex-direction:column; }
+section.dark { background:var(--ink); color:var(--onink); }
+h1, h2 { font-family:'Noto Serif KR', Georgia, serif; font-weight:800; line-height:1.25; }
+h2 { font-size:60px; }
+h3 { font-size:28px; font-weight:700; line-height:1.4; }
+p, li { font-size:30px; line-height:1.5; }
+
+/* 항목 슬라이드 */
+.head { display:flex; align-items:center; gap:40px; }
+.num { font-family:'Noto Serif KR', Georgia, serif; font-size:120px; font-weight:900; line-height:1; color:var(--loss); width:170px; }
+.ttl { flex:1; }
+.bias { font-size:28px; color:var(--soft); font-weight:500; }
+.body { display:grid; grid-template-columns:780px 820px; gap:64px; margin-top:36px; }
+.left { display:flex; flex-direction:column; gap:28px; }
+.lab { font-size:28px; font-weight:700; color:var(--loss); }
+.panel { background:var(--card); border-radius:12px; padding:32px 36px; display:flex; flex-direction:column; gap:16px; box-sizing:border-box; }
+.cap { font-size:24px; line-height:1.45; color:var(--soft); }
+.rule { background:var(--ink); border-radius:12px; padding:26px 40px; margin-top:auto; display:flex; align-items:center; gap:36px; }
+.rule .tag { font-size:28px; font-weight:700; color:var(--gain-l); white-space:nowrap; }
+.rule .say { font-family:'Noto Serif KR', Georgia, serif; font-size:36px; font-weight:700; color:var(--onink); line-height:1.35; }
+.foot { position:absolute; left:128px; bottom:60px; width:1664px; display:flex; justify-content:space-between; gap:40px; }
+.foot p { font-size:24px; line-height:1.3; color:var(--soft); }
+.dark .foot p { color:var(--onink-soft); }
+
+/* 막대 */
+.bars { display:flex; align-items:flex-end; justify-content:space-around; gap:20px; height:320px; }
+.b { flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; }
+.v { font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap; }
+.x { font-size:24px; line-height:1.3; text-align:center; color:var(--soft); }
+.bar { width:110px; background:#A3B4D6; }
+.loss { background:var(--loss); }
+.gain { background:var(--gain); }
+.tloss { color:var(--loss); }
+.tgain { color:var(--gain); }
+.big { font-family:'Noto Serif KR', Georgia, serif; font-size:120px; font-weight:900; line-height:1.1; color:var(--loss); }
+table { font-size:28px; }
+a { color:var(--ink); }
+</style>
+<style>html,body{margin:0;background:#777;padding:12px 0}</style></head><body>
+<div class="v-wrap"><div class="v-in"><section id="cover" class="dark" lang="ko" data-transition="fade">
+<svg data-alt="decorative" width="1664" height="640" viewBox="0 0 1664 640" style="position:absolute; left:128px; top:312px; width:1664px; height:640px">
+<g fill="#1D4ED8">
+<rect x="784" y="0" width="44" height="640"/><rect x="843" y="26" width="44" height="614"/><rect x="902" y="70" width="44" height="570"/><rect x="961" y="112" width="44" height="528"/><rect x="1020" y="168" width="44" height="472"/><rect x="1079" y="205" width="44" height="435"/><rect x="1138" y="262" width="44" height="378"/><rect x="1197" y="300" width="44" height="340"/><rect x="1256" y="356" width="44" height="284"/><rect x="1315" y="398" width="44" height="242"/><rect x="1374" y="446" width="44" height="194"/><rect x="1433" y="490" width="44" height="150"/><rect x="1492" y="536" width="44" height="104"/><rect x="1551" y="574" width="44" height="66"/>
+</g>
+<rect x="1610" y="608" width="44" height="32" fill="#FF9A8F"/>
+</svg>
+<h1 style="font-size:104px; line-height:1.28; width:1400px">뇌가 당신의 돈을<br>잃게 만드는<br>15가지 방법</h1>
+<p style="font-size:36px; margin-top:40px; width:620px; color:#B9C4DE">짐 사이먼스의 실패담으로<br>배우는 투자 심리 강의</p>
+<div class="foot"><p>원문: X @GoshawkTrades (2026.12.24), 그레고리 저커먼의 『The Man Who Solved the Market』 기반</p></div>
+<aside>[진행 안내] 전체 60~90분. 도입 10분, 15가지 실수 45~60분(항목당 3~4분), 적용과 실습 15~20분.
+
+막대 15개는 오늘 다룰 실수 15가지입니다. 실수 하나마다 계좌가 조금씩 줄어드는 모습을 그렸을 뿐 실제 데이터는 아닙니다.
+
+여는 말: 오늘의 주인공은 역사상 가장 성공한 펀드를 만든 짐 사이먼스입니다. 그런데 성공담이 아니라 실수담을 다룹니다. 그가 똑똑해서 실수를 피한 것이 아니라, 자기 뇌를 믿지 않는 장치를 만들어서 이겼다는 것이 오늘의 핵심입니다.
+
+색 안내: 이 자료에서 파란색은 손실, 빨간색은 이익입니다. 국내 증시의 표기 관행을 따랐습니다.
+
+본 강의는 교육용이며 특정 상품의 매수·매도를 권유하지 않습니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="who" class="dark" lang="ko" data-transition="fade">
+<h2 style="width:1500px">사이먼스의 펀드가 번 1,045억 달러,<br>그 돈은 누가 잃었을까</h2>
+<p style="font-size:34px; margin-top:32px; width:1400px; color:#B9C4DE">1990년대 중반, 펀드가 너무 자주 이기자 팀원들도 상대가 누구인지 궁금해했다.<br>그중 한 사람이 이렇게 답했다.</p>
+<p style="font-family:'Noto Serif KR', Georgia, serif; font-size:96px; font-weight:900; line-height:1.3; margin-top:36px; color:#8FB2FF">“치과의사들이 많죠.”</p>
+<p style="font-size:34px; margin-top:20px; width:1500px">지나치게 자주 거래하고 자기 판단을 너무 믿는 사람들을 가리킨 말이다.</p>
+<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:48px; margin-top:auto">
+<div><p style="font-size:60px; font-weight:700; line-height:1.2">1,045억 달러</p><p style="font-size:26px; color:#B9C4DE">메달리온 펀드 누적 거래이익 (1988~2018)</p></div>
+<div><p style="font-size:60px; font-weight:700; line-height:1.2">39.1%</p><p style="font-size:26px; color:#B9C4DE">수수료를 뺀 연평균 수익률 (산술평균)</p></div>
+<div><p style="font-size:60px; font-weight:700; line-height:1.2">66.1%</p><p style="font-size:26px; color:#B9C4DE">수수료를 빼기 전 연평균 수익률 (산술평균)</p></div>
+</div>
+<div class="foot"><p>출처: Zuckerman(2019), WealthManagement.com. 원문 게시물은 1,040억 달러로 표기</p></div>
+<aside>[3분] 청중에게 먼저 묻습니다. “이 돈은 누구 주머니에서 나왔을까요?”
+
+핵심 메시지: 사이먼스 팀은 자신들의 이익 일부가 다른 투자자의 반복되는 실수에서 나온다고 보았습니다. 실수가 무작위라면 이용할 수 없습니다. 반복되고 예측 가능하기 때문에 이용당합니다.
+
+주의: 1,045억 달러 전부를 개인투자자가 잃었다는 뜻은 아닙니다. 상대는 기관, 헤지 거래자, 다른 펀드일 수도 있습니다. 뒤의 ‘사실 확인’ 슬라이드에서 다시 짚습니다.
+
+연결: 원문에 따르면 15가지 중 여러 개는 사이먼스 본인이 저지른 실수입니다. 마지막 15번은 재산이 약 230억 달러이던 때의 일입니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="map" lang="ko">
+<h2>15가지 실수는 네 갈래로 묶인다</h2>
+<p style="margin-top:20px; color:#4C5872">번호는 원문 순서다. 묶음은 강의를 위해 새로 나눴다.</p>
+<div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:24px; margin-top:44px"><div class="panel" style="gap:28px; padding:40px 32px"><h3 style="font-size:40px">충동</h3><p class="cap">지루함, 애착, 아픔에 끌린다</p><p style="font-size:30px; line-height:1.35"><b><span style="color:#1D4ED8">01</span></b>&nbsp; 지루해서 바꾸기</p><p style="font-size:30px; line-height:1.35"><b><span style="color:#1D4ED8">03</span></b>&nbsp; 오른 종목에 애착</p><p style="font-size:30px; line-height:1.35"><b><span style="color:#1D4ED8">04</span></b>&nbsp; 손실 인정 거부</p><p style="font-size:30px; line-height:1.35"><b><span style="color:#1D4ED8">12</span></b>&nbsp; 너무 일찍 팔기</p></div><div class="panel" style="gap:28px; padding:40px 32px"><h3 style="font-size:40px">과신</h3><p class="cap">내 판단을 너무 높게 매긴다</p><p style="font-size:30px; line-height:1.35"><b><span style="color:#1D4ED8">02</span></b>&nbsp; 운을 실력으로 착각</p><p style="font-size:30px; line-height:1.35"><b><span style="color:#1D4ED8">05</span></b>&nbsp; 천재가 된 기분</p><p style="font-size:30px; line-height:1.35"><b><span style="color:#1D4ED8">13</span></b>&nbsp; 틀릴 리 없다는 확신</p><p style="font-size:30px; line-height:1.35"><b><span style="color:#1D4ED8">15</span></b>&nbsp; 이제 졸업했다는 착각</p></div><div class="panel" style="gap:28px; padding:40px 32px"><h3 style="font-size:40px">정보 오독</h3><p class="cap">숫자의 뜻을 잘못 읽는다</p><p style="font-size:30px; line-height:1.35"><b><span style="color:#1D4ED8">06</span></b>&nbsp; 종일 계좌 확인</p><p style="font-size:30px; line-height:1.35"><b><span style="color:#1D4ED8">07</span></b>&nbsp; 모르는 것을 신뢰</p><p style="font-size:30px; line-height:1.35"><b><span style="color:#1D4ED8">08</span></b>&nbsp; 의미 없는 패턴 발견</p></div><div class="panel" style="gap:28px; padding:40px 32px"><h3 style="font-size:40px">위험 오판</h3><p class="cap">크기와 확률을 잘못 잰다</p><p style="font-size:30px; line-height:1.35"><b><span style="color:#1D4ED8">09</span></b>&nbsp; 증거를 기다리기</p><p style="font-size:30px; line-height:1.35"><b><span style="color:#1D4ED8">10</span></b>&nbsp; 공정하다는 가정</p><p style="font-size:30px; line-height:1.35"><b><span style="color:#1D4ED8">11</span></b>&nbsp; 큰 한 방 노리기</p><p style="font-size:30px; line-height:1.35"><b><span style="color:#1D4ED8">14</span></b>&nbsp; 함께 공포에 빠지기</p></div></div>
+<div class="rule"><p class="say">네 갈래의 해법은 하나로 모인다. 감정이 없을 때 정한 규칙을 감정이 올 때 따른다.</p></div>
+<aside>[3분] 청중에게 네 갈래 중 자신이 가장 약한 곳을 하나 고르게 합니다. 손을 들게 하거나 메모하게 하고, 마지막 실습에서 다시 꺼냅니다.
+
+원문은 번호 순서로 나열되어 있고 분류는 없습니다. 네 묶음은 기억하기 쉽도록 이 강의에서 추가한 것입니다.
+
+시간이 부족하면 묶음별로 한두 개만 골라도 됩니다. 추천: 04(손실 거부), 05(천재), 08(패턴), 14(공포).</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="korea" lang="ko">
+<h2>남의 이야기가 아니다: 한국 개인투자자의 성적표</h2>
+<div class="body" style="grid-template-columns:900px 700px; margin-top:44px">
+<div class="panel"><h3>2020년 3~10월 누적수익률, 거래비용 전과 후</h3><div style="position:relative; width:828px; height:470px">
+<div class="gain" style="position:absolute; left:48px; top:56px; width:110px; height:271px"></div>
+<p style="position:absolute; left:0px; top:7px; width:207px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">+18.8%</p>
+<p class="x" style="position:absolute; left:0px; top:402px; width:207px; font-size:24px">기존 투자자<br>비용 전</p>
+<div class="gain" style="position:absolute; left:256px; top:111px; width:110px; height:216px"></div>
+<p style="position:absolute; left:207px; top:62px; width:207px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">+15.0%</p>
+<p class="x" style="position:absolute; left:207px; top:402px; width:207px; font-size:24px">기존 투자자<br>비용 후</p>
+<div class="gain" style="position:absolute; left:462px; top:242px; width:110px; height:85px"></div>
+<p style="position:absolute; left:414px; top:193px; width:207px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">+5.9%</p>
+<p class="x" style="position:absolute; left:414px; top:402px; width:207px; font-size:24px">신규 투자자<br>비용 전</p>
+<div class="loss" style="position:absolute; left:670px; top:327px; width:110px; height:17px"></div>
+<p style="position:absolute; left:621px; top:348px; width:207px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">−1.2%</p>
+<p class="x" style="position:absolute; left:621px; top:402px; width:207px; font-size:24px">신규 투자자<br>비용 후</p>
+<div style="position:absolute; left:0px; top:327px; width:828px; height:2px; background:#4C5872"></div></div><p class="cap">4개 증권사 개인투자자 약 20만 명 표본</p></div>
+<div style="display:flex; flex-direction:column; justify-content:space-between">
+<div><p class="big" style="font-size:88px">1,600%</p><p>2020년 개인투자자의 연 환산 거래회전율. 1년에 포트폴리오를 열여섯 번 갈아탄 셈이다.</p></div>
+<div><p class="big" style="font-size:88px">60%</p><p>2020년 3월 이후 시장에 들어온 신규 투자자 가운데 손실을 본 비율</p></div>
+<div><p class="big" style="font-size:88px">2.2배</p><p>이익 난 종목을 팔 확률은 손실 난 종목의 약 2.2배</p></div>
+</div>
+</div>
+<div class="foot"><p>출처: 자본시장연구원 김민기·김준석(2021, 2022), 누적수익률은 Investing.com 인용</p></div>
+<aside>[4분] 이 슬라이드의 목적은 “미국의 천재 이야기”를 “우리 이야기”로 바꾸는 것입니다.
+
+읽는 법: 신규 투자자는 비용 전에는 이익이었지만 거래세와 수수료를 빼면 손실로 바뀌었습니다. 종목 선택 이전에 거래 횟수가 문제였다는 뜻입니다.
+
+자본시장연구원은 과도한 거래의 원인으로 과잉확신, 처분효과, 복권형 주식 선호, 단기군집거래 네 가지 편향을 분석했습니다. 오늘 다루는 05번, 04번, 11번, 14번과 이어집니다.
+
+주의: 2020년이라는 특수한 상승장의 자료입니다. 모든 시기에 같은 숫자가 나온다고 말하지 마십시오. 회전율은 연 환산 값입니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="m01" lang="ko">
+<div class="head"><p class="num">01</p><div class="ttl"><h2>지루해서 바꾸기</h2><p class="bias">자극 추구와 과잉거래</p></div></div>
+<div class="body">
+<div class="left"><div><p class="lab">사례</p><p>사이먼스는 결혼 축의금 5,000달러로 주식 두 종목을 샀다. 움직임이 없자 중개인에게 더 신나는 것을 찾았고, 대두를 권유받았다. 며칠 만에 수천 달러를 벌었지만 팔라는 조언을 무시했고, 겨우 본전만 건졌다.</p></div><div><p class="lab">왜 그럴까</p><p>뇌는 결과보다 사건에 반응한다. 아무 일도 없는 보유 기간을 ‘손해 보는 시간’으로 느낀다.</p></div></div>
+<div class="panel"><h3>많이 거래한 가구일수록 덜 벌었다 (연 수익률)</h3><div style="position:relative; width:748px; height:340px">
+<div class="gain" style="position:absolute; left:60px; top:50px; width:130px; height:218px"></div>
+<p style="position:absolute; left:0px; top:1px; width:249px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">18.5%</p>
+<p class="x" style="position:absolute; left:0px; top:276px; width:249px; font-size:24px">거래가<br>적은 가구</p>
+<div class="bar" style="position:absolute; left:309px; top:57px; width:130px; height:211px"></div>
+<p style="position:absolute; left:249px; top:8px; width:249px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">17.9%</p>
+<p class="x" style="position:absolute; left:249px; top:276px; width:249px; font-size:24px">시장 평균</p>
+<div class="loss" style="position:absolute; left:558px; top:134px; width:130px; height:134px"></div>
+<p style="position:absolute; left:499px; top:85px; width:249px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">11.4%</p>
+<p class="x" style="position:absolute; left:499px; top:276px; width:249px; font-size:24px">거래가<br>가장 많은 가구</p>
+<div style="position:absolute; left:0px; top:268px; width:748px; height:2px; background:#4C5872"></div></div><p class="cap">미국 66,465가구, 1991~1996. 비용 전 수익률은 거의 같았고 차이는 거래비용에서 생겼다.</p></div>
+</div>
+<div class="rule"><p class="tag">규칙</p><p class="say">흠이 지루하다는 것뿐이라면 그대로 둔다.</p></div>
+<div class="foot"><p>출처: Barber &amp; Odean(2000)</p><p>1 / 15</p></div>
+<aside>[3분] 질문: “최근 1년 동안 ‘심심해서’ 한 거래가 있습니까?”
+
+사례의 교훈은 대두 가격이 아닙니다. 멀쩡한 투자를 떠난 이유가 ‘지루함’이었다는 점입니다. 게다가 한 번 이긴 뒤에는 팔라는 조언도 듣지 않았습니다.
+
+연구: Barber와 Odean은 미국 증권사 고객 66,465가구를 분석했습니다. 가장 자주 거래한 집단은 연 11.4%, 시장은 17.9%였습니다. 논문 제목이 “Trading Is Hazardous to Your Wealth”입니다.
+
+반론도 소개합니다. 1990년대 자료라 지금보다 수수료가 훨씬 비쌌고, 수수료가 거의 없는 지금은 격차가 줄었을 수 있다는 지적이 있습니다. 다만 세금, 호가 차이, 나쁜 타이밍의 비용은 여전히 남습니다.
+
+실천 팁: 재미가 필요하면 전체 자산의 작은 비율로 ‘놀이 계좌’를 따로 두고 한도를 정합니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="m02" lang="ko">
+<div class="head"><p class="num">02</p><div class="ttl"><h2>운을 실력으로 착각하기</h2><p class="bias">자기귀인 편향, 생존자 편향</p></div></div>
+<div class="body">
+<div class="left"><div><p class="lab">사례</p><p>1970년대 사이먼스와 친구들이 돈을 맡긴 트레이더는 설탕에 걸어 자산을 열 배, 600만 달러로 불렸다. 빠져나온 지 몇 주 뒤 설탕값이 폭락했다. 아무도 예상하지 못했다. 큰 이익이 나면 현금화하자는 약속이 있었을 뿐이다.</p></div><div><p class="lab">왜 그럴까</p><p>성공하면 내 덕, 실패하면 남 탓으로 돌린다. 운 좋게 살아남은 사람만 눈에 띄는 것도 착각을 키운다.</p></div></div>
+<div class="panel"><h3>1,000명이 동전만 던져도 10년 연승자가 나온다</h3><div style="position:relative; width:748px; height:330px">
+<div class="bar" style="position:absolute; left:25px; top:50px; width:100px; height:236px"></div>
+<p style="position:absolute; left:0px; top:1px; width:150px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">500명</p>
+<p class="x" style="position:absolute; left:0px; top:294px; width:150px; font-size:24px">1년</p>
+<div class="bar" style="position:absolute; left:174px; top:168px; width:100px; height:118px"></div>
+<p style="position:absolute; left:150px; top:119px; width:150px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">250명</p>
+<p class="x" style="position:absolute; left:150px; top:294px; width:150px; font-size:24px">2년</p>
+<div class="bar" style="position:absolute; left:324px; top:227px; width:100px; height:59px"></div>
+<p style="position:absolute; left:299px; top:178px; width:150px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">125명</p>
+<p class="x" style="position:absolute; left:299px; top:294px; width:150px; font-size:24px">3년</p>
+<div class="bar" style="position:absolute; left:474px; top:271px; width:100px; height:15px"></div>
+<p style="position:absolute; left:449px; top:222px; width:150px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">31명</p>
+<p class="x" style="position:absolute; left:449px; top:294px; width:150px; font-size:24px">5년</p>
+<div class="gain" style="position:absolute; left:623px; top:282px; width:100px; height:4px"></div>
+<p style="position:absolute; left:598px; top:233px; width:150px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">1명</p>
+<p class="x" style="position:absolute; left:598px; top:294px; width:150px; font-size:24px">10년</p>
+<div style="position:absolute; left:0px; top:286px; width:748px; height:2px; background:#4C5872"></div></div><p class="cap">해마다 절반이 맞힌다고 할 때 남는 기대 인원. 10년 연승자가 한 명 이상 나올 확률은 약 62%다. (강의용 계산)</p></div>
+</div>
+<div class="rule"><p class="tag">규칙</p><p class="say">매도 지점은 이익이 나기 전, 처음에 합의해 둔다.</p></div>
+<div class="foot"><p>참고: Fama &amp; French(2010), 비용을 감당할 만큼 초과수익을 낸 펀드는 드물었다</p><p>2 / 15</p></div>
+<aside>[3분] 사이먼스 본인도 이 결과를 순전히 운이었다고 평가했습니다. 이긴 뒤에 “운이었다”고 말할 수 있느냐가 실력의 증거입니다.
+
+그래프 설명: 실력이 전혀 없는 1,000명이 있어도 10년 뒤에는 연속으로 맞힌 사람이 평균 한 명쯤 남습니다. 그 사람은 책을 쓰고 강연을 합니다. 계산은 1−(1−1/1024)^1000 ≈ 62%입니다.
+
+연구: Fama와 French(2010)는 미국 주식형 펀드를 모의실험과 비교해, 비용을 감당할 만큼의 초과수익을 낸 펀드가 드물다고 보고했습니다. 다만 Harvey와 Liu(2022)는 그 방법이 실력 있는 펀드를 놓칠 수 있다고 지적했습니다. 논쟁이 있는 주제입니다.
+
+질문: “작년에 번 돈 가운데 시장이 올라서 번 몫은 얼마입니까?”</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="m03" lang="ko">
+<div class="head"><p class="num">03</p><div class="ttl"><h2>오른 종목과 사랑에 빠지기</h2><p class="bias">보유효과</p></div></div>
+<div class="body">
+<div class="left"><div><p class="lab">사례</p><p>동업자 레니 바움은 1979년 온스당 약 250달러에 금을 샀다. 이듬해 1월 800달러를 넘어 평가이익이 1,000만 달러를 웃돌았지만 팔지 않았다. 사이먼스가 직접 중개인에게 전화를 걸어 수화기를 바움의 귀에 대고서야 팔았다.</p></div><div><p class="lab">왜 그럴까</p><p>내 것이 되는 순간 값을 더 매긴다. 머그잔 실험에서 주인은 5.25달러를 불렀고, 살 사람은 2.25~2.75달러만 내려 했다.</p></div></div>
+<div class="panel"><h3>바움의 금 가격 여정 (온스당 달러)</h3><div style="position:relative; width:748px; height:360px">
+<div class="bar" style="position:absolute; left:60px; top:219px; width:130px; height:69px"></div>
+<p style="position:absolute; left:0px; top:170px; width:249px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">약 250</p>
+<p class="x" style="position:absolute; left:0px; top:296px; width:249px; font-size:24px">1979년<br>매수</p>
+<div class="gain" style="position:absolute; left:309px; top:50px; width:130px; height:238px"></div>
+<p style="position:absolute; left:249px; top:1px; width:249px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">865</p>
+<p class="x" style="position:absolute; left:249px; top:296px; width:249px; font-size:24px">1980년 초<br>고점</p>
+<div class="loss" style="position:absolute; left:558px; top:150px; width:130px; height:138px"></div>
+<p style="position:absolute; left:499px; top:101px; width:249px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">500 미만</p>
+<p class="x" style="position:absolute; left:499px; top:296px; width:249px; font-size:24px">몇 달 뒤</p>
+<div style="position:absolute; left:0px; top:288px; width:748px; height:2px; background:#4C5872"></div></div><p class="cap">매도 뒤에도 금은 한동안 더 올라 바움은 크게 불평했다. 고점은 지나고 나서야 보인다.</p></div>
+</div>
+<div class="rule"><p class="tag">규칙</p><p class="say">오늘 이 가격이면 새로 살지 묻는다. 아니라면 판다.</p></div>
+<div class="foot"><p>출처: 원문 게시물, Kahneman·Knetsch·Thaler(1990, 1991)</p><p>3 / 15</p></div>
+<aside>[3분] 실습 질문: 각자 보유 종목 하나를 떠올리고 “지금 현금만 있다면 이 가격에 이만큼 살까?”에 답하게 합니다. 답이 “아니오”인데 갖고 있다면 보유효과를 의심합니다.
+
+사례에서 볼 점: 바움은 뛰어난 수학자였습니다. 지능은 애착을 막지 못했습니다. 또 매도 직후 금이 더 올랐다는 점도 중요합니다. 옳은 결정도 당장은 틀려 보입니다.
+
+머그잔 실험: 무작위로 머그잔을 받은 사람과 못 받은 사람의 가격이 약 두 배 차이 났습니다. 실제 물건의 가치가 달라진 것이 아니라 소유 여부만 달랐습니다.
+
+주의: 이 규칙은 12번(잘되는 것을 너무 일찍 팔기)과 부딪칩니다. 뒤의 ‘규칙 충돌’ 슬라이드에서 정리합니다. 금 가격은 원문 표기이며 막대 높이 500은 ‘500 미만’을 나타냅니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="m04" lang="ko">
+<div class="head"><p class="num">04</p><div class="ttl"><h2>손실 인정을 거부하기</h2><p class="bias">손실회피, 처분효과</p></div></div>
+<div class="body">
+<div class="left"><div><p class="lab">사례</p><p>커피를 사자마자 값이 10% 내렸다. 사이먼스는 팔았지만 바움은 못 했고, 결국 사이먼스에게 대신 팔아 달라고 했다. 1984년에는 채권으로 40%를 잃어 계약에 따라 전량 청산됐다. 나중에 전망은 맞았지만 이미 시장에서 나온 뒤였다.</p></div><div><p class="lab">왜 그럴까</p><p>파는 순간 손실이 ‘확정’된다고 느낀다. 국내 투자자도 이익 난 종목을 손실 종목보다 약 2.2배 잘 팔았다.</p></div></div>
+<div class="panel"><h3>잃은 만큼 되찾으려면 더 많이 벌어야 한다</h3><div style="position:relative; width:748px; height:360px">
+<div class="bar" style="position:absolute; left:27px; top:281px; width:96px; height:7px"></div>
+<p style="position:absolute; left:0px; top:232px; width:150px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">+11%</p>
+<p class="x" style="position:absolute; left:0px; top:296px; width:150px; font-size:24px">−10%</p>
+<div class="bar" style="position:absolute; left:176px; top:273px; width:96px; height:15px"></div>
+<p style="position:absolute; left:150px; top:224px; width:150px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">+25%</p>
+<p class="x" style="position:absolute; left:150px; top:296px; width:150px; font-size:24px">−20%</p>
+<div class="loss" style="position:absolute; left:326px; top:248px; width:96px; height:40px"></div>
+<p style="position:absolute; left:299px; top:199px; width:150px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">+67%</p>
+<p class="x" style="position:absolute; left:299px; top:296px; width:150px; font-size:24px">−40%<br>(바움)</p>
+<div class="bar" style="position:absolute; left:476px; top:199px; width:96px; height:89px"></div>
+<p style="position:absolute; left:449px; top:150px; width:150px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">+150%</p>
+<p class="x" style="position:absolute; left:449px; top:296px; width:150px; font-size:24px">−60%</p>
+<div class="bar" style="position:absolute; left:625px; top:50px; width:96px; height:238px"></div>
+<p style="position:absolute; left:598px; top:1px; width:150px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">+400%</p>
+<p class="x" style="position:absolute; left:598px; top:296px; width:150px; font-size:24px">−80%</p>
+<div style="position:absolute; left:0px; top:288px; width:748px; height:2px; background:#4C5872"></div></div><p class="cap">아래는 손실률, 위는 원금 회복에 필요한 수익률</p></div>
+</div>
+<div class="rule"><p class="tag">규칙</p><p class="say">사기 전에 출구를 정하고, 지키도록 감시할 사람을 둔다.</p></div>
+<div class="foot"><p>출처: 원문 게시물, 자본시장연구원(2022), Odean(1998). 회복률은 산술 계산</p><p>4 / 15</p></div>
+<aside>[4분] 가장 중요한 항목입니다. 시간을 조금 더 씁니다.
+
+핵심: 바움은 전망이 맞았는데도 졌습니다. 맞는 것과 맞을 때까지 살아남는 것은 다른 문제입니다.
+
+그래프: 손실이 깊어질수록 회복에 필요한 수익률은 급격히 커집니다. 계산식은 1/(1−손실률)−1입니다.
+
+연구: Odean(1998)은 투자자가 이익 종목의 14.8%를 실현한 반면 손실 종목은 9.8%만 실현했다고 보고했습니다(12월 제외). 자본시장연구원 분석에서는 한국 투자자의 이익 종목 매도 위험비율이 약 2.18이었습니다.
+
+규칙의 요점은 ‘남에게 맡긴다’입니다. 바움도 스스로는 못 팔고 사이먼스에게 부탁했습니다. 요즘은 예약 매도(스톱 주문), 배우자나 동료와의 약속이 그 역할을 합니다. 단, 스톱 주문은 급락장에서 지정한 가격보다 나쁘게 체결될 수 있습니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="m05" lang="ko">
+<div class="head"><p class="num">05</p><div class="ttl"><h2>천재가 된 기분</h2><p class="bias">결과 편향, 과신</p></div></div>
+<div class="body">
+<div class="left"><div><p class="lab">사례</p><p>사이먼스는 벌면 천재, 잃으면 바보가 된 것 같다고 친구에게 털어놓았다. 크게 잃은 날에는 사무실 소파에 누워, 자신이 뭘 하는지도 모르는 사람 같다고 했다. 훗날 그의 시스템은 그날의 손익을 입력값으로 쓰지 않았다.</p></div><div><p class="lab">왜 그럴까</p><p>결과가 좋으면 과정도 좋았다고 거꾸로 추론한다. 손익이 자신감을 정하고, 자신감이 다음 베팅의 크기를 정한다.</p></div></div>
+<div class="panel"><h3>결정의 질과 결과의 질은 따로 평가한다</h3><div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px"><div style="background:#DDE5F3; border-radius:8px; padding:20px 24px"><p style="font-size:30px; font-weight:700">좋은 결정, 좋은 결과</p><p style="font-size:26px; line-height:1.4">실력대로 받은 보상.<br>규칙을 유지한다.</p></div><div style="background:#DDE5F3; border-radius:8px; padding:20px 24px"><p style="font-size:30px; font-weight:700">좋은 결정, 나쁜 결과</p><p style="font-size:26px; line-height:1.4">불운이다.<br>그래도 규칙을 유지한다.</p></div><div style="background:#F8D9D5; border-radius:8px; padding:20px 24px"><p style="font-size:30px; font-weight:700">나쁜 결정, 좋은 결과</p><p style="font-size:26px; line-height:1.4">가장 위험하다. 천재가 된 기분으로 더 크게 건다.</p></div><div style="background:#DDE5F3; border-radius:8px; padding:20px 24px"><p style="font-size:30px; font-weight:700">나쁜 결정, 나쁜 결과</p><p style="font-size:26px; line-height:1.4">수업료를 냈다.<br>규칙을 고친다.</p></div></div></div>
+</div>
+<div class="rule"><p class="tag">규칙</p><p class="say">결정은 결과가 아니라 그때 알던 정보로 평가한다.</p></div>
+<div class="foot"><p>참고: Baron &amp; Hershey(1988)의 결과 편향 연구</p><p>5 / 15</p></div>
+<aside>[3분] 질문: “최근에 번 거래 하나를 고르고, 네 칸 중 어디인지 솔직하게 놓아 보세요.”
+
+사이먼스 팀의 연구원 닉 패터슨은 손익은 모델의 입력값이 아니라는 취지로 말했습니다. 어제 잃었다고 오늘 신호를 바꾸지 않는다는 뜻입니다.
+
+결과 편향: Baron과 Hershey(1988)는 같은 결정이라도 결과가 좋았다고 들은 사람이 그 결정을 더 높게 평가한다는 것을 보였습니다.
+
+실천 도구: 매매일지. 거래 전에 “왜 사는가, 무엇이 틀리면 파는가”를 적습니다. 나중에 결과가 아니라 이 기록을 채점합니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="m06" lang="ko">
+<div class="head"><p class="num">06</p><div class="ttl"><h2>종일 계좌를 들여다보기</h2><p class="bias">근시안적 손실회피</p></div></div>
+<div class="body">
+<div class="left"><div><p class="lab">사례</p><p>1984년 펀드가 하루 수백만 달러씩 잃자 투자한 친구들의 전화가 쏟아졌다. 사이먼스는 월말까지 성과를 알리지 않기로 했다. 훗날 일부 직원은 그날 손익을 아예 모른 채 지냈고, 손실 구간에도 밝게 다녀 숫자를 본 동료의 짜증을 샀다.</p></div><div><p class="lab">왜 그럴까</p><p>손실의 아픔은 같은 크기의 이익이 주는 기쁨보다 약 두 배 크다. 자주 볼수록 아픈 장면을 더 많이 본다.</p></div></div>
+<div class="panel"><h3>같은 자산도 확인 주기에 따라 손실로 보일 확률</h3><div style="position:relative; width:748px; height:350px">
+<div class="loss" style="position:absolute; left:38px; top:50px; width:110px; height:256px"></div>
+<p style="position:absolute; left:0px; top:1px; width:187px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">49%</p>
+<p class="x" style="position:absolute; left:0px; top:314px; width:187px; font-size:24px">매일</p>
+<div class="loss" style="position:absolute; left:226px; top:73px; width:110px; height:233px"></div>
+<p style="position:absolute; left:187px; top:24px; width:187px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">44%</p>
+<p class="x" style="position:absolute; left:187px; top:314px; width:187px; font-size:24px">매월</p>
+<div class="loss" style="position:absolute; left:412px; top:144px; width:110px; height:162px"></div>
+<p style="position:absolute; left:374px; top:95px; width:187px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">31%</p>
+<p class="x" style="position:absolute; left:374px; top:314px; width:187px; font-size:24px">매년</p>
+<div class="loss" style="position:absolute; left:600px; top:237px; width:110px; height:69px"></div>
+<p style="position:absolute; left:561px; top:188px; width:187px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">13%</p>
+<p class="x" style="position:absolute; left:561px; top:314px; width:187px; font-size:24px">5년마다</p>
+<div style="position:absolute; left:0px; top:306px; width:748px; height:2px; background:#4C5872"></div></div><p class="cap">연 기대수익 8%, 변동성 16%, 정규분포를 가정한 강의용 계산</p></div>
+</div>
+<div class="rule"><p class="tag">규칙</p><p class="say">확인 주기를 미리 정한다. 사이먼스의 투자자는 월 1회였다.</p></div>
+<div class="foot"><p>참고: Thaler 외(1997), Benartzi &amp; Thaler(1995)</p><p>6 / 15</p></div>
+<aside>[3분] 질문: “오늘 증권 앱을 몇 번 열었습니까?”
+
+그래프: 똑같은 자산인데 매일 보면 거의 이틀에 하루는 손실 화면을 봅니다. 1년에 한 번 보면 세 번 중 한 번 이하입니다. 자산이 바뀐 것이 아니라 보는 간격만 바뀌었습니다.
+
+연구: Thaler, Tversky, Kahneman, Schwartz(1997)의 실험에서 피드백을 가장 자주 받은 집단이 위험을 가장 적게 졌고 수익도 가장 적었습니다. 정보가 많을수록 유리하다는 직관과 반대입니다.
+
+실천 팁: 앱 알림을 끄고, 확인하는 날을 달력에 적습니다. 단, 레버리지나 신용거래를 쓰면 마진콜 때문에 자주 봐야 합니다. 그 자체가 레버리지의 숨은 비용입니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="m07" lang="ko">
+<div class="head"><p class="num">07</p><div class="ttl"><h2>설명 못 하는 것을 믿기</h2><p class="bias">자동화 편향, 이해했다는 착각</p></div></div>
+<div class="body">
+<div class="left"><div><p class="lab">사례</p><p>초기 컴퓨터 시스템이 감자에 꽂혔다. 현금의 3분의 2를 감자에 넣었는데 사이먼스도 이유를 몰랐다. 곧 규제당국이 전화했다. 메인주 감자 시장을 거의 매점할 뻔했다는 것이다. 포지션을 정리하느라 수백만 달러를 잃었다.</p></div><div><p class="lab">왜 그럴까</p><p>기계나 전문가가 내놓은 답은 틀렸을 때도 권위 있어 보인다. 이유를 모르면 언제 틀렸는지도 알 수 없다.</p></div></div>
+<div class="panel"><h3>이유 모를 자산에 실린 현금 비중</h3><div style="display:flex; height:96px"><div style="width:499px; background:#1D4ED8; display:flex; align-items:center; justify-content:center"><p style="color:#EEF2FB; font-weight:700; font-size:36px">감자 3분의 2</p></div><div style="width:249px; background:#DDE5F3; display:flex; align-items:center; justify-content:center"><p>나머지</p></div></div><h3 style="margin-top:20px">사기 전 세 가지 질문</h3><ol style="font-size:30px; padding-left:44px"><li>왜 오를지 두 문장으로 말할 수 있는가?</li><li>무엇이 일어나면 내가 틀린 것인가?</li><li>전부 잃어도 생활에 지장이 없는 금액인가?</li></ol></div>
+</div>
+<div class="rule"><p class="tag">규칙</p><p class="say">설명할 수 없다면 보유하더라도 작게 가져간다.</p></div>
+<div class="foot"><p>출처: 원문 게시물, The Economist 서평(감자 일화). 세 가지 질문은 강의용</p><p>7 / 15</p></div>
+<aside>[3분] 감자 일화는 The Economist 서평에서도 확인됩니다. 사이먼스는 의도하지 않았고, 규제당국의 지적을 받고서야 상황을 알았습니다.
+
+오늘의 연결: 추천 종목 리딩방, 로보어드바이저, AI가 만든 매매 신호도 같은 구조입니다. “왜?”에 답하지 못하면 언제 멈춰야 할지도 모릅니다.
+
+뉘앙스: 원문은 사이먼스 팀이 훗날 이해하지 못하는 신호도 썼다고 덧붙입니다. 다만 작은 비중이었습니다. 그래서 규칙은 ‘하지 마라’가 아니라 ‘작게 하라’입니다. 그 팀은 대규모 데이터와 검증 절차가 있었다는 점도 함께 말해 줍니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="m08" lang="ko">
+<div class="head"><p class="num">08</p><div class="ttl"><h2>의미 없는 패턴을 발견하기</h2><p class="bias">데이터 스누핑, 과최적화</p></div></div>
+<div class="body">
+<div class="left"><div><p class="lab">사례</p><p>투자자 데이비드 라인웨버는 세 가지 숫자로 미국 주가를 99% 설명했다. 방글라데시 버터 생산량, 미국 치즈 생산량, 두 나라의 양 숫자였다. 숫자를 충분히 뒤지면 무엇이든 우연히 맞아떨어진다는 것을 보여 주려는 농담이었다.</p></div><div><p class="lab">왜 그럴까</p><p>뇌는 패턴을 찾는 기계다. 무작위에서도 규칙을 보고, 몇 번이나 뒤졌는지는 잊는다.</p></div></div>
+<div class="panel"><h3>가짜 패턴이 하나 이상 ‘유의’하게 나올 확률</h3><div style="position:relative; width:748px; height:340px">
+<div class="bar" style="position:absolute; left:60px; top:284px; width:130px; height:12px"></div>
+<p style="position:absolute; left:0px; top:235px; width:249px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">5%</p>
+<p class="x" style="position:absolute; left:0px; top:304px; width:249px; font-size:24px">1개 검증</p>
+<div class="loss" style="position:absolute; left:309px; top:137px; width:130px; height:159px"></div>
+<p style="position:absolute; left:249px; top:88px; width:249px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">64%</p>
+<p class="x" style="position:absolute; left:249px; top:304px; width:249px; font-size:24px">20개 검증</p>
+<div class="loss" style="position:absolute; left:558px; top:50px; width:130px; height:246px"></div>
+<p style="position:absolute; left:499px; top:1px; width:249px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">99%</p>
+<p class="x" style="position:absolute; left:499px; top:304px; width:249px; font-size:24px">100개 검증</p>
+<div style="position:absolute; left:0px; top:296px; width:748px; height:2px; background:#4C5872"></div></div><p class="cap">유의수준 5%, 서로 독립인 검증을 가정한 계산. 99%는 과거를 맞춘 수치이며 미래 예측력이 아니다.</p></div>
+</div>
+<div class="rule"><p class="tag">규칙</p><p class="say">패턴을 믿기 전에 몇 개를 뒤져서 찾았는지 묻는다.</p></div>
+<div class="foot"><p>출처: Leinweber(1995, 2007), CBS News</p><p>8 / 15</p></div>
+<aside>[3분] 먼저 버터 이야기만 들려주고 “투자하시겠습니까?”라고 묻습니다. 웃음이 나온 뒤 “그럼 금리와 GDP로 70%를 설명하는 모델이라면요?”라고 다시 묻습니다. 그럴듯한 변수일수록 의심하지 않는다는 점이 진짜 함정입니다.
+
+사실 확인: 원문은 ‘99% 정확도로 예측할 수 있었다’고 썼지만, 과거 주가에 끼워 맞춘 설명력(R²)이 0.99였다는 뜻입니다. 실제로 투자자들이 버터 생산량을 묻는 전화를 걸어 왔다고 합니다.
+
+실천 팁: 백테스트를 볼 때 세 가지를 묻습니다. 몇 개를 시도했는가, 찾을 때 쓰지 않은 기간에도 맞는가, 경제적 이유가 있는가.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="m09" lang="ko">
+<div class="head"><p class="num">09</p><div class="ttl"><h2>확실한 증거를 기다리기</h2><p class="bias">현상유지 편향, 정상화 편향</p></div></div>
+<div class="body">
+<div class="left"><div><p class="lab">사례</p><p>1990년 펀드의 모든 포지션을 맡아 둔 중개사 스토틀러가 어렵다는 소문이 돌았다. 업계에서 손꼽히는 회사였고 옮기는 데는 돈과 시간이 들었다. 운용을 맡은 벌리캠프가 망설이자 사이먼스는 당장 나오라고 했다. 몇 달 뒤 스토틀러는 파산했다.</p></div><div><p class="lab">왜 그럴까</p><p>지금 상태를 바꾸려면 근거가 필요하다고 느끼지만, 그대로 두는 데에는 근거를 요구하지 않는다.</p></div></div>
+<div class="panel"><h3>두 가지 실수의 값은 같지 않다</h3><table style="width:748px"><tr><th style="width:24%"></th><th>소문이 거짓이면</th><th>소문이 사실이면</th></tr><tr><td><b>옮긴다</b></td><td>이전 비용과 번거로움</td><td>자산을 지킨다</td></tr><tr><td><b>기다린다</b></td><td>비용 없음</td><td style="background:#1D4ED8; color:#EEF2FB"><b>전부 묶이거나 잃는다</b></td></tr></table><p class="cap" style="margin-top:12px">예: 이전 비용이 자산의 1%이고 파산 시 절반을 잃는다면, 파산 확률이 2%만 넘어도 옮기는 편이 낫다. (강의용 계산)</p></div>
+</div>
+<div class="rule"><p class="tag">규칙</p><p class="say">전부를 잃을 수 있다면 소문만으로도 움직인다.</p></div>
+<div class="foot"><p>출처: 원문 게시물, Samuelson &amp; Zeckhauser(1988)</p><p>9 / 15</p></div>
+<aside>[3분] 요점은 “소문을 믿어라”가 아닙니다. 잃을 크기가 비대칭이면 필요한 증거의 양도 달라진다는 것입니다.
+
+계산: 옮기는 비용 1%, 파산 시 손실 50%라면 손익분기 확률은 1/50 = 2%입니다. 소문이 98% 거짓이어도 옮기는 것이 기댓값으로는 본전입니다.
+
+적용 범위를 분명히 합니다. 이 규칙은 거래소, 증권사, 저축은행, 가상자산 거래소처럼 자산을 ‘보관’하는 곳의 위험에 해당합니다. 개별 종목의 하락 소문에 반응하라는 뜻이 아닙니다.
+
+토론: “내 자산이 한 곳에 몰려 있는 곳은 어디입니까? 그곳의 보호 한도를 알고 있습니까?”</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="m10" lang="ko">
+<div class="head"><p class="num">10</p><div class="ttl"><h2>공정한 게임이라고 가정하기</h2><p class="bias">역선택</p></div></div>
+<div class="body">
+<div class="left"><div><p class="lab">사례</p><p>1989년 말 펀드는 거의 매일 벌었지만 캐나다 달러에서만 졌다. 모델은 이겨야 한다고 했다. 알아보니 캐나다 달러를 전문으로 다루는 현장 트레이더가 셋뿐이었다. 그들은 주문이 오면 먼저 사서 값을 올린 뒤 되팔았다. 사이먼스는 즉시 철수했다.</p></div><div><p class="lab">왜 그럴까</p><p>내 분석에만 집중하면 내 주문을 받아 주는 상대가 무엇을 아는지 묻지 않는다.</p></div></div>
+<div class="panel"><h3>대만 전체 거래 기록: 누가 벌고 누가 잃었나</h3><div style="position:relative; width:748px; height:340px">
+<div class="gain" style="position:absolute; left:102px; top:56px; width:170px; height:54px"></div>
+<p style="position:absolute; left:0px; top:7px; width:374px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">+1.5%p</p>
+<p class="x" style="position:absolute; left:0px; top:304px; width:374px; font-size:24px">기관투자자</p>
+<div class="loss" style="position:absolute; left:476px; top:110px; width:170px; height:136px"></div>
+<p style="position:absolute; left:374px; top:250px; width:374px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">−3.8%p</p>
+<p class="x" style="position:absolute; left:374px; top:304px; width:374px; font-size:24px">개인투자자</p>
+<div style="position:absolute; left:0px; top:110px; width:748px; height:2px; background:#4C5872"></div></div><p class="cap">1995~1999년, 연간 시장 대비 성과. 개인의 손실은 대만 GDP의 2.2%에 해당했다.</p></div>
+</div>
+<div class="rule"><p class="tag">규칙</p><p class="say">이유 없이 계속 진다면 반대편에 누가 있는지 찾는다.</p></div>
+<div class="foot"><p>출처: Barber·Lee·Liu·Odean(2009), UC Davis</p><p>10 / 15</p></div>
+<aside>[3분] 질문: “여러분이 산 그 주식을, 그 가격에 판 사람은 누구이고 왜 팔았을까요?”
+
+대만 연구의 강점은 표본이 아니라 시장 전체의 거래 기록을 썼다는 점입니다. 개인의 손실은 거의 모두 공격적인 주문, 즉 서둘러 체결시킨 주문에서 나왔습니다.
+
+실천 팁: 거래량이 적은 종목, 구조가 복잡한 파생상품, 정보가 한쪽에 몰린 시장에서는 내가 불리하다고 가정하고 시작합니다. 유동성이 낮은 종목은 시장가 대신 지정가 주문을 씁니다.
+
+핵심 태도: 사이먼스는 모델이 맞는다고 우기지 않고 게임을 떠났습니다. 이길 수 없는 판에서 나오는 것도 실력입니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="m11" lang="ko">
+<div class="head"><p class="num">11</p><div class="ttl"><h2>큰 한 방을 노리기</h2><p class="bias">복권 선호</p></div></div>
+<div class="body">
+<div class="left"><div><p class="lab">사례</p><p>사이먼스 팀은 다른 트레이더가 보고도 지나친 신호를 썼다. 절반을 겨우 넘게 맞거나 이익이 너무 작은 것들이었다. 로버트 머서는 친구에게 자신들은 50.75%만 맞히지만 그것으로 수십억을 번다고 했다. 정확한 수치는 아니었을 것이다.</p></div><div><p class="lab">왜 그럴까</p><p>작은 확률의 큰 당첨을 실제보다 크게 느낀다. 국내 개인도 복권형 주식을 시가총액 비중보다 많이 보유했다.</p></div></div>
+<div class="panel"><h3>승률 50.75%를 반복하면 돈을 벌고 있을 확률</h3><div style="position:relative; width:748px; height:340px">
+<div class="bar" style="position:absolute; left:38px; top:162px; width:110px; height:134px"></div>
+<p style="position:absolute; left:0px; top:113px; width:187px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">51%</p>
+<p class="x" style="position:absolute; left:0px; top:304px; width:187px; font-size:24px">1번</p>
+<div class="bar" style="position:absolute; left:226px; top:148px; width:110px; height:148px"></div>
+<p style="position:absolute; left:187px; top:99px; width:187px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">56%</p>
+<p class="x" style="position:absolute; left:187px; top:304px; width:187px; font-size:24px">100번</p>
+<div class="gain" style="position:absolute; left:412px; top:116px; width:110px; height:180px"></div>
+<p style="position:absolute; left:374px; top:67px; width:187px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">68%</p>
+<p class="x" style="position:absolute; left:374px; top:304px; width:187px; font-size:24px">1,000번</p>
+<div class="gain" style="position:absolute; left:600px; top:50px; width:110px; height:246px"></div>
+<p style="position:absolute; left:561px; top:1px; width:187px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">93%</p>
+<p class="x" style="position:absolute; left:561px; top:304px; width:187px; font-size:24px">10,000번</p>
+<div style="position:absolute; left:0px; top:296px; width:748px; height:2px; background:#4C5872"></div></div><p class="cap">이길 때와 질 때 금액이 같고 비용이 없다는 가정. 비용이 우위보다 크면 반복할수록 확실히 잃는다.</p></div>
+</div>
+<div class="rule"><p class="tag">규칙</p><p class="say">될지 모를 한 방보다 되풀이할 수 있는 작은 이익을 택한다.</p></div>
+<div class="foot"><p>출처: 원문 게시물, Physics World, 자본시장연구원(2022). 확률은 정규근사 계산</p><p>11 / 15</p></div>
+<aside>[4분] 그래프가 이 항목의 전부입니다. 우위가 0.75%포인트뿐이어도 만 번 반복하면 93% 확률로 이익입니다. 우위는 크기가 아니라 횟수로 커집니다.
+
+반드시 덧붙일 말: 같은 수학이 반대로도 작동합니다. 비용 때문에 기대값이 마이너스인 사람이 자주 거래하면, 그만큼 확실하게 잃습니다. 1번 항목(과잉거래)과 모순이 아니라 같은 원리입니다. 개인이 “나도 자주 거래해야지”라고 받아들이면 안 됩니다.
+
+개인에게 맞는 ‘반복 가능한 작은 이익’: 수수료 줄이기, 세제 혜택 계좌 활용, 정기 적립, 분산과 재조정.
+
+한국 자료: 자본시장연구원(2022)에 따르면 복권형 성격이 가장 강한 종목군에서 신규 투자자의 누적수익률은 −29.6%였습니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="m12" lang="ko">
+<div class="head"><p class="num">12</p><div class="ttl"><h2>잘되는 것을 너무 일찍 팔기</h2><p class="bias">처분효과, 양의 왜도 무시</p></div></div>
+<div class="body">
+<div class="left"><div><p class="lab">사례</p><p>벌리캠프는 펀드 운용사 지분 40%를 갖고 있었다. 1990년 사이먼스는 이듬해 80% 수익을 말했고 벌리캠프는 30%로 보아 지분을 넘겼다. 16개월 전 산 값의 여섯 배를 받았다. 그 뒤 28년간 펀드는 1,040억 달러를 넘게 벌었다.</p></div><div><p class="lab">왜 그럴까</p><p>이익은 빨리 확정하고 싶다. 하지만 큰 수익은 소수에서 나온다. 1926년 이후 미국 증시가 국채보다 더 번 몫은 상위 4% 기업에서 나왔다.</p></div></div>
+<div class="panel"><h3>메달리온 연간 거래이익 (달러)</h3><div style="position:relative; width:748px; height:320px"><svg aria-label="메달리온 펀드 연도별 거래이익 막대그래프. 1990년 2,300만 달러에서 2013년 88억 7,500만 달러로 증가" width="748" height="272" viewBox="0 0 748 272" style="position:absolute; left:0px; top:0px; width:748px; height:272px"><rect x="2" y="269" width="18" height="1" fill="#7F9BD6"/><rect x="26" y="269" width="18" height="1" fill="#7F9BD6"/><rect x="50" y="269" width="18" height="1" fill="#7F9BD6"/><rect x="74" y="269" width="18" height="1" fill="#7F9BD6"/><rect x="98" y="269" width="18" height="1" fill="#7F9BD6"/><rect x="122" y="268" width="18" height="2" fill="#7F9BD6"/><rect x="146" y="263" width="18" height="7" fill="#7F9BD6"/><rect x="170" y="264" width="18" height="6" fill="#7F9BD6"/><rect x="194" y="263" width="18" height="7" fill="#7F9BD6"/><rect x="218" y="263" width="18" height="7" fill="#7F9BD6"/><rect x="242" y="254" width="18" height="16" fill="#7F9BD6"/><rect x="266" y="256" width="18" height="14" fill="#7F9BD6"/><rect x="290" y="207" width="18" height="63" fill="#7F9BD6"/><rect x="314" y="214" width="18" height="56" fill="#7F9BD6"/><rect x="338" y="201" width="18" height="69" fill="#7F9BD6"/><rect x="362" y="212" width="18" height="58" fill="#7F9BD6"/><rect x="386" y="203" width="18" height="67" fill="#7F9BD6"/><rect x="410" y="192" width="18" height="78" fill="#7F9BD6"/><rect x="434" y="157" width="18" height="113" fill="#7F9BD6"/><rect x="458" y="86" width="18" height="184" fill="#7F9BD6"/><rect x="482" y="65" width="18" height="205" fill="#7F9BD6"/><rect x="506" y="169" width="18" height="101" fill="#7F9BD6"/><rect x="530" y="121" width="18" height="149" fill="#7F9BD6"/><rect x="554" y="86" width="18" height="184" fill="#7F9BD6"/><rect x="578" y="123" width="18" height="147" fill="#7F9BD6"/><rect x="602" y="40" width="18" height="230" fill="#C8281E"/><rect x="626" y="85" width="18" height="185" fill="#7F9BD6"/><rect x="650" y="99" width="18" height="171" fill="#7F9BD6"/><rect x="674" y="101" width="18" height="169" fill="#7F9BD6"/><rect x="698" y="49" width="18" height="221" fill="#7F9BD6"/><rect x="722" y="72" width="18" height="198" fill="#7F9BD6"/><rect x="0" y="270" width="748" height="2" fill="#4C5872"/><path d="M59 200 L59 258 M52 248 L59 260 L66 248" stroke="#1D4ED8" stroke-width="3" fill="none"/></svg><p style="position:absolute; left:20px; top:120px; width:300px; margin:0; font-size:26px; line-height:1.4; font-weight:700; color:#1D4ED8">1990년 말, 벌리캠프가<br>지분을 넘긴 시점</p><p style="position:absolute; left:400px; top:-6px; width:195px; margin:0; font-size:26px; line-height:1.2; font-weight:700; text-align:right; color:#C8281E; white-space:nowrap">2013년 88.8억</p><p class="x" style="position:absolute; left:0px; top:280px; width:80px; text-align:left">1988</p><p class="x" style="position:absolute; left:668px; top:280px; width:80px; text-align:right">2018</p></div><p class="cap">개인투자자가 판 이익 종목은 계속 들고 간 손실 종목보다 다음 해 약 3.4%p 더 올랐다.</p></div>
+</div>
+<div class="rule"><p class="tag">규칙</p><p class="say">잘되고 있는 것을 팔 때는 일부를 남겨 둔다.</p></div>
+<div class="foot"><p>출처: Liu(2024)가 옮긴 Zuckerman 부록, Bessembinder(2018), Odean(1998)</p><p>12 / 15</p></div>
+<aside>[3분] 벌리캠프의 결정은 당시 기준으로 어리석지 않았습니다. 16개월에 여섯 배는 훌륭한 거래였습니다. 문제는 ‘전부’ 팔았다는 점입니다.
+
+연구: Bessembinder(2018)는 1926년 이후 상장된 미국 주식의 절반 이상이 단기 국채보다 못했고, 상위 약 4% 기업이 시장 전체의 순 부 창출을 설명한다고 보고했습니다. 승자를 전부 잘라 내면 4%를 놓칩니다.
+
+균형: 이것은 “절대 팔지 마라”가 아닙니다. 미리 알 수 없는 4%를 고르려 하기보다 넓게 분산해 보유하는 것도 같은 문제의 해법입니다. 개별 종목 다수는 크게 오르지 못했다는 사실도 함께 말합니다.
+
+그래프 자료: Zuckerman 책 부록의 연도별 거래이익을 Liu(2024) 논문이 옮긴 표입니다. 2013년 88억 7,500만 달러가 최고입니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="m13" lang="ko">
+<div class="head"><p class="num">13</p><div class="ttl"><h2>틀릴 리 없다고 확신하기</h2><p class="bias">과잉확신, 모델 위험</p></div></div>
+<div class="body">
+<div class="left"><div><p class="lab">사례</p><p>노벨상 수상자 두 명이 있던 LTCM의 모델은 하루 3,500만 달러 넘게 잃을 가능성이 낮다고 했다. 1998년 8월 어느 금요일, 5억 5,300만 달러를 잃었다. 거래가 불리해지면 오히려 키우곤 했다. 같은 해 가을 사이먼스는 선물 거래를 25% 줄였고 42% 수익으로 마쳤다.</p></div><div><p class="lab">왜 그럴까</p><p>지금까지 맞았다는 사실을 앞으로도 맞는다는 증거로 받아들인다.</p></div></div>
+<div class="panel"><h3>LTCM의 하루 손실: 모델의 예상과 실제 (달러)</h3><div style="position:relative; width:748px; height:360px">
+<div class="bar" style="position:absolute; left:102px; top:299px; width:170px; height:17px"></div>
+<p style="position:absolute; left:0px; top:250px; width:374px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">3,500만</p>
+<p class="x" style="position:absolute; left:0px; top:324px; width:374px; font-size:24px">모델이 본 한계</p>
+<div class="loss" style="position:absolute; left:476px; top:50px; width:170px; height:266px"></div>
+<p style="position:absolute; left:374px; top:1px; width:374px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">5억 5,300만</p>
+<p class="x" style="position:absolute; left:374px; top:324px; width:374px; font-size:24px">1998년 8월 21일</p>
+<div style="position:absolute; left:0px; top:316px; width:748px; height:2px; background:#4C5872"></div></div><p class="cap">예상 한계의 약 16배. 하루에 자본의 15%가 사라졌다.</p></div>
+</div>
+<div class="rule"><p class="tag">규칙</p><p class="say">거래가 불리하게 가면 키우지 말고 줄인다.</p></div>
+<div class="foot"><p>출처: 리치먼드 연준 Econ Focus(2009), 원문 게시물, Cornell(메달리온 1998년 41.7%)</p><p>13 / 15</p></div>
+<aside>[3분] 대비가 핵심입니다. 같은 위기, 같은 수학자 집단인데 한쪽은 “모델이 맞다”며 버텼고 다른 쪽은 “모델이 틀렸을 수 있다”며 줄였습니다.
+
+수치: 5억 5,300만 ÷ 3,500만 ≈ 15.8배입니다. LTCM은 8월 한 달 동안 가치의 44%를 잃었습니다(Federal Reserve History).
+
+‘물타기’와 연결합니다. 계획에 있던 분할 매수와, 손실이 난 뒤 자존심 때문에 하는 추가 매수는 다릅니다. 구별 기준은 매수 전에 적어 두었는지 여부입니다.
+
+레버리지: LTCM이 버티지 못한 큰 이유는 빚이었습니다. 확신이 클수록 빚을 쓰고 싶어지고, 빚이 있으면 맞을 때까지 기다릴 수 없습니다. 4번의 바움과 같은 구조입니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="m14" lang="ko">
+<div class="head"><p class="num">14</p><div class="ttl"><h2>남들과 함께 공포에 빠지기</h2><p class="bias">군집행동, 공황 매도</p></div></div>
+<div class="body">
+<div class="left"><div><p class="lab">사례</p><p>사이먼스의 연구원 크레시미르 페나비치는 사람은 스트레스가 클 때 가장 예측하기 쉽고, 본능대로 움직이다 공황에 빠진다고 봤다. 펀드는 그 행동의 반대편에서 거래하는 법을 익혔다. 최고의 해는 모두가 흔들린 2000년, 2007년, 2008년이었다.</p></div><div><p class="lab">왜 그럴까</p><p>무리를 따르면 안전하다고 느낀다. 그러나 국내 개인이 몰려서 산 종목의 초과수익은 이후 뒤집혔다.</p></div></div>
+<div class="panel"><h3>2008년 금융위기의 두 성적표</h3><div style="position:relative; width:748px; height:350px">
+<div class="gain" style="position:absolute; left:102px; top:56px; width:170px; height:117px"></div>
+<p style="position:absolute; left:0px; top:7px; width:374px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">+82.4%</p>
+<p class="x" style="position:absolute; left:0px; top:286px; width:374px; font-size:24px">메달리온<br>(수수료 후)</p>
+<div class="loss" style="position:absolute; left:476px; top:173px; width:170px; height:55px"></div>
+<p style="position:absolute; left:374px; top:232px; width:374px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">−38.5%</p>
+<p class="x" style="position:absolute; left:374px; top:286px; width:374px; font-size:24px">S&amp;P 500</p>
+<div style="position:absolute; left:0px; top:173px; width:748px; height:2px; background:#4C5872"></div></div><p class="cap">2000년에는 메달리온이 역대 최고인 98.5%를 기록했다.</p></div>
+</div>
+<div class="rule"><p class="tag">규칙</p><p class="say">폭락 대응 계획은 조용한 날 쓰고, 나쁜 날에는 따르기만 한다.</p></div>
+<div class="foot"><p>출처: Zuckerman(2019), The Daily Economy, 자본시장연구원(2022)</p><p>14 / 15</p></div>
+<aside>[3분] 질문: “지금 시장이 20% 떨어지면 무엇을 할지 적어 둔 사람이 있습니까?” 대부분 없습니다. 실습 슬라이드에서 직접 적게 합니다.
+
+메달리온은 수수료를 뺀 뒤에도 2008년 82.4%를 기록했습니다. 다만 개인이 이를 따라 하라는 뜻은 아닙니다. 공포에 맞서 돈을 버는 것은 전문가의 영역이고, 개인의 목표는 공포에 끌려가지 않는 것으로 충분합니다.
+
+한국 자료: 자본시장연구원(2022)은 단기 군집매수 이후 초과수익률이 반전되며, 신규·젊은 층·남성·소액 투자자에게서 뚜렷하다고 보고했습니다.
+
+계획에 넣을 세 가지: 생활비 몇 개월치 현금이 있는가, 하락 시 살 것인가 가만히 있을 것인가, 누구와 상의할 것인가.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="m15" lang="ko">
+<div class="head"><p class="num">15</p><div class="ttl"><h2>이제 졸업했다고 믿기</h2><p class="bias">편향 맹점</p></div></div>
+<div class="body">
+<div class="left"><div><p class="lab">사례</p><p>2018년 12월, 80세에 재산 약 230억 달러이던 사이먼스는 휴가지에서 폭락하는 시장을 눈에서 떼지 못했다. 30년 넘게 감정을 빼는 일을 해 온 그가 자산관리인에게 공매도를 해야 하느냐고 물었다. 진정될 때까지 기다리자는 답이 돌아왔고, 폭락은 곧 멈췄다.</p></div><div><p class="lab">왜 그럴까</p><p>남의 편향은 보이지만 내 편향은 보이지 않는다. 연구에 따르면 인지능력이 높아도 이 맹점은 줄지 않았다.</p></div></div>
+<div class="panel"><h3>공포의 바닥과 반등은 이틀 간격이었다 (S&amp;P 500)</h3><div style="position:relative; width:748px; height:350px">
+<div class="loss" style="position:absolute; left:102px; top:168px; width:170px; height:60px"></div>
+<p style="position:absolute; left:0px; top:232px; width:374px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">−2.7%</p>
+<p class="x" style="position:absolute; left:0px; top:286px; width:374px; font-size:24px">2018년 12월 24일</p>
+<div class="gain" style="position:absolute; left:476px; top:56px; width:170px; height:112px"></div>
+<p style="position:absolute; left:374px; top:7px; width:374px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">+5.0%</p>
+<p class="x" style="position:absolute; left:374px; top:286px; width:374px; font-size:24px">12월 26일<br>(다음 거래일)</p>
+<div style="position:absolute; left:0px; top:168px; width:748px; height:2px; background:#4C5872"></div></div><p class="cap">그해 12월은 −9.2%로 1931년 이후 최악의 12월이었다.</p></div>
+</div>
+<div class="rule"><p class="tag">규칙</p><p class="say">당장 뭔가 해야 할 것 같다면 하루를 기다린다.</p></div>
+<div class="foot"><p>출처: CNBC, PBS NewsHour, Bloomberg(2018), West·Meserve·Stanovich(2012)</p><p>15 / 15</p></div>
+<aside>[3분] 오늘 강의의 결론에 해당하는 이야기입니다. 감정을 없앤 사람은 없습니다. 사이먼스에게는 “기다리자”고 말해 줄 사람이 있었고, 그가 물어봤다는 점이 다릅니다.
+
+연구: West, Meserve, Stanovich(2012)는 사람들이 편향을 자기보다 남에게 더 많다고 여기며, 인지능력이나 사고 성향이 높아도 이 맹점이 줄지 않는다고 보고했습니다. 이 강의를 들었다고 졸업한 것도 아닙니다.
+
+균형: 반등이 이틀 만에 온 것은 결과론입니다. 하루를 기다린다고 늘 오르지는 않습니다. 기다림의 목적은 반등을 맞히는 것이 아니라 감정이 정한 결정을 막는 것입니다.
+
+원문은 하루 뒤 시장이 안정됐다고 썼습니다. 달력으로는 12월 24일 하락, 25일 휴장, 26일 급반등입니다.
+
+연결: 9번 규칙(소문에도 움직인다)과 부딪쳐 보입니다. 곧 정리합니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="checklist" lang="ko">
+<h2>한 장 체크리스트: 언제 어떤 규칙을 꺼낼까</h2>
+<div style="display:grid; grid-template-columns:820px 820px; gap:24px; margin-top:32px"><div class="panel" style="gap:10px; padding:20px 36px; gap:34px"><h3 style="font-size:34px; color:#1D4ED8">사기 전</h3><p style="font-size:28px; line-height:1.4"><b>01</b>&nbsp; 지루하다는 이유로 갈아타는 것은 아닌가?</p><p style="font-size:28px; line-height:1.4"><b>02</b>&nbsp; 팔 지점을 미리 정했는가?</p><p style="font-size:28px; line-height:1.4"><b>04</b>&nbsp; 손절을 지키게 할 사람이나 장치가 있는가?</p><p style="font-size:28px; line-height:1.4"><b>07</b>&nbsp; 이유를 설명할 수 있는가? 못 하면 작게 산다.</p><p style="font-size:28px; line-height:1.4"><b>08</b>&nbsp; 몇 개를 뒤져서 찾은 패턴인가?</p><p style="font-size:28px; line-height:1.4"><b>10</b>&nbsp; 내 반대편에는 누가 있는가?</p><p style="font-size:28px; line-height:1.4"><b>11</b>&nbsp; 한 번의 대박인가, 되풀이할 수 있는 이익인가?</p></div><div style="display:flex; flex-direction:column; gap:18px"><div class="panel" style="gap:10px; padding:20px 36px; "><h3 style="font-size:34px; color:#1D4ED8">들고 있을 때</h3><p style="font-size:28px; line-height:1.4"><b>03</b>&nbsp; 오늘 이 가격이면 새로 살 것인가?</p><p style="font-size:28px; line-height:1.4"><b>05</b>&nbsp; 결과가 아니라 결정 당시 정보로 평가했는가?</p><p style="font-size:28px; line-height:1.4"><b>06</b>&nbsp; 정해 둔 날에만 계좌를 보는가?</p></div><div class="panel" style="gap:10px; padding:20px 36px; "><h3 style="font-size:34px; color:#1D4ED8">줄이거나 팔 때</h3><p style="font-size:28px; line-height:1.4"><b>12</b>&nbsp; 잘되는 것이라면 일부를 남겼는가?</p><p style="font-size:28px; line-height:1.4"><b>13</b>&nbsp; 불리해질 때 키우지 않고 줄였는가?</p></div><div class="panel" style="gap:10px; padding:20px 36px; "><h3 style="font-size:34px; color:#1D4ED8">위기일 때</h3><p style="font-size:28px; line-height:1.4"><b>09</b>&nbsp; 전부 잃을 위험이면 증거를 기다리지 않는다.</p><p style="font-size:28px; line-height:1.4"><b>14</b>&nbsp; 조용한 날 써 둔 계획을 따른다.</p><p style="font-size:28px; line-height:1.4"><b>15</b>&nbsp; 급한 마음이 들면 하루를 기다린다.</p></div></div></div>
+<div class="foot"><p>번호는 15가지 실수의 원문 순서</p></div>
+<aside>[3분] 이 슬라이드는 인쇄해서 나눠 주기 좋습니다. 원문의 규칙 15개를 쓰는 시점에 따라 다시 묶었습니다.
+
+보여 줄 점: 15개 가운데 7개가 ‘사기 전’에 몰려 있습니다. 투자 실수의 절반 가까이는 사기 전에 막을 수 있습니다.
+
+권유: 전부 지키려 하지 말고 오늘 두 개만 고르게 합니다. 앞서 고른 ‘가장 약한 갈래’에 해당하는 규칙이면 더 좋습니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="conflict" lang="ko">
+<h2>규칙끼리 부딪칠 때는 무엇을 따를까</h2>
+<p style="margin-top:20px; color:#4C5872">원문의 규칙은 서로 반대 방향을 가리키기도 한다. 상황을 먼저 구분해야 한다.</p>
+<table style="width:1664px; margin-top:40px; font-size:30px">
+<tr><th style="width:29%">한 규칙</th><th style="width:29%">다른 규칙</th><th style="width:42%">가르는 기준</th></tr>
+<tr><td><b>03</b> 오늘 안 살 종목이면 판다</td><td><b>12</b> 잘되는 것은 일부 남긴다</td><td>전부냐 전무냐가 아니다. 목표 비중을 넘은 만큼만 줄인다.</td></tr>
+<tr><td><b>07</b> 설명 못 하면 작게 한다</td><td><b>11</b> 작은 우위를 되풀이한다</td><td>비용을 빼고도 남는지, 충분한 횟수로 확인했는지 본다. 확인 전에는 작게 한다.</td></tr>
+<tr><td><b>09</b> 소문에도 움직인다</td><td><b>15</b> 하루를 기다린다</td><td>맡긴 곳이 무너질 위험이면 바로 움직인다. 가격이 흔들리는 것이면 기다린다.</td></tr>
+<tr><td><b>13</b> 불리하면 줄인다</td><td><b>14</b> 공포에 휩쓸리지 않는다</td><td>사기 전에 적은 기준에 닿았으면 실행한다. 적은 기준이 없으면 그날은 결정하지 않는다.</td></tr>
+</table>
+<div class="rule"><p class="say">규칙을 외우는 것보다, 어느 상황의 규칙인지 미리 적어 두는 것이 먼저다.</p></div>
+<div class="foot"><p>가르는 기준은 원문에 없으며 이 강의에서 추가한 해석이다</p></div>
+<aside>[4분] 수강생이 가장 많이 묻는 부분입니다. 15개 규칙을 그대로 외우면 실전에서 서로 충돌합니다.
+
+진행법: 오른쪽 칸을 가리고 왼쪽 두 규칙만 읽은 뒤 “여러분이라면 어떻게 하시겠습니까?”를 먼저 묻습니다.
+
+네 줄의 공통점: 기준이 ‘그때의 기분’이 아니라 ‘미리 적어 둔 숫자’입니다.
+
+이 기준은 하나의 해석이며 정답이 아닙니다. 투자 기간, 부채, 소득 안정성에 따라 달라질 수 있습니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="factcheck" lang="ko">
+<h2>사실 확인: 원문을 그대로 옮기면 안 되는 곳</h2>
+<table style="width:1664px; margin-top:44px; font-size:31px">
+<tr><th style="width:30%">원문의 표현</th><th style="width:70%">확인한 내용</th></tr>
+<tr><td><b>31년간 연평균 39.1%</b></td><td>숫자는 맞지만 산술평균이다. 펀드 규모를 제한해 이익을 다시 넣을 수 없었으므로 복리로 계산하면 안 된다. 한 논문은 규모를 반영한 복리 수익률을 수수료 전 31.8%로 추정했다.</td></tr>
+<tr><td><b>누군가 1,040억 달러를 잃었다</b></td><td>시장 평균 대비로는 한쪽의 이익이 다른 쪽의 손실이다. 하지만 개인의 손실을 잰 수치는 아니며, 상대에는 기관과 위험 회피 거래자도 있다.</td></tr>
+<tr><td><b>버터로 99% 정확하게 예측</b></td><td>과거 주가에 끼워 맞춘 설명력이 99%라는 뜻이다. 미래를 예측한 것이 아니다.</td></tr>
+<tr><td><b>50.75% 승률</b></td><td>원문도 정확한 수치가 아닐 것이라고 밝혔다. 비유로만 쓴다.</td></tr>
+<tr><td><b>설탕, 금, 커피, 스토틀러 일화</b></td><td>저커먼의 책을 원문이 요약한 것이다. 이 강의를 준비하며 다른 자료로 교차 확인하지 못했다.</td></tr>
+</table>
+<div class="foot"><p>출처: Liu(2024) arXiv:2405.10917, CBS News, 원문 게시물</p></div>
+<aside>[3분] 이 슬라이드 자체가 8번 규칙(패턴을 믿기 전에 물어라)의 실습입니다. 인상적인 숫자일수록 출처와 계산 방식을 묻습니다.
+
+교차 확인된 항목: 누적 거래이익 1,045억 달러, 평균 수익률 39.1%와 66.1%, 2000년 98.5%, 2008년 82.4%, 1998년 41.7%, 바움의 1984년 40% 손실, 메인주 감자 일화, 50.75% 발언, LTCM의 3,500만 달러와 5억 5,300만 달러, 2018년 12월이 1931년 이후 최악의 12월이라는 점.
+
+교차 확인하지 못한 항목: 축의금 5,000달러와 대두, 설탕 600만 달러, 금 매수가와 고점, 커피 10% 하락, 스토틀러 중개사, 캐나다 달러 트레이더 세 명, 벌리캠프의 여섯 배, 2018년 자산관리인과의 통화. 정확한 인용이 필요하면 책 원문을 확인하십시오.
+
+또 하나의 비판: 이 게시물의 댓글에서도 “사이먼스가 재량 트레이더였나”라는 농담이 나왔습니다. 그의 성공은 심리 수양이 아니라 데이터, 인력, 저비용 체결, 레버리지를 갖춘 시스템에서 나왔습니다. 15가지 규칙을 지켜도 메달리온의 수익이 따라오지는 않습니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="worksheet" lang="ko">
+<h2>실습: 10분 동안 나의 투자 규칙서 쓰기</h2>
+<p style="margin-top:20px; color:#4C5872">지금은 시장이 조용하고 돈도 걸려 있지 않다. 규칙을 쓰기에 가장 좋은 때다.</p>
+<table style="width:1664px; margin-top:40px; font-size:32px"><tr><th style="width:36%">정할 것</th><th style="width:16%">막는 실수</th><th style="width:48%">나의 규칙</th></tr><tr><td><b>계좌를 확인하는 날</b></td><td>06</td><td>매월 [__]일, 그 외에는 알림을 끈다</td></tr><tr><td><b>한 종목에 넣을 최대 비중</b></td><td>07, 13</td><td>전체 투자금의 [__]%</td></tr><tr><td><b>파는 기준</b></td><td>02, 03, 04</td><td>손실 [__]% 또는 산 이유가 사라졌을 때</td></tr><tr><td><b>나를 말려 줄 사람이나 장치</b></td><td>04, 15</td><td>이름 또는 예약 주문: [______]</td></tr><tr><td><b>시장이 20% 떨어지면 할 일</b></td><td>14</td><td>[____________________]</td></tr><tr><td><b>재미로 거래할 한도</b></td><td>01, 11</td><td>전체 투자금의 [__]% 이내</td></tr></table>
+<div class="rule"><p class="say">다 쓴 뒤 날짜를 적고, 옆 사람에게 소리 내어 읽어 준다.</p></div>
+<aside>[10~15분] 종이를 나눠 주거나 휴대전화 메모에 적게 합니다. 쓰기 7분, 짝과 공유 3분, 전체 공유 2~3명.
+
+강사가 숫자를 정해 주지 않습니다. 적절한 비중과 손절 기준은 나이, 소득, 부채, 투자 기간에 따라 다릅니다. 숫자를 묻는 사람에게는 “이 돈을 다 잃으면 생활이 어떻게 달라지는가?”로 되묻습니다.
+
+짝에게 읽어 주는 이유: 4번 규칙입니다. 지켜볼 사람이 생기면 지킬 가능성이 커집니다.
+
+마무리 약속: 한 달 뒤 규칙서를 다시 열어 보고 지킨 것과 어긴 것을 표시합니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="discuss" lang="ko">
+<h2>이 사람은 몇 번 실수를 하고 있을까?</h2>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:52px"><div class="panel" style="padding:44px 48px; gap:20px"><p style="font-family:'Noto Serif KR', Georgia, serif; font-size:56px; font-weight:900; line-height:1.1; color:#1D4ED8">A</p><p style="font-size:38px; line-height:1.45; font-weight:500; height:112px">“본전만 오면 팔 거야. 2년째 기다리는 중이야.”</p></div><div class="panel" style="padding:44px 48px; gap:20px"><p style="font-family:'Noto Serif KR', Georgia, serif; font-size:56px; font-weight:900; line-height:1.1; color:#1D4ED8">B</p><p style="font-size:38px; line-height:1.45; font-weight:500; height:112px">“이 지표, 지난 10년 다 맞았어. 지표 200개 돌려서 찾아낸 거야.”</p></div><div class="panel" style="padding:44px 48px; gap:20px"><p style="font-family:'Noto Serif KR', Georgia, serif; font-size:56px; font-weight:900; line-height:1.1; color:#1D4ED8">C</p><p style="font-size:38px; line-height:1.45; font-weight:500; height:112px">“올해 40% 벌었어. 회사 그만두고 전업할까?”</p></div><div class="panel" style="padding:44px 48px; gap:20px"><p style="font-family:'Noto Serif KR', Georgia, serif; font-size:56px; font-weight:900; line-height:1.1; color:#1D4ED8">D</p><p style="font-size:38px; line-height:1.45; font-weight:500; height:112px">“다들 판다는데 일단 다 팔고 생각하자.”</p></div></div>
+<div class="rule"><p class="tag">토론</p><p class="say">각자에게 규칙을 하나만 권한다면 무엇을 권하겠는가?</p></div>
+<aside>[5~7분] 네 사람의 말은 강의용으로 지어낸 예시입니다.
+
+예시 답안
+A: 04 손실 인정 거부. 매수가를 기준점으로 삼고 있습니다. 03번 질문(오늘 이 가격이면 살까?)을 권합니다.
+B: 08 의미 없는 패턴. 200개를 뒤지면 우연히 맞는 것이 나옵니다. 유의수준 5%라면 기대 개수가 10개입니다. 07번도 해당할 수 있습니다.
+C: 02 운을 실력으로 착각, 05 천재가 된 기분. 같은 기간 시장 수익률과 비교해 보라고 권합니다.
+D: 14 공포, 15 하루 기다리기. 조용한 날 써 둔 계획이 있는지 묻습니다.
+
+복수 정답을 인정합니다. 번호를 맞히는 것보다 이유를 설명하게 하는 것이 목적입니다.
+
+닫는 말: 사이먼스는 자기 뇌를 고치지 않았습니다. 뇌가 끼어들 자리를 줄였습니다. 오늘 쓴 규칙서가 그 첫 장치입니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="sources" lang="ko">
+<h2>출처와 더 읽을거리</h2>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; margin-top:44px"><div style="display:flex; flex-direction:column; gap:20px"><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">원문</span></b>&nbsp; <a href="https://x.com/GoshawkTrades/status/2135839109729947935">Goshawk Trades, X 게시물 (2026.12.24)</a></p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">책</span></b>&nbsp; Zuckerman, G. (2019). The Man Who Solved the Market</p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">01</span></b>&nbsp; <a href="https://faculty.haas.berkeley.edu/odean/Papers%20current%20versions/Individual_Investor_Performance_Final.pdf">Barber &amp; Odean (2000). Trading Is Hazardous to Your Wealth</a></p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">02</span></b>&nbsp; <a href="https://econpapers.repec.org/RePEc:bla:jfinan:v:65:y:2010:i:5:p:1915-1947">Fama &amp; French (2010). Luck versus Skill</a></p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">03</span></b>&nbsp; <a href="https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Behavioral_Decision_Theory/Kahneman_et_al_1990_Experimental_tests.pdf">Kahneman, Knetsch &amp; Thaler (1990). Endowment Effect</a></p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">04</span></b>&nbsp; <a href="https://faculty.haas.berkeley.edu/odean/papers/disposition/disposition.html">Odean (1998). Reluctant to Realize Their Losses?</a></p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">05</span></b>&nbsp; Baron &amp; Hershey (1988). Outcome Bias in Decision Evaluation</p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">06</span></b>&nbsp; <a href="https://www.casact.org/abstract/effect-myopia-and-loss-aversion-risk-taking-experimental-test">Thaler 외 (1997). Myopia and Loss Aversion</a></p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">07</span></b>&nbsp; <a href="https://econ.st/2UdBMbi">The Economist, 책 서평 (감자 일화)</a></p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">08</span></b>&nbsp; <a href="https://www.marottaonmoney.com/wp-content/uploads/2023/01/Stupid-Data-Miner-Tricks-Overfitting-The-SP-500.pdf">Leinweber (1995). Stupid Data Miner Tricks</a></p></div><div style="display:flex; flex-direction:column; gap:20px"><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">09</span></b>&nbsp; <a href="https://kahneman.scholar.princeton.edu/document/9">Samuelson &amp; Zeckhauser (1988), 재인용</a></p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">10</span></b>&nbsp; <a href="https://www.ucdavis.edu/news/individuals-lose-playing-market-institutions-win">Barber, Lee, Liu &amp; Odean (2009), 대만</a></p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">11</span></b>&nbsp; <a href="https://physicsworld.com/a/money-from-maths/">Physics World, Money from maths</a></p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">12</span></b>&nbsp; <a href="https://econpapers.repec.org/RePEc:eee:jfinec:v:129:y:2018:i:3:p:440-457">Bessembinder (2018). Do Stocks Outperform T-Bills?</a></p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">12</span></b>&nbsp; <a href="https://arxiv.org/pdf/2405.10917v2">Liu (2024). 메달리온 복리 수익률 재검토</a></p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">13</span></b>&nbsp; <a href="https://www.richmondfed.org/publications/research/econ_focus/2009/summer/~/media/5634258DAAC944CE8C6E6CAE19FE93C0.ashx">리치먼드 연준 Econ Focus (2009), LTCM</a></p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">14</span></b>&nbsp; <a href="https://thedailyeconomy.org/article/jim-simons-and-his-quants/">The Daily Economy, Jim Simons and His Quants</a></p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">15</span></b>&nbsp; <a href="https://pubmed.ncbi.nlm.nih.gov/22663351/">West, Meserve &amp; Stanovich (2012). Bias Blind Spot</a></p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">한국</span></b>&nbsp; <a href="https://www.kcmi.re.kr/report/report_view?report_no=1243">김민기·김준석 (2021), 자본시장연구원</a></p><p style="font-size:28px; line-height:1.4"><b><span style="color:#1D4ED8">한국</span></b>&nbsp; <a href="https://www.kcmi.re.kr/report/report_view?report_no=1481">김민기·김준석 (2022), 행태적 편의와 거래행태</a></p></div></div>
+<div class="foot"><p>교육용 자료이며 투자 권유나 개인 맞춤 자문이 아니다. 과거 성과는 미래 수익을 보장하지 않는다.</p></div>
+<aside>강의 후 배포용 슬라이드입니다. 링크를 누르면 원문으로 이동합니다.
+
+추가 출처: 메달리온 수치는 WealthManagement.com과 Benzinga(1990~2000년 순수익률), 신규·기존 투자자 누적수익률은 Investing.com의 자본시장연구원 자료 인용, 2018년 12월 시장 수치는 CNBC, PBS NewsHour, Bloomberg, 이익 종목과 손실 종목의 3.4%p 차이는 Odean(1998)을 인용한 eco3min.
+
+Baron과 Hershey(1988)는 널리 알려진 연구 내용을 바탕으로 소개했으며 논문 원문을 다시 열어 보지는 않았습니다.
+
+강의에서 직접 계산한 값: 10년 연승 확률 62%, 손실 회복률, 확인 주기별 손실 확률, 가짜 패턴 확률, 승률 50.75% 반복 확률, 이전 비용의 손익분기 2%. 각 슬라이드에 가정을 적었습니다.</aside>
+</section>
+</div></div>
+<script>function f(){document.querySelectorAll('.v-wrap').forEach(w=>w.firstElementChild.style.transform='scale('+w.clientWidth/1920+')')}addEventListener('resize',f);f()</script></body></html>

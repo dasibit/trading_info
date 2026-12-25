@@ -1,0 +1,18 @@
+<section id="design" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §10 + 보강</p><h2>룩어헤드가 불가능한 구조</h2></div>
+<div class="row" style="gap:40px"><div style="width:880px"><div class="codebox "><pre>class Strategy(Protocol):
+    def on_event(self, ev: Event) -&gt; list[Order]: ...
+
+def run(events: Iterable[Event], strat: Strategy,
+        venue: Venue) -&gt; None:
+    last = -1
+    for ev in events:        <span style="color:#8FA3B5"># 한 번에 하나씩</span>
+        if ev.recv_ts &lt; last:
+            raise ValueError("시간 역행")
+        last = ev.recv_ts
+        venue.advance(ev)    <span style="color:#8FA3B5"># 지연된 주문 도착</span>
+        for order in strat.on_event(ev):
+            venue.submit(order, sent_ts=last)</pre></div></div><div class="col"><h3>백테스트와 라이브가 같은 인터페이스</h3><p>전략은 지금까지 받은 이벤트만 볼 수 있다. DataFrame 전체를 건네지 않으니 미래를 볼 방법이 없다.</p><h3>모든 시행을 기록</h3><p>실패한 파라미터도 남긴다. 시행 횟수가 없으면 Sharpe 2.0이 신호인지 운인지 아무도 모른다.</p><p><b>기록 항목 (보강)</b>: 실행 ID, 시각, 코드 커밋, 데이터 해시, 파라미터, 시드, Sharpe</p></div></div><div class="rule"><p class="rl">엔지니어링 기준</p><p class="rt">룩어헤드는 구조로 막는다. 이벤트를 하나씩, 라이브와 같은 인터페이스로 넣는다.</p></div>
+<p class="src">코드는 구조를 보여 주는 뼈대이며 Event, Order, Venue 정의는 생략</p>
+<aside>앞의 버그들을 코드 리뷰로 잡으려 하지 말고 구조로 막자는 것이 원문의 주장입니다. 왼쪽 코드는 그 구조를 보여 주는 뼈대입니다. 거래소 시각이 아니라 수신 시각인 recv_ts로 정렬한다는 점이 중요합니다. 우리가 실제로 알게 된 시각이기 때문입니다. Venue는 지연과 대기열을 흉내 내는 부분이고, 라이브에서는 같은 메서드를 가진 실제 게이트웨이로 교체합니다.</aside>
+</section>

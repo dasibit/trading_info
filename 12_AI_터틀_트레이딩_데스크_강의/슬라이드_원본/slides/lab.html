@@ -1,0 +1,40 @@
+<section id="lab" lang="ko">
+<p class="tag add">보충</p>
+<h2>실습: 합성 데이터로 데스크를 한 바퀴 돌린다</h2>
+<div class="cols" style="gap:48px">
+<div class="code" style="width:1010px"><pre>pip install pandas numpy pytest
+
+# 1. 데이터 준비와 신호 (SCOUT)
+python scripts/make_sample_data.py
+python scripts/turtle.py
+
+# 2. 한도 검사 (RISK)
+python scripts/check.py signals/2026-12-23.json
+
+# 3. 승인, 전송하지 않는 연습 모드 (PM)
+python scripts/approve.py signals/2026-12-23.json GGG
+
+# 4. 백테스트와 실험 (QUANT)
+python scripts/backtest.py --system S1
+python scripts/experiments.py</pre></div>
+<div class="col">
+<h3>과제</h3>
+<ol style="font-size:28px">
+<li>유닛당 위험을 0.25%로 바꾸면 2023-09-22의 BLOCKED가 풀리는가</li>
+<li>limits.json의 키 하나를 지우고 check.py가 멈추는지 확인한다</li>
+<li>--filter를 켜고 끄며 S1 결과를 비교한다</li>
+<li>채널의 shift()를 지우면 어떤 테스트가 실패하는지, 왜 그런지 설명한다</li>
+<li>SKEPTIC 지시문과 REPORT.md를 LLM에 주고 반박을 받아 본다</li>
+</ol>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="note">함께 드린 turtle-lab.zip 사용. Python 3.13, pandas 3.0에서 실행을 확인했다. 인터넷이나 API 키 없이 돌아간다(패키지 설치 제외).</p>
+<aside>압축을 풀고 그 폴더에서 순서대로 실행하면 됩니다. 전부 합성 데이터라 네트워크도 계좌도 필요 없습니다.
+과제 답: 
+1번. 풀립니다. 유닛이 4분의 1로 줄어 세 종목을 다 사도 현금 안에 들어옵니다. limits.json만 고치면 turtle.py부터 다시 실행해야 합니다.
+2번. CHAIN BROKEN: RISK와 빠진 키 이름이 나오고 티켓 파일이 만들어지지 않습니다.
+3번. 데이터에 따라 달라집니다. 차이가 작다면 필터의 효과를 이 데이터로는 말할 수 없다고 답하는 것이 맞습니다.
+4번. test_trade_ends_flat_and_max_units가 실패합니다. 오늘 고가가 기준선에 들어가면 종가가 넘을 수 없어 거래가 0건이 되기 때문입니다. 미래 데이터 검사(test_no_lookahead)는 통과하는데, 오늘 봉은 미래가 아니라서 그렇습니다. 테스트 하나로 모든 오류를 잡을 수 없다는 점을 짚어 주세요.
+5번. 근거로 파일과 줄 번호를 대는지 확인하게 하세요.</aside>
+</section>

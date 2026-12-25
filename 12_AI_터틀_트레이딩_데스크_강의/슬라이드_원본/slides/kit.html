@@ -1,0 +1,35 @@
+<section id="kit" lang="ko">
+<p class="tag src">원문 1단계</p>
+<h2>준비물 네 가지와 저장소 구조</h2>
+<div class="cols" style="gap:64px">
+<div class="col">
+<table style="font-size:30px">
+<tr><th style="width:14%">개수</th><th>준비물</th></tr>
+<tr><td><b>1</b></td><td>Grok Bot 그룹 채팅. 봇은 최대 6개이고 컴퓨터 한 대를 함께 쓴다</td></tr>
+<tr><td><b>1</b></td><td>turtle 저장소. 모든 자리가 여기에서 파일을 읽고 쓴다</td></tr>
+<tr><td><b>1</b></td><td>Alpaca 무료 페이퍼 계좌</td></tr>
+<tr><td><b>1</b></td><td>사람. 주문을 승인할 수 있는 유일한 존재</td></tr>
+</table>
+<h3 style="margin-top:36px">왜 파일로 주고받나</h3>
+<p>자유 채팅으로 일을 넘기지 않는다. 어느 단계든 파일을 열면 무엇이 넘어갔는지 확인할 수 있다.</p>
+</div>
+<div style="width:800px">
+<div class="code"><pre>mkdir turtle &amp;&amp; cd turtle &amp;&amp; git init
+mkdir -p data signals tests tickets \
+         journal risk scripts</pre></div>
+<table style="margin-top:28px;font-size:26px">
+<tr><th style="width:24%">폴더</th><th>내용</th><th style="width:30%">쓰는 자리</th></tr>
+<tr><td>data/</td><td>시세, 관심 종목</td><td>사람</td></tr>
+<tr><td>signals/</td><td>날짜별 돌파 목록</td><td>SCOUT</td></tr>
+<tr><td>tests/</td><td>백테스트 보고서</td><td>QUANT</td></tr>
+<tr><td>tickets/</td><td>OK 또는 BLOCKED</td><td>RISK</td></tr>
+<tr><td>journal/</td><td>거래 기록, 주간 복기</td><td>JOURNAL</td></tr>
+<tr><td>risk/</td><td>한도 파일</td><td>사람만</td></tr>
+<tr><td>scripts/</td><td>turtle.py, check.py</td><td>사람</td></tr>
+</table>
+</div>
+</div>
+<aside>Grok Bot 그룹 채팅에는 봇이 2개에서 6개까지 들어갑니다. 원문의 자리 중 봇이 필요한 것은 다섯 개라 한도 안에 들어옵니다.
+폴더 구조가 곧 업무 분장입니다. 누가 어느 폴더에 쓰는지 정하면 사고가 났을 때 범인을 찾기 쉽습니다.
+data와 scripts의 담당은 원문에 명시돼 있지 않아 제가 사람으로 정했습니다. 원문은 시세 데이터를 어디서 받을지도 설명하지 않습니다. 실습 키트에는 합성 데이터를 넣어 두었습니다.</aside>
+</section>

@@ -1,0 +1,11 @@
+<section id="repo" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §11 + 보강</p><h2>읽히는 저장소의 조건</h2></div>
+<table class="lg"><tr class="h"><th style="width:28%">항목</th><th style="width:36%">내용</th><th style="width:36%">확인 방법 <b>(보강)</b></th></tr>
+<tr><td>재현 가능한 빌드</td><td>CMake 또는 uv 스크립트</td><td>새 컨테이너에서 명령 하나로 빌드된다</td></tr>
+<tr><td>CI 테스트</td><td>푸시할 때마다 자동 실행</td><td>새니타이저 빌드가 별도 작업으로 돈다</td></tr>
+<tr><td>설계 노트</td><td>첫 구현에서 무엇이 깨졌고 개선을 어떻게 측정했나</td><td>전후 수치와 측정 환경이 적혀 있다</td></tr>
+<tr><td>벤치마크</td><td>실제 수치</td><td>CPU, 컴파일러, 플래그, 실행 횟수를 함께 적는다</td></tr>
+</table><div class="rule"><p class="rl">포트폴리오 원칙</p><p class="rt">깊이 테스트하고 실제 벤치마크와 실패 모드 문서를 갖춘 시스템 두 개가 미완성 거래 봇 열 개를 이긴다.</p></div>
+
+<aside>여섯 개를 모두 할 필요는 없습니다. 두 개를 끝까지 하세요. 특히 설계 노트가 중요합니다. 무엇이 깨졌는지 솔직하게 쓴 한 페이지가 완벽해 보이는 코드보다 더 많은 대화를 끌어냅니다.</aside>
+</section>

@@ -1,0 +1,18 @@
+<section id="c02b" lang="ko">
+<div class="head">
+<p class="eye">1부 재료 · 02 시점 일치 데이터</p>
+<h2>값 하나에는 날짜가 두 개 필요하다</h2>
+</div>
+<div class="stage" style="height:430px">
+<svg width="1664" height="430" viewBox="0 0 1664 430" style="position:absolute;left:0;top:0" aria-label="1월 30일 1.20달러 발표, 2월 15일 백테스트 시점, 3월 12일 1.05달러로 정정되는 시간선"><path d="M0 230H1640" stroke="#4A5960" stroke-width="3"/><path d="M1640 220L1664 230L1640 240z" fill="#4A5960"/><path d="M260 230H1300" stroke="#0B6E63" stroke-width="14"/><path d="M1300 230H1630" stroke="#B0361A" stroke-width="14"/><path d="M710 100V360" stroke="#10202B" stroke-width="4" stroke-dasharray="10 8"/><circle cx="260" cy="230" r="18" fill="#0B6E63"/><circle cx="1300" cy="230" r="18" fill="#B0361A"/></svg>
+<p class="lab strong" style="left:60px;top:110px;width:400px;text-align:center">1월 30일 발표</p>
+<p class="lab" style="left:60px;top:158px;width:400px;text-align:center">주당순이익 1.20달러</p>
+<p class="lab strong" style="left:1100px;top:110px;width:400px;text-align:center">3월 12일 정정</p>
+<p class="lab" style="left:1100px;top:158px;width:400px;text-align:center">주당순이익 1.05달러</p>
+<p class="lab strong" style="left:460px;top:40px;width:500px;text-align:center">2월 15일의 백테스트</p>
+<p class="lab" style="left:460px;top:370px;width:500px;text-align:center;font-weight:700;color:#0B6E63">볼 수 있는 값은 1.20뿐</p>
+</div>
+<div class="row"><div class="card" style="padding:28px 36px"><p><b>대상 기간</b>과 <b>알려진 날</b>을 함께 저장하고, 과거 값은 덮어쓰지 않습니다. 저장은 Parquet, 조회는 읽기 전용 DuckDB가 맡습니다.</p></div></div>
+<p class="small">가상의 회사로 만든 예시</p>
+<aside>가상의 회사를 예로 들겠습니다. 4분기 주당순이익이 1월 30일에 1.20달러로 발표됐고, 3월 12일에 1.05달러로 정정됐습니다. 2월 15일을 시험하는 백테스트는 어떤 값을 봐야 할까요? 잠깐 답을 들어 보세요. 정답은 1.20입니다. 1.05는 아직 세상에 없는 숫자입니다. 데이터베이스에 최신 값만 저장하면 이 구분이 사라집니다. 백엔드 개발자라면 이중 시점(bitemporal) 모델링을 떠올리시면 됩니다.</aside>
+</section>

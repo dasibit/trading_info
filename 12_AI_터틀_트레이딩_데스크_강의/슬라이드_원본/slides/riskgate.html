@@ -1,0 +1,36 @@
+<section id="riskgate" class="mist" lang="ko">
+<p class="tag src">원문 3단계</p>
+<h2>RISK: 한도 파일을 읽고 OK나 BLOCKED만 답한다</h2>
+<div class="cols" style="gap:56px">
+<div style="width:760px">
+<table>
+<tr><th style="width:62%">limits.json의 한도</th><th>값</th></tr>
+<tr><td>유닛당 위험</td><td><b>1%</b></td></tr>
+<tr><td>스톱 거리</td><td><b>2N</b></td></tr>
+<tr><td>추가 간격</td><td><b>0.5N</b></td></tr>
+<tr><td>한 종목 최대 유닛</td><td><b>4</b></td></tr>
+<tr><td>전체 최대 유닛</td><td><b>8</b></td></tr>
+<tr><td>페이퍼 전용</td><td><b>true</b></td></tr>
+</table>
+<h3 style="margin-top:28px">절대 하지 않는 것</h3>
+<p>옵션, 신용(증거금), 숏 스퀴즈 노리기, 5달러 미만 주식</p>
+</div>
+<div class="col">
+<h3>check.py가 하는 일</h3>
+<p>사람이 한 번 써 둔 한도 파일을 읽고 티켓마다 판정한다. 검사기가 죽으면 아무 주문도 통과하지 못한다.</p>
+<h3 style="margin-top:28px" class="add">보충: 실습 키트 실행 결과</h3>
+<div class="code"><pre>$ python scripts/turtle.py --date 2023-09-22
+$ python scripts/check.py signals/2023-09-22.json
+
+OK      AAA  S2 qty=93   stop=397.99
+OK      CCC  S2 qty=962  stop=39.27
+BLOCKED EEE  S1 qty=5583 stop=8.02
+        증거금 필요: 노출 126%</pre></div>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="note">실패하면 막히는 쪽으로 설계하는 것을 fail closed라고 한다. 키트는 한도 키가 하나라도 빠지면 티켓을 아예 만들지 않는다. 출력은 합성 종목이며 보기 좋게 줄을 맞췄다.</p>
+<aside>한도 파일은 사람이 한 번 쓰고, 검사기는 읽기만 합니다.
+여기서 배울 설계 원칙은 fail closed입니다. 검사기가 오류로 멈췄을 때 “검사 없이 통과”가 되면 검사기가 없는 것보다 위험합니다.
+오른쪽 결과에서 세 번째 종목이 막힌 이유를 보세요. 앞의 두 유닛을 사고 나면 현금이 모자랍니다. 다음 슬라이드에서 이 문제를 자세히 봅니다.</aside>
+</section>

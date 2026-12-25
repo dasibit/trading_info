@@ -1,0 +1,24 @@
+<section id="itch" lang="ko" class="">
+<div class="head"><p class="eye add">보강</p><h2>ITCH 5.0 Add Order 메시지 해석</h2></div>
+<div class="row" style="gap:32px"><div style="width:800px"><table class="t24"><tr class="h"><th style="width:34%">필드</th><th style="width:16%">오프셋</th><th style="width:16%">길이</th><th style="width:34%">형식</th></tr>
+<tr><td>Message Type</td><td>0</td><td>1</td><td>‘A’</td></tr>
+<tr><td>Stock Locate</td><td>1</td><td>2</td><td>big-endian</td></tr>
+<tr><td>Tracking Number</td><td>3</td><td>2</td><td>big-endian</td></tr>
+<tr><td>Timestamp</td><td>5</td><td>6</td><td>자정 이후 ns</td></tr>
+<tr><td>Order Reference</td><td>11</td><td>8</td><td>big-endian</td></tr>
+<tr><td>Buy/Sell</td><td>19</td><td>1</td><td>‘B’ / ‘S’</td></tr>
+<tr><td>Shares</td><td>20</td><td>4</td><td>big-endian</td></tr>
+<tr><td>Stock</td><td>24</td><td>8</td><td>공백 채움</td></tr>
+<tr><td>Price</td><td>32</td><td>4</td><td>소수 4자리 고정</td></tr>
+</table></div><div style="width:832px;display:flex;flex-direction:column;gap:24px"><div class="codebox "><pre>template &lt;class T&gt;
+T read_be(const std::byte* p) {
+  T v;
+  std::memcpy(&amp;v, p, sizeof v);  <span style="color:#8FA3B5">// 정렬 UB 회피</span>
+  if constexpr (std::endian::native
+                == std::endian::little)
+    v = std::byteswap(v);        <span style="color:#8FA3B5">// C++23</span>
+  return v;
+}</pre></div><p>패킷 버퍼를 구조체 포인터로 캐스팅하면 정렬과 별칭 규칙 위반으로 UB가 될 수 있다. memcpy는 최적화 후 보통 로드 명령 하나가 된다.</p><p>가격 999800은 99.98달러다. 정수로 유지하고 표시할 때만 나눈다.</p></div></div>
+<p class="src">스펙: Nasdaq TotalView-ITCH 5.0. 전체 코드: itch_add_order.cpp (ASan, UBSan 통과)</p>
+<aside>원문은 바이너리 파서를 만들라고만 말합니다. 여기서 첫 메시지를 함께 해석합니다. 전체 길이는 36바이트입니다. 타임스탬프가 6바이트라 표준 정수형으로 바로 읽을 수 없다는 점이 첫 함정입니다. 실습 파일에서는 2바이트와 4바이트로 나눠 읽습니다. 잘린 메시지를 거부하는 테스트도 들어 있습니다. 구현 전에 반드시 최신 스펙 PDF를 확인하세요.</aside>
+</section>

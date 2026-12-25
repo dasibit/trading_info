@@ -1,0 +1,27 @@
+<section id="oneline" lang="ko">
+<h2>코드 한 줄이 1만 달러를 2,526만 달러로 부풀렸다</h2>
+<p class="lead">종가가 200일 평균보다 높으면 비트코인을 보유하는 단순한 규칙, 10년 결과</p>
+<p class="lab " style="left:128px;top:337px;width:206px;text-align:right;font-size:28px;line-height:42px">한 줄이 틀림</p>
+<div style="position:absolute;left:358px;top:330px;width:1130px;height:56px;background:#BF4A16"></div>
+<p class="lab " style="left:1508px;top:335px;font-size:32px;line-height:46px;font-weight:700;color:#BF4A16">$25,258,816</p>
+<p class="lab " style="left:128px;top:429px;width:206px;text-align:right;font-size:28px;line-height:42px">고친 결과</p>
+<div style="position:absolute;left:358px;top:422px;width:34px;height:56px;background:#0B6B5D"></div>
+<p class="lab " style="left:412px;top:427px;font-size:32px;line-height:46px;font-weight:700;color:#0B6B5D">$751,328</p>
+<p class="lab " style="left:128px;top:521px;width:206px;text-align:right;font-size:28px;line-height:42px">그냥 보유</p>
+<div style="position:absolute;left:358px;top:514px;width:26px;height:56px;background:#44544E"></div>
+<p class="lab " style="left:404px;top:519px;font-size:32px;line-height:46px;font-weight:700;color:#44544E">$575,986</p>
+
+<div class="code" style="position:absolute;left:128px;top:650px;width:1664px">
+<pre>held = want            # 오늘 종가를 보고 오늘 아침에 샀다고 계산
+held = want.shift(1)   # 어제 결정한 것만 오늘 보유</pre>
+</div>
+<div class="easy"><p><b>쉽게 말하면</b> 시험이 끝난 뒤 답을 보고 매긴 점수와 같다. 오늘 종가는 하루가 끝나야 알 수 있다.</p></div>
+<p class="src">Bitstamp 일봉, 2016-12-21 ~ 2026-12-22, 주문마다 수수료 0.1%. 게시물 수치를 직접 재현함</p>
+<aside>세 막대는 실제 비율대로 그렸습니다. 첫 막대의 돈은 존재한 적이 없습니다.
+
+두 코드 모두 오류 없이 실행됩니다. 그래서 위험합니다. 사람은 손실이 나면 버그를 찾지만 수익이 나면 찾지 않습니다.
+
+이 숫자는 게시물에 나온 값이고, 공개된 Bitstamp 분봉 데이터로 다시 계산해서 세 값 모두 같은 결과를 확인했습니다.
+
+질문: 이 결과를 에이전트가 가져왔다면 여러분은 무엇부터 의심하겠습니까?</aside>
+</section>

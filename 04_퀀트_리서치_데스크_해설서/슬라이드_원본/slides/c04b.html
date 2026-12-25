@@ -1,0 +1,25 @@
+<section id="c04b" lang="ko">
+<div class="head">
+<p class="eye">2부 시험 · 04 시그널 중립화</p>
+<h2>미래를 망가뜨려도 과거는 그대로여야 한다</h2>
+</div>
+<div class="row" style="align-items:stretch">
+<div class="code" style="width:1090px"><pre style="font-size:24px">def is_point_in_time(func, x, t):
+    mutated = x.copy()
+    noise = rng.normal(size=mutated.iloc[t+1:].shape)
+    mutated.iloc[t+1:] = 1e6 * noise   # 미래 훼손
+    return np.allclose(
+        func(x).iloc[:t+1],            # 원본의 과거
+        func(mutated).iloc[:t+1],      # 훼손본의 과거
+    )
+
+is_point_in_time(zscore_ok, x, 200)     # True
+is_point_in_time(zscore_leaky, x, 200)  # False</pre></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="card ai" style="padding:32px"><p class="tag">통과</p><p>같은 날짜의 종목들 안에서 평균과 표준편차를 계산</p></div>
+<div class="card bad" style="padding:32px"><p class="tag">누수</p><p>전체 기간의 평균과 표준편차로 계산. 미래가 섞임</p></div>
+</div>
+</div>
+<p class="small">실행을 확인한 전체 코드는 해설서 04장에 있습니다</p>
+<aside>원문 전체에서 개발자에게 가장 쓸모 있는 아이디어라고 생각합니다. 미래 데이터를 일부러 엉망으로 만듭니다. 그래도 과거 구간의 계산 결과가 똑같다면 미래를 보지 않은 것입니다. 전체 기간 평균으로 정규화하는 코드는 여기서 바로 걸립니다. 눈으로 코드를 읽는 것보다 훨씬 믿을 만합니다. 해설서에 있는 전체 코드를 직접 돌려 보고, 각자 만든 피처 함수도 넣어 보게 하세요.</aside>
+</section>

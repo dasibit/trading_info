@@ -1,0 +1,45 @@
+:root {
+  --ink: #16203A;
+  --soft: #46516B;
+  --paper: #F6F7F9;
+  --mist: #E6EAF1;
+  --blue: #1F5FBF;
+  --orange: #C2410C;
+  --line: #C5CDDB;
+}
+body { font-family: 'IBM Plex Sans KR', Arial, sans-serif; color: #16203A; }
+section { background: #F6F7F9; padding: 104px 128px 104px; display: flex; flex-direction: column; }
+section.mist { background: #E6EAF1; }
+section.dark { background: #16203A; color: #F6F7F9; }
+section.blue { background: #1F5FBF; color: #F6F7F9; }
+h1 { font-size: 104px; font-weight: 700; line-height: 1.15; margin: 0; }
+h2 { font-size: 56px; font-weight: 700; line-height: 1.2; margin: 0 0 40px; }
+h3 { font-size: 34px; font-weight: 700; line-height: 1.3; margin: 0 0 12px; }
+p { font-size: 30px; line-height: 1.5; margin: 0; }
+ul, ol { font-size: 30px; line-height: 1.5; margin: 0; padding-left: 40px; }
+table { font-size: 28px; line-height: 1.4; width: 100%; }
+
+/* 출처 표시: 원문(파랑) / 보충(주황) */
+.tag { font-size: 24px; font-weight: 700; line-height: 1.3; margin: 0 0 16px; }
+.src { color: #1F5FBF; }
+.add { color: #C2410C; }
+
+.lead { font-size: 34px; line-height: 1.5; color: #46516B; }
+.small { font-size: 26px; line-height: 1.5; color: #46516B; }
+.note { font-size: 24px; line-height: 1.45; color: #46516B; }
+.big { font-size: 104px; font-weight: 700; line-height: 1.1; }
+.spacer { flex: 1; }
+
+.cols { display: flex; gap: 48px; align-items: flex-start; }
+.col { flex: 1; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.card { background: #FDFDFE; border: 2px solid #C5CDDB; border-radius: 12px; padding: 32px; box-sizing: border-box; }
+.card.warn { border-color: #C2410C; }
+.card.key { border-color: #1F5FBF; }
+.mist .card { background: #F6F7F9; }
+
+.code { background: #16203A; border-radius: 12px; padding: 32px 36px; box-sizing: border-box; }
+.code pre { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.5; color: #E6EAF1; margin: 0; }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+.lab { margin: 0; white-space: nowrap; font-size: 24px; line-height: 1.3; }

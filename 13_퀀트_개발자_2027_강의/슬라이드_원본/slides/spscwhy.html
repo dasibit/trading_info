@@ -1,0 +1,12 @@
+<section id="spscwhy" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §4 + 보강</p><h2>링버퍼 코드에서 봐야 할 다섯 가지</h2></div>
+<div class="host" style="width:1664px;height:176px"><p class="lb" style="position:absolute;left:0px;top:0px;width:400px;color:#535E69">라인 0</p><div class="fb" style="position:absolute;left:0px;top:40px;width:400px;height:84px;"><p style="font-size:28px;font-weight:700;line-height:84px;padding-left:24px;color:#F6F4EE">head_</p></div><p class="lb" style="position:absolute;left:0px;top:134px;width:400px;">생산자가 쓴다</p><p class="lb" style="position:absolute;left:440px;top:0px;width:400px;color:#535E69">라인 1</p><div class="fo" style="position:absolute;left:440px;top:40px;width:400px;height:84px;"><p style="font-size:28px;font-weight:700;line-height:84px;padding-left:24px;color:#F6F4EE">tail_</p></div><p class="lb" style="position:absolute;left:440px;top:134px;width:400px;">소비자가 쓴다</p><p class="lb" style="position:absolute;left:880px;top:0px;width:784px;color:#535E69">라인 2 이후</p><div class="fl" style="position:absolute;left:880px;top:40px;width:784px;height:84px;"><p style="font-size:28px;font-weight:700;line-height:84px;padding-left:24px;">buf_[0] … buf_[N-1]</p></div><p class="lb" style="position:absolute;left:880px;top:134px;width:784px;">생산자가 쓰고 소비자가 읽는다</p></div><table class=""><tr class="h"><th style="width:30%">항목</th><th style="width:52%">설명</th><th style="width:18%">구분</th></tr>
+<tr><td>alignas(64)</td><td>head와 tail을 다른 캐시 라인에 두어 false sharing을 막는다</td><td>원문</td></tr>
+<tr><td>acquire / release</td><td>seq_cst의 전체 펜스 비용 없이 buf 쓰기가 상대에게 보이도록 보장</td><td>원문</td></tr>
+<tr><td>buf_도 정렬</td><td>원문 코드는 buf가 tail과 같은 라인에서 시작한다. 정렬을 추가해 분리</td><td>보강</td></tr>
+<tr><td>N은 2의 거듭제곱</td><td>비트 AND로 나머지를 구한다. static_assert로 강제</td><td>보강</td></tr>
+<tr><td>용량은 N-1</td><td>full과 empty를 구분하려고 한 칸을 비워 둔다</td><td>보강</td></tr>
+</table>
+
+<aside>위 그림이 이 코드의 메모리 배치입니다. 원문 코드는 head와 tail만 정렬해서, tail을 쓸 때마다 buf의 앞쪽 원소가 든 라인까지 무효화됩니다. x86에서는 acquire 읽기와 release 쓰기가 보통의 mov로 끝나지만 seq_cst 쓰기는 xchg나 펜스가 필요합니다. ARM에서는 명령어가 다르니 비용도 다시 재야 합니다. 더 빠르게 만들려면 상대 인덱스를 지역 변수에 캐시하는 방법이 있습니다. 과제로 남겨 둡니다.</aside>
+</section>

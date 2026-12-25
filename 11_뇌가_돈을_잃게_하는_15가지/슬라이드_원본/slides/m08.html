@@ -1,0 +1,24 @@
+<section id="m08" lang="ko">
+<div class="head"><p class="num">08</p><div class="ttl"><h2>의미 없는 패턴을 발견하기</h2><p class="bias">데이터 스누핑, 과최적화</p></div></div>
+<div class="body">
+<div class="left"><div><p class="lab">사례</p><p>투자자 데이비드 라인웨버는 세 가지 숫자로 미국 주가를 99% 설명했다. 방글라데시 버터 생산량, 미국 치즈 생산량, 두 나라의 양 숫자였다. 숫자를 충분히 뒤지면 무엇이든 우연히 맞아떨어진다는 것을 보여 주려는 농담이었다.</p></div><div><p class="lab">왜 그럴까</p><p>뇌는 패턴을 찾는 기계다. 무작위에서도 규칙을 보고, 몇 번이나 뒤졌는지는 잊는다.</p></div></div>
+<div class="panel"><h3>가짜 패턴이 하나 이상 ‘유의’하게 나올 확률</h3><div style="position:relative; width:748px; height:340px">
+<div class="bar" style="position:absolute; left:60px; top:284px; width:130px; height:12px"></div>
+<p style="position:absolute; left:0px; top:235px; width:249px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">5%</p>
+<p class="x" style="position:absolute; left:0px; top:304px; width:249px; font-size:24px">1개 검증</p>
+<div class="loss" style="position:absolute; left:309px; top:137px; width:130px; height:159px"></div>
+<p style="position:absolute; left:249px; top:88px; width:249px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">64%</p>
+<p class="x" style="position:absolute; left:249px; top:304px; width:249px; font-size:24px">20개 검증</p>
+<div class="loss" style="position:absolute; left:558px; top:50px; width:130px; height:246px"></div>
+<p style="position:absolute; left:499px; top:1px; width:249px; font-size:36px; font-weight:700; line-height:1.2; text-align:center; white-space:nowrap">99%</p>
+<p class="x" style="position:absolute; left:499px; top:304px; width:249px; font-size:24px">100개 검증</p>
+<div style="position:absolute; left:0px; top:296px; width:748px; height:2px; background:#4C5872"></div></div><p class="cap">유의수준 5%, 서로 독립인 검증을 가정한 계산. 99%는 과거를 맞춘 수치이며 미래 예측력이 아니다.</p></div>
+</div>
+<div class="rule"><p class="tag">규칙</p><p class="say">패턴을 믿기 전에 몇 개를 뒤져서 찾았는지 묻는다.</p></div>
+<div class="foot"><p>출처: Leinweber(1995, 2007), CBS News</p><p>8 / 15</p></div>
+<aside>[3분] 먼저 버터 이야기만 들려주고 “투자하시겠습니까?”라고 묻습니다. 웃음이 나온 뒤 “그럼 금리와 GDP로 70%를 설명하는 모델이라면요?”라고 다시 묻습니다. 그럴듯한 변수일수록 의심하지 않는다는 점이 진짜 함정입니다.
+
+사실 확인: 원문은 ‘99% 정확도로 예측할 수 있었다’고 썼지만, 과거 주가에 끼워 맞춘 설명력(R²)이 0.99였다는 뜻입니다. 실제로 투자자들이 버터 생산량을 묻는 전화를 걸어 왔다고 합니다.
+
+실천 팁: 백테스트를 볼 때 세 가지를 묻습니다. 몇 개를 시도했는가, 찾을 때 쓰지 않은 기간에도 맞는가, 경제적 이유가 있는가.</aside>
+</section>

@@ -1,0 +1,11 @@
+<section id="knight" lang="ko" class="">
+<div class="head"><p class="eye add">보강</p><h2>사례: Knight Capital, 45분의 대가</h2></div>
+<div class="row" style="gap:64px"><div style="width:640px;display:flex;flex-direction:column;gap:24px"><p class="big">45분</p><p>2012년 8월 1일 개장 직후, 소매 주문 212건을 처리하던 라우터가 400만 건이 넘는 체결을 만들었다. 손실은 4억 6천만 달러를 넘었다.</p><p>SEC는 2013년 시장 접근 규칙(Rule 15c3-5) 위반으로 첫 제재를 내렸다.</p></div><div style="width:960px"><table class=""><tr class="h"><th style="width:48%">무엇이 잘못됐나</th><th style="width:52%">오늘 배운 안전망</th></tr>
+<tr><td>쓰지 않는 옛 기능이 라우터에 남아 있었다</td><td>죽은 코드 삭제, 배포 전 diff</td></tr>
+<tr><td>새 코드가 잘못 배포됐다</td><td>배포 후 버전 일치 자동 검사</td></tr>
+<tr><td>체결이 끝났는지 라우터가 알지 못했다</td><td>주문 상태 기계와 대사</td></tr>
+<tr><td>나가는 주문을 걸러낼 통제가 부족했다</td><td>주문 직전 리스크 게이트, 킬 스위치</td></tr>
+</table></div></div><div class="rule"><p class="rl">질문</p><p class="rt">내 시스템은 비정상 주문을 몇 초 안에, 누구의 판단 없이 멈출 수 있는가?</p></div>
+<p class="src">출처: SEC 보도자료 2013-222, SEC 행정명령 (2013-10-16)</p>
+<aside>원문에는 없는 사례지만 운영 책임이 왜 채용 조건 1위인지 가장 잘 보여 줍니다. 왼쪽 열은 SEC 발표 자료의 내용이고, 오른쪽 열의 연결은 제 해석입니다. 버그 하나의 문제가 아니라 배포, 상태 추적, 리스크 통제의 빈틈이 겹친 사고입니다.</aside>
+</section>

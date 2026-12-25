@@ -1,0 +1,13 @@
+<section id="b4-prompt" class="sand">
+<p class="eyebrow">04 Squeeze Hunter · 프롬프트</p>
+<h2>“6개월 최저”를 숫자로 바꾼다</h2>
+<div class="prompt">
+<div class="box"><p class="tag">Claude Code에 줄 명세</p><p>역할: tradingkit 도구를 쓰는 기술적 분석가</p><p>대상: [관심 목록]의 모든 시장, 2018년 이후</p><p>신호: 볼린저 밴드 폭이 6개월 최저일 때 표시</p><p>진입: 일봉 종가가 상단 밴드 위</p><p>청산: 종가가 중간 밴드 아래</p><p>비용: 수수료 반영</p><p>보고: 손익비(profit factor) 순위</p><p>산출물: Pine Script</p><p class="add">추가 · 밴드는 20일·2표준편차, 6개월은 주식 125봉, 코인 182봉</p><p class="add">추가 · 스퀴즈 뒤 며칠 안의 돌파까지 인정할지 숫자로 지정</p><p class="add">추가 · 초기 손절가를 정해 05번에 전달</p><p class="add">추가 · 거래 30건 미만 종목은 순위에서 제외</p></div>
+<div class="side">
+<div class="grok"><p class="tag">Grok Bot에 줄 예약 작업</p><p>매일 뉴욕 17:00</p><p>봇이 보낸 스퀴즈 종목마다 예정된 뉴스를 검색</p><p>한 줄씩, 종목·사건·날짜 순서로</p><p style="color:#B0390B">추가 · 일정은 회사 공시나 공식 달력으로 한 번 더 확인할 것</p></div>
+<div><h3>바꿔 넣을 값</h3><p style="font-size:26px;color:#42504A">[관심 목록]. 주식과 코인을 섞으면 거래일 수가 달라 6개월의 봉 수도 달라진다.</p></div>
+</div>
+</div>
+<p class="foot">원문 프롬프트의 요구 사항을 우리말 명세로 재구성했다. “추가”로 표시한 줄은 강의에서 보완한 항목이다.</p>
+<aside>원문에는 밴드 설정값이 없습니다. 흔히 20일과 2표준편차를 쓰지만 명시하지 않으면 AI가 알아서 정합니다. 거래 30건은 통계 관행에서 빌린 어림값이지 절대 기준이 아닙니다. 봇이 Grok에게 신호를 보낸다고 되어 있는데 그 연결을 만드는 방법은 원문에 없습니다.</aside>
+</section>

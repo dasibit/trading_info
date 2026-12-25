@@ -1,0 +1,23 @@
+<section id="sol1" lang="ko">
+<h2>풀이 A, B: 먼저 세고, 상대의 이유를 묻는다</h2>
+<div class="two">
+<div class="stack" style="gap:16px">
+<h3>A. 더 큰 눈만큼 받는 게임, 참가비 $4.50</h3>
+<div class="fragment panel" style="padding:26px 36px; gap:8px"><h3 class="key">계산</h3><p>큰 눈이 k 이하일 확률은 k²/36</p><p>평균 = 6 − (1+4+9+16+25) ÷ 36</p><p class="mid">161/36 ≈ $4.47</p></div>
+<div class="fragment panel-ink" style="padding:26px 36px; gap:8px"><h3 class="gold">답</h3><p>공정가가 참가비보다 약 3센트 낮으니 하지 않는다. $4.40라면 하되 엣지가 작으니 크기도 작게 건다.</p></div>
+<p class="small">검산: 주사위 하나의 평균 3.5보다 크고 6보다 작다.</p>
+</div>
+<div class="stack" style="gap:16px">
+<h3>B. 상대가 $7에 팔겠다고 한다, 내 눈은 4</h3>
+<div class="fragment panel" style="padding:26px 36px; gap:8px"><h3 class="key">계산</h3><p>상대의 예상 합은 자기 눈 + 3.5. $7보다 작을 때만 판다. 즉 상대의 눈은 1, 2, 3</p><p>내가 보는 평균 합 = 4 + 2</p><p class="mid">$6, 엣지 −$1</p></div>
+<div class="fragment panel-ink" style="padding:26px 36px; gap:8px"><h3 class="gold">답</h3><p>사지 않는다. 겉보기 공정가 $7.50에 속으면 안 된다. 내 눈이 5면 엣지는 0이고, 6일 때만 +$1로 유리하다.</p></div>
+<p class="small">핵심: 제안을 받았다는 사실로 상대의 눈을 추론한다.</p>
+</div>
+</div>
+<p class="foot">5부 말하기와 실전 · B는 워크북 문제를 변형, 두 답 모두 전수 계산으로 확인</p>
+<aside>클릭하면 A 계산, A 답, B 계산, B 답 순서로 나타납니다. (3분)
+
+A 유도: 큰 눈이 k 이하이려면 두 주사위 모두 k 이하여야 하므로 (k/6)²입니다. 평균은 0부터 5까지 “k보다 클 확률”을 더한 값이고, 6 − 55/36 = 161/36입니다. 후속 질문인 주사위 세 개의 평균은 6 − (1+8+27+64+125)/216 = 6 − 225/216 ≈ 4.96입니다.
+
+B는 상대가 내 눈을 모르고, 자기 정보만으로 유리할 때 판다고 가정했습니다. 상대가 더 영리하게 우리의 추론까지 고려한다면 답이 달라질 수 있습니다. 이런 가정을 먼저 말하는 것이 강한 답입니다.</aside>
+</section>

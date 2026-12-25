@@ -1,0 +1,33 @@
+section { padding:128px; box-sizing:border-box; background:#F6F5F0; color:#33433F; font-family:'IBM Plex Sans KR', Arial, sans-serif; font-size:32px; line-height:1.5; word-break:keep-all; }
+section.tint { background:#E6EBE5; }
+section.dark { background:#12312B; color:#C9DAD3; }
+section.accent { background:#B93E1B; color:#FBEDE6; }
+h1, h2, h3, p, ul, ol { margin:0; }
+h1 { font-family:'Hahmlet', Georgia, serif; font-size:128px; font-weight:700; line-height:1.15; color:#F6F5F0; }
+h2 { font-family:'Hahmlet', Georgia, serif; font-size:60px; font-weight:700; line-height:1.2; color:#12312B; margin-bottom:48px; }
+h3 { font-size:36px; font-weight:600; line-height:1.35; color:#12312B; }
+.dark h2, .dark h3, .accent h2, .accent h3 { color:#F6F5F0; }
+.eyebrow { font-size:26px; font-weight:600; line-height:1.4; color:#B93E1B; margin-bottom:12px; }
+.dark .eyebrow { color:#F2A07F; }
+.accent .eyebrow { color:#FBEDE6; }
+.lead { font-size:36px; line-height:1.5; }
+.small { font-size:26px; line-height:1.5; color:#55655F; }
+.dark .small { color:#A9C2B9; }
+.foot { position:absolute; left:128px; bottom:64px; width:1664px; font-size:24px; line-height:1.4; color:#5C6B66; }
+.dark .foot { color:#A9C2B9; }
+.row { display:flex; gap:64px; }
+.col { flex:1; display:flex; flex-direction:column; gap:28px; }
+table { width:1664px; border-collapse:collapse; font-size:32px; line-height:1.4; }
+th { text-align:left; font-size:26px; font-weight:600; color:#55655F; padding:14px 20px; border-bottom:3px solid #12312B; }
+td { color:#33433F; padding:20px; border-bottom:1px solid #BFCAC3; vertical-align:top; }
+td.key, .key { font-weight:600; color:#12312B; }
+td.hot, .hot { font-weight:600; color:#B93E1B; }
+.panel { background:#FFFEFA; border:1px solid #BFCAC3; padding:36px 40px; box-sizing:border-box; display:flex; flex-direction:column; gap:14px; }
+.panel-dark { background:#12312B; color:#D6E4DE; padding:36px 40px; box-sizing:border-box; display:flex; flex-direction:column; gap:14px; }
+.panel-dark h3 { color:#F6F5F0; }
+.panel-dark .num { color:#F2A07F; }
+.num { font-family:'Hahmlet', Georgia, serif; font-size:60px; font-weight:700; line-height:1.2; color:#B93E1B; }
+.lab { position:absolute; margin:0; white-space:nowrap; font-size:28px; line-height:1.3; }
+.tight td { padding:9px 20px; }
+.tight th { padding:8px 20px; }
+.foot a { color:#B93E1B; }

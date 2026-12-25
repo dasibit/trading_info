@@ -1,0 +1,80 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T12:30:00Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "AI 퀀트 리서치 데스크 강의",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "goals",
+  "noise",
+  "map",
+  "roles",
+  "c01",
+  "c02a",
+  "c02b",
+  "c03a",
+  "c03b",
+  "c04a",
+  "c04b",
+  "c05a",
+  "c05b",
+  "c05c",
+  "c06a",
+  "c06b",
+  "c06c",
+  "c07a",
+  "c07b",
+  "c08a",
+  "c08b",
+  "c09",
+  "c10a",
+  "c10b",
+  "drill",
+  "review",
+  "quiz",
+  "close"
+ ],
+ "sections": {
+  "s0": {
+   "description": "백테스트가 왜 거짓말하는지 보고 전체 지도를 익힌다",
+   "start": "cover"
+  },
+  "s1": {
+   "description": "1부 재료: 규칙, 데이터, 가설을 준비한다",
+   "start": "c01"
+  },
+  "s2": {
+   "description": "2부 시험: 정제, 백테스트, 통계, 검증으로 걸러낸다",
+   "start": "c04a"
+  },
+  "s3": {
+   "description": "3부 운영: 비중, 집행, 승격을 통제한다",
+   "start": "c08a"
+  },
+  "s4": {
+   "description": "점검: 설계도의 허점과 배운 내용을 확인한다",
+   "start": "review"
+  }
+ },
+ "faces": {
+  "ibm-plex-sans-kr": {
+   "family": "IBM Plex Sans KR",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

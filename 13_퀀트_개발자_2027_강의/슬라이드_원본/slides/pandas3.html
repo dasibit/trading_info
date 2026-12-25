@@ -1,0 +1,10 @@
+<section id="pandas3" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §5 + 보강</p><h2>운영 규모의 Python과 pandas 3</h2></div>
+<p class="lead">Python은 공고의 절반에 등장한다 (IMC의 Python QD, Optiver의 Pricing Data 등). 기준은 노트북 스크립트가 아니라, 기가바이트 단위 시세에서 깨끗하게 도는 <b>타입·테스트·벡터화된 라이브러리</b>다.</p><table class=""><tr class="h"><th style="width:24%">pandas 3.0.0의 변화</th><th style="width:36%">기존 코드에서 생기는 일 <b>(보강)</b></th><th style="width:40%">대응</th></tr>
+<tr><td>Copy-on-Write 기본</td><td>df["px"][mask] = 0이 원본을 바꾸지 않는다</td><td>df.loc[mask, "px"] = 0으로 쓴다</td></tr>
+<tr><td>문자열 전용 str dtype</td><td>dtype == object 검사가 거짓이 된다</td><td>is_string_dtype으로 검사한다</td></tr>
+<tr><td>datetime 기본 마이크로초</td><td>int64로 바꾸면 ns가 아닌 µs 값이 나온다</td><td>.dt.as_unit("ns")로 단위를 고정한다</td></tr>
+</table><div class="rule"><p class="rl">틱 데이터 주의</p><p class="rt">타임스탬프를 정수로 저장하는 파이프라인은 단위가 바뀌면 조용히 1,000배 틀린다. 스키마에 단위를 적고 테스트한다.</p></div>
+<p class="src">출처: pandas 3.0.0 릴리스 노트. 동작은 pandas 3에서 실행해 확인</p>
+<aside>pandas 3.0.0은 2026년 1월 21일에 나왔습니다. 가운데 열은 pandas 3을 설치해 직접 실행하며 확인한 동작입니다. 나노초까지 적힌 문자열을 파싱하면 ns로, 초나 마이크로초까지만 적힌 문자열은 us로 추론됩니다. 같은 파이프라인에서 입력에 따라 단위가 섞일 수 있다는 뜻이라 위험합니다.</aside>
+</section>

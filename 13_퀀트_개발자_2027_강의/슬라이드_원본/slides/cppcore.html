@@ -1,0 +1,11 @@
+<section id="cppcore" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §3 + 보강</p><h2>C++ 핵심 주제 네 가지</h2></div>
+<table class="lg"><tr class="h"><th style="width:27%">주제</th><th style="width:27%">왜 중요한가</th><th style="width:46%">확인 과제 <b>(보강)</b></th></tr>
+<tr><td>RAII와 이동 의미론</td><td>누수 0, 복사 0</td><td>파일 디스크립터 래퍼를 만들고 복사는 막고 이동만 허용</td></tr>
+<tr><td>연속된 평면 배열</td><td>캐시 라인 지역성</td><td>호가창을 std::map과 정렬 배열로 각각 구현해 비교</td></tr>
+<tr><td>템플릿과 constexpr</td><td>컴파일 타임 디스패치</td><td>메시지 타입별 핸들러를 가상 함수 없이 분기</td></tr>
+<tr><td>새니타이저 (ASan, UBSan)</td><td>운영 전에 UB 발견</td><td>CI에 두 빌드를 추가하고 일부러 버그를 심어 검출 확인</td></tr>
+</table><div class="rule"><p class="rl">원칙</p><p class="rt">연속 배열을 훑는 O(N)이 포인터를 쫓는 O(log N) 트리를 자주 이긴다. 캐시 미스가 빅오의 상수를 지배하기 때문이다.</p></div>
+
+<aside>네 가지를 각각 말로 설명하고, 오른쪽 과제를 코드로 보여줄 수 있으면 충분합니다. 멀티스레드 코드라면 ThreadSanitizer도 추가하세요. ASan과 TSan은 한 빌드에서 같이 쓸 수 없으니 빌드를 나눠야 합니다. 아래 원칙은 조건이 붙습니다. 다음 슬라이드에서 어느 크기까지 맞는지 직접 재 봅니다.</aside>
+</section>

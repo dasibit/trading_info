@@ -1,0 +1,25 @@
+<section id="judge" lang="ko">
+<p class="tag src">원문 + 보충 실험</p>
+<h2>이 데스크의 채점 기준: 신호를 전부 받았는가</h2>
+<div style="position:absolute;left:140px;top:486px;width:100px;height:274px;background:#C2410C"></div><p class="lab" style="position:absolute;left:127px;top:448px;width:126px;text-align:center"><b>3,492</b></p><p class="lab" style="position:absolute;left:127px;top:772px;width:126px;text-align:center">−3% 미만</p>
+<div style="position:absolute;left:266px;top:360px;width:100px;height:400px;background:#C2410C"></div><p class="lab" style="position:absolute;left:253px;top:322px;width:126px;text-align:center"><b>5,097</b></p><p class="lab" style="position:absolute;left:253px;top:772px;width:126px;text-align:center">−3~0</p>
+<div style="position:absolute;left:392px;top:731px;width:100px;height:29px;background:#1F5FBF"></div><p class="lab" style="position:absolute;left:379px;top:693px;width:126px;text-align:center"><b>374</b></p><p class="lab" style="position:absolute;left:379px;top:772px;width:126px;text-align:center">0~3</p>
+<div style="position:absolute;left:518px;top:740px;width:100px;height:20px;background:#1F5FBF"></div><p class="lab" style="position:absolute;left:505px;top:702px;width:126px;text-align:center"><b>257</b></p><p class="lab" style="position:absolute;left:505px;top:772px;width:126px;text-align:center">3~6</p>
+<div style="position:absolute;left:644px;top:742px;width:100px;height:18px;background:#1F5FBF"></div><p class="lab" style="position:absolute;left:631px;top:704px;width:126px;text-align:center"><b>228</b></p><p class="lab" style="position:absolute;left:631px;top:772px;width:126px;text-align:center">6~10</p>
+<div style="position:absolute;left:770px;top:729px;width:100px;height:31px;background:#1F5FBF"></div><p class="lab" style="position:absolute;left:757px;top:691px;width:126px;text-align:center"><b>393</b></p><p class="lab" style="position:absolute;left:757px;top:772px;width:126px;text-align:center">10~20</p>
+<div style="position:absolute;left:896px;top:737px;width:100px;height:23px;background:#1F5FBF"></div><p class="lab" style="position:absolute;left:883px;top:699px;width:126px;text-align:center"><b>298</b></p><p class="lab" style="position:absolute;left:883px;top:772px;width:126px;text-align:center">20~40</p>
+<div style="position:absolute;left:1022px;top:748px;width:100px;height:12px;background:#1F5FBF"></div><p class="lab" style="position:absolute;left:1009px;top:710px;width:126px;text-align:center"><b>157</b></p><p class="lab" style="position:absolute;left:1009px;top:772px;width:126px;text-align:center">40 이상</p>
+
+<p class="lab" style="position:absolute;left:128px;top:815px">거래 한 건의 손익(계좌 대비). <b style="color:#C2410C">주황</b> 손실  <b style="color:#1F5FBF">파랑</b> 이익</p>
+<div style="position:absolute;left:1200px;top:276px;width:592px">
+<h3 class="src">원문</h3>
+<p>추세 추종은 대부분의 거래에서 잃는다. 긴 추세 몇 건이 작은 손절을 전부 갚는다. 그래서 수익이 아니라 규칙을 빠짐없이 따랐는지로 평가한다.</p>
+<h3 style="margin-top:28px" class="add">보충 실험</h3>
+<p>거래의 <b>83%</b>가 손실이었다. 상위 5%인 515건을 빼면 합계가 <b>+3,852</b>에서 <b>−15,370</b>으로 뒤집힌다.</p>
+<p class="small" style="margin-top:12px">단위는 거래별 계좌 대비 %의 단순 합이다.</p>
+</div>
+<p class="note" style="position:absolute;left:128px;top:880px;width:1664px">추세가 섞인 합성 시장 120개, S1, 10,296건, 편도 비용 0.1%. 규칙의 성질을 보려는 실험이며 실제 수익률 예측이 아니다. experiments.py로 재현할 수 있다.</p>
+<aside>왼쪽 두 막대가 손실입니다. 압도적으로 많습니다. 오른쪽 끝의 작은 막대 두세 개가 전체를 먹여 살립니다.
+상위 5%를 빼면 큰 적자로 뒤집힌다는 점이 “모든 신호를 받아라”의 수학적 근거입니다. 그 515건 중 몇 건만 건너뛰어도 성과가 크게 달라집니다.
+합성 데이터이므로 83%라는 숫자를 실제 시장에 적용하면 안 됩니다. 가져갈 것은 손익 분포의 모양입니다.</aside>
+</section>

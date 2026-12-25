@@ -1,0 +1,6 @@
+<section id="proj1" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §11</p><h2>포트폴리오 프로젝트 1–3: 시스템</h2></div>
+<div class="row" style="flex:1"><div class="card b"><p class="k">프로젝트 1 · C++</p><h3>ITCH 5.0 파서와 호가창 재구성</h3><p>핫 패스에서 힙 할당 없이 바이너리를 해석하고 최우선 호가와 L3 깊이를 복원한다. 호가 역전이 없는지 불변식을 검사한다.</p><div style="flex:1"></div><p class="g">증명할 것</p><p><b>초당 메시지 수, 파싱 지연 p99</b></p></div><div class="card b"><p class="k">프로젝트 2 · C++</p><h3>락프리 SPSC 링과 지연 측정기</h3><p>뮤텍스 큐와 캐시 정렬된 acquire-release 링을 고정된 스레드에서 비교한다.</p><div style="flex:1"></div><p class="g">증명할 것</p><p><b>p50·p99·p99.9 히스토그램과 perf stat 캐시 미스</b></p></div><div class="card b"><p class="k">프로젝트 3 · C++23 / Python</p><h3>이벤트 기반 백테스터 + pybind11</h3><p>주문 매칭, 수수료, 슬리피지 커널은 C++로 짜고 전략 훅은 Python에 연다.</p><div style="flex:1"></div><p class="g">증명할 것</p><p><b>C++ 재생과 Python 래퍼의 PnL이 같다는 pytest 골든 테스트</b></p></div></div><p>RSI 봇과 야후 파이낸스 대시보드는 채용 담당자가 건너뛴다. 작고 결정적이며, 단위 테스트와 벤치마크와 명확한 README를 갖춘 결과물이 읽힌다.</p>
+
+<aside>프로젝트 2의 출발점은 오늘 드린 spsc_bench.cpp입니다. 그대로 제출하지 말고 히스토그램 출력과 perf 카운터를 추가하고, 물리 머신에서 다시 측정하세요. 프로젝트 1은 Nasdaq이 공개한 샘플 데이터 파일로 시작할 수 있습니다. 배포 위치는 바뀔 수 있으니 직접 확인하세요.</aside>
+</section>

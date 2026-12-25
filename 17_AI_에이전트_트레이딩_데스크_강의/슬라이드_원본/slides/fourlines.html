@@ -1,0 +1,20 @@
+<section id="fourlines" lang="ko">
+<h2>정직한 백테스트는 네 줄이면 된다</h2>
+<div class="code" style="margin-top:48px;width:1664px">
+<pre>held   = want.shift(1).fillna(0)          # 어제 결정한 것
+moves  = prices.pct_change().fillna(0)    # 오늘 가격이 움직인 것
+trades = held.diff().abs().fillna(0)      # 마음을 바꾼 횟수
+result = held * moves - trades * fee      # 내 몫에서 수수료를 뺀 것</pre>
+</div>
+<div class="row">
+<div style="width:800px"><h3>말로 읽어 본다</h3><p style="margin-top:12px">오늘 번 것은 어제의 결정에 오늘의 움직임을 곱하고 수수료를 뺀 값이다. 말로 설명할 수 있으면 검사할 수 있다.</p></div>
+<div style="width:800px"><h3>손으로 한 번 맞춰 본다</h3><p style="margin-top:12px">가격이 100, 110, 99이고 첫날 종가 뒤에 샀다면 첫 결과는 +10%에서 수수료를 뺀 값이어야 한다.</p></div>
+</div>
+<div class="easy"><p><b>쉽게 말하면</b> shift(1)은 표를 한 칸 아래로 미는 명령이다. 어제 칸에 있던 결정이 오늘 칸으로 내려온다. 이 한 칸이 앞에서 본 34배 차이를 막는다.</p></div>
+<p class="src">원문 4쪽의 함수를 풀어 씀. Python 3.13, pandas 3.0에서 실행 확인</p>
+<aside>에이전트가 400줄짜리 백테스트를 가져오면 이 네 줄에 해당하는 부분을 찾아 달라고 하세요.
+
+원문 코드에는 작은 빈틈이 있습니다. 시작일에 이미 보유 중이면 첫 매수 수수료가 빠집니다. 원문 결과 751,328달러와 실습 코드 결과 750,576달러의 차이가 이것입니다. 결론을 바꾸지는 않지만 거래가 적으면 커질 수 있습니다.
+
+칠판 문제: 가격 100, 110, 99. 첫날 종가 뒤에 사서 계속 보유, 수수료 0.1%. 둘째 날은 10%에서 0.1%를 뺀 9.9%, 셋째 날은 마이너스 10%입니다.</aside>
+</section>

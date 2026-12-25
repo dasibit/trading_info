@@ -1,0 +1,30 @@
+<section id="spsc" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §4 + 보강</p><h2>SPSC 링버퍼 구현</h2></div>
+<div class="row" style="gap:24px"><div style="width:862px"><div class="codebox "><pre>template &lt;class T, size_t N&gt;
+class SpscRing {
+  static_assert(std::has_single_bit(N));
+  alignas(64) std::atomic&lt;size_t&gt; head_{0};
+  alignas(64) std::atomic&lt;size_t&gt; tail_{0};
+  alignas(64) std::array&lt;T, N&gt; buf_{};
+
+ public:
+  bool push(const T&amp; v) {
+    auto h = head_.load(std::memory_order_relaxed);
+    auto next = (h + 1) &amp; (N - 1);
+    if (next == tail_.load(std::memory_order_acquire))
+      return false;  <span style="color:#8FA3B5">// 가득 참</span>
+    buf_[h] = v;
+    head_.store(next, std::memory_order_release);
+    return true;
+  }</pre></div></div><div style="width:778px;display:flex;flex-direction:column;gap:24px"><div class="codebox "><pre>std::optional&lt;T&gt; pop() {
+  auto t = tail_.load(std::memory_order_relaxed);
+  if (t == head_.load(std::memory_order_acquire))
+    return std::nullopt;  <span style="color:#8FA3B5">// 비어 있음</span>
+  T v = buf_[t];
+  tail_.store((t + 1) &amp; (N - 1),
+              std::memory_order_release);
+  return v;
+}</pre></div><p>생산자 스레드 1개, 소비자 스레드 1개에서만 안전하다. 어느 한쪽이라도 둘이 되면 깨진다.</p><p>실습 파일은 순서 검증을 포함하며 ThreadSanitizer에서 경고 없이 통과했다.</p></div></div>
+<p class="src">C++20, 헤더 생략. 전체 코드: spsc_bench.cpp</p>
+<aside>원문에는 push만 실려 있습니다. 여기서는 pop을 더하고 세 군데를 보완했습니다. 코드를 한 줄씩 읽으면서 어느 스레드가 어느 변수를 쓰는지 확인해 보세요. head는 생산자만, tail은 소비자만 씁니다. 그래서 자기 변수는 relaxed로 읽어도 됩니다.</aside>
+</section>

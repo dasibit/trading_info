@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>퀀트 개발자 되기 2027 강의 자료</title>
+<style>*{box-sizing:border-box}h1,h2,h3,h4,p,ul,ol,pre,figure,table{margin:0}
+.v-wrap{width:min(100%,1280px);margin:0 auto 24px;aspect-ratio:16/9;overflow:hidden;position:relative;box-shadow:0 1px 6px #0004}
+.v-in{width:1920px;height:1080px;transform-origin:0 0;position:absolute;left:0;top:0}
+.v-in>section{position:relative;width:1920px;height:1080px;overflow:hidden}
+.v-in aside{display:none}</style>
+<style>
+:root{--ink:#16222E;--paper:#F6F4EE;--panel:#E9E5DA;--blue:#1D5B99;--orange:#B3441A;--muted:#535E69;--line:#C9C3B4;--light:#EDEAE1}
+body{font-family:'IBM Plex Sans KR',Arial,sans-serif;color:var(--ink)}
+section{counter-increment:page;background:var(--paper);padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px}
+section::after{content:counter(page);position:absolute;right:128px;bottom:64px;font-size:24px;line-height:24px;color:var(--muted)}
+.head{display:flex;flex-direction:column;gap:12px}
+.eye{font-size:24px;font-weight:600;color:var(--blue);line-height:1.2}
+.eye.add{color:var(--orange)}
+h2{font-size:56px;line-height:1.15;font-weight:700}
+h3{font-size:32px;line-height:1.3;font-weight:700}
+p{font-size:28px;line-height:1.5}
+.lead{font-size:32px;line-height:1.5;width:1500px}
+.src{position:absolute;left:128px;bottom:64px;width:1500px;font-size:24px;line-height:24px;color:var(--muted);white-space:nowrap}
+table{font-size:28px;line-height:1.35;color:var(--ink)}
+td,th{padding:14px 20px}
+.h{background:var(--panel)}
+.t24{font-size:24px}
+.t24 td,.t24 th{padding:11px 16px}
+.lg td,.lg th{padding:20px 20px}
+.rule{background:var(--ink);padding:28px 40px;display:flex;flex-direction:row;gap:40px;align-items:center;margin-top:auto}
+.rule .rl{font-size:24px;font-weight:600;color:#F0A27F;white-space:nowrap}
+.rule .rt{font-size:32px;line-height:1.4;font-weight:600;color:var(--light)}
+.row{display:flex;flex-direction:row;gap:32px}
+.col{flex:1;display:flex;flex-direction:column;gap:24px}
+.card{flex:1;background:var(--panel);padding:36px;display:flex;flex-direction:column;gap:16px}
+.card.b{border-top:8px solid var(--blue)}
+.card.o{border-top:8px solid var(--orange)}
+.card p{font-size:28px;line-height:1.45}
+.card .k{font-size:24px;font-weight:600;color:var(--blue)}
+.card .g{font-size:24px;color:var(--muted)}
+.codebox{background:var(--ink);padding:28px;color:var(--light)}
+pre{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;line-height:1.35;color:var(--light);white-space:pre}
+.host{position:relative;flex:none}
+.md td,.md th{padding:9px 20px}
+.tight{gap:28px}
+.tight .card{padding:24px 32px;gap:10px}
+a{color:var(--blue)}
+.lb{font-size:24px;line-height:1.3;margin:0}
+.num{font-size:28px;line-height:1.3;font-weight:700}
+.nb{white-space:nowrap}
+.fb{background:var(--blue)} .fo{background:var(--orange)} .fp{background:var(--panel)} .fl{background:var(--line)}
+.box{background:var(--panel);border:2px solid var(--ink);box-sizing:border-box;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.box p{font-size:24px;line-height:1.3;text-align:center}
+.box .bt{font-size:28px;font-weight:700}
+.hot{background:var(--orange);border-color:var(--orange);color:var(--paper)}
+.cn{color:var(--ink);border-width:3px}
+.f{font-size:36px;line-height:1.5;font-weight:600;background:var(--panel);padding:16px 32px}
+.big{font-size:160px;line-height:1;font-weight:700;color:var(--orange)}
+.part{background:var(--ink);color:var(--light);justify-content:center;gap:32px}
+.part h2{font-size:88px;color:var(--light)}
+.part .pnum{font-size:32px;font-weight:600;color:#F0A27F}
+.part .pline{font-size:40px;line-height:1.5;width:1300px;color:#C9D3DB}
+.part::after{color:#9FB0BE}
+.cover{background:var(--ink);color:var(--light)}
+.cover::after{content:""}
+.cover h1{font-size:120px;line-height:1.15;font-weight:700;color:var(--light)}
+.cover .sub{font-size:40px;line-height:1.5;color:#C9D3DB}
+.cover .cr{font-size:24px;color:#9FB0BE}
+ul{margin:0;padding-left:36px}
+li{font-size:28px;line-height:1.5;margin-top:8px}
+</style>
+<style>html,body{margin:0;background:#777;padding:12px 0}</style></head><body>
+<div class="v-wrap"><div class="v-in"><section id="cover" lang="ko" class="cover">
+<p class="sub">강의 자료 · 2026년 12월 기준</p>
+<h1>퀀트 개발자 되기<br>2027</h1>
+<div style="flex:1"></div>
+<p class="sub">채용 공고 10건에서 출발해 C++·Python 스택, 시장과 수학, 검증 가능한 백테스트, 포트폴리오와 18개월 로드맵까지</p>
+<p class="cr">원 자료: Himanshu Kumar (@codewithimanshu), “How to become a quant developer in 2027”, X, 2026-12-24</p>
+<aside>오늘 강의는 X에 올라온 8쪽짜리 로드맵을 뼈대로 합니다. 원문 15개 장의 내용을 모두 다루고, 설명이 부족한 부분은 보강했습니다. 원문의 숫자 가운데 원 논문과 다른 것은 바로잡아 표시했습니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="map" lang="ko" class="">
+<div class="head"><p class="eye ">강의 안내</p><h2>5부 구성과 원문 대응표</h2></div>
+<table class="lg"><tr class="h"><th style="width:8%">부</th><th style="width:34%">주제</th><th style="width:38%">다루는 내용</th><th style="width:20%">원문 장</th></tr>
+<tr><td>1</td><td>시장이 원하는 것</td><td>공고 10건 분석, 두 갈래 트랙</td><td>§1, §2</td></tr>
+<tr><td>2</td><td>시스템 스택</td><td>C++, 락프리, Python, 네트워크</td><td>§3–§6</td></tr>
+<tr><td>3</td><td>수학과 시장 구조</td><td>옵션 가격, 호가창, 주문 흐름</td><td>§7, §8</td></tr>
+<tr><td>4</td><td>속지 않는 백테스트</td><td>다중 시행, 누수 차단</td><td>§9, §10</td></tr>
+<tr><td>5</td><td>증명, 면접, 운영</td><td>프로젝트 6개, 면접, 로드맵</td><td>§11–§15</td></tr>
+</table><div class="row" style="margin-top:auto"><div class="col" style="gap:8px"><p class="eye">원문 §n</p><p>게시물 내용을 우리말로 정리한 슬라이드</p></div>
+<div class="col" style="gap:8px"><p class="eye add">보강</p><p>강의를 위해 새로 추가한 내용과 직접 실행한 실측</p></div>
+<div class="col" style="gap:8px"><p class="eye add">수치 정정</p><p>원 논문과 대조해 바로잡은 부분</p></div></div>
+
+<aside>전체 3시간 분량입니다. 1부 20분, 2부 60분, 3부 35분, 4부 30분, 5부 35분으로 잡았습니다. 90분만 있다면 2부의 코드 슬라이드와 보강 슬라이드를 과제로 돌리면 됩니다. 제목 위의 작은 표시로 원문 내용인지 보강 내용인지 구분할 수 있습니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="p1" lang="ko" class="part">
+<p class="pnum">1부 · 20분</p>
+<h2>시장이 원하는 것</h2>
+<p class="pline">퀀트 개발은 지연, 정확성, 금융 리스크라는 제약 아래에서 하는 소프트웨어 엔지니어링이다.</p>
+<aside>많은 로드맵이 퀀트 개발을 수학 학위에 파이썬 노트북을 더한 것처럼 그립니다. 원문 저자는 Jane Street, Citadel Securities, Jump Trading, IMC, Optiver의 실제 공고 10건을 읽고 다른 그림을 봤다고 말합니다. 1부에서는 그 그림을 확인하고 어느 쪽을 목표로 할지 정합니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="demand" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §1</p><h2>채용 공고 10건의 요구 사항</h2></div>
+<div class="host" style="width:1664px;height:424px"><p class="lb" style="position:absolute;left:0px;top:6px;width:470px;font-size:28px">운영·모니터링 책임</p><div class="fo" style="position:absolute;left:490px;top:0px;width:720px;height:48px;"></div><p class="num nb" style="position:absolute;left:1230px;top:6px;width:240px;">8 / 10 · 80%</p><p class="lb" style="position:absolute;left:0px;top:68px;width:470px;font-size:28px">C++ (저지연 직무는 6건 중 6건)</p><div class="fb" style="position:absolute;left:490px;top:62px;width:630px;height:48px;"></div><p class="num nb" style="position:absolute;left:1140px;top:68px;width:240px;">7 / 10 · 70%</p><p class="lb" style="position:absolute;left:0px;top:130px;width:470px;font-size:28px">Python 연구·도구</p><div class="fb" style="position:absolute;left:490px;top:124px;width:450px;height:48px;"></div><p class="num nb" style="position:absolute;left:960px;top:130px;width:240px;">5 / 10 · 50%</p><p class="lb" style="position:absolute;left:0px;top:192px;width:470px;font-size:28px">저지연·성능</p><div class="fb" style="position:absolute;left:490px;top:186px;width:450px;height:48px;"></div><p class="num nb" style="position:absolute;left:960px;top:192px;width:240px;">5 / 10 · 50%</p><p class="lb" style="position:absolute;left:0px;top:254px;width:470px;font-size:28px">네트워크·프로토콜</p><div class="fb" style="position:absolute;left:490px;top:248px;width:450px;height:48px;"></div><p class="num nb" style="position:absolute;left:960px;top:254px;width:240px;">5 / 10 · 50%</p><p class="lb" style="position:absolute;left:0px;top:316px;width:470px;font-size:28px">확률·통계</p><div class="fb" style="position:absolute;left:490px;top:310px;width:360px;height:48px;"></div><p class="num nb" style="position:absolute;left:870px;top:316px;width:240px;">4 / 10 · 40%</p><p class="lb" style="position:absolute;left:0px;top:378px;width:470px;font-size:28px">일상 업무 속 ML</p><div class="fb" style="position:absolute;left:490px;top:372px;width:360px;height:48px;"></div><p class="num nb" style="position:absolute;left:870px;top:378px;width:240px;">4 / 10 · 40%</p></div><div class="rule"><p class="rl">현실 점검</p><p class="rt">10건 중 8건이 운영 모니터링과 장애 대응 책임을 요구한다. 코드를 쓰는 일과 장중에 시스템을 살려 두는 일이 한 직무다.</p></div>
+<p class="src">집계: 원문 저자, 2026년 12월 공고 10건 (Jane Street, Citadel Securities, Jump, IMC, Optiver)</p>
+<aside>회사 소개 같은 상투 문구를 걷어내고 요구 사항만 센 결과입니다. 운영 책임이 80%로 가장 높고 C++가 70%입니다. 저지연 직무만 보면 6건 모두 C++를 요구했습니다. 확률·통계와 머신러닝은 40%씩입니다. 교과서 금융 지식보다 운영 책임과 C++ 시스템 역량의 비중이 훨씬 큽니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="sample" lang="ko" class="">
+<div class="head"><p class="eye add">보강</p><h2>표본 10건이 말해 주는 범위</h2></div>
+<p class="lead">10건은 방향을 보기에는 충분하고 순위를 정하기에는 부족하다. 95% 신뢰구간(Wilson)을 그리면 80%와 50%의 구간도 겹친다.</p><div class="host" style="width:1664px;height:360px"><div class="fl" style="position:absolute;left:480px;top:0px;width:2px;height:316px;"></div><p class="lb" style="position:absolute;left:430px;top:324px;width:100px;text-align:center">0%</p><div class="fl" style="position:absolute;left:730px;top:0px;width:2px;height:316px;"></div><p class="lb" style="position:absolute;left:680px;top:324px;width:100px;text-align:center">25%</p><div class="fl" style="position:absolute;left:980px;top:0px;width:2px;height:316px;"></div><p class="lb" style="position:absolute;left:930px;top:324px;width:100px;text-align:center">50%</p><div class="fl" style="position:absolute;left:1230px;top:0px;width:2px;height:316px;"></div><p class="lb" style="position:absolute;left:1180px;top:324px;width:100px;text-align:center">75%</p><div class="fl" style="position:absolute;left:1480px;top:0px;width:2px;height:316px;"></div><p class="lb" style="position:absolute;left:1430px;top:324px;width:100px;text-align:center">100%</p><p class="lb" style="position:absolute;left:0px;top:24px;width:460px;font-size:28px">운영·모니터링 책임</p><div class="fb" style="position:absolute;left:970px;top:34px;width:450px;height:16px;"></div><div class="fo" style="position:absolute;left:1268px;top:22px;width:24px;height:40px;"></div><p class="num nb" style="position:absolute;left:1500px;top:24px;width:164px;">49–94%</p><p class="lb" style="position:absolute;left:0px;top:98px;width:460px;font-size:28px">C++</p><div class="fb" style="position:absolute;left:880px;top:108px;width:490px;height:16px;"></div><div class="fo" style="position:absolute;left:1168px;top:96px;width:24px;height:40px;"></div><p class="num nb" style="position:absolute;left:1500px;top:98px;width:164px;">40–89%</p><p class="lb" style="position:absolute;left:0px;top:172px;width:460px;font-size:28px">Python·저지연·네트워크</p><div class="fb" style="position:absolute;left:720px;top:182px;width:520px;height:16px;"></div><div class="fo" style="position:absolute;left:968px;top:170px;width:24px;height:40px;"></div><p class="num nb" style="position:absolute;left:1500px;top:172px;width:164px;">24–76%</p><p class="lb" style="position:absolute;left:0px;top:246px;width:460px;font-size:28px">확률·통계, ML</p><div class="fb" style="position:absolute;left:650px;top:256px;width:520px;height:16px;"></div><div class="fo" style="position:absolute;left:868px;top:244px;width:24px;height:40px;"></div><p class="num nb" style="position:absolute;left:1500px;top:246px;width:164px;">17–69%</p></div><p style="margin-top:auto">교차 확인: Jump Trading의 공개 공고도 장중 라이브 시스템의 신뢰성·관측성을 직접 책임지고 장애 1차 대응자가 되는 역할로 적고 있다. 지원할 회사의 공고 5건을 직접 세어 보는 것이 첫 과제다.</p>
+<p class="src">계산: Wilson 구간, n=10. 교차 확인: Jump Trading 공고 (Built In Chicago, 2026)</p>
+<aside>원문의 집계는 저자가 고른 10건이라 무작위 표본이 아닙니다. 주황 막대가 관측 비율, 파란 막대가 95% 신뢰구간입니다. 운영 책임이 중요하다는 결론은 독립적으로 확인되지만, 80%라는 숫자를 업계 비율로 인용하면 안 됩니다. 구간은 무작위 표본을 가정한 계산이라 실제 불확실성은 더 큽니다. 퀀트 개발자라면 이런 숫자부터 의심하는 습관이 필요합니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="tracks" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §2 + 보강</p><h2>두 갈래 트랙: 실행과 리서치</h2></div>
+<table class=""><tr class="h"><th style="width:18%"></th><th style="width:41%">트랙 A: 실행·저지연</th><th style="width:41%">트랙 B: 리서치·시뮬레이션</th></tr>
+<tr><td>만드는 것</td><td>피드 핸들러, 주문 게이트웨이, 매칭 시뮬레이터</td><td>고처리량 데이터 파이프라인, 백테스터, 가격 라이브러리</td></tr>
+<tr><td>기술</td><td>C++23, Linux, NIC, ITCH·OUCH·FIX, 락프리, p99.9</td><td>Python, Polars, C++, 리플레이, 가격·리스크 도구</td></tr>
+<tr><td>일하는 곳</td><td>마켓메이커, HFT</td><td>펀드, 자기자본 거래 데스크</td></tr>
+<tr><td>성패 기준</td><td>마이크로초가 체결을 가른다</td><td>리서처가 믿고 공유하는 결과</td></tr>
+<tr><td>맞는 사람 <b>(보강)</b></td><td>프로파일러와 패킷 캡처가 재미있는 사람</td><td>데이터 정합성과 API 설계가 재미있는 사람</td></tr>
+</table><p>혼합형도 있다. Jump Trading, Optiver Pricing Data 같은 직무는 리서치 표면은 Python, 그 아래는 C++, 운영은 Linux다.</p><div class="rule"><p class="rl">원칙</p><p class="rt">주력 트랙은 하나만 고르고, 반대쪽은 Python과 C++ 경계를 넘나들며 디버깅할 만큼 익힌다.</p></div>
+
+<aside>퀀트 개발자는 하나의 직업이 아닙니다. 교재나 프로젝트를 고르기 전에 거래 스택의 어느 쪽을 맡고 싶은지부터 정해야 합니다. 수강생에게 물어보세요. 최근에 가장 즐거웠던 디버깅이 메모리·지연 문제였나요, 데이터 정합성 문제였나요? 답이 트랙의 힌트가 됩니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="p2" lang="ko" class="part">
+<p class="pnum">2부 · 60분</p>
+<h2>시스템 스택</h2>
+<p class="pline">C++의 메모리 모델에서 시작해 락프리 큐, 운영 규모의 Python, 거래소 프로토콜까지 내려간다.</p>
+<aside>2부가 가장 깁니다. 트랙 A를 고른 사람은 C++와 네트워크를, 트랙 B를 고른 사람은 Python 부분을 특히 집중해서 들으면 됩니다. 모든 실측 코드는 함께 드린 실습 파일에 있습니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="cppstd" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §3 + 보강</p><h2>C++ 표준과 컴파일러의 현재 위치</h2></div>
+<table class=""><tr class="h"><th style="width:20%">시점</th><th style="width:46%">사건</th><th style="width:34%">실무 의미</th></tr>
+<tr><td>2024</td><td>C++23이 ISO/IEC 14882:2024로 발행</td><td>현행 공식 표준</td></tr>
+<tr><td>2026-04-30</td><td>GCC 16.1 출시, 기본 모드가 C++20으로 변경</td><td>빌드에 -std를 명시할 것</td></tr>
+<tr><td>2026-08-25</td><td>LLVM/Clang 23.1 출시</td><td>C++26은 부분 지원</td></tr>
+<tr><td>2026-10-23</td><td>C++26 DIS 투표 부결 (찬성 13, 반대 9, 기권 12)</td><td>Contracts가 쟁점</td></tr>
+<tr><td>2026-11</td><td>WG21 개정안 가결 (찬성 111, 반대 9, 기권 8)</td><td>2차 DIS 투표 대기 중</td></tr>
+</table><div class="rule"><p class="rl">정리</p><p class="rt">C++17–C++23을 목표로 공부한다. C++26은 투표가 끝난 뒤에 봐도 늦지 않다.</p></div>
+<p class="src">출처: GCC 16.1 공지, Phoronix, The Register (2026-11-13), Train IT (2026-11-26 갱신)</p>
+<aside>원문은 거래 데스크가 GCC 16이나 Clang 23에서 C++17부터 C++23까지를 쓴다고 적었습니다. 어떤 회사가 어떤 버전을 쓰는지는 공개 자료로 확인할 수 없으니 저자의 서술로 받아들이면 됩니다. 표준화 경과는 확인했습니다. 10월 투표에서 Contracts 때문에 부결됐고, 11월 브라질 부지우스 회의에서 개정안이 통과됐습니다. 원문은 이 작업의 완료일을 11월 21일로 적었는데, 참석자 기고는 본회의 투표를 금요일인 20일로 전합니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="latency" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §3</p><h2>메모리 접근 지연의 자릿수</h2></div>
+<div class="host" style="width:1664px;height:350px"><div class="fl" style="position:absolute;left:495px;top:0px;width:2px;height:300px;"></div><p class="lb" style="position:absolute;left:435px;top:308px;width:120px;text-align:center">1 ns</p><div class="fl" style="position:absolute;left:745px;top:0px;width:2px;height:300px;"></div><p class="lb" style="position:absolute;left:685px;top:308px;width:120px;text-align:center">10 ns</p><div class="fl" style="position:absolute;left:995px;top:0px;width:2px;height:300px;"></div><p class="lb" style="position:absolute;left:935px;top:308px;width:120px;text-align:center">100 ns</p><div class="fl" style="position:absolute;left:1245px;top:0px;width:2px;height:300px;"></div><p class="lb" style="position:absolute;left:1185px;top:308px;width:120px;text-align:center">1 µs</p><p class="lb" style="position:absolute;left:0px;top:20px;width:400px;font-size:28px">L1 캐시 (64 B 라인)</p><div class="fb" style="position:absolute;left:484px;top:14px;width:24px;height:46px;"></div><p class="num nb" style="position:absolute;left:528px;top:18px;width:224px;">약 1 ns</p><p class="lb" style="position:absolute;left:0px;top:92px;width:400px;font-size:28px">L2 / L3 캐시</p><div class="fb" style="position:absolute;left:646px;top:86px;width:144px;height:46px;"></div><p class="num nb" style="position:absolute;left:809px;top:90px;width:224px;">약 4–15 ns</p><p class="lb" style="position:absolute;left:0px;top:164px;width:400px;font-size:28px">메인 메모리</p><div class="fo" style="position:absolute;left:940px;top:158px;width:55px;height:46px;"></div><p class="num nb" style="position:absolute;left:1015px;top:162px;width:224px;">약 60–100 ns</p><p class="lb" style="position:absolute;left:0px;top:236px;width:400px;font-size:28px">뮤텍스 / 시스템 콜</p><div class="fo" style="position:absolute;left:1245px;top:230px;width:175px;height:46px;"></div><p class="num nb" style="position:absolute;left:1440px;top:234px;width:224px;">µs 이상</p></div><div class="row" style="margin-top:auto"><div class="card b"><h3>객체 수명</h3><p>언제 생기고 언제 파괴되며, 누가 소유하는가</p></div>
+<div class="card b"><h3>메모리 배치</h3><p>한 캐시 라인에 무엇이 함께 올라오는가</p></div>
+<div class="card b"><h3>미정의 동작</h3><p>컴파일러가 무엇을 가정하고 최적화하는가</p></div></div>
+<p class="src">가로축은 로그 눈금. 값은 원문의 대표 자릿수</p>
+<aside>면접관이 확인하는 것은 희귀한 문법이 아닙니다. 핫 패스에서 힙 할당 한 번도 허용되지 않을 때 아래 세 가지를 이해하고 있는지 봅니다. 그래프는 로그 눈금입니다. L1과 메인 메모리는 60배에서 100배 차이가 납니다. 값은 일반적인 자릿수이고 실제 값은 CPU마다 다릅니다. 경합이 없는 뮤텍스는 수십 나노초로 끝날 수 있습니다. 마이크로초 이상이 되는 것은 경합으로 커널에 들어갈 때입니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="cppcore" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §3 + 보강</p><h2>C++ 핵심 주제 네 가지</h2></div>
+<table class="lg"><tr class="h"><th style="width:27%">주제</th><th style="width:27%">왜 중요한가</th><th style="width:46%">확인 과제 <b>(보강)</b></th></tr>
+<tr><td>RAII와 이동 의미론</td><td>누수 0, 복사 0</td><td>파일 디스크립터 래퍼를 만들고 복사는 막고 이동만 허용</td></tr>
+<tr><td>연속된 평면 배열</td><td>캐시 라인 지역성</td><td>호가창을 std::map과 정렬 배열로 각각 구현해 비교</td></tr>
+<tr><td>템플릿과 constexpr</td><td>컴파일 타임 디스패치</td><td>메시지 타입별 핸들러를 가상 함수 없이 분기</td></tr>
+<tr><td>새니타이저 (ASan, UBSan)</td><td>운영 전에 UB 발견</td><td>CI에 두 빌드를 추가하고 일부러 버그를 심어 검출 확인</td></tr>
+</table><div class="rule"><p class="rl">원칙</p><p class="rt">연속 배열을 훑는 O(N)이 포인터를 쫓는 O(log N) 트리를 자주 이긴다. 캐시 미스가 빅오의 상수를 지배하기 때문이다.</p></div>
+
+<aside>네 가지를 각각 말로 설명하고, 오른쪽 과제를 코드로 보여줄 수 있으면 충분합니다. 멀티스레드 코드라면 ThreadSanitizer도 추가하세요. ASan과 TSan은 한 빌드에서 같이 쓸 수 없으니 빌드를 나눠야 합니다. 아래 원칙은 조건이 붙습니다. 다음 슬라이드에서 어느 크기까지 맞는지 직접 재 봅니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="scan" lang="ko" class="">
+<div class="head"><p class="eye add">보강 · 실측</p><h2>선형 스캔과 트리의 역전 지점</h2></div>
+<div class="row" style="gap:48px"><div class="host" style="width:1100px;height:520px"><svg aria-label="원소 수에 따른 탐색 시간. 선형 스캔은 1024개까지 std::map보다 빠르고 4096개에서 역전된다" width="1000" height="470" viewBox="0 0 1000 470" style="position:absolute;left:90px;top:0"><line x1="20" x2="960" y1="450" y2="450" stroke="#C9C3B4" stroke-width="2"/><line x1="20" x2="960" y1="263" y2="263" stroke="#C9C3B4" stroke-width="2"/><line x1="20" x2="960" y1="76" y2="76" stroke="#C9C3B4" stroke-width="2"/><polyline fill="none" stroke="#B3441A" stroke-width="6" points="20,442 124,429 229,407 333,376 438,319 542,269 647,196 751,159 960,46"/><circle cx="20" cy="442" r="8" fill="#B3441A"/><circle cx="124" cy="429" r="8" fill="#B3441A"/><circle cx="229" cy="407" r="8" fill="#B3441A"/><circle cx="333" cy="376" r="8" fill="#B3441A"/><circle cx="438" cy="319" r="8" fill="#B3441A"/><circle cx="542" cy="269" r="8" fill="#B3441A"/><circle cx="647" cy="196" r="8" fill="#B3441A"/><circle cx="751" cy="159" r="8" fill="#B3441A"/><circle cx="960" cy="46" r="8" fill="#B3441A"/><polyline fill="none" stroke="#1D5B99" stroke-width="6" points="20,252 124,229 229,210 333,192 438,182 542,173 647,158 751,145 960,118"/><circle cx="20" cy="252" r="8" fill="#1D5B99"/><circle cx="124" cy="229" r="8" fill="#1D5B99"/><circle cx="229" cy="210" r="8" fill="#1D5B99"/><circle cx="333" cy="192" r="8" fill="#1D5B99"/><circle cx="438" cy="182" r="8" fill="#1D5B99"/><circle cx="542" cy="173" r="8" fill="#1D5B99"/><circle cx="647" cy="158" r="8" fill="#1D5B99"/><circle cx="751" cy="145" r="8" fill="#1D5B99"/><circle cx="960" cy="118" r="8" fill="#1D5B99"/></svg><p class="lb" style="position:absolute;left:0px;top:434px;width:96px;text-align:right">1 ns</p><p class="lb" style="position:absolute;left:0px;top:247px;width:96px;text-align:right">10 ns</p><p class="lb" style="position:absolute;left:0px;top:60px;width:96px;text-align:right">100 ns</p><p class="lb" style="position:absolute;left:60px;top:474px;width:100px;text-align:center">8</p><p class="lb" style="position:absolute;left:164px;top:474px;width:100px;text-align:center">16</p><p class="lb" style="position:absolute;left:269px;top:474px;width:100px;text-align:center">32</p><p class="lb" style="position:absolute;left:373px;top:474px;width:100px;text-align:center">64</p><p class="lb" style="position:absolute;left:478px;top:474px;width:100px;text-align:center">128</p><p class="lb" style="position:absolute;left:582px;top:474px;width:100px;text-align:center">256</p><p class="lb" style="position:absolute;left:687px;top:474px;width:100px;text-align:center">512</p><p class="lb" style="position:absolute;left:791px;top:474px;width:100px;text-align:center">1,024</p><p class="lb" style="position:absolute;left:1000px;top:474px;width:100px;text-align:center">4,096</p><p class="num nb" style="position:absolute;left:330px;top:140px;width:220px;color:#1D5B99">std::map</p><p class="num nb" style="position:absolute;left:470px;top:382px;width:220px;color:#B3441A">선형 스캔</p></div><div class="col" style="gap:28px"><p class="big" style="font-size:120px">약 10배</p><p>64개 원소에서 선형 스캔 2.5 ns, std::map 23.9 ns</p><p>1,024개까지는 스캔이 빠르고, 4,096개에서는 스캔 145.5 ns, 트리 59.5 ns로 뒤집힌다.</p><p>호가창의 활성 가격 단계는 보통 최우선 호가 근처에 몰린다. 그래서 평면 배열이 자주 이긴다.</p></div></div><p style="margin-top:auto">배열과 트리 가운데 무엇이 빠른지는 <b>자신의 N과 접근 패턴에서 직접 재 봐야</b> 안다.</p>
+<p class="src">실측: scan_vs_tree.cpp, g++ 13.3 -O3 -march=native, Xeon 2.3 GHz 클라우드 VM, 7회 중 최솟값</p>
+<aside>원문의 원칙을 직접 확인한 실험입니다. int32 키를 벡터화된 전체 스캔과 std::map으로 찾았습니다. 트리의 노드가 캐시에 다 들어가는 작은 실험이라 실제 시스템에서는 트리가 더 불리할 수 있습니다. 반대로 키가 크거나 비교가 비싸면 역전 지점이 앞당겨집니다. 가로축은 원소 수, 세로축은 조회 한 번의 시간이며 둘 다 로그 눈금입니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="tail" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §4 + 보강 · 실측</p><h2>평균이 숨기는 꼬리 지연</h2></div>
+<p class="lead">트레이딩 엔진은 개장 직후와 거시 지표 발표 순간의 p99, p99.9로 평가받는다. 뮤텍스 경합 한 번, 두 코어 사이의 false sharing 한 번이 틱 구간 전체를 망칠 수 있다.</p><table class="lg"><tr class="h"><th style="width:28%">왕복 지연 (ns)</th><th style="width:18%">p50</th><th style="width:18%">평균</th><th style="width:18%">p99</th><th style="width:18%">p99.9</th></tr>
+<tr><td>뮤텍스 큐</td><td>724</td><td>1,297</td><td>18,017</td><td>32,357</td></tr>
+<tr><td>SPSC 링버퍼</td><td>544</td><td>565</td><td>768</td><td>3,742</td></tr>
+<tr><td><b>배율</b></td><td><b>1.3배</b></td><td><b>2.3배</b></td><td><b>23배</b></td><td><b>8.6배</b></td></tr>
+</table><div class="rule"><p class="rl">벤치마크 습관</p><p class="rt">스레드를 코어에 고정하고 steady clock으로 p50, p99, p99.9 히스토그램을 낸다. Debug 빌드로 재거나 평균만 보고하지 않는다.</p></div>
+<p class="src">실측: spsc_bench.cpp, 왕복 30만 회, 2 vCPU 클라우드 VM, 4회 중 1회 결과</p>
+<aside>중앙값만 보면 두 큐는 1.3배 차이라 비슷해 보입니다. p99에서는 23배입니다. 이 표가 원문이 말하는 “평균은 재앙을 숨긴다”의 실제 모습입니다. 네 번 실행한 결과 중 하나이고, 공유 VM이라 실행마다 값이 크게 흔들렸습니다. SPSC의 p50은 76에서 614나노초, p99.9는 195에서 6,188나노초 사이였습니다. 네 번 모두 모든 분위수에서 SPSC가 빨랐습니다. 코어를 격리하지 않은 환경의 숫자는 순위만 믿고 절댓값은 믿지 마세요.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="spsc" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §4 + 보강</p><h2>SPSC 링버퍼 구현</h2></div>
+<div class="row" style="gap:24px"><div style="width:862px"><div class="codebox "><pre>template &lt;class T, size_t N&gt;
+class SpscRing {
+  static_assert(std::has_single_bit(N));
+  alignas(64) std::atomic&lt;size_t&gt; head_{0};
+  alignas(64) std::atomic&lt;size_t&gt; tail_{0};
+  alignas(64) std::array&lt;T, N&gt; buf_{};
+
+ public:
+  bool push(const T&amp; v) {
+    auto h = head_.load(std::memory_order_relaxed);
+    auto next = (h + 1) &amp; (N - 1);
+    if (next == tail_.load(std::memory_order_acquire))
+      return false;  <span style="color:#8FA3B5">// 가득 참</span>
+    buf_[h] = v;
+    head_.store(next, std::memory_order_release);
+    return true;
+  }</pre></div></div><div style="width:778px;display:flex;flex-direction:column;gap:24px"><div class="codebox "><pre>std::optional&lt;T&gt; pop() {
+  auto t = tail_.load(std::memory_order_relaxed);
+  if (t == head_.load(std::memory_order_acquire))
+    return std::nullopt;  <span style="color:#8FA3B5">// 비어 있음</span>
+  T v = buf_[t];
+  tail_.store((t + 1) &amp; (N - 1),
+              std::memory_order_release);
+  return v;
+}</pre></div><p>생산자 스레드 1개, 소비자 스레드 1개에서만 안전하다. 어느 한쪽이라도 둘이 되면 깨진다.</p><p>실습 파일은 순서 검증을 포함하며 ThreadSanitizer에서 경고 없이 통과했다.</p></div></div>
+<p class="src">C++20, 헤더 생략. 전체 코드: spsc_bench.cpp</p>
+<aside>원문에는 push만 실려 있습니다. 여기서는 pop을 더하고 세 군데를 보완했습니다. 코드를 한 줄씩 읽으면서 어느 스레드가 어느 변수를 쓰는지 확인해 보세요. head는 생산자만, tail은 소비자만 씁니다. 그래서 자기 변수는 relaxed로 읽어도 됩니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="spscwhy" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §4 + 보강</p><h2>링버퍼 코드에서 봐야 할 다섯 가지</h2></div>
+<div class="host" style="width:1664px;height:176px"><p class="lb" style="position:absolute;left:0px;top:0px;width:400px;color:#535E69">라인 0</p><div class="fb" style="position:absolute;left:0px;top:40px;width:400px;height:84px;"><p style="font-size:28px;font-weight:700;line-height:84px;padding-left:24px;color:#F6F4EE">head_</p></div><p class="lb" style="position:absolute;left:0px;top:134px;width:400px;">생산자가 쓴다</p><p class="lb" style="position:absolute;left:440px;top:0px;width:400px;color:#535E69">라인 1</p><div class="fo" style="position:absolute;left:440px;top:40px;width:400px;height:84px;"><p style="font-size:28px;font-weight:700;line-height:84px;padding-left:24px;color:#F6F4EE">tail_</p></div><p class="lb" style="position:absolute;left:440px;top:134px;width:400px;">소비자가 쓴다</p><p class="lb" style="position:absolute;left:880px;top:0px;width:784px;color:#535E69">라인 2 이후</p><div class="fl" style="position:absolute;left:880px;top:40px;width:784px;height:84px;"><p style="font-size:28px;font-weight:700;line-height:84px;padding-left:24px;">buf_[0] … buf_[N-1]</p></div><p class="lb" style="position:absolute;left:880px;top:134px;width:784px;">생산자가 쓰고 소비자가 읽는다</p></div><table class=""><tr class="h"><th style="width:30%">항목</th><th style="width:52%">설명</th><th style="width:18%">구분</th></tr>
+<tr><td>alignas(64)</td><td>head와 tail을 다른 캐시 라인에 두어 false sharing을 막는다</td><td>원문</td></tr>
+<tr><td>acquire / release</td><td>seq_cst의 전체 펜스 비용 없이 buf 쓰기가 상대에게 보이도록 보장</td><td>원문</td></tr>
+<tr><td>buf_도 정렬</td><td>원문 코드는 buf가 tail과 같은 라인에서 시작한다. 정렬을 추가해 분리</td><td>보강</td></tr>
+<tr><td>N은 2의 거듭제곱</td><td>비트 AND로 나머지를 구한다. static_assert로 강제</td><td>보강</td></tr>
+<tr><td>용량은 N-1</td><td>full과 empty를 구분하려고 한 칸을 비워 둔다</td><td>보강</td></tr>
+</table>
+
+<aside>위 그림이 이 코드의 메모리 배치입니다. 원문 코드는 head와 tail만 정렬해서, tail을 쓸 때마다 buf의 앞쪽 원소가 든 라인까지 무효화됩니다. x86에서는 acquire 읽기와 release 쓰기가 보통의 mov로 끝나지만 seq_cst 쓰기는 xchg나 펜스가 필요합니다. ARM에서는 명령어가 다르니 비용도 다시 재야 합니다. 더 빠르게 만들려면 상대 인덱스를 지역 변수에 캐시하는 방법이 있습니다. 과제로 남겨 둡니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="perf" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §4</p><h2>Linux 성능 도구를 쓰는 순서</h2></div>
+<div class="row"><div class="card b"><p class="k">1단계</p><h3>perf stat</h3><p>캐시 미스, 분기 실패, IPC를 숫자로 본다</p></div>
+<div class="card b"><p class="k">2단계</p><h3>perf record + 플레임그래프</h3><p>시간이 어느 함수에 쌓이는지 본다</p></div>
+<div class="card b"><p class="k">3단계</p><h3>코어 고정</h3><p>taskset 또는 pthread_setaffinity_np로 이동을 막는다</p></div>
+<div class="card o"><p class="k">그다음</p><h3>커널 바이패스</h3><p>앞 단계가 끝난 뒤에 검토한다</p></div></div><div class="codebox "><pre>perf stat -e cycles,instructions,cache-misses,branch-misses ./spsc_bench
+perf record -g --call-graph dwarf ./spsc_bench &amp;&amp; perf report
+taskset -c 2,3 ./my_engine        <span style="color:#8FA3B5"># 프로세스를 2, 3번 코어에 고정</span></pre></div><div class="rule"><p class="rl">병목의 실체</p><p class="rt">실제 병목은 대부분 사용자 공간에 있다. 메모리 할당, 가상 디스패치, 캐시 미스를 먼저 의심한다.</p></div>
+
+<aside>커널 바이패스는 멋있어 보이지만 마지막에 할 일입니다. 순서대로 진행하면 대부분은 1단계와 2단계에서 답이 나옵니다. perf 이벤트는 클라우드 VM에서 막혀 있는 경우가 많으니 물리 머신이나 개인 노트북의 Linux에서 실습하는 편이 좋습니다. spsc_bench는 내부에서 0번과 1번 코어에 스레드를 고정합니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="pandas3" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §5 + 보강</p><h2>운영 규모의 Python과 pandas 3</h2></div>
+<p class="lead">Python은 공고의 절반에 등장한다 (IMC의 Python QD, Optiver의 Pricing Data 등). 기준은 노트북 스크립트가 아니라, 기가바이트 단위 시세에서 깨끗하게 도는 <b>타입·테스트·벡터화된 라이브러리</b>다.</p><table class=""><tr class="h"><th style="width:24%">pandas 3.0.0의 변화</th><th style="width:36%">기존 코드에서 생기는 일 <b>(보강)</b></th><th style="width:40%">대응</th></tr>
+<tr><td>Copy-on-Write 기본</td><td>df["px"][mask] = 0이 원본을 바꾸지 않는다</td><td>df.loc[mask, "px"] = 0으로 쓴다</td></tr>
+<tr><td>문자열 전용 str dtype</td><td>dtype == object 검사가 거짓이 된다</td><td>is_string_dtype으로 검사한다</td></tr>
+<tr><td>datetime 기본 마이크로초</td><td>int64로 바꾸면 ns가 아닌 µs 값이 나온다</td><td>.dt.as_unit("ns")로 단위를 고정한다</td></tr>
+</table><div class="rule"><p class="rl">틱 데이터 주의</p><p class="rt">타임스탬프를 정수로 저장하는 파이프라인은 단위가 바뀌면 조용히 1,000배 틀린다. 스키마에 단위를 적고 테스트한다.</p></div>
+<p class="src">출처: pandas 3.0.0 릴리스 노트. 동작은 pandas 3에서 실행해 확인</p>
+<aside>pandas 3.0.0은 2026년 1월 21일에 나왔습니다. 가운데 열은 pandas 3을 설치해 직접 실행하며 확인한 동작입니다. 나노초까지 적힌 문자열을 파싱하면 ns로, 초나 마이크로초까지만 적힌 문자열은 us로 추론됩니다. 같은 파이프라인에서 입력에 따라 단위가 섞일 수 있다는 뜻이라 위험합니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="pystack" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §5</p><h2>Python 스택의 계층과 경계</h2></div>
+<table class="md"><tr class="h"><th style="width:22%">계층</th><th style="width:34%">도구</th><th style="width:44%">경계에서 지킬 것</th></tr>
+<tr><td>틱 저장</td><td>Parquet + DuckDB</td><td>열 단위 I/O</td></tr>
+<tr><td>피처 준비</td><td>Polars / NumPy</td><td>벡터화 연산</td></tr>
+<tr><td>통계·ML</td><td>SciPy / statsmodels</td><td>신호 평가</td></tr>
+<tr><td>시뮬레이션 커널</td><td>C++ (pybind11)</td><td>핫 루프는 여기에만</td></tr>
+<tr><td>검증</td><td>pytest + mypy</td><td>CI 가드레일</td></tr>
+</table><p>Parquet 위의 Polars와 DuckDB는 멀티코어 틱·바 파이프라인의 표준이 됐다. pybind11이나 nanobind를 다루면 리서처는 Python에 머물고, C++ 엔진은 Python 루프 비용 없이 초당 수백만 건의 호가 이벤트를 재생한다.</p><div class="rule"><p class="rl">원칙</p><p class="rt">리서치 API는 Python, 촘촘한 이벤트 루프는 C++. 같은 시드와 테스트에서 양쪽 결과가 같아야 한다.</p></div>
+
+<aside>트랙 B의 핵심 슬라이드입니다. 경계를 넘을 때 비용이 생긴다는 점을 강조하세요. 이벤트마다 Python 콜백을 부르면 C++로 옮긴 의미가 없어집니다. 배열이나 배치 단위로 넘기고, 오래 도는 C++ 구간에서는 GIL을 풀어야 합니다. pybind11은 생태계가 넓고, nanobind는 바이너리 크기와 호출 비용을 줄이는 데 초점을 둡니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="exchange" lang="ko" class="tight">
+<div class="head"><p class="eye ">원문 §6</p><h2>거래소 연결의 전체 흐름</h2></div>
+<p class="lead">거래소 연결은 바이너리 시스템 문제다. 시세는 UDP 멀티캐스트(Nasdaq ITCH 5.0, Cboe PITCH)로 들어오고, 주문은 저지연 TCP(OUCH, FIX)로 나간다.</p><div class="host" style="width:1664px;height:312px"><div class="box " style="position:absolute;left:0px;top:0px;width:440px;height:130px;"><p class="bt">UDP 멀티캐스트</p><p>모든 구독자에게 동시 송출</p></div><div class="box hot" style="position:absolute;left:612px;top:0px;width:440px;height:130px;"><p class="bt">ITCH 파서</p><p>바이너리 메시지 해석</p></div><div class="box " style="position:absolute;left:1224px;top:0px;width:440px;height:130px;"><p class="bt">호가창</p><p>주문 단위로 재구성</p></div><div class="box " style="position:absolute;left:1224px;top:180px;width:440px;height:130px;"><p class="bt">전략 + 리스크 검사</p><p>핫 패스에 있고 우회 불가</p></div><div class="box hot" style="position:absolute;left:612px;top:180px;width:440px;height:130px;"><p class="bt">OUCH / FIX 게이트웨이</p><p>저지연 TCP 주문 송신</p></div><div class="box " style="position:absolute;left:0px;top:180px;width:440px;height:130px;"><p class="bt">거래소 매칭 엔진</p><p>체결 통보가 다시 돌아온다</p></div><x-connector x1="440" y1="65" x2="612" y2="65"  class="cn"></x-connector><x-connector x1="1052" y1="65" x2="1224" y2="65"  class="cn"></x-connector><x-connector x1="1444" y1="130" x2="1444" y2="180"  class="cn"></x-connector><x-connector x1="1224" y1="245" x2="1052" y2="245"  class="cn"></x-connector><x-connector x1="612" y1="245" x2="440" y2="245"  class="cn"></x-connector></div><div class="row" style="margin-top:auto"><div class="card o"><h3>시퀀스 갭</h3><p>메시지 번호가 비면 스냅샷으로 복구한 뒤에 호가 제출을 재개한다.</p></div>
+<div class="card o"><h3>주문 전 리스크 게이트</h3><p>핫 패스 위에 있으며 어떤 경로로도 건너뛸 수 없다.</p></div></div>
+
+<aside>시세에 멀티캐스트를 쓰는 이유는 거래소가 모든 주문의 추가, 취소, 체결을 모든 구독자에게 동시에 보내야 하기 때문입니다. TCP로 한 명씩 보내면 순서에 따라 유불리가 생깁니다. 매칭 엔진 상자는 순환을 보여 주려고 추가했습니다. ITCH는 시세 전용이라 주문을 받을 수 없다는 점도 짚어 주세요.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="itch" lang="ko" class="">
+<div class="head"><p class="eye add">보강</p><h2>ITCH 5.0 Add Order 메시지 해석</h2></div>
+<div class="row" style="gap:32px"><div style="width:800px"><table class="t24"><tr class="h"><th style="width:34%">필드</th><th style="width:16%">오프셋</th><th style="width:16%">길이</th><th style="width:34%">형식</th></tr>
+<tr><td>Message Type</td><td>0</td><td>1</td><td>‘A’</td></tr>
+<tr><td>Stock Locate</td><td>1</td><td>2</td><td>big-endian</td></tr>
+<tr><td>Tracking Number</td><td>3</td><td>2</td><td>big-endian</td></tr>
+<tr><td>Timestamp</td><td>5</td><td>6</td><td>자정 이후 ns</td></tr>
+<tr><td>Order Reference</td><td>11</td><td>8</td><td>big-endian</td></tr>
+<tr><td>Buy/Sell</td><td>19</td><td>1</td><td>‘B’ / ‘S’</td></tr>
+<tr><td>Shares</td><td>20</td><td>4</td><td>big-endian</td></tr>
+<tr><td>Stock</td><td>24</td><td>8</td><td>공백 채움</td></tr>
+<tr><td>Price</td><td>32</td><td>4</td><td>소수 4자리 고정</td></tr>
+</table></div><div style="width:832px;display:flex;flex-direction:column;gap:24px"><div class="codebox "><pre>template &lt;class T&gt;
+T read_be(const std::byte* p) {
+  T v;
+  std::memcpy(&amp;v, p, sizeof v);  <span style="color:#8FA3B5">// 정렬 UB 회피</span>
+  if constexpr (std::endian::native
+                == std::endian::little)
+    v = std::byteswap(v);        <span style="color:#8FA3B5">// C++23</span>
+  return v;
+}</pre></div><p>패킷 버퍼를 구조체 포인터로 캐스팅하면 정렬과 별칭 규칙 위반으로 UB가 될 수 있다. memcpy는 최적화 후 보통 로드 명령 하나가 된다.</p><p>가격 999800은 99.98달러다. 정수로 유지하고 표시할 때만 나눈다.</p></div></div>
+<p class="src">스펙: Nasdaq TotalView-ITCH 5.0. 전체 코드: itch_add_order.cpp (ASan, UBSan 통과)</p>
+<aside>원문은 바이너리 파서를 만들라고만 말합니다. 여기서 첫 메시지를 함께 해석합니다. 전체 길이는 36바이트입니다. 타임스탬프가 6바이트라 표준 정수형으로 바로 읽을 수 없다는 점이 첫 함정입니다. 실습 파일에서는 2바이트와 4바이트로 나눠 읽습니다. 잘린 메시지를 거부하는 테스트도 들어 있습니다. 구현 전에 반드시 최신 스펙 PDF를 확인하세요.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="gap" lang="ko" class="">
+<div class="head"><p class="eye add">보강</p><h2>시퀀스 갭 복구 절차</h2></div>
+<div class="host" style="width:1664px;height:312px"><div class="box " style="position:absolute;left:0px;top:0px;width:440px;height:130px;"><p class="bt">1. 갭 감지</p><p>받은 번호가 기대한 번호보다 크다</p></div><div class="box hot" style="position:absolute;left:612px;top:0px;width:440px;height:130px;"><p class="bt">2. 호가 중단</p><p>기존 주문을 취소하고 새 제출을 막는다</p></div><div class="box " style="position:absolute;left:1224px;top:0px;width:440px;height:130px;"><p class="bt">3. 버퍼링</p><p>실시간 메시지를 버리지 않고 쌓는다</p></div><div class="box " style="position:absolute;left:0px;top:180px;width:440px;height:130px;"><p class="bt">4. 복구</p><p>재전송 요청 또는 스냅샷</p></div><div class="box " style="position:absolute;left:612px;top:180px;width:440px;height:130px;"><p class="bt">5. 이어 붙이기</p><p>스냅샷 이후 번호만 재생한다</p></div><div class="box hot" style="position:absolute;left:1224px;top:180px;width:440px;height:130px;"><p class="bt">6. 재개</p><p>불변식 확인 후 호가 제출</p></div><x-connector x1="440" y1="65" x2="612" y2="65"  class="cn"></x-connector><x-connector x1="1052" y1="65" x2="1224" y2="65"  class="cn"></x-connector><x-connector x1="1444" y1="130" x2="1444" y2="152" head="none" class="cn"></x-connector><x-connector x1="1444" y1="152" x2="220" y2="152" head="none" class="cn"></x-connector><x-connector x1="220" y1="152" x2="220" y2="180"  class="cn"></x-connector><x-connector x1="440" y1="245" x2="612" y2="245"  class="cn"></x-connector><x-connector x1="1052" y1="245" x2="1224" y2="245"  class="cn"></x-connector></div><table class=""><tr class="h"><th style="width:24%">복구 방법</th><th style="width:40%">Nasdaq의 예</th><th style="width:36%">적합한 상황</th></tr>
+<tr><td>재전송 요청</td><td>MoldUDP64 재요청 서버에 빠진 번호를 요청</td><td>몇 개만 빠졌을 때</td></tr>
+<tr><td>스냅샷</td><td>GLIMPSE로 현재 호가 상태를 받음</td><td>많이 빠졌거나 장중에 재시작했을 때</td></tr>
+</table><p style="margin-top:auto">확인할 불변식: 최우선 매수가 &lt; 최우선 매도가, 모든 잔량 ≥ 0, 모르는 주문 번호에 대한 체결 없음.</p>
+<p class="src">출처: Nasdaq MoldUDP64, GLIMPSE 5.0 스펙</p>
+<aside>원문이 한 줄로 말한 스냅샷 복구를 절차로 풀었습니다. 가장 흔한 실수는 스냅샷을 받는 동안 도착한 실시간 메시지를 버리는 것입니다. 버퍼에 쌓아 두었다가 스냅샷의 시퀀스 번호 이후 것만 재생해야 합니다. 실제 피드는 보통 A와 B 두 회선으로 같은 데이터를 보내므로, 두 회선을 합쳐 먼저 온 것을 쓰는 단계가 앞에 붙습니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="netskill" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §6 + 보강</p><h2>면접에 반복해서 나오는 Linux·네트워크 네 영역</h2></div>
+<table class=""><tr class="h"><th style="width:26%">영역</th><th style="width:42%">알아야 할 것</th><th style="width:32%">스스로 묻기 <b>(보강)</b></th></tr>
+<tr><td>소켓과 I/O 다중화</td><td>논블로킹 TCP/UDP, epoll, 소켓 버퍼, TCP_NODELAY</td><td>엣지 트리거에서 버퍼를 다 비우지 않으면?</td></tr>
+<tr><td>바이너리 프레이밍</td><td>엔디언 변환, 고정 폭 정수 구조체, 시퀀스 갭 감지, 제로 카피 디코딩</td><td>TCP 스트림에서 메시지 경계를 어떻게 찾나?</td></tr>
+<tr><td>패킷 검사</td><td>tcpdump로 캡처 읽기, netstat·ss로 드롭 확인, 재전송 진단</td><td>UDP 드롭이 NIC인지 소켓 버퍼인지 어떻게 가르나?</td></tr>
+<tr><td>OS 기초</td><td>가상 메모리, 페이지 폴트, 컨텍스트 스위치, NUMA 토폴로지</td><td>첫 접근의 페이지 폴트를 장 시작 전에 없애려면?</td></tr>
+</table><div class="rule"><p class="rl">기억할 것</p><p class="rt">TCP_NODELAY는 Nagle 알고리즘을 끈다. 작은 주문 메시지가 묶이기를 기다리지 않고 바로 나간다.</p></div>
+
+<aside>오른쪽 질문에 답해 보게 하세요. 엣지 트리거에서는 남은 데이터가 있어도 다시 알림이 오지 않아 멈춥니다. TCP는 바이트 스트림이라 길이 필드로 경계를 찾습니다. UDP 드롭은 ethtool -S의 NIC 카운터와 /proc/net/udp의 소켓 드롭 카운터를 비교합니다. 페이지 폴트는 메모리를 미리 한 번씩 건드리고 mlockall로 고정합니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="p3" lang="ko" class="part">
+<p class="pnum">3부 · 35분</p>
+<h2>수학과 시장 구조</h2>
+<p class="pline">측도론 박사 학위는 필요 없다. 리서처가 건넨 모델을 구현하고 벡터화하고 디버깅할 만큼 능숙해야 한다.</p>
+<aside>수학 부담을 덜어 주는 문장이지만 기준이 낮다는 뜻은 아닙니다. 공식을 외우는 것보다 수치적으로 어디서 깨지는지 아는 것이 퀀트 개발자의 수학입니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="math" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §7 + 보강</p><h2>운영에서 실제로 쓰는 수학</h2></div>
+<table class="lg"><tr class="h"><th style="width:22%">영역</th><th style="width:36%">운영에서의 쓰임</th><th style="width:42%">구현 과제 <b>(보강)</b></th></tr>
+<tr><td>확률·통계</td><td>가설 검정, 기댓값, 꼬리 위험</td><td>체결률 변화가 우연인지 부트스트랩으로 검정</td></tr>
+<tr><td>선형대수</td><td>공분산, PCA, 촐레스키 분해</td><td>양의 준정부호가 깨진 공분산 행렬을 찾아 보정</td></tr>
+<tr><td>수치 해석</td><td>근 찾기, 유한 차분, 몬테카를로</td><td>내재변동성 솔버와 Greeks 교차 검증</td></tr>
+<tr><td>시계열</td><td>자기상관, 변동성 모델</td><td>실현 변동성과 EWMA를 스트리밍으로 갱신</td></tr>
+</table><div class="rule"><p class="rl">배우는 순서</p><p class="rt">확률·통계 → 수치 해석 → 선형대수 → 시계열. 각 영역에서 작은 구현 하나를 끝내고 넘어간다.</p></div>
+
+<aside>왼쪽 두 열은 원문이고 오른쪽 과제와 배우는 순서는 제가 추가했습니다. 순서는 뒤에 나오는 로드맵의 7개월에서 10개월 구간과 맞춘 제안입니다. 이미 통계를 전공했다면 수치 해석부터 시작해도 됩니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="bs" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §7</p><h2>기준 과제: Black-Scholes, Greeks, 내재변동성</h2></div>
+<div class="col" style="flex:none;gap:16px"><p class="f">C = S·N(d<sub>1</sub>) − K·e<sup>−rT</sup>·N(d<sub>2</sub>)</p>
+<p class="f">d<sub>1</sub> = [ln(S/K) + (r + σ<sup>2</sup>/2)·T] / (σ√T),   d<sub>2</sub> = d<sub>1</sub> − σ√T</p></div>
+<div class="row"><div class="card o"><h3>만기 직전</h3><p>T → 0에서 d<sub>1</sub>의 분모가 0으로 간다</p></div><div class="card o"><h3>깊은 내가격·외가격</h3><p>Vega가 사라져 뉴턴법의 나눗셈이 폭주한다</p></div><div class="card o"><h3>검증</h3><p>해석적 Greeks를 유한 차분과 몬테카를로로 대조한다</p></div></div><div class="rule"><p class="rl">원칙</p><p class="rt">경계 테스트 없는 솔버는 배포하지 않는다. 변동성 0, 만기 0 근처, 극단 moneyness를 먼저 시험한다.</p></div>
+
+<aside>가격, 해석적 Greeks, 뉴턴-랩슨 내재변동성 역산까지 깔끔하게 구현하는 것이 퀀트 개발의 표준 기준 과제입니다. 유럽형 콜, 무배당 기준 공식입니다. 공식 자체는 스무 줄이면 끝납니다. 어려운 것은 아래 세 상황입니다. S는 현재가, K는 행사가, r은 무위험 이자율, T는 연 단위 만기, 시그마는 변동성입니다. 다음 슬라이드에서 뉴턴법이 실제로 실패하는 입력을 봅니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="iv" lang="ko" class="">
+<div class="head"><p class="eye add">보강 · 실측</p><h2>뉴턴법이 실패하는 입력과 안전장치</h2></div>
+<div class="row" style="gap:32px"><div style="width:900px"><table class=""><tr class="h"><th style="width:16%">행사가</th><th style="width:18%">만기</th><th style="width:20%">정답 σ</th><th style="width:24%">단순 뉴턴</th><th style="width:22%">브래킷 뉴턴</th></tr>
+<tr><td>100</td><td>1년</td><td>0.20</td><td>0.200000</td><td>0.200000</td></tr>
+<tr><td>120</td><td>3개월</td><td>0.35</td><td>0.350000</td><td>0.350000</td></tr>
+<tr><td>130</td><td>7일</td><td>0.80</td><td><b>실패</b></td><td>0.800000</td></tr>
+<tr><td>150</td><td>30일</td><td>0.60</td><td><b>실패</b></td><td>0.600000</td></tr>
+</table><p style="margin-top:28px">현재가 100, r = 3%, 시작값 σ = 0.2. 실패한 두 경우는 시작점의 Vega가 거의 0이라 다음 추정값이 허용 범위를 벗어났다.</p></div><div style="width:732px"><div class="codebox "><pre>if p &lt; price: lo = sigma
+else:         hi = sigma
+newton = (sigma - (p - price) / vega
+          if vega &gt; 1e-12 else nan)
+<span style="color:#8FA3B5"># 구간을 벗어나면 이분법으로 전환</span>
+if lo &lt; newton &lt; hi:
+    sigma = newton
+else:
+    sigma = (lo + hi) / 2</pre></div></div></div><div class="rule"><p class="rl">설계 요점</p><p class="rt">뉴턴법의 속도와 이분법의 보장을 합친다. 입력 가격이 무차익 범위를 벗어나면 계산하지 말고 오류를 낸다.</p></div>
+<p class="src">실측: bs_iv.py. 코드는 핵심 부분만 발췌</p>
+<aside>같은 가격을 넣었을 때 단순 뉴턴법은 네 개 중 두 개에서 실패했습니다. 안전장치를 둔 버전은 모두 맞혔고, SciPy의 brentq로도 교차 확인했습니다. 실무에서는 Peter Jäckel의 “Let’s Be Rational” 같은 전용 알고리즘을 많이 참고합니다. 면접이라면 브래킷을 유지하는 뉴턴법까지 설명할 수 있으면 충분히 좋은 답입니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="lob" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §8 + 보강</p><h2>지정가 호가창과 가격·시간 우선</h2></div>
+<p class="lead">가격은 매끄러운 곡선으로 움직이지 않는다. 주문이 들어오고, 취소되고, 스프레드를 넘어 체결될 때 움직인다.</p><div class="host" style="width:1664px;height:300px"><p class="num" style="position:absolute;left:330px;top:0px;width:300px;color:#1D5B99;text-align:right">매수 (Bids)</p><p class="num" style="position:absolute;left:1034px;top:0px;width:300px;color:#B3441A">매도 (Asks)</p><div class="fb" style="position:absolute;left:642px;top:54px;width:168px;height:56px;"></div><p class="lb" style="position:absolute;left:392px;top:64px;width:232px;text-align:right;font-size:28px">99.98 · 400주</p><div class="fo" style="position:absolute;left:854px;top:54px;width:126px;height:56px;"></div><p class="lb" style="position:absolute;left:998px;top:64px;width:260px;font-size:28px">100.00 · 300주</p><div class="fb" style="position:absolute;left:453px;top:130px;width:357px;height:56px;"></div><p class="lb" style="position:absolute;left:203px;top:140px;width:232px;text-align:right;font-size:28px">99.97 · 850주</p><div class="fo" style="position:absolute;left:854px;top:130px;width:315px;height:56px;"></div><p class="lb" style="position:absolute;left:1187px;top:140px;width:260px;font-size:28px">100.01 · 750주</p><div class="fb" style="position:absolute;left:306px;top:206px;width:504px;height:56px;"></div><p class="lb" style="position:absolute;left:56px;top:216px;width:232px;text-align:right;font-size:28px">99.96 · 1,200주</p><div class="fo" style="position:absolute;left:854px;top:206px;width:420px;height:56px;"></div><p class="lb" style="position:absolute;left:1292px;top:216px;width:260px;font-size:28px">100.02 · 1,000주</p><div class="fl" style="position:absolute;left:830px;top:44px;width:4px;height:240px;"></div></div><div class="row" style="margin-top:auto"><div class="card b"><h3>스프레드</h3><p>최우선 매도가 100.00 − 최우선 매수가 99.98 = 0.02</p></div><div class="card b"><h3>가격·시간 우선</h3><p>좋은 가격이 먼저, 같은 가격이면 먼저 온 주문이 먼저 체결된다</p></div><div class="card b"><h3>대기열 위치</h3><p>내 앞에 쌓인 수량이 체결 확률을 좌우한다</p></div></div>
+
+<aside>호가창 예시는 원문의 숫자 그대로입니다. 질문을 던져 보세요. 99.98에 지정가 매수를 넣으면 앞에 400주가 있습니다. 앞의 주문이 체결되거나 취소되어야 내 차례가 옵니다. 그래서 같은 가격이라도 일찍 들어간 주문의 가치가 더 큽니다. 가격·시간 우선이 가장 흔하지만 일부 선물 상품은 비례 배분을 씁니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="ofi" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §8 + 보강</p><h2>주문 흐름 불균형과 역선택</h2></div>
+<div class="row" style="gap:48px"><div class="col"><p class="f">ΔP<sub>k</sub> ≈ β · OFI<sub>k</sub> + ε<sub>k</sub></p><p>Cont, Kukanov, Stoikov의 연구: 짧은 구간의 가격 변화는 단순 거래량보다 <b>주문 흐름 불균형(OFI)</b>에 선형으로 반응한다. OFI는 최우선 매수·매도 호가에서 생긴 수요와 공급의 순변화다.</p></div>
+<div class="col"><h3>OFI 계산 (보강)</h3><p>최우선 매수 잔량 증가, 매도 잔량 감소 → <b>+</b></p><p>최우선 매수 잔량 감소, 매도 잔량 증가 → <b>−</b></p><p>호가 가격이 바뀌면 새 잔량이나 이전 잔량 전체를 반영한다.</p></div></div><table class=""><tr class="h"><th style="width:22%">주문 방식</th><th style="width:26%">얻는 것</th><th style="width:52%">치르는 것</th></tr>
+<tr><td>수동적 지정가</td><td>스프레드</td><td>역선택: 가격이 불리하게 움직이기 직전에 가장 빨리 체결된다</td></tr>
+<tr><td>공격적 시장가</td><td>확실한 체결</td><td>스프레드의 절반과 시장 충격</td></tr>
+</table><div class="rule"><p class="rl">해석 주의</p><p class="rt">이 관계는 같은 구간 안에서 성립하는 설명이다. 다음 구간을 예측하는 신호인지는 따로 검증해야 한다.</p></div>
+<p class="src">논문: Cont, Kukanov, Stoikov, “The Price Impact of Order Book Events”, arXiv:1011.6402</p>
+<aside>역선택은 꼭 이해하고 넘어가야 합니다. 내 매수 주문이 유난히 빨리 체결됐다면, 상대가 곧 가격이 내려갈 것을 알았을 가능성이 있습니다. 마지막 해석 주의는 제가 추가했습니다. 논문의 회귀식은 동시점 관계입니다. 이것을 곧바로 예측 신호라고 생각하면 백테스트에서 룩어헤드 버그로 이어지기 쉽습니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="sim" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §8 + 보강</p><h2>시뮬레이터가 반드시 담아야 할 네 가지</h2></div>
+<table class="lg"><tr class="h"><th style="width:22%">요소</th><th style="width:36%">빠뜨리면 생기는 일 <b>(보강)</b></th><th style="width:42%">최소 구현 <b>(보강)</b></th></tr>
+<tr><td>호가 단위 (tick size)</td><td>존재할 수 없는 가격에 체결된다</td><td>가격을 정수 틱으로 저장</td></tr>
+<tr><td>메이커·테이커 수수료</td><td>회전율 높은 전략의 손익 부호가 뒤집힌다</td><td>체결마다 유동성 구분을 기록하고 수수료 적용</td></tr>
+<tr><td>대기열 우선순위</td><td>지정가가 닿기만 하면 체결된 것으로 처리된다</td><td>앞선 수량을 추적하고 다 소진된 뒤 체결</td></tr>
+<tr><td>지연</td><td>이미 사라진 호가에 체결된다</td><td>신호 시각과 거래소 도착 시각을 분리</td></tr>
+</table><div class="rule"><p class="rl">점검 질문</p><p class="rt">지연을 10배로 늘렸을 때 수익이 얼마나 줄어드는가? 변화가 없다면 시뮬레이터가 지연을 반영하지 않는 것일 수 있다.</p></div>
+
+<aside>네 가지 요소는 원문이 모든 시뮬레이터의 필수 조건으로 꼽은 것입니다. 오른쪽 두 열은 제가 구체화했습니다. 특히 대기열은 데이터만으로 완벽하게 복원할 수 없습니다. 내 앞의 주문이 취소됐는지 뒤의 주문이 취소됐는지 모르는 피드라면 보수적인 가정과 낙관적인 가정을 둘 다 돌려 범위로 보고하는 편이 정직합니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="p4" lang="ko" class="part">
+<p class="pnum">4부 · 30분</p>
+<h2>속지 않는 백테스트</h2>
+<p class="pline">초보자의 백테스트는 대부분 통계적 착시다. 퀀트 개발자는 착시가 생길 수 없는 구조를 만든다.</p>
+<aside>4부는 트랙과 상관없이 모두에게 필요합니다. 원문의 숫자 하나를 바로잡는 부분도 여기에 있습니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="trials" lang="ko" class="">
+<div class="head"><p class="eye add">원문 §9 · 수치 정정</p><h2>시행 횟수가 만드는 가짜 Sharpe</h2></div>
+<div class="row" style="gap:56px"><div style="width:900px"><p style="font-weight:600">실력이 0인 전략 중 최고의 연율화 Sharpe 기댓값</p><div class="host" style="width:900px;height:450px"><div class="fl" style="position:absolute;left:0px;top:400px;width:900px;height:3px;background:#16222E"></div><div class="fb" style="position:absolute;left:20px;top:263px;width:130px;height:137px;"></div><p class="num" style="position:absolute;left:0px;top:219px;width:170px;text-align:center">0.98</p><p class="lb" style="position:absolute;left:-4px;top:412px;width:178px;text-align:center">7회 · 2년</p><div class="fb" style="position:absolute;left:198px;top:260px;width:130px;height:140px;"></div><p class="num" style="position:absolute;left:178px;top:216px;width:170px;text-align:center">1.00</p><p class="lb" style="position:absolute;left:174px;top:412px;width:178px;text-align:center">45회 · 5년</p><div class="fo" style="position:absolute;left:376px;top:236px;width:130px;height:164px;"></div><p class="num" style="position:absolute;left:356px;top:192px;width:170px;text-align:center">1.17</p><p class="lb" style="position:absolute;left:352px;top:412px;width:178px;text-align:center">128회 · 5년</p><div class="fb" style="position:absolute;left:554px;top:196px;width:130px;height:204px;"></div><p class="num" style="position:absolute;left:534px;top:152px;width:170px;text-align:center">1.46</p><p class="lb" style="position:absolute;left:530px;top:412px;width:178px;text-align:center">1,000회 · 5년</p><div class="fl" style="position:absolute;left:732px;top:33px;width:130px;height:367px;"></div><p class="num" style="position:absolute;left:712px;top:-11px;width:170px;text-align:center">2.62</p><p class="lb" style="position:absolute;left:708px;top:412px;width:178px;text-align:center">128회 · 1년</p></div></div><div class="col" style="gap:20px"><h3>원문의 수치</h3><p>5년치 일간 데이터에서 128회 시행하면 최고 Sharpe가 2.6을 넘는다.</p>
+<h3 style="color:#B3441A">바로잡은 수치</h3><p>128회와 2.6은 논문에 나오지만 <b>1년</b> 기준의 값이다. 5년이면 2.62 / √5 ≈ <b>1.17</b>이다. 논문이 5년에 대해 든 예는 <b>최대 45회</b>이고, 그때 최고 Sharpe가 1이 된다.</p><p class="f" style="font-size:32px">MinBTL(년) &lt; 2·ln(N) / E[max<sub>N</sub>]<sup>2</sup></p></div></div><div class="rule"><p class="rl">교훈은 같다</p><p class="rt">파라미터를 하나 더 돌릴 때마다 N이 늘고 겉보기 우위가 부풀려진다. 표본 밖 기대 수익은 여전히 0이다.</p></div>
+<p class="src">출처: Bailey, Borwein, López de Prado, Zhu (Notices of the AMS, 2014). 재현: backtest_traps.py</p>
+<aside>MinBTL은 최소 백테스트 길이입니다. 목표 Sharpe를 우연으로 얻지 않으려면 몇 년 치 데이터가 필요한지를 알려 줍니다. 원문은 128회와 5년을 한 문장에 묶었는데, 이는 논문의 서로 다른 두 예를 합친 것으로 보입니다. 원문에 실린 부등식에 5년과 128회를 넣어도 상한이 1.39라서 2.6이 나올 수 없습니다. 논문 공식과 무작위 수익률 시뮬레이션으로 모두 확인했고, 시뮬레이션 값은 5년 1.15, 1년 2.62입니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="dsr" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §9 + 보강</p><h2>Sharpe를 보정하는 두 가지 도구</h2></div>
+<div class="row" style="gap:48px"><div class="col" style="gap:20px"><h3>Deflated Sharpe Ratio (DSR)</h3><p>시행 횟수와 비정규성(왜도, 첨도)을 함께 보정한다. 원 Sharpe 옆에 항상 같이 적는다.</p>
+<p class="f" style="font-size:32px">DSR = Φ( (SR − SR<sub>0</sub>)·√(T−1) / √(1 − γ<sub>3</sub>·SR + (γ<sub>4</sub>−1)/4·SR<sup>2</sup>) )</p><p>SR<sub>0</sub>: N번 시행했을 때 우연히 나올 최고 Sharpe. γ<sub>3</sub>는 왜도, γ<sub>4</sub>는 첨도, T는 관측 수. SR은 연율화하지 않은 값을 쓴다.</p></div>
+<div class="col" style="gap:20px"><h3>자기상관 보정</h3><p>Lo(2002): 월간 수익률에 자기상관이 있는데 √12를 그대로 곱하면 헤지펀드의 연 Sharpe가 최대 <b>65%</b>까지 과대평가될 수 있다.</p><table class=""><tr class="h"><th style="width:34%">월간 자기상관</th><th style="width:33%">올바른 계수</th><th style="width:33%">√12의 과대평가</th></tr>
+<tr><td>0.0</td><td>3.46</td><td>없음</td></tr>
+<tr><td>0.2</td><td>2.88</td><td>20%</td></tr>
+<tr><td>0.4</td><td>2.36</td><td>47%</td></tr>
+</table></div></div><div class="rule"><p class="rl">보고 양식</p><p class="rt">Sharpe 하나만 적지 않는다. 시행 횟수, DSR, 자기상관, 표본 기간을 함께 적는다.</p></div>
+<p class="src">출처: Bailey & López de Prado (2014), Lo (2002). 표는 AR(1) 가정으로 계산</p>
+<aside>DSR은 확률입니다. 0.95라면 진짜 Sharpe가 우연의 최고치보다 클 확률이 95%라는 식으로 읽습니다. 오른쪽 표는 AR(1) 과정을 가정하고 Lo의 공식으로 직접 계산한 값입니다. 유동성이 낮은 자산은 가격이 천천히 갱신되어 자기상관이 생기기 쉽고, 그래서 변동성이 실제보다 작아 보입니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="bugs" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §9 + 보강 · 실측</p><h2>조용한 백테스트 버그 네 가지</h2></div>
+<div class="row" style="gap:48px"><div style="width:1060px"><table class="lg"><tr class="h"><th style="width:24%">버그</th><th style="width:34%">필수 조치</th><th style="width:42%">흔한 원인 <b>(보강)</b></th></tr>
+<tr><td>룩어헤드 편향</td><td>이벤트 시각 기준 타임스탬프</td><td>종가로 만든 신호를 같은 종가에 체결</td></tr>
+<tr><td>생존자 편향</td><td>상장폐지 종목 포함</td><td>현재 지수 구성 종목으로 과거를 검증</td></tr>
+<tr><td>슬리피지 0</td><td>스프레드 + 시장 충격 모델</td><td>중간 가격에 전량 체결로 가정</td></tr>
+<tr><td>겹치는 라벨</td><td>purge + embargo 분할</td><td>20일 수익률 라벨을 매일 생성</td></tr>
+</table></div><div class="col" style="gap:12px"><p style="font-weight:600">무작위 수익률에 모멘텀 신호를 붙였을 때의 Sharpe</p><p class="big" style="font-size:120px">2.89</p><p>신호를 하루 미루지 않은 경우</p><p class="big" style="font-size:120px;color:#1D5B99">0.00</p><p>하루 미뤄 바로잡은 경우</p></div></div><div class="rule"><p class="rl">증상</p><p class="rt">이 버그들은 예외를 던지지 않는다. 대개 결과가 좋아지는 쪽으로 틀리기 때문에 의심받지 않는다.</p></div>
+<p class="src">실측: backtest_traps.py, 400개 경로 × 5년, 20일 모멘텀</p>
+<aside>오른쪽 숫자는 수익률이 완전히 무작위인 데이터입니다. 당연히 벌 수 있는 전략이 없습니다. 그런데 shift 한 번을 빠뜨리면 Sharpe 2.89가 나옵니다. 백테스트 결과가 놀랄 만큼 좋다면 축하하기 전에 이 네 가지부터 확인하세요.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="purge" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §10 + 보강 · 실측</p><h2>Purge와 Embargo를 둔 워크포워드 검증</h2></div>
+<p class="lead">표준 k-fold는 시계열에서 미래 정보를 흘린다. 인접한 바가 수익률 구간과 롤링 피처를 공유하기 때문이다. 워크포워드나 purged k-fold를 쓰고, 테스트 블록 뒤에 embargo를 둔다.</p><div class="host" style="width:1664px;height:232px"><div class="fb" style="position:absolute;left:0px;top:0px;width:500px;height:72px;"><p style="font-size:28px;font-weight:600;line-height:72px;text-align:center;color:#F6F4EE">학습 구간 1</p></div><div class="fl" style="position:absolute;left:504px;top:0px;width:56px;height:72px;"><p style="font-size:28px;font-weight:600;line-height:72px;text-align:center;color:#16222E">P</p></div><div class="fo" style="position:absolute;left:564px;top:0px;width:276px;height:72px;"><p style="font-size:28px;font-weight:600;line-height:72px;text-align:center;color:#F6F4EE">테스트 1</p></div><div class="fl" style="position:absolute;left:844px;top:0px;width:56px;height:72px;"><p style="font-size:28px;font-weight:600;line-height:72px;text-align:center;color:#16222E">E</p></div><div class="fb" style="position:absolute;left:0px;top:80px;width:840px;height:72px;"><p style="font-size:28px;font-weight:600;line-height:72px;text-align:center;color:#F6F4EE">학습 구간 2 (확장)</p></div><div class="fl" style="position:absolute;left:844px;top:80px;width:56px;height:72px;"><p style="font-size:28px;font-weight:600;line-height:72px;text-align:center;color:#16222E">P</p></div><div class="fo" style="position:absolute;left:904px;top:80px;width:276px;height:72px;"><p style="font-size:28px;font-weight:600;line-height:72px;text-align:center;color:#F6F4EE">테스트 2</p></div><div class="fl" style="position:absolute;left:1184px;top:80px;width:56px;height:72px;"><p style="font-size:28px;font-weight:600;line-height:72px;text-align:center;color:#16222E">E</p></div><div class="fb" style="position:absolute;left:0px;top:160px;width:1180px;height:72px;"><p style="font-size:28px;font-weight:600;line-height:72px;text-align:center;color:#F6F4EE">학습 구간 3 (확장)</p></div><div class="fl" style="position:absolute;left:1184px;top:160px;width:56px;height:72px;"><p style="font-size:28px;font-weight:600;line-height:72px;text-align:center;color:#16222E">P</p></div><div class="fo" style="position:absolute;left:1244px;top:160px;width:276px;height:72px;"><p style="font-size:28px;font-weight:600;line-height:72px;text-align:center;color:#F6F4EE">테스트 3</p></div><div class="fl" style="position:absolute;left:1524px;top:160px;width:56px;height:72px;"><p style="font-size:28px;font-weight:600;line-height:72px;text-align:center;color:#16222E">E</p></div></div><div class="row"><div class="col" style="gap:8px"><p><b>P (purge)</b>: 라벨 구간이 테스트와 겹치는 학습 표본을 제거</p><p><b>E (embargo)</b>: 자기상관이 잦아들 때까지 비워 두는 구간</p></div><div class="col" style="gap:8px"><p><b>실측</b>: 랜덤워크 방향 예측 정확도 (정답은 50%)</p><p>셔플 k-fold <b style="color:#B3441A">55.3%</b> → purged k-fold <b style="color:#1D5B99">50.2%</b></p></div></div><div class="rule"><p class="rl">철칙</p><p class="rt">스케일러와 피처 통계는 학습 구간 안에서만 맞춘다. 전체 데이터로 평균을 내는 순간 미래가 새어 들어간다.</p></div>
+<p class="src">실측: backtest_traps.py, 1-NN 분류, 라벨 20바 선행, 60회 평균</p>
+<aside>그림에서 P와 E를 짚어 가며 설명하세요. 보충하자면, 학습이 항상 테스트보다 앞서는 순수한 워크포워드에서는 purge가 핵심입니다. Embargo는 테스트 뒤의 데이터가 학습에 들어가는 k-fold나, 확장 구간이 직전 테스트 블록까지 흡수할 때 의미가 커집니다. 55.3%는 작아 보이지만 예측력이 전혀 없는 데이터에서 나온 값이라 실전에서는 돈이 되는 신호로 오인하기에 충분합니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="design" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §10 + 보강</p><h2>룩어헤드가 불가능한 구조</h2></div>
+<div class="row" style="gap:40px"><div style="width:880px"><div class="codebox "><pre>class Strategy(Protocol):
+    def on_event(self, ev: Event) -&gt; list[Order]: ...
+
+def run(events: Iterable[Event], strat: Strategy,
+        venue: Venue) -&gt; None:
+    last = -1
+    for ev in events:        <span style="color:#8FA3B5"># 한 번에 하나씩</span>
+        if ev.recv_ts &lt; last:
+            raise ValueError("시간 역행")
+        last = ev.recv_ts
+        venue.advance(ev)    <span style="color:#8FA3B5"># 지연된 주문 도착</span>
+        for order in strat.on_event(ev):
+            venue.submit(order, sent_ts=last)</pre></div></div><div class="col"><h3>백테스트와 라이브가 같은 인터페이스</h3><p>전략은 지금까지 받은 이벤트만 볼 수 있다. DataFrame 전체를 건네지 않으니 미래를 볼 방법이 없다.</p><h3>모든 시행을 기록</h3><p>실패한 파라미터도 남긴다. 시행 횟수가 없으면 Sharpe 2.0이 신호인지 운인지 아무도 모른다.</p><p><b>기록 항목 (보강)</b>: 실행 ID, 시각, 코드 커밋, 데이터 해시, 파라미터, 시드, Sharpe</p></div></div><div class="rule"><p class="rl">엔지니어링 기준</p><p class="rt">룩어헤드는 구조로 막는다. 이벤트를 하나씩, 라이브와 같은 인터페이스로 넣는다.</p></div>
+<p class="src">코드는 구조를 보여 주는 뼈대이며 Event, Order, Venue 정의는 생략</p>
+<aside>앞의 버그들을 코드 리뷰로 잡으려 하지 말고 구조로 막자는 것이 원문의 주장입니다. 왼쪽 코드는 그 구조를 보여 주는 뼈대입니다. 거래소 시각이 아니라 수신 시각인 recv_ts로 정렬한다는 점이 중요합니다. 우리가 실제로 알게 된 시각이기 때문입니다. Venue는 지연과 대기열을 흉내 내는 부분이고, 라이브에서는 같은 메서드를 가진 실제 게이트웨이로 교체합니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="p5" lang="ko" class="part">
+<p class="pnum">5부 · 35분</p>
+<h2>증명, 면접, 운영</h2>
+<p class="pline">작동하는 시스템을 만들고, 측정하고, 무엇이 깨졌는지 설명할 수 있으면 채용 담당자가 읽는다.</p>
+<aside>마지막 5부입니다. 여기서부터는 듣는 내용이 아니라 실제로 할 일의 목록입니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="proj1" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §11</p><h2>포트폴리오 프로젝트 1–3: 시스템</h2></div>
+<div class="row" style="flex:1"><div class="card b"><p class="k">프로젝트 1 · C++</p><h3>ITCH 5.0 파서와 호가창 재구성</h3><p>핫 패스에서 힙 할당 없이 바이너리를 해석하고 최우선 호가와 L3 깊이를 복원한다. 호가 역전이 없는지 불변식을 검사한다.</p><div style="flex:1"></div><p class="g">증명할 것</p><p><b>초당 메시지 수, 파싱 지연 p99</b></p></div><div class="card b"><p class="k">프로젝트 2 · C++</p><h3>락프리 SPSC 링과 지연 측정기</h3><p>뮤텍스 큐와 캐시 정렬된 acquire-release 링을 고정된 스레드에서 비교한다.</p><div style="flex:1"></div><p class="g">증명할 것</p><p><b>p50·p99·p99.9 히스토그램과 perf stat 캐시 미스</b></p></div><div class="card b"><p class="k">프로젝트 3 · C++23 / Python</p><h3>이벤트 기반 백테스터 + pybind11</h3><p>주문 매칭, 수수료, 슬리피지 커널은 C++로 짜고 전략 훅은 Python에 연다.</p><div style="flex:1"></div><p class="g">증명할 것</p><p><b>C++ 재생과 Python 래퍼의 PnL이 같다는 pytest 골든 테스트</b></p></div></div><p>RSI 봇과 야후 파이낸스 대시보드는 채용 담당자가 건너뛴다. 작고 결정적이며, 단위 테스트와 벤치마크와 명확한 README를 갖춘 결과물이 읽힌다.</p>
+
+<aside>프로젝트 2의 출발점은 오늘 드린 spsc_bench.cpp입니다. 그대로 제출하지 말고 히스토그램 출력과 perf 카운터를 추가하고, 물리 머신에서 다시 측정하세요. 프로젝트 1은 Nasdaq이 공개한 샘플 데이터 파일로 시작할 수 있습니다. 배포 위치는 바뀔 수 있으니 직접 확인하세요.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="proj2" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §11</p><h2>포트폴리오 프로젝트 4–6: 리서치와 운영</h2></div>
+<div class="row" style="flex:1"><div class="card b"><p class="k">프로젝트 4 · Python</p><h3>Purged 워크포워드 누수 연구</h3><p>실제 주식·선물 데이터를 Parquet와 Polars로 다룬다. 표준 k-fold와 shift하지 않은 지표가 Sharpe를 얼마나 부풀리는지 수치로 보인다.</p><div style="flex:1"></div><p class="g">증명할 것</p><p><b>Purged CV와 DSR 적용 전후 비교</b></p></div><div class="card b"><p class="k">프로젝트 5 · C++ / SIMD</p><h3>Black-Scholes, Greeks, MC 가격기</h3><p>유럽형 가격, 해석적 Greeks, 뉴턴-랩슨 내재변동성, 이항 트리, 분산 감소 몬테카를로를 구현한다.</p><div style="flex:1"></div><p class="g">증명할 것</p><p><b>세 엔진의 교차 검증, 만기 직전 경계 테스트</b></p></div><div class="card b"><p class="k">프로젝트 6 · Python / C++</p><h3>리스크 가드가 있는 모의 거래 OMS</h3><p>Alpaca나 LEAN에 연결한다. 상태 기계(NEW → ACK → PARTIAL → FILL/CANCEL), 최대 명목 금액과 팻핑거 검사, 킬 스위치를 만든다.</p><div style="flex:1"></div><p class="g">증명할 것</p><p><b>강제 종료 후 재시작했을 때의 주문 대사</b></p></div></div><p><b>보강</b>: 상태 기계에는 REJECT와, 취소 요청과 체결이 엇갈리는 경우도 넣어야 한다. 정상 경로만 시험하면 놓치기 쉽다.</p>
+
+<aside>트랙 A라면 1, 2, 6번을, 트랙 B라면 3, 4, 5번을 먼저 권합니다. 이 배분은 제 제안입니다. 6번의 상태 기계는 면접에서 이야깃거리가 많습니다. 취소를 보냈는데 그 사이에 체결 통보가 먼저 오면 어떻게 할 것인가 같은 질문에 자기 코드로 답할 수 있기 때문입니다. 실제 자금이 아니라 모의 계좌로만 진행하세요.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="repo" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §11 + 보강</p><h2>읽히는 저장소의 조건</h2></div>
+<table class="lg"><tr class="h"><th style="width:28%">항목</th><th style="width:36%">내용</th><th style="width:36%">확인 방법 <b>(보강)</b></th></tr>
+<tr><td>재현 가능한 빌드</td><td>CMake 또는 uv 스크립트</td><td>새 컨테이너에서 명령 하나로 빌드된다</td></tr>
+<tr><td>CI 테스트</td><td>푸시할 때마다 자동 실행</td><td>새니타이저 빌드가 별도 작업으로 돈다</td></tr>
+<tr><td>설계 노트</td><td>첫 구현에서 무엇이 깨졌고 개선을 어떻게 측정했나</td><td>전후 수치와 측정 환경이 적혀 있다</td></tr>
+<tr><td>벤치마크</td><td>실제 수치</td><td>CPU, 컴파일러, 플래그, 실행 횟수를 함께 적는다</td></tr>
+</table><div class="rule"><p class="rl">포트폴리오 원칙</p><p class="rt">깊이 테스트하고 실제 벤치마크와 실패 모드 문서를 갖춘 시스템 두 개가 미완성 거래 봇 열 개를 이긴다.</p></div>
+
+<aside>여섯 개를 모두 할 필요는 없습니다. 두 개를 끝까지 하세요. 특히 설계 노트가 중요합니다. 무엇이 깨졌는지 솔직하게 쓴 한 페이지가 완벽해 보이는 코드보다 더 많은 대화를 끌어냅니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="interview" lang="ko" class="tight">
+<div class="head"><p class="eye ">원문 §12 + 보강</p><h2>면접 라운드와 AI 사용 규정</h2></div>
+<table class="md"><tr class="h"><th style="width:24%">라운드</th><th style="width:38%">확인하는 것</th><th style="width:38%">연습 방법 <b>(보강)</b></th></tr>
+<tr><td>온라인·라이브 코딩</td><td>자료구조·알고리즘, 엣지 케이스, 깨끗한 코드</td><td>45분 타이머, 말로 설명하며 풀기</td></tr>
+<tr><td>언어 내부 구조</td><td>C++ UB, vtable, 메모리</td><td>자기 코드의 어셈블리 설명하기</td></tr>
+<tr><td>시스템 설계</td><td>호가창, 피드, 복구</td><td>갭 복구를 화이트보드에 그리기</td></tr>
+<tr><td>퀀트·확률</td><td>기댓값, 베이즈, 시장 직관</td><td>주사위·카드 문제를 암산으로</td></tr>
+</table><div class="row"><div class="card b"><h3>공고에 없어도 DSA는 본다</h3><p>10건 중 1건만 자료구조·알고리즘을 명시했지만, Citadel Securities의 공식 안내는 이를 핵심 평가 항목으로 적는다.</p></div><div class="card o"><h3>AI 도구는 금지가 기본</h3><p>IMC의 면접 행동 강령은 서면 허락 없는 외부 AI 도구 사용을 금지한다. 어기면 탈락할 수 있다.</p></div></div><div class="rule"><p class="rl">면접 습관</p><p class="rt">최적화 전에 복잡도, 메모리 배치, 실패 모드를 말한다. 정확함이 재치 있는 한 줄을 이긴다.</p></div>
+<p class="src">출처: IMC Interview Code of Conduct, Citadel Securities 채용 안내</p>
+<aside>공고에 적혀 있지 않다고 준비를 건너뛰면 안 됩니다. 연습할 때는 자동 완성을 끈 일반 편집기에서 버그 없는 C++와 Python을 쓰는 훈련을 하세요. 규정은 회사마다 다르고 바뀔 수 있으니 지원하는 회사의 최신 안내를 직접 확인해야 합니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="day" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §13</p><h2>운영 책임자의 하루와 네 가지 안전망</h2></div>
+<p class="lead">대학 CS 프로젝트와 실제 업무의 가장 큰 차이는 <b>운영 규율</b>이다. Jump Trading의 공고는 소프트웨어 엔지니어링과 라이브 트레이딩 운영을 한 역할로 묶는다.</p><div class="host" style="width:1664px;height:152px"><div class="box " style="position:absolute;left:0px;top:0px;width:480px;height:150px;"><p class="bt">장 시작 전</p><p>설정과 종목 목록 점검</p></div><div class="box hot" style="position:absolute;left:592px;top:0px;width:480px;height:150px;"><p class="bt">장중</p><p>지연과 체결 감시</p></div><div class="box " style="position:absolute;left:1184px;top:0px;width:480px;height:150px;"><p class="bt">장 마감 후</p><p>PnL 확정과 로그 재생</p></div><x-connector x1="480" y1="75" x2="592" y2="75"  class="cn"></x-connector><x-connector x1="1072" y1="75" x2="1184" y2="75"  class="cn"></x-connector></div><div class="row" style="margin-top:auto"><div class="card b"><h3>결정적 로그 재생</h3><p>같은 입력에서 같은 결과</p></div><div class="card b"><h3>포지션 대사</h3><p>내 기록과 거래소 기록을 맞춘다</p></div><div class="card b"><h3>자동 킬 스위치</h3><p>한도를 넘으면 사람보다 먼저 멈춘다</p></div><div class="card b"><h3>사후 분석 diff</h3><p>무엇이 달라져 사고가 났는지 비교한다</p></div></div>
+
+<aside>1부에서 본 80%가 가리키는 일이 바로 이것입니다. 네 가지 안전망은 원문이 모든 운영 시스템의 필수 요소로 꼽은 목록입니다. 수강생에게 자기 프로젝트에 이 가운데 몇 개가 있는지 세어 보게 하세요. 대부분 하나도 없습니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="crash" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §13 + 보강</p><h2>오전 9시 31분 장애: 재시작과 대사 절차</h2></div>
+<p class="lead">재시작 코드는 새 호가를 하나라도 내기 전에 거래소의 미체결 주문과 로컬 상태를 대사해야 한다. 그러지 않으면 이중 체결이나 리스크 한도 위반으로 이어진다.</p><div class="host" style="width:1664px;height:292px"><div class="box " style="position:absolute;left:0px;top:0px;width:440px;height:130px;"><p class="bt">프로세스 재시작</p><p>신규 주문은 잠근 상태</p></div><div class="box " style="position:absolute;left:612px;top:0px;width:440px;height:130px;"><p class="bt">로컬 상태 복원</p><p>이벤트 로그 재생</p></div><div class="box " style="position:absolute;left:1224px;top:0px;width:440px;height:130px;"><p class="bt">거래소 상태 조회</p><p>미체결 주문, 체결, 포지션</p></div><div class="box " style="position:absolute;left:1224px;top:160px;width:440px;height:130px;"><p class="bt">대사</p><p>양쪽 차이를 계산</p></div><div class="box " style="position:absolute;left:612px;top:160px;width:440px;height:130px;"><p class="bt">차이 해소</p><p>모르는 주문은 취소</p></div><div class="box hot" style="position:absolute;left:0px;top:160px;width:440px;height:130px;"><p class="bt">잠금 해제</p><p>첫 호가 제출</p></div><x-connector x1="440" y1="65" x2="612" y2="65"  class="cn"></x-connector><x-connector x1="1052" y1="65" x2="1224" y2="65"  class="cn"></x-connector><x-connector x1="1444" y1="130" x2="1444" y2="160"  class="cn"></x-connector><x-connector x1="1224" y1="225" x2="1052" y2="225"  class="cn"></x-connector><x-connector x1="612" y1="225" x2="440" y2="225"  class="cn"></x-connector></div><div class="codebox "><pre>{"seq":48211,"recv_ns":1798122660123456789,"type":"ACK","cl_id":"A-1042","px":9998,"qty":400}</pre></div><p>구조화된 바이너리 또는 JSONL 이벤트 로그를 남기면 라이브 세션 전체를 오프라인에서 결정적으로 재생해 버그를 몇 초 만에 재현할 수 있다.</p>
+
+<aside>9시 31분은 미국 시장 개장 1분 뒤입니다. 가장 바쁜 순간에 죽었다고 가정한 상황입니다. 여섯 단계는 원문의 요구를 제가 순서로 풀어 쓴 것입니다. 결정적 재생을 하려면 현재 시각과 난수도 로그에서 읽어야 합니다. 코드 안에서 직접 now를 호출하는 순간 재생이 깨집니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="knight" lang="ko" class="">
+<div class="head"><p class="eye add">보강</p><h2>사례: Knight Capital, 45분의 대가</h2></div>
+<div class="row" style="gap:64px"><div style="width:640px;display:flex;flex-direction:column;gap:24px"><p class="big">45분</p><p>2012년 8월 1일 개장 직후, 소매 주문 212건을 처리하던 라우터가 400만 건이 넘는 체결을 만들었다. 손실은 4억 6천만 달러를 넘었다.</p><p>SEC는 2013년 시장 접근 규칙(Rule 15c3-5) 위반으로 첫 제재를 내렸다.</p></div><div style="width:960px"><table class=""><tr class="h"><th style="width:48%">무엇이 잘못됐나</th><th style="width:52%">오늘 배운 안전망</th></tr>
+<tr><td>쓰지 않는 옛 기능이 라우터에 남아 있었다</td><td>죽은 코드 삭제, 배포 전 diff</td></tr>
+<tr><td>새 코드가 잘못 배포됐다</td><td>배포 후 버전 일치 자동 검사</td></tr>
+<tr><td>체결이 끝났는지 라우터가 알지 못했다</td><td>주문 상태 기계와 대사</td></tr>
+<tr><td>나가는 주문을 걸러낼 통제가 부족했다</td><td>주문 직전 리스크 게이트, 킬 스위치</td></tr>
+</table></div></div><div class="rule"><p class="rl">질문</p><p class="rt">내 시스템은 비정상 주문을 몇 초 안에, 누구의 판단 없이 멈출 수 있는가?</p></div>
+<p class="src">출처: SEC 보도자료 2013-222, SEC 행정명령 (2013-10-16)</p>
+<aside>원문에는 없는 사례지만 운영 책임이 왜 채용 조건 1위인지 가장 잘 보여 줍니다. 왼쪽 열은 SEC 발표 자료의 내용이고, 오른쪽 열의 연결은 제 해석입니다. 버그 하나의 문제가 아니라 배포, 상태 추적, 리스크 통제의 빈틈이 겹친 사고입니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="roadmap" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §14 + 보강</p><h2>12–18개월 로드맵</h2></div>
+<div class="host" style="width:1664px;height:108px"><div class="fb" style="position:absolute;left:0px;top:0px;width:271px;height:64px;"><p style="font-size:28px;font-weight:700;line-height:64px;text-align:center;color:#F6F4EE">1–3개월</p></div><div class="fb" style="position:absolute;left:277px;top:0px;width:271px;height:64px;"><p style="font-size:28px;font-weight:700;line-height:64px;text-align:center;color:#F6F4EE">4–6개월</p></div><div class="fb" style="position:absolute;left:555px;top:0px;width:364px;height:64px;"><p style="font-size:28px;font-weight:700;line-height:64px;text-align:center;color:#F6F4EE">7–10개월</p></div><div class="fo" style="position:absolute;left:924px;top:0px;width:734px;height:64px;"><p style="font-size:28px;font-weight:700;line-height:64px;text-align:center;color:#F6F4EE">11–18개월</p></div><p class="lb" style="position:absolute;left:-13px;top:72px;width:284px;text-align:right;font-weight:600">M3 언어 기초</p><p class="lb" style="position:absolute;left:265px;top:72px;width:284px;text-align:right;font-weight:600">M6 시스템</p><p class="lb" style="position:absolute;left:634px;top:72px;width:284px;text-align:right;font-weight:600">M10 퀀트 엔지니어링</p><p class="lb" style="position:absolute;left:1374px;top:72px;width:284px;text-align:right;font-weight:600">M18 면접</p></div><table class=""><tr class="h"><th style="width:10%">기간</th><th style="width:58%">집중할 것</th><th style="width:32%">끝났다는 증거</th></tr>
+<tr><td>1–3</td><td>DSA, C++23 핵심(RAII, 이동, 템플릿), Linux CLI, Git, pytest</td><td>새니타이저 통과 코드 <b>(보강)</b></td></tr>
+<tr><td>4–6</td><td>메모리·캐시, atomics, 소켓, Polars·DuckDB</td><td>SPSC 링과 ITCH 파서 출시</td></tr>
+<tr><td>7–10</td><td>확률, Black-Scholes, 시장 미시구조, purged CV</td><td>C++/pybind11 백테스터 출시</td></tr>
+<tr><td>11–18</td><td>모의 거래 OMS와 리스크 가드, AI 없는 시간제한 코딩, 시스템 설계</td><td>지원서 제출과 모의 면접</td></tr>
+</table><div class="rule"><p class="rl">순차 진행</p><p class="rt">C++, Python, Linux 기초가 단단해지기 전에 이색 파생상품이나 FPGA 글로 건너뛰지 않는다.</p></div>
+
+<aside>직장인이라면 18개월, 전업이라면 12개월 쪽으로 보는 것이 현실적이라고 생각합니다. 각 단계는 공부한 시간이 아니라 결과물로 끝납니다. 결과물이 없으면 다음 단계로 넘어가지 마세요. 프로젝트 4번과 5번은 원문 로드맵에 위치가 적혀 있지 않은데, 내용상 7개월에서 10개월 구간이 맞습니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="skip" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §14, §15 + 보강</p><h2>지금은 건너뛸 것</h2></div>
+<div class="row" style="flex:1"><div class="card o"><h3>유료 “AI 트레이딩 봇” 강의</h3><p>공고가 요구하는 역량과 겹치는 부분이 거의 없다.</p></div>
+<div class="card o"><h3>차트 패턴 지표</h3><p>검증 방법을 배우기 전에는 신호와 착시를 구분할 수 없다.</p></div>
+<div class="card o"><h3>이른 커널 바이패스와 GPU 클러스터</h3><p>단일 스레드 C++ 루프를 프로파일링할 수 있게 된 다음에 한다.</p></div>
+<div class="card o"><h3>C++26 초안 따라가기</h3><p>C++20/23, RAII, 새니타이저가 먼저다. 회사는 최신 문법보다 버그 없고 예측 가능한 코드를 본다.</p></div></div>
+<div class="row"><div class="col" style="gap:8px"><h3>OCaml</h3><p>Jane Street을 목표로 할 때만 배운다.</p></div><div class="col" style="gap:8px"><h3>kdb+/q</h3><p>지원하는 데스크가 요구할 때만 배운다.</p></div><div class="col" style="gap:8px"><h3>C++, Python, Linux</h3><p>거의 모든 회사에서 통한다.</p></div></div><div class="rule"><p class="rl">원칙</p><p class="rt">합격의 절반은 효과가 낮은 우회로에 6개월을 쓰지 않는 것이다.</p></div>
+
+<aside>건너뛰라는 것이지 쓸모없다는 뜻은 아닙니다. 순서의 문제입니다. 각 항목 아래의 이유 가운데 앞의 두 개는 제가 덧붙인 설명입니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="korea" lang="ko" class="">
+<div class="head"><p class="eye add">보강</p><h2>한국 시장에 적용할 때 달라지는 것</h2></div>
+<table class="lg"><tr class="h"><th style="width:24%">주제</th><th style="width:42%">현재 상황 (2026년 12월)</th><th style="width:34%">시뮬레이터에 반영할 것</th></tr>
+<tr><td>거래 비용</td><td>매도할 때 코스피 0.20%(거래세 0.05% + 농특세 0.15%), 코스닥 0.20%</td><td>매도에만 붙는 비대칭 비용</td></tr>
+<tr><td>복수 거래 시장</td><td>한국거래소와 대체거래소 넥스트레이드가 함께 운영</td><td>종목당 호가창 2개, 주문 라우팅</td></tr>
+<tr><td>거래 시간</td><td>한국거래소는 2027년 말까지 단일보드 시스템을 갖추고 프리마켓을 더해 12시간 거래를 추진</td><td>세션 상태 기계, 주문의 세션 간 이월</td></tr>
+</table><div class="rule"><p class="rl">연습 방법</p><p class="rt">미국 데이터로 만든 시뮬레이터에 거래세 0.20%를 넣어 본다. 회전율이 높은 전략일수록 결과가 크게 달라진다.</p></div>
+<p class="src">출처: economist.co.kr (2025-12-22), sidae.com (2026-09-29)</p>
+<aside>원문은 미국과 유럽 회사 기준이라 국내에서 활용할 때 필요한 내용을 추가했습니다. 세율과 거래 시간 계획은 바뀔 수 있으니 강의 시점에 다시 확인하세요. 하루에 한 번 전량을 회전하는 전략이라면 거래세만으로 연 50% 정도의 비용이 듭니다. 0.20%에 연 거래일 약 250일을 곱한 값입니다. 시장조성자 면세 같은 예외는 다루지 않았습니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="ready" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §15 + 보강</p><h2>지원 전 자가 점검</h2></div>
+<table class="lg"><tr class="h"><th style="width:44%">질문</th><th style="width:56%">통과 기준 <b>(보강)</b></th></tr>
+<tr><td>락프리 SPSC 링을 짜고 p99를 증명할 수 있는가?</td><td>백지에서 30분 안에 작성, TSan 통과, 히스토그램 제시</td></tr>
+<tr><td>바이너리 틱에서 호가창을 재구성할 수 있는가?</td><td>하루치 파일을 끝까지 처리하고 불변식 위반 0건</td></tr>
+<tr><td>수수료를 포함한 누수 없는 백테스트를 돌릴 수 있는가?</td><td>시행 로그와 DSR을 함께 제시하고 무작위 데이터에서 Sharpe 0 근처</td></tr>
+<tr><td>AI 도구 없이 어려운 DSA 문제를 풀 수 있는가?</td><td>일반 편집기에서 45분, 복잡도와 실패 모드를 먼저 설명</td></tr>
+</table><div class="rule"><p class="rl">마무리</p><p class="rt">퀀트 개발은 모든 것을 재는 엔지니어에게 보상한다. 나노초, 캐시 미스, Sharpe 부풀림, 실패 상태를 재고, 벤치마크를 공개하고, 코드가 말하게 한다.</p></div>
+
+<aside>네 질문은 원문 그대로이고 통과 기준은 제가 정한 제안입니다. 수강생에게 지금 몇 개나 통과하는지 손을 들어 보게 하세요. 이번 주 과제는 하나입니다. spsc_bench.cpp를 자기 컴퓨터에서 빌드하고, p99.9가 왜 그 값인지 perf로 설명하는 글을 한 페이지 써 오는 것입니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="fixes" lang="ko" class="">
+<div class="head"><p class="eye ">부록</p><h2>원문과 다르게 적은 부분</h2></div>
+<table class=""><tr class="h"><th style="width:22%">항목</th><th style="width:36%">원문</th><th style="width:42%">이 강의</th></tr>
+<tr><td>다중 시행 (§9)</td><td>5년치 일간, 128회 → Sharpe 2.6 초과</td><td>2.6은 1년 기준. 5년이면 약 1.17</td></tr>
+<tr><td>SPSC 코드 (§4)</td><td>push만 있고 buf 정렬 없음</td><td>pop, buf 정렬, 용량 검사 추가</td></tr>
+<tr><td>배열과 트리 (§3)</td><td>연속 스캔이 트리를 자주 이긴다</td><td>실측 환경에서는 1,024개까지 성립, 4,096개에서 역전</td></tr>
+<tr><td>Embargo (§10)</td><td>워크포워드 테스트 뒤에 항상 표시</td><td>학습 데이터가 테스트 뒤에 올 때 특히 필요하다고 보충</td></tr>
+<tr><td>공고 집계 (§1)</td><td>비율만 제시</td><td>10건 표본의 신뢰구간 추가</td></tr>
+<tr><td>WG21 투표일 (§3)</td><td>11월 21일 작업 완료</td><td>본회의 투표는 20일로 전해짐. 슬라이드에는 11월로 표기</td></tr>
+</table><p>확인하지 못한 것: 원문이 집계한 공고 10건의 원본, 각 회사가 실제로 쓰는 컴파일러 버전.</p>
+
+<aside>강의에서 꼭 넘길 필요는 없지만 질문이 나왔을 때 근거로 쓰세요. 가장 중요한 것은 첫 번째 항목입니다. 원문을 이미 읽은 수강생이 있으면 숫자가 왜 다른지 물어볼 수 있습니다.</aside>
+</section>
+</div></div>
+<div class="v-wrap"><div class="v-in"><section id="sources" lang="ko" class="">
+<div class="head"><p class="eye ">부록</p><h2>출처와 더 읽을 자료</h2></div>
+<div class="row" style="gap:64px"><div class="col" style="gap:8px"><h3>확인한 출처</h3><ul><li><a href="https://x.com/codewithimanshu/status/2135778742689804339">원문 게시물 (X, @codewithimanshu)</a></li><li><a href="https://carmamaths.org/jon/backtest.pdf">Bailey 외, 백테스트 과최적화 (2014)</a></li><li><a href="https://rpc.cfainstitute.org/research/financial-analysts-journal/2002/the-statistics-of-sharpe-ratios">Lo, The Statistics of Sharpe Ratios (2002)</a></li><li><a href="https://pandas.pydata.org/docs/whatsnew/v3.0.0.html">pandas 3.0.0 릴리스 노트</a></li><li><a href="https://train-it.eu/blog/cpp26-contracts-after-buzios/">C++26 투표 경과 (Train IT)</a></li><li><a href="https://nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHspecification.pdf">Nasdaq ITCH 5.0 스펙</a></li><li><a href="https://www.sec.gov/news/press-release/2013-222">SEC, Knight Capital 제재 (2013)</a></li><li><a href="https://www.imc.com/us/careers/code-of-conduct">IMC 면접 행동 강령</a></li><li><a href="https://economist.co.kr/article/view/ecn202512220061">증권거래세 2026년 개정</a></li></ul></div>
+<div class="col" style="gap:8px"><h3>더 읽을 자료 (보강)</h3><ul><li>Anthony Williams, <i>C++ Concurrency in Action</i></li><li>Brendan Gregg, <i>Systems Performance</i></li><li>Larry Harris, <i>Trading and Exchanges</i></li><li>Marcos López de Prado, <i>Advances in Financial Machine Learning</i></li><li>Paul Glasserman, <i>Monte Carlo Methods in Financial Engineering</i></li></ul>
+<h3 style="margin-top:24px">실습 파일</h3><p>spsc_bench.cpp, scan_vs_tree.cpp, itch_add_order.cpp, bs_iv.py, backtest_traps.py</p></div></div>
+
+<aside>더 읽을 자료는 제가 고른 목록입니다. 트랙 A는 위의 두 권, 트랙 B는 가운데와 아래 책부터 시작하면 됩니다.</aside>
+</section>
+</div></div>
+<script>function f(){document.querySelectorAll('.v-wrap').forEach(w=>w.firstElementChild.style.transform='scale('+w.clientWidth/1920+')')}addEventListener('resize',f);f()</script></body></html>

@@ -1,0 +1,22 @@
+<section id="c07b" lang="ko">
+<div class="head">
+<p class="eye">2부 시험 · 07 적대적 검증</p>
+<h2>어느 쪽이 미래를 보고 있을까?</h2>
+</div>
+<div class="row" style="align-items:stretch">
+<div class="code" style="flex:1"><p style="font-size:26px;font-weight:600;color:#E3A72F">A</p><pre style="font-size:28px">signal = (
+    returns
+    .shift(-1)
+    .rolling(5)
+    .mean()
+)</pre></div>
+<div class="code" style="flex:1"><p style="font-size:26px;font-weight:600;color:#E3A72F">B</p><pre style="font-size:28px">signal = (
+    returns
+    .shift(1)
+    .rolling(5)
+    .mean()
+)</pre></div>
+</div>
+<div class="card bad fragment" style="flex:none"><p class="tag">정답은 A</p><p>shift(-1)은 내일 수익률을 오늘 행으로 끌어옵니다. 부호 하나가 놀라운 가짜 성과를 만듭니다.</p></div>
+<aside>먼저 30초 정도 시간을 주고 손을 들게 하세요. 클릭하면 정답이 나옵니다. 답은 A입니다. shift(-1)은 다음 날 값을 오늘로 당겨 옵니다. 오늘의 신호 안에 내일의 정답이 들어가는 셈입니다. 원문은 이런 버그를 일부러 심은 가짜 전략을 만들고, 검증 에이전트가 정확한 파일과 줄 번호로 찾아내는지 먼저 시험하라고 합니다. 검증 도구도 검증이 필요하다는 뜻입니다.</aside>
+</section>

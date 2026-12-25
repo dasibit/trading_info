@@ -1,0 +1,11 @@
+<section id="netskill" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §6 + 보강</p><h2>면접에 반복해서 나오는 Linux·네트워크 네 영역</h2></div>
+<table class=""><tr class="h"><th style="width:26%">영역</th><th style="width:42%">알아야 할 것</th><th style="width:32%">스스로 묻기 <b>(보강)</b></th></tr>
+<tr><td>소켓과 I/O 다중화</td><td>논블로킹 TCP/UDP, epoll, 소켓 버퍼, TCP_NODELAY</td><td>엣지 트리거에서 버퍼를 다 비우지 않으면?</td></tr>
+<tr><td>바이너리 프레이밍</td><td>엔디언 변환, 고정 폭 정수 구조체, 시퀀스 갭 감지, 제로 카피 디코딩</td><td>TCP 스트림에서 메시지 경계를 어떻게 찾나?</td></tr>
+<tr><td>패킷 검사</td><td>tcpdump로 캡처 읽기, netstat·ss로 드롭 확인, 재전송 진단</td><td>UDP 드롭이 NIC인지 소켓 버퍼인지 어떻게 가르나?</td></tr>
+<tr><td>OS 기초</td><td>가상 메모리, 페이지 폴트, 컨텍스트 스위치, NUMA 토폴로지</td><td>첫 접근의 페이지 폴트를 장 시작 전에 없애려면?</td></tr>
+</table><div class="rule"><p class="rl">기억할 것</p><p class="rt">TCP_NODELAY는 Nagle 알고리즘을 끈다. 작은 주문 메시지가 묶이기를 기다리지 않고 바로 나간다.</p></div>
+
+<aside>오른쪽 질문에 답해 보게 하세요. 엣지 트리거에서는 남은 데이터가 있어도 다시 알림이 오지 않아 멈춥니다. TCP는 바이트 스트림이라 길이 필드로 경계를 찾습니다. UDP 드롭은 ethtool -S의 NIC 카운터와 /proc/net/udp의 소켓 드롭 카운터를 비교합니다. 페이지 폴트는 메모리를 미리 한 번씩 건드리고 mlockall로 고정합니다.</aside>
+</section>

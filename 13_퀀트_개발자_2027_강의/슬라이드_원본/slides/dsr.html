@@ -1,0 +1,12 @@
+<section id="dsr" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §9 + 보강</p><h2>Sharpe를 보정하는 두 가지 도구</h2></div>
+<div class="row" style="gap:48px"><div class="col" style="gap:20px"><h3>Deflated Sharpe Ratio (DSR)</h3><p>시행 횟수와 비정규성(왜도, 첨도)을 함께 보정한다. 원 Sharpe 옆에 항상 같이 적는다.</p>
+<p class="f" style="font-size:32px">DSR = Φ( (SR − SR<sub>0</sub>)·√(T−1) / √(1 − γ<sub>3</sub>·SR + (γ<sub>4</sub>−1)/4·SR<sup>2</sup>) )</p><p>SR<sub>0</sub>: N번 시행했을 때 우연히 나올 최고 Sharpe. γ<sub>3</sub>는 왜도, γ<sub>4</sub>는 첨도, T는 관측 수. SR은 연율화하지 않은 값을 쓴다.</p></div>
+<div class="col" style="gap:20px"><h3>자기상관 보정</h3><p>Lo(2002): 월간 수익률에 자기상관이 있는데 √12를 그대로 곱하면 헤지펀드의 연 Sharpe가 최대 <b>65%</b>까지 과대평가될 수 있다.</p><table class=""><tr class="h"><th style="width:34%">월간 자기상관</th><th style="width:33%">올바른 계수</th><th style="width:33%">√12의 과대평가</th></tr>
+<tr><td>0.0</td><td>3.46</td><td>없음</td></tr>
+<tr><td>0.2</td><td>2.88</td><td>20%</td></tr>
+<tr><td>0.4</td><td>2.36</td><td>47%</td></tr>
+</table></div></div><div class="rule"><p class="rl">보고 양식</p><p class="rt">Sharpe 하나만 적지 않는다. 시행 횟수, DSR, 자기상관, 표본 기간을 함께 적는다.</p></div>
+<p class="src">출처: Bailey & López de Prado (2014), Lo (2002). 표는 AR(1) 가정으로 계산</p>
+<aside>DSR은 확률입니다. 0.95라면 진짜 Sharpe가 우연의 최고치보다 클 확률이 95%라는 식으로 읽습니다. 오른쪽 표는 AR(1) 과정을 가정하고 Lo의 공식으로 직접 계산한 값입니다. 유동성이 낮은 자산은 가격이 천천히 갱신되어 자기상관이 생기기 쉽고, 그래서 변동성이 실제보다 작아 보입니다.</aside>
+</section>

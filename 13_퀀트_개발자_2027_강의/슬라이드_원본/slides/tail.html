@@ -1,0 +1,10 @@
+<section id="tail" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §4 + 보강 · 실측</p><h2>평균이 숨기는 꼬리 지연</h2></div>
+<p class="lead">트레이딩 엔진은 개장 직후와 거시 지표 발표 순간의 p99, p99.9로 평가받는다. 뮤텍스 경합 한 번, 두 코어 사이의 false sharing 한 번이 틱 구간 전체를 망칠 수 있다.</p><table class="lg"><tr class="h"><th style="width:28%">왕복 지연 (ns)</th><th style="width:18%">p50</th><th style="width:18%">평균</th><th style="width:18%">p99</th><th style="width:18%">p99.9</th></tr>
+<tr><td>뮤텍스 큐</td><td>724</td><td>1,297</td><td>18,017</td><td>32,357</td></tr>
+<tr><td>SPSC 링버퍼</td><td>544</td><td>565</td><td>768</td><td>3,742</td></tr>
+<tr><td><b>배율</b></td><td><b>1.3배</b></td><td><b>2.3배</b></td><td><b>23배</b></td><td><b>8.6배</b></td></tr>
+</table><div class="rule"><p class="rl">벤치마크 습관</p><p class="rt">스레드를 코어에 고정하고 steady clock으로 p50, p99, p99.9 히스토그램을 낸다. Debug 빌드로 재거나 평균만 보고하지 않는다.</p></div>
+<p class="src">실측: spsc_bench.cpp, 왕복 30만 회, 2 vCPU 클라우드 VM, 4회 중 1회 결과</p>
+<aside>중앙값만 보면 두 큐는 1.3배 차이라 비슷해 보입니다. p99에서는 23배입니다. 이 표가 원문이 말하는 “평균은 재앙을 숨긴다”의 실제 모습입니다. 네 번 실행한 결과 중 하나이고, 공유 VM이라 실행마다 값이 크게 흔들렸습니다. SPSC의 p50은 76에서 614나노초, p99.9는 195에서 6,188나노초 사이였습니다. 네 번 모두 모든 분위수에서 SPSC가 빨랐습니다. 코어를 격리하지 않은 환경의 숫자는 순위만 믿고 절댓값은 믿지 마세요.</aside>
+</section>

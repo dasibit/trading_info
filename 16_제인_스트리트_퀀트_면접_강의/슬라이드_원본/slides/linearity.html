@@ -1,0 +1,30 @@
+<section id="linearity" class="tint" lang="ko">
+<h2>더하기: 기댓값은 서로 얽혀 있어도 더할 수 있다</h2>
+<p class="lead">트럼프 52장을 섞어 한 줄로 놓는다. 이웃한 두 장의 색이 다른 자리는 평균 몇 군데일까?</p>
+<div class="row" style="gap:16px; margin-top:36px">
+<div style="width:194px; box-sizing:border-box; padding:22px 0; border-radius:12px; text-align:center; background:#a8431a; color:#f3f6f3"><p style="font-size:44px; font-weight:700; line-height:1.2">K</p><p style="font-size:24px; line-height:1.4">하트<br>빨강</p></div>
+<div style="width:194px; box-sizing:border-box; padding:22px 0; border-radius:12px; text-align:center; background:#0f2e27; color:#eef5f1"><p style="font-size:44px; font-weight:700; line-height:1.2">7</p><p style="font-size:24px; line-height:1.4">스페이드<br>검정</p></div>
+<div style="width:194px; box-sizing:border-box; padding:22px 0; border-radius:12px; text-align:center; background:#0f2e27; color:#eef5f1"><p style="font-size:44px; font-weight:700; line-height:1.2">2</p><p style="font-size:24px; line-height:1.4">클럽<br>검정</p></div>
+<div style="width:194px; box-sizing:border-box; padding:22px 0; border-radius:12px; text-align:center; background:#a8431a; color:#f3f6f3"><p style="font-size:44px; font-weight:700; line-height:1.2">9</p><p style="font-size:24px; line-height:1.4">다이아<br>빨강</p></div>
+<div style="width:194px; box-sizing:border-box; padding:22px 0; border-radius:12px; text-align:center; background:#0f2e27; color:#eef5f1"><p style="font-size:44px; font-weight:700; line-height:1.2">A</p><p style="font-size:24px; line-height:1.4">스페이드<br>검정</p></div>
+<div style="width:194px; box-sizing:border-box; padding:22px 0; border-radius:12px; text-align:center; background:#a8431a; color:#f3f6f3"><p style="font-size:44px; font-weight:700; line-height:1.2">4</p><p style="font-size:24px; line-height:1.4">하트<br>빨강</p></div>
+<div style="width:194px; box-sizing:border-box; padding:22px 0; border-radius:12px; text-align:center; background:#a8431a; color:#f3f6f3"><p style="font-size:44px; font-weight:700; line-height:1.2">J</p><p style="font-size:24px; line-height:1.4">다이아<br>빨강</p></div>
+<div style="width:194px; box-sizing:border-box; padding:22px 0; border-radius:12px; text-align:center; background:#0f2e27; color:#eef5f1"><p style="font-size:44px; font-weight:700; line-height:1.2">10</p><p style="font-size:24px; line-height:1.4">클럽<br>검정</p></div>
+</div>
+<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:32px; margin-top:48px">
+<div class="fragment panel"><h3 class="key">1. 자리를 나눈다</h3><p>52장이면 이웃한 자리는 51개. 자리마다 색이 다르면 1, 같으면 0으로 센다.</p></div>
+<div class="fragment panel"><h3 class="key">2. 한 자리만 본다</h3><p>왼쪽 카드가 정해지면 남은 51장 중 반대 색은 26장. 확률은 26/51이다.</p></div>
+<div class="fragment panel-ink"><h3 class="gold">3. 그냥 더한다</h3><p>51 × 26/51 = <b>26군데</b>. 자리끼리 독립이 아니어도 평균의 합은 그대로 성립한다.</p></div>
+</div>
+<div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">전체를 한꺼번에 세지 말고, 한 자리의 평균만 구해서 자리 수만큼 더한다.</p></div>
+<p class="foot">1부 확률 · 자체 제작 문제</p>
+<aside>카드 줄은 예시 여덟 장입니다. 색이 바뀌는 자리를 함께 세어 보세요. 예시에서는 다섯 군데입니다. (4분)
+
+많은 사람이 52장의 모든 배열을 세려다 막힙니다. 기댓값의 선형성을 쓰면 두 줄로 끝납니다.
+
+면접에서 이 도구를 떠올리는 신호는 “평균 몇 개”, “기대되는 횟수”라는 표현입니다.
+
+검산은 가장 작은 경우로 합니다. 빨강 1장, 검정 1장뿐이면 자리는 1개이고 색은 항상 다릅니다. 공식에 넣으면 1 × 1/1 = 1로 맞습니다.
+
+추가 연습: 주사위 12개의 합의 평균은 12 × 3.5 = 42입니다.</aside>
+</section>

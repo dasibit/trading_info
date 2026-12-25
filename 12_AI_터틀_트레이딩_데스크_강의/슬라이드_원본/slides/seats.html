@@ -1,0 +1,20 @@
+<section id="seats" lang="ko">
+<p class="tag src">원문 4단계</p>
+<h2>AI 자리 다섯 개의 업무 분장표</h2>
+<table>
+<tr><th style="width:12%">자리</th><th style="width:16%">모델</th><th style="width:20%">언제</th><th style="width:26%">내놓는 것</th><th>하지 말아야 할 것</th></tr>
+<tr><td><b>SCOUT</b></td><td>Grok Bot</td><td>평일 17:30 ET</td><td>signals/날짜.md</td><td>의견, 뉴스, “강해 보인다”</td></tr>
+<tr><td><b>QUANT</b></td><td>Astra 6.3</td><td>전략을 만들 때</td><td>tests/REPORT.md</td><td>거래, 홀드아웃 재사용</td></tr>
+<tr><td><b>SKEPTIC</b></td><td>Fable 5.2</td><td>통과된 백테스트가 없을 때</td><td>PASS 또는 KILL과 이유 한 줄</td><td>자기가 만든 결과처럼 감싸기</td></tr>
+<tr><td><b>CHART</b></td><td>Gemini 4 Neon</td><td>신호마다</td><td>CLEAN 또는 SUSPECT와 한 문장</td><td>길게 해설하기</td></tr>
+<tr><td><b>JOURNAL</b></td><td>Grok Bot</td><td>매일 마감 후, 금요일</td><td>journal/trades.csv, week.md</td><td>건너뛴 신호 빠뜨리기</td></tr>
+</table>
+<div class="grid3" style="margin-top:52px">
+<div><h3>지시문 하나에 자리 하나</h3><p class="small">각 지시문을 해당 Grok Bot에 붙여 넣거나, 모델을 호출하는 스크립트에 넣는다.</p></div>
+<div><h3>만든 쪽과 의심하는 쪽 분리</h3><p class="small">QUANT와 SKEPTIC은 회사도 모델도 다르다. 같은 실수를 함께 할 가능성을 줄이려는 배치로 볼 수 있다.</p></div>
+<div><h3>출력은 정해진 단어로</h3><p class="small">PASS, KILL, CLEAN처럼 고정된 답을 요구하면 다음 단계가 코드로 읽을 수 있다.</p></div>
+</div>
+<aside>표를 볼 때 마지막 열에 주목하세요. 좋은 에이전트 지시문은 할 일만큼이나 하지 말 일을 분명히 적습니다.
+아래 세 가지는 이 분장표에서 뽑은 설계 원칙이고 해석은 제가 덧붙였습니다.
+다음 세 장에서 자리별 지시문을 하나씩 봅니다. 한국어 전문은 실습 키트의 prompts 폴더에 있습니다.</aside>
+</section>

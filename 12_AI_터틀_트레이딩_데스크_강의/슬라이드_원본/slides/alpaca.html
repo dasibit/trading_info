@@ -1,0 +1,35 @@
+<section id="alpaca" lang="ko">
+<p class="tag src">원문 5단계 + 보충</p>
+<h2>Alpaca 페이퍼 계좌: 가짜 돈, 진짜 시세</h2>
+<div class="cols" style="gap:64px">
+<div class="col">
+<h3 class="src">원문의 절차</h3>
+<ol style="font-size:32px;line-height:1.7">
+<li>Alpaca에서 무료 페이퍼 계좌를 연다</li>
+<li>페이퍼 대시보드에서 API 키를 만든다</li>
+<li>공유 컴퓨터의 .env에 페이퍼 키만 넣는다</li>
+</ol>
+<div class="card warn" style="margin-top:36px">
+<h3 class="add">보충: 키를 두는 위치</h3>
+<p>.env는 .gitignore에 넣는다. 키를 봇들의 공유 컴퓨터에 두면 봇도 주문할 수 있다. 두 장 뒤에서 대안을 본다.</p>
+</div>
+</div>
+<div class="col">
+<h3 class="add">보충: 페이퍼 계좌가 흉내 내지 않는 것</h3>
+<table>
+<tr><th style="width:38%">빠진 것</th><th>실제와 달라지는 점</th></tr>
+<tr><td>시장 충격</td><td>큰 주문도 가격을 밀지 않는다</td></tr>
+<tr><td>지연 슬리피지</td><td>체결가가 실제보다 유리할 수 있다</td></tr>
+<tr><td>호가 잔량</td><td>실제 물량보다 크게 체결될 수 있다</td></tr>
+<tr><td>규제 수수료</td><td>비용이 빠진다</td></tr>
+<tr><td>배당</td><td>장기 보유 성과가 달라진다</td></tr>
+</table>
+<p class="small" style="margin-top:20px">기본 잔고는 $100,000이고, 페이퍼 전용 계좌의 시세는 IEX 거래소 데이터만 온다.</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="note">보충 자료 출처: Alpaca 공식 문서 Paper Trading (docs.alpaca.markets), 2026년 12월 확인</p>
+<aside>페이퍼 계좌는 규칙을 그대로 지키는지 연습하는 곳이지, 수익성을 증명하는 곳이 아닙니다. 오른쪽 표가 그 이유입니다.
+돌파 전략은 모두가 같은 가격에서 사려고 하는 순간에 주문하므로 슬리피지의 영향을 특히 크게 받습니다.
+키 발급은 수강생이 각자 본인 계정으로 하게 하고, 키를 화면이나 채팅에 올리지 않도록 안내하세요.</aside>
+</section>

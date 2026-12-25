@@ -1,0 +1,14 @@
+<section id="traps">
+<p class="eyebrow">백테스트의 함정</p>
+<h2>같은 규칙도 가정에 따라 다른 결과가 나온다</h2>
+<table>
+<tr><th style="width:230px">함정</th><th style="width:650px">무슨 일이 생기나</th><th style="width:230px">특히 위험한 봇</th><th style="width:554px">대응</th></tr>
+<tr><td class="k">체결 시점</td><td>신호가 나온 종가에 산 것으로 계산하면 실제로 못 얻는 가격이 섞인다</td><td>01, 04</td><td>다음 봉 시가를 기본값으로 둔다</td></tr>
+<tr><td class="k">데이터 길이</td><td>차트에 실린 봉만 계산해 3년을 요청해도 짧게 나온다</td><td>02</td><td>첫 거래와 마지막 거래 날짜를 확인한다</td></tr>
+<tr><td class="k">단일 데이터셋</td><td>Pine 전략 하나가 여러 종목을 사고팔지 못한다</td><td>03, 04, 05</td><td>포트폴리오 시험은 Python 등으로 옮긴다</td></tr>
+<tr><td class="k">생존 편향</td><td>지금 잘나가는 종목 목록으로 과거를 시험하면 결과가 부풀려진다</td><td>01, 04</td><td>당시 기준 목록이나 지수 ETF로 시험한다</td></tr>
+<tr><td class="k">과최적화</td><td>많이 시도할수록 우연히 좋은 결과가 하나쯤 나온다</td><td>모두</td><td>시도 횟수를 기록하고 검증 구간을 봉인한다</td></tr>
+</table>
+<p class="foot">출처: TradingView 도움말·Pine Script FAQ, Bailey·López de Prado (Significance, 2021). 생존 편향 항목은 일반 원칙이다.</p>
+<aside>이 다섯 가지는 AI가 코드를 써 줘도 사라지지 않습니다. 오히려 빨리 많이 시험할 수 있어서 마지막 함정은 더 커집니다. 다음 슬라이드에서 숫자로 보겠습니다.</aside>
+</section>

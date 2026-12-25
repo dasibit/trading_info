@@ -1,0 +1,29 @@
+<section id="skillmd" lang="ko">
+<svg aria-label="이름, 본문, 부속 파일 순서로 열리는 화살표" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#44544E"/></marker></defs><path d="M508 470 V512" fill="none" stroke="#44544E" stroke-width="4" marker-end="url(#a)"/><path d="M508 660 V702" fill="none" stroke="#44544E" stroke-width="4" marker-end="url(#a)"/></svg>
+
+<h2>에이전트는 필요한 만큼만 펼쳐 읽는다</h2>
+<p class="lead">플레이북은 SKILL.md 파일 하나가 든 폴더다</p>
+<div style="position:absolute;left:128px;top:330px;width:760px;height:140px;box-sizing:border-box;padding:26px 32px;background:#E6EAE1;"><h3 style="color:#14231F">이름과 설명</h3><p style="font-size:28px;line-height:1.45;margin-top:6px;color:#14231F">시작할 때 항상 읽는다. 약 100토큰</p></div>
+<div style="position:absolute;left:128px;top:520px;width:760px;height:140px;box-sizing:border-box;padding:26px 32px;background:#0B6B5D;"><h3 style="color:#F7F6F0">SKILL.md 본문</h3><p style="font-size:28px;line-height:1.45;margin-top:6px;color:#F7F6F0">관련된 일이 생기면 읽는다. 500줄 미만 권장</p></div>
+<div style="position:absolute;left:128px;top:710px;width:760px;height:140px;box-sizing:border-box;padding:26px 32px;background:#E6EAE1;"><h3 style="color:#14231F">scripts, references 폴더</h3><p style="font-size:28px;line-height:1.45;margin-top:6px;color:#14231F">본문이 가리킬 때만 연다</p></div>
+
+<div class="code" style="position:absolute;left:980px;top:330px;width:812px;height:520px">
+<p class="label">.claude/skills/idea-check/SKILL.md</p>
+<pre>---
+name: idea-check
+description: 매매 아이디어를 과거
+  가격으로 검사한다. 전략이 돈을
+  벌었을지 물을 때 사용한다.
+---
+# 이 아이디어가 통했나?
+## 모을 것 …
+## 할 일 …</pre>
+</div>
+<div class="easy"><p><b>쉽게 말하면</b> 토큰은 AI가 글을 세는 단위다. 한 번에 읽을 수 있는 양이 정해져 있어 필요한 것만 연다.</p></div>
+<p class="src">Agent Skills 규격(agentskills.io), Claude Code와 Codex 공식 문서. 2026년 12월 확인</p>
+<aside>이름은 영어 소문자, 숫자, 하이픈만 쓰고 폴더 이름과 같아야 합니다. 64자 이하입니다. 설명은 1,024자 이하이고 무엇을 하는지와 언제 쓰는지를 함께 적습니다.
+
+위치는 Claude Code가 .claude/skills, Codex가 .agents/skills입니다. 형식은 공개 표준이라 같은 파일을 양쪽에서 쓸 수 있습니다.
+
+Codex CLI는 0.176.0부터 처음 목록에 설명을 넣지 않고 이름만 보여 주는 것이 기본값입니다. 그래서 이름만 보고도 용도를 알 수 있어야 합니다.</aside>
+</section>

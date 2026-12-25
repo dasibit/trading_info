@@ -1,0 +1,19 @@
+<section id="iv" lang="ko" class="">
+<div class="head"><p class="eye add">보강 · 실측</p><h2>뉴턴법이 실패하는 입력과 안전장치</h2></div>
+<div class="row" style="gap:32px"><div style="width:900px"><table class=""><tr class="h"><th style="width:16%">행사가</th><th style="width:18%">만기</th><th style="width:20%">정답 σ</th><th style="width:24%">단순 뉴턴</th><th style="width:22%">브래킷 뉴턴</th></tr>
+<tr><td>100</td><td>1년</td><td>0.20</td><td>0.200000</td><td>0.200000</td></tr>
+<tr><td>120</td><td>3개월</td><td>0.35</td><td>0.350000</td><td>0.350000</td></tr>
+<tr><td>130</td><td>7일</td><td>0.80</td><td><b>실패</b></td><td>0.800000</td></tr>
+<tr><td>150</td><td>30일</td><td>0.60</td><td><b>실패</b></td><td>0.600000</td></tr>
+</table><p style="margin-top:28px">현재가 100, r = 3%, 시작값 σ = 0.2. 실패한 두 경우는 시작점의 Vega가 거의 0이라 다음 추정값이 허용 범위를 벗어났다.</p></div><div style="width:732px"><div class="codebox "><pre>if p &lt; price: lo = sigma
+else:         hi = sigma
+newton = (sigma - (p - price) / vega
+          if vega &gt; 1e-12 else nan)
+<span style="color:#8FA3B5"># 구간을 벗어나면 이분법으로 전환</span>
+if lo &lt; newton &lt; hi:
+    sigma = newton
+else:
+    sigma = (lo + hi) / 2</pre></div></div></div><div class="rule"><p class="rl">설계 요점</p><p class="rt">뉴턴법의 속도와 이분법의 보장을 합친다. 입력 가격이 무차익 범위를 벗어나면 계산하지 말고 오류를 낸다.</p></div>
+<p class="src">실측: bs_iv.py. 코드는 핵심 부분만 발췌</p>
+<aside>같은 가격을 넣었을 때 단순 뉴턴법은 네 개 중 두 개에서 실패했습니다. 안전장치를 둔 버전은 모두 맞혔고, SciPy의 brentq로도 교차 확인했습니다. 실무에서는 Peter Jäckel의 “Let’s Be Rational” 같은 전용 알고리즘을 많이 참고합니다. 면접이라면 브래킷을 유지하는 뉴턴법까지 설명할 수 있으면 충분히 좋은 답입니다.</aside>
+</section>

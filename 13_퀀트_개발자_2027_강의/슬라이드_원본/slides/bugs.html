@@ -1,0 +1,11 @@
+<section id="bugs" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §9 + 보강 · 실측</p><h2>조용한 백테스트 버그 네 가지</h2></div>
+<div class="row" style="gap:48px"><div style="width:1060px"><table class="lg"><tr class="h"><th style="width:24%">버그</th><th style="width:34%">필수 조치</th><th style="width:42%">흔한 원인 <b>(보강)</b></th></tr>
+<tr><td>룩어헤드 편향</td><td>이벤트 시각 기준 타임스탬프</td><td>종가로 만든 신호를 같은 종가에 체결</td></tr>
+<tr><td>생존자 편향</td><td>상장폐지 종목 포함</td><td>현재 지수 구성 종목으로 과거를 검증</td></tr>
+<tr><td>슬리피지 0</td><td>스프레드 + 시장 충격 모델</td><td>중간 가격에 전량 체결로 가정</td></tr>
+<tr><td>겹치는 라벨</td><td>purge + embargo 분할</td><td>20일 수익률 라벨을 매일 생성</td></tr>
+</table></div><div class="col" style="gap:12px"><p style="font-weight:600">무작위 수익률에 모멘텀 신호를 붙였을 때의 Sharpe</p><p class="big" style="font-size:120px">2.89</p><p>신호를 하루 미루지 않은 경우</p><p class="big" style="font-size:120px;color:#1D5B99">0.00</p><p>하루 미뤄 바로잡은 경우</p></div></div><div class="rule"><p class="rl">증상</p><p class="rt">이 버그들은 예외를 던지지 않는다. 대개 결과가 좋아지는 쪽으로 틀리기 때문에 의심받지 않는다.</p></div>
+<p class="src">실측: backtest_traps.py, 400개 경로 × 5년, 20일 모멘텀</p>
+<aside>오른쪽 숫자는 수익률이 완전히 무작위인 데이터입니다. 당연히 벌 수 있는 전략이 없습니다. 그런데 shift 한 번을 빠뜨리면 Sharpe 2.89가 나옵니다. 백테스트 결과가 놀랄 만큼 좋다면 축하하기 전에 이 네 가지부터 확인하세요.</aside>
+</section>

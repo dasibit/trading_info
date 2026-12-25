@@ -1,0 +1,15 @@
+<section id="c05b" lang="ko">
+<div class="head">
+<p class="eye">2부 시험 · 05 누수 없는 백테스트</p>
+<h2>주문이 커지면 내가 가격을 밀어낸다</h2>
+</div>
+<div class="row" style="gap:80px;align-items:flex-end">
+<div style="display:flex;gap:48px"><div style="width:220px;display:flex;flex-direction:column;gap:12px"><div style="height:380px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:84px;box-sizing:border-box;padding-top:16px;background:#BFC9C2"><p style="text-align:center;font-weight:700;font-size:36px;line-height:1.2;color:#10202B">20bp</p></div></div><p style="text-align:center;font-size:28px">거래량의 1%</p></div><div style="width:220px;display:flex;flex-direction:column;gap:12px"><div style="height:380px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:188px;box-sizing:border-box;padding-top:16px;background:#0B6E63"><p style="text-align:center;font-weight:700;font-size:36px;line-height:1.2;color:#F5F6F1">45bp</p></div></div><p style="text-align:center;font-size:28px">5% (상한)</p></div><div style="width:220px;display:flex;flex-direction:column;gap:12px"><div style="height:380px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:374px;box-sizing:border-box;padding-top:16px;background:#BFC9C2"><p style="text-align:center;font-weight:700;font-size:36px;line-height:1.2;color:#10202B">89bp</p></div></div><p style="text-align:center;font-size:28px">20%</p></div></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="card" style="padding:32px"><p class="tag">시장 충격 모형</p><p style="font-size:40px;font-weight:700;line-height:1.4">Y × σ × √(Q ÷ ADV)</p><p>Q는 주문량, ADV는 20일 평균 거래량, σ는 일일 변동성, Y는 보정 계수입니다.</p></div>
+<div class="card" style="padding:32px"><p class="tag">함께 빼야 하는 비용</p><p>반 스프레드, 거래 수수료, 공매도 차입비</p></div>
+</div>
+</div>
+<p class="small">Y = 1, 일일 변동성 2%로 가정한 계산 예시. 1bp는 0.01%</p>
+<aside>하루 거래량의 5%를 사면 예상 충격은 약 45bp, 즉 0.45%입니다. 거래 한 번에 0.45%라면 대부분의 단기 전략은 여기서 사라집니다. 주문이 5배가 돼도 충격은 2.2배만 늘지만, 금액으로는 수량이 곱해지니 훨씬 빨리 커집니다. 원문이 거래량의 5%를 상한으로 둔 이유입니다. 그래프는 계수를 1로 놓은 예시라는 점을 꼭 말씀해 주세요. 실제 계수는 시장과 종목마다 다시 추정해야 합니다.</aside>
+</section>

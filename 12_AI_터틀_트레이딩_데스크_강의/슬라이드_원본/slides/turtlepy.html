@@ -1,0 +1,40 @@
+<section id="turtlepy" lang="ko">
+<p class="tag src">원문 2단계 · 코드는 새로 작성</p>
+<h2>계산은 프롬프트가 아니라 turtle.py에 둔다</h2>
+<div class="cols" style="gap:40px">
+<div class="code" style="width:1130px"><pre>def indicators(df):
+    out  = df.copy()
+    prev = out["Close"].shift()
+    tr = pd.concat([out["High"] - out["Low"],
+                    (out["High"] - prev).abs(),
+                    (out["Low"]  - prev).abs()], axis=1).max(axis=1)
+    out["N"] = tr.rolling(20).mean()
+    for n in (20, 55):                          # 진입 채널
+        out[f"hi{n}"] = out["High"].rolling(n).max().shift()
+    for n in (10, 20):                          # 청산 채널
+        out[f"lo{n}"] = out["Low"].rolling(n).min().shift()
+    return out
+
+def unit_size(equity, n, risk_pct=1.0):
+    return int(equity * risk_pct / 100 // n) if n and n > 0 else 0</pre></div>
+<div class="col">
+<h3>이 파일이 내는 값</h3>
+<table style="font-size:26px">
+<tr><th>값</th><th>규칙</th></tr>
+<tr><td>N</td><td>2</td></tr>
+<tr><td>20·55일 고가</td><td>1</td></tr>
+<tr><td>10·20일 저가</td><td>6</td></tr>
+<tr><td>S1·S2 진입 여부</td><td>1</td></tr>
+<tr><td>유닛 수량</td><td>3</td></tr>
+<tr><td>스톱 = 종가 − 2N</td><td>4</td></tr>
+<tr><td>추가 = 종가 + ½N</td><td>5</td></tr>
+</table>
+<p class="small" style="margin-top:24px">프롬프트에 적은 규칙은 대화하다 보면 흐려진다. 코드는 설득당하지 않는다.</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="note">Python 3.10 이상, pandas. 원문의 계산을 실습 키트용으로 새로 쓴 코드이며 핵심만 옮겼다. 원문 코드는 X 아티클에서 볼 수 있다.</p>
+<aside>코드에서 볼 곳은 두 군데입니다. 첫째, TR의 세 후보 중 최댓값을 고르는 부분. 둘째, 채널 끝에 붙은 shift입니다. 이 shift가 빠지면 미래를 훔쳐보거나 신호가 아예 안 나옵니다.
+원문의 함수는 N, 네 가지 채널, 진입 여부, 유닛, 스톱, 추가 가격을 한 표에 붙여 돌려줍니다. 실습 키트는 같은 계산을 역할별 함수로 나눴습니다.
+키트에는 미래 데이터를 잘라내도 과거 지표가 변하지 않는지 확인하는 테스트가 들어 있습니다.</aside>
+</section>

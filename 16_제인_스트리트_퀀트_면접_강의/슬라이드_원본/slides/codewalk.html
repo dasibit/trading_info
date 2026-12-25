@@ -1,0 +1,23 @@
+<section id="codewalk" lang="ko">
+<h2>이 코드는 손님 백만 명을 상대로 장사해 보는 것이다</h2>
+<table>
+<tr><th style="width:21%">하는 일</th><th style="width:35%">해당 코드</th><th style="width:44%">쉬운 설명</th></tr>
+<tr><td><b>1. 주사위 굴리기</b></td><td class="mono">a, b = rng.randint(1, 6), …</td><td>숨겨진 두 눈을 정한다</td></tr>
+<tr><td><b>2. 손님 정하기</b></td><td class="mono">rng.random() &lt; informed</td><td>정해 둔 비율만큼 ‘몰래 본 손님’이 온다</td></tr>
+<tr><td><b>3. 거래 정하기</b></td><td class="mono">est > 8, est &lt; 6</td><td>예상 합이 8보다 크면 사고, 6보다 작으면 판다</td></tr>
+<tr><td><b>4. 손익 더하기</b></td><td class="mono">pnl += 8 - (a + b)</td><td>8을 받고 팔았으니 실제 합만큼 내준다</td></tr>
+<tr><td><b>5. 평균 내기</b></td><td class="mono">return pnl / n</td><td>모두 더해 손님 수로 나눈다. 1부의 기댓값과 같다</td></tr>
+</table>
+<div class="panel" style="margin-top:28px; padding:22px 36px; gap:6px"><h3 class="key">왜 굳이 백만 번이나 할까?</h3><p>열 번만 하면 운에 따라 결과가 크게 흔들린다. 횟수가 많을수록 평균이 진짜 값에 가까워진다.</p></div>
+<div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">머리로 푼 답이 맞는지 컴퓨터로 직접 해 보고 확인하는 것이다.</p></div>
+<p class="foot">4부 코드와 데이터</p>
+<aside>코드가 낯선 수강생을 위한 설명입니다. (3분)
+
+앞 슬라이드의 코드를 띄워 두고 한 줄씩 짚어도 좋습니다. 개발자만 있는 자리라면 건너뛰세요.
+
+변수 이름의 뜻: informed는 정보를 가진 손님의 비율, est는 예상 합(estimate), side는 산다/판다, pnl은 손익(profit and loss)입니다. seed는 무작위 수의 출발점으로, 같은 값을 쓰면 매번 같은 결과가 나옵니다.
+
+3번 줄은 몰래 본 손님의 규칙입니다. 모르는 손님은 rng.choice로 사기와 팔기를 반반으로 정합니다.
+
+직접 해 보기: n을 10, 1,000, 100,000으로 바꿔 가며 결과가 얼마나 흔들리는지 관찰하게 하세요.</aside>
+</section>

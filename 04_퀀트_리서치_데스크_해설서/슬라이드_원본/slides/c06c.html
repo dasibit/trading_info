@@ -1,0 +1,14 @@
+<section id="c06c" lang="ko">
+<div class="head">
+<p class="eye">2부 시험 · 06 과최적화와 다중검정</p>
+<h2>하나라도 떨어지면 탈락하는 네 관문</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:28px">
+<div class="card" style="padding:32px 36px"><p class="tag">관문 1 · 퍼지 교차검증</p><h3>겹치는 구간을 버렸는가</h3><p>검증 구간과 수익률 기간이 겹치는 학습 표본을 제거합니다.</p></div>
+<div class="card" style="padding:32px 36px"><p class="tag">관문 2 · t값 3.0 초과</p><h3>우연이라기엔 충분히 큰가</h3><p>수백 개 팩터가 이미 시험된 현실을 반영한 높은 기준입니다.</p></div>
+<div class="card" style="padding:32px 36px"><p class="tag">관문 3 · DSR</p><h3>시도 횟수를 빼고도 남는가</h3><p>N번 중 최고라는 점과 수익률의 비대칭을 함께 보정합니다.</p></div>
+<div class="card" style="padding:32px 36px"><p class="tag">관문 4 · PBO 0.25 미만</p><h3>1등이 다른 구간에서도 버티는가</h3><p>학습 1등이 검증에서 중간 아래로 떨어질 확률입니다.</p></div>
+</div>
+<p class="small">PBO 0.25는 원문의 선택입니다. PBO를 제안한 논문은 관례적 기각 기준으로 0.05 초과를 소개합니다.</p>
+<aside>네 관문은 서로 다른 거짓말을 잡습니다. 첫째는 정보 누수, 둘째는 약한 증거, 셋째는 많은 시도, 넷째는 순위의 불안정입니다. 퍼지는 어렵게 들리지만 간단합니다. 5일 뒤 수익률을 맞히는 모델이라면, 금요일 표본의 정답에 다음 주 가격이 들어 있습니다. 다음 주가 검증 구간이면 그 표본을 버려야 합니다. 해설서에 그림이 있으니 함께 보시면 좋습니다.</aside>
+</section>

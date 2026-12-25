@@ -1,0 +1,12 @@
+<section id="c06b" lang="ko">
+<div class="head">
+<p class="eye">2부 시험 · 06 과최적화와 다중검정</p>
+<h2>실패한 실험을 지우면 가짜가 통과한다</h2>
+</div>
+<div class="row" style="flex:1">
+<div class="card bad" style="justify-content:center"><p class="tag">시도를 1번이라고 숨기면</p><p class="big">99.3%</p><p>진짜일 확률이 아주 높다는 평가가 나옵니다.</p></div>
+<div class="card ai" style="justify-content:center"><p class="tag">100번 시도했다고 밝히면</p><p class="big">33.4%</p><p>같은 전략, 같은 수익률인데 탈락입니다.</p></div>
+</div>
+<p class="lead" style="width:1664px">두 숫자는 같은 무작위 전략의 <b>디플레이티드 샤프 비율(DSR)</b>입니다. 시도 횟수만 바꿔 계산했습니다.</p>
+<aside>앞에서 본 샤프 2.47짜리 가짜 전략을 DSR로 평가했습니다. DSR은 관측된 샤프가 우연의 최고치보다 정말 클 확률입니다. 시도 횟수를 숨기면 99.3%, 정직하게 밝히면 33.4%입니다. 전략은 그대로인데 장부의 정직함만 달라졌습니다. trials.csv를 지우면 안 되는 이유가 이 두 숫자에 있습니다. 참고로 원문은 DSR이 양수면 된다고 적었지만, DSR은 확률이라 거의 항상 양수입니다. 0.95 같은 기준을 따로 정해야 합니다.</aside>
+</section>

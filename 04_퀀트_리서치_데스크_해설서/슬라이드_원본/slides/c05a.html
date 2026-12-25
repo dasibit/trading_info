@@ -1,0 +1,13 @@
+<section id="c05a" lang="ko">
+<div class="head">
+<p class="eye">2부 시험 · 05 누수 없는 백테스트</p>
+<h2>월요일 종가를 보고 월요일 종가에 살 수는 없다</h2>
+</div>
+<div class="row" style="flex:1;gap:24px">
+<div class="card" style="justify-content:center"><p class="tag">월요일 장 마감 (t)</p><h3>종가가 정해지고 신호가 나온다</h3><p>이 시점에는 이미 그 가격에 살 수 없습니다.</p></div>
+<svg width="72" height="24" viewBox="0 0 72 24" aria-label="다음 단계로 이어지는 화살표" style="align-self:center;flex:none"><path d="M0 12H58" stroke="#4A5960" stroke-width="3" fill="none"/><path d="M58 3L72 12L58 21z" fill="#4A5960"/></svg>
+<div class="card ai" style="justify-content:center"><p class="tag">화요일 (t+1)</p><h3>시가 또는 VWAP으로 체결한다</h3><p>밤사이 가격이 변했다면 그 손익도 그대로 반영합니다.</p></div>
+</div>
+<div class="card bad" style="flex:none"><p class="tag">흔한 버그</p><p>월요일 종가로 신호를 만들고 월요일 종가에 샀다고 기록합니다. 현실에 없는 거래가 수익으로 남습니다.</p></div>
+<aside>말로 들으면 당연한데 코드에서는 정말 자주 틀립니다. 데이터프레임에서 같은 행의 신호와 수익률을 곱하는 순간 이 버그가 생깁니다. 그래서 원문은 규칙으로 적는 데서 그치지 않고, 엔진 자체가 같은 봉 체결을 거부하도록 만들라고 합니다. VWAP은 하루 거래량을 가중치로 쓴 평균 가격입니다. 사람이 조심하는 것과 시스템이 막는 것의 차이를 강조해 주세요.</aside>
+</section>

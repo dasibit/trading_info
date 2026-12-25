@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>차바이오텍 종목 리포트</title>
+<meta name="claude:search" content="코스닥 차바이오텍(085660)의 주가, 실적, 자금조달, 계열사, 지분구조, 주요 주주와 인맥, 주가 재료와 일정을 공시와 보도로 정리한 한국어 기업 분석 리포트. 주가를 코스닥 지수와 비교하고, 재료를 방향과 분야로 걸러 보고, 인맥 지도에서 사람이나 회사를 눌러 연결 관계를 본다. 흰 바탕과 민트색, 검은색 면으로 된 한 장짜리 종목 분석이자 지배구조 분석 페이지.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0f0d);--ink:light-dark(#0c0f0d,#eef4f0);--mut:light-dark(#55605a,#a3b3a9);--line:light-dark(#d8dfda,#2d3631);--soft:light-dark(#f2f6f3,#141a17);--field:light-dark(#b8f5d0,#11301f);--onf:light-dark(#0c0f0d,#d3fbe2);--blk:light-dark(#0c0f0d,#18201b);--acc:light-dark(#0b8a55,#2fae76);--hd:"Space Grotesk","Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3,.fig{font-family:var(--hd);font-weight:700;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,38px);line-height:1.2;max-width:22em;margin-bottom:.5em}h3{font-size:20px;line-height:1.35;margin-bottom:10px}
+p{margin:0 0 12px;max-width:68ch}ol,ul,dl,dd,figure{margin:0;padding:0}li{list-style:none}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+.band{padding-block:clamp(40px,5.5vw,80px);padding-inline:max(16px,5vw,calc((100vw - 1240px)/2))}
+.sub{color:var(--mut);max-width:68ch;margin-bottom:28px}.src{font-size:13px;line-height:1.6;color:var(--mut);margin:14px 0 0;max-width:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:48px 56px;align-items:start}.two+.two,.gap{margin-top:52px}.scroll{overflow-x:auto}.scroll a{flex:none}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;white-space:nowrap}th:last-child,td:last-child{padding-right:0}th{font-weight:600;font-size:13px;color:var(--mut)}th:first-child,td:first-child,.l{text-align:left}td.l{white-space:normal}.name{min-width:3.8em}
+button{font:600 15px/1 inherit;font-family:inherit;color:inherit;background:none;border:1.5px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chip{display:inline-block;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600;line-height:1.5;white-space:nowrap}.up{background:var(--field);color:var(--onf)}.dn{background:var(--ink);color:var(--bg)}.bo{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pts li{padding:13px 0;border-bottom:1px solid var(--line)}.pts b{display:block}.pts li:first-child{border-top:2px solid var(--ink)}
+.panel{background:var(--soft);border-radius:14px;padding:24px}.panel ul li{padding:8px 0;border-bottom:1px solid var(--line)}.panel ul li:last-child{border:0}
+@media(max-width:600px){table{font-size:14px}th,td{padding-right:8px}.scroll .name{position:sticky;inset-inline-start:0;white-space:normal;background:var(--bg)}.panel{padding:20px 16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.lead{background:var(--field);color:var(--onf);padding:clamp(28px,4vw,56px) clamp(20px,3vw,48px) clamp(28px,4vw,52px) max(16px,5vw,calc((100vw - 1240px)/2))}
+.lead h1{font-size:clamp(30px,3.5vw,46px);line-height:1.18;margin:10px 0 28px;text-wrap:pretty}
+.lead p{margin:0}.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.price .fig{font-size:clamp(60px,8vw,104px);line-height:.95;letter-spacing:-.05em}.price span{font-size:24px;font-weight:700}.price i{font-style:normal;font-weight:600;font-size:18px}
+.lead dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:28px;padding-top:20px;border-top:2px solid currentColor}
+.lead dt{font-size:13px}.lead dd{font-weight:700;font-size:18px;line-height:1.35}
+.plot{padding:clamp(24px,3vw,44px) max(16px,5vw,calc((100vw - 1240px)/2)) 24px clamp(16px,3vw,44px);display:flex;flex-direction:column}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}.bar h2{font-size:20px;margin:0}.bar div{display:flex;gap:8px}
+.lg{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:14px;margin:10px 0 0;max-width:none}.lg span::before{content:"";display:inline-block;width:22px;height:0;border-top:2.5px solid var(--ink);margin-right:8px;vertical-align:4px}.lg .k::before{border-top:2.5px dashed var(--acc)}.lg b{font-variant-numeric:tabular-nums}
+.wrap{position:relative;flex:1;display:flex;align-items:center}.wrap svg{display:block;width:100%;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:8px;font-size:13px;line-height:1.45;white-space:nowrap;opacity:0}.tip b{display:block;font-size:16px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.lead,.plot{padding-inline:max(16px,5vw)}}
+</style>
+<header class="hero">
+  <div class="lead">
+    <p>차바이오텍 · 코스닥 085660</p>
+    <h1>주식연계 빚은 털었고, 본업 적자와 차헬스케어가 남았다</h1>
+    <p class="price"><b class="fig">8,360</b><span>원</span><i>▼190 (−2.22%)</i></p>
+    <p>2026년 12월 24일 정규장 종가</p>
+    <dl>
+      <div><dt>시가총액</dt><dd>7,773억원</dd></div>
+      <div><dt>주가순자산비율(PBR)</dt><dd>2.3배</dd></div>
+      <div><dt>52주 최고 23,950원 대비</dt><dd>−65%</dd></div>
+      <div><dt>52주 최저 6,450원 대비</dt><dd>+30%</dd></div>
+    </dl>
+  </div>
+  <div class="plot">
+    <div class="bar"><h2 id="pt">최근 1년 종가와 사건 8개</h2><div><button id="r1" aria-pressed="true">1년</button><button id="r5" aria-pressed="false">2021년부터</button></div></div>
+    <p class="lg"><span>차바이오텍 <b>8,360원</b></span><span class="k">코스닥 지수만큼 움직였다면 <b id="kl">11,648원</b></span></p>
+    <div class="wrap"><svg id="pc" tabindex="0" role="img" aria-label="차바이오텍 종가와 코스닥 지수 비교. 차바이오텍은 2026년 1월 29일 23,850원까지 올랐다가 11월 3일 6,720원까지 내렸고 12월 24일 8,360원으로 마감했다. 1년 동안 코스닥 지수는 19%, 차바이오텍은 42% 내렸다"></svg><div class="tip" id="tip"></div></div>
+    <p class="src"><span id="nt">숫자는 아래 사건 목록의 번호입니다. </span>종가는 <a href="https://stockanalysis.com/quote/kosdaq/085660/history/">Stock Analysis(S&amp;P)</a>와 <a href="https://markets.hankyung.com/stock/085660">한국경제</a>, 지수는 <a href="https://finance.daum.net/domestic/kosdaq">다음 금융</a></p>
+  </div>
+</header>
+
+<style>
+nav{display:flex;gap:2px;padding:6px max(12px,calc(5vw - 14px),calc((100vw - 1268px)/2));background:var(--bg);border-block:1px solid var(--line);scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}nav a:hover{background:var(--soft)}
+@media(min-width:901px){nav{position:sticky;top:0;z-index:9}}
+.key{background:var(--blk);color:#eef4f0}.key h2{color:#fff}
+.key ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:32px 28px;margin-top:12px}@media(min-width:1100px){.key ol{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.key .fig{display:block;font-size:44px;line-height:1.1;color:#b8f5d0;margin-bottom:10px;white-space:nowrap}.key .fig small{font-size:20px;letter-spacing:0;margin-left:2px}.key li p{font-size:15px;line-height:1.65;margin:0}.key strong{display:block;font-size:17px;line-height:1.4;margin-bottom:6px;color:#fff}
+</style>
+<nav class="scroll" aria-label="목차"><a href="#price">주가</a><a href="#drivers">재료 21가지</a><a href="#dates">일정</a><a href="#finance">재무</a><a href="#group">계열사</a><a href="#owners">지분구조</a><a href="#people">인물·인맥</a><a href="#news">뉴스·공시</a><a href="#terms">용어</a><a href="#sources">출처</a></nav>
+<section class="band key">
+  <h2>먼저 알아야 할 다섯 가지</h2>
+  <ol>
+    <li><b class="fig">61<small>%</small></b><p><strong>매출은 미국 병원에서 나옵니다</strong>세포치료제 회사로 알려졌지만 올해 1~9월 매출의 61%⁠가 미국입니다. LA 할리우드 차병원이 실적을 좌우합니다.</p></li>
+    <li><b class="fig">−831<small>억원</small></b><p><strong>영업적자가 두 배로 늘었습니다</strong>올해 1~9월 영업손실입니다. 작년 같은 기간은 413억원이었습니다. 순손실이 186억원에 그친 것은 지분과 부동산을 정리한 일회성 이익 1,718억원 덕분입니다.</p></li>
+    <li><b class="fig">0<small>원</small></b><p><strong>본사의 주식연계 빚은 사라졌습니다</strong>전환사채, 신주인수권부사채, 교환사채, 상환전환우선주를 올해 모두 갚거나 주식으로 바꿨습니다. 자회사가 발행한 전환사채는 남아 있습니다.</p></li>
+    <li><b class="fig">100<small>%</small></b><p><strong>KH그린 지분은 전부 담보입니다</strong>오너 가족회사 KH그린이 가진 차바이오텍 870만 주가 은행 대출과 차헬스케어 투자자 보호용 담보로 묶여 있습니다.</p></li>
+    <li><b class="fig">11.8<small>%</small></b><p><strong>곧 팔 수 있게 되는 주식입니다</strong>2027년 1월 7일부터 2월 12일까지 카카오, LG CNS, 한화의 보호예수가 풀립니다. 세 곳 모두 33~36% 평가손실 상태입니다.</p></li>
+  </ol>
+</section>
+
+<style>
+.ev li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:start}.ev i{font:700 14px/26px var(--hd);width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);text-align:center}.ev time{display:block;font-size:13px;color:var(--mut)}.ev b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 14px;align-items:center;padding:7px 0}.row span{font-size:15px;line-height:1.35}.row span small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.trk{display:flex;align-items:center;gap:8px}.trk i{height:20px;width:calc((100% - 6.3em)*var(--p));background:var(--mut);border-radius:0 4px 4px 0;flex:none}.trk b{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}.on i{background:var(--acc)}.on span,.on b{font-weight:700}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:44px 48px;margin-top:52px}.three .row{grid-template-columns:7em minmax(0,1fr)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,8.4em) minmax(0,1fr)}}
+</style>
+<section class="band" id="price">
+  <h2>시장이 무너질 때 더 많이 떨어졌습니다</h2>
+  <p class="sub">코스닥 지수는 4월 24일부터 7월 30일까지 46% 내렸고, 같은 기간 차바이오텍은 55% 내렸습니다. 연초에는 대기업 투자와 비대면진료 테마로 지수보다 훨씬 많이 올랐지만, 1년 전체로 보면 지수가 19% 내리는 동안 42% 내렸습니다.</p>
+  <div class="two">
+    <div><h3>차트 속 사건</h3><ol class="ev" id="ev"></ol></div>
+    <div><h3>누가 얼마에 샀나</h3><p>최근 1년 반 동안 새 주식을 받은 투자자의 매입 단가입니다. 2025년 6월 유상증자 참여자만 이익 구간입니다.</p><div id="lad"></div>
+      <p class="src">매입 단가: <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001539">분기보고서(2026.9) 증자 현황</a></p></div>
+  </div>
+  <div class="three">
+    <div><h3>주식 수는 21개월 새 65% 늘었습니다</h3><div id="shr"></div><p class="src">보통주 발행주식 수. 회사 이익이 같아도 한 주의 몫은 그만큼 줄었습니다.</p></div>
+    <div><h3>외국인은 팔고, 공매도는 적습니다</h3>
+      <table><tr><th>누적 순매수</th><th>5일</th><th>20일</th><th>60일</th></tr><tr><td>외국인</td><td>−26만 주</td><td>−14만 주</td><td>−101만 주</td></tr><tr><td>기관</td><td>+5만 주</td><td>−78만 주</td><td>+13만 주</td></tr></table>
+      <p class="src">외국인 보유율 6.43%, 12월 24일 <a href="https://finance.daum.net/domestic/stocks/085660/flow">다음 금융</a>. 공매도 잔고는 16만 5천 주로 전체의 0.18%, 12월 22일 <a href="https://data.krx.co.kr/comm/srt/srtLoader/index.cmd?screenId=MDCSTAT300&amp;isuCd=085660">한국거래소</a></p></div>
+    <div><h3>증권사 목표주가가 없습니다</h3><p>한국경제 컨센서스에 투자의견과 목표주가가 하나도 등록돼 있지 않습니다. 비교할 전문가 추정치가 없으니 공시를 직접 따라가야 하는 종목입니다.</p><p class="src"><a href="https://markets.hankyung.com/stock/085660/consensus">한국경제 컨센서스</a>, 12월 24일 기준</p></div>
+  </div>
+</section>
+
+<style>
+#drivers{background:var(--soft)}.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.flt button{background:var(--bg)}.flt button[aria-pressed=true]{background:var(--ink)}
+.dl{margin-top:16px;border-top:2px solid var(--ink)}.dl li{display:grid;grid-template-columns:84px minmax(0,17em) minmax(0,1fr) 92px;gap:6px 24px;padding:17px 0;border-bottom:1px solid var(--line)}
+.dl h3{font-size:18px;margin:0 0 2px}.dl time{font-size:14px;color:var(--mut)}.dl p{margin:0;font-size:15px;max-width:none}.dl p span{display:block;font-size:13px;color:var(--mut);margin-top:3px}.dl p a{margin-right:10px}.dl .m{font-size:13px;line-height:1.5;color:var(--mut)}.dots{font-size:15px;letter-spacing:2px;display:block;color:var(--ink)}
+#more{margin-top:20px;background:var(--ink);color:var(--bg);border-color:var(--ink);padding:0 22px}
+@media(max-width:1000px){.dl li{grid-template-columns:auto minmax(0,1fr)}.dl .m{grid-area:1/2}.dots{display:inline;margin-right:6px}.dl li>div:not(.m),.dl p{grid-column:1/-1}}
+</style>
+<section class="band" id="drivers">
+  <h2>주가를 움직일 재료 21가지</h2>
+  <p class="sub">상방은 오르게, 하방은 내리게 할 가능성이 큰 재료입니다. 방향과 영향 크기는 공시와 보도를 읽고 매긴 작성자의 판단입니다.</p>
+  <div class="flt" id="f1" role="group" aria-label="방향으로 거르기"></div>
+  <div class="flt" id="f2" role="group" aria-label="분야로 거르기"></div>
+  <p class="src" id="cnt" aria-live="polite"></p>
+  <ol class="dl" id="dl"></ol>
+  <button id="more"></button>
+</section>
+
+<style>
+#dates{background:var(--field);color:var(--onf)}#dates .sub,#dates .src{color:inherit}
+.tl{border-top:2px solid currentColor}.tl li{display:grid;grid-template-columns:9.5em 5em minmax(0,1fr);gap:4px 20px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent);align-items:baseline}
+.tl time{font:700 18px/1.3 var(--hd);letter-spacing:-.02em}.tl em{font-style:normal;font-size:14px;font-weight:600}.tl p{margin:0}.tl .hot{background:light-dark(#0c0f0d,#d3fbe2);color:light-dark(#fff,#0c0f0d);padding-inline:16px;margin-inline:-16px;border-radius:10px;border-color:transparent;margin-block:4px}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr) auto}.tl p{grid-column:1/-1}.tl .hot{margin-inline:-8px;padding-inline:8px}}
+</style>
+<section class="band" id="dates">
+  <h2>달력에 적어 둘 날짜</h2>
+  <p class="sub">색을 채운 세 줄이 보호예수 해제일입니다. 합치면 1,098만 주로, 최근 20일 평균 거래량의 약 30배입니다.</p>
+  <ol class="tl" id="tl"></ol>
+  <p class="src">보호예수와 중재 일정은 <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001539">분기보고서(2026.9)</a>, 기준일은 <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214900785">12월 14일 공시</a>. 실적과 주총 시기는 올해 공시일로 미뤄 잡은 예상입니다.</p>
+</section>
+
+<style>
+.qc svg{display:block;width:100%}.div .row{grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 5.2em}.div .ax{position:relative;height:22px;background:linear-gradient(var(--line),var(--line)) 32% 0/1px 100% no-repeat}.div .ax i{position:absolute;top:1px;height:20px;border-radius:4px}.div b{text-align:right;font-variant-numeric:tabular-nums;font-size:15px}.div .sum{border-top:2px solid var(--ink);margin-top:4px;padding-top:11px;font-weight:700}
+.quad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));column-gap:56px;border-top:2px solid var(--ink)}.quad li{padding:14px 0;border-bottom:1px solid var(--line)}.quad b{display:block}
+</style>
+<section class="band" id="finance">
+  <h2>매출은 1조원대, 영업적자는 2022년부터 계속</h2>
+  <p class="sub">자회사까지 합친 연결 기준입니다. 외부감사 의견은 2023~2025년 모두 적정입니다.</p>
+  <div class="two">
+    <div><h3>3분기에 매출이 20% 줄었습니다</h3><div class="qc"><svg id="qc" role="img" aria-label="분기별 매출과 영업손실. 2026년 3분기 매출 2,555억원, 영업손실 242억원"></svg></div><p class="src">단위 억원. 위는 매출, 아래는 영업손실. <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001539">분기</a>·<a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260813001660">반기</a>·<a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260609000370">사업보고서</a>의 누적 실적을 분기로 나눴습니다.</p></div>
+    <div><h3>순손실이 작아 보이는 이유</h3><p>2026년 1~9월 손익을 순서대로 더한 것입니다. 영업손실을 일회성 이익이 메웠습니다.</p><div class="div" id="br"></div><p class="src">단위 억원. 기타손익에는 카카오헬스케어 등 관계기업 처분·재분류 이익 1,145억원과 부동산 매각 이익 573억원이 들어 있습니다.</p></div>
+  </div>
+  <div class="two">
+    <div><h3>매출의 61%⁠는 미국, 적자는 한국과 미국에 반반</h3>
+      <table><tr><th>2026년 1~9월</th><th>매출</th><th>비중</th><th>영업손익</th></tr><tr><td>미국</td><td>5,497</td><td>61.0%</td><td>−410</td></tr><tr><td>한국</td><td>1,970</td><td>21.9%</td><td>−399</td></tr><tr><td>싱가포르·호주</td><td>1,507</td><td>16.7%</td><td>−22</td></tr><tr><td>일본</td><td>42</td><td>0.5%</td><td>+7</td></tr></table>
+      <h3 style="margin-top:36px">매출을 종류별로 나누면</h3><div id="mix"></div><p class="src">2026년 1~9월 매출 9,016억원의 구성. 단위 억원과 %. 분기보고서 영업부문·수익 주석</p>
+    </div>
+    <div><h3>한눈에 보는 연결 재무</h3><div class="scroll">
+      <table><tr><th class="name">억원</th><th>2023</th><th>2024</th><th>2025</th><th>2026.9</th></tr>
+      <tr><td class="name">매출</td><td>9,540</td><td>10,450</td><td>12,683</td><td>9,016</td></tr>
+      <tr><td class="name">영업손익</td><td>−96</td><td>−597</td><td>−488</td><td>−831</td></tr>
+      <tr><td class="name">순손익</td><td>−56</td><td>−113</td><td>−1,467</td><td>−186</td></tr>
+      <tr><td class="name">영업활동 현금</td><td>+130</td><td>−482</td><td>−721</td><td>−1,248</td></tr>
+      <tr><td class="name">자산</td><td>17,256</td><td>21,848</td><td>25,476</td><td>26,001</td></tr>
+      <tr><td class="name">부채</td><td>10,692</td><td>14,755</td><td>17,383</td><td>17,073</td></tr>
+      <tr><td class="name">자본</td><td>6,563</td><td>7,092</td><td>8,092</td><td>8,928</td></tr>
+      <tr><td class="name">부채비율</td><td>163%</td><td>208%</td><td>215%</td><td>191%</td></tr></table></div>
+      <p class="src">2026.9 손익은 9개월 누적. 2023~2025년 현금흐름은 <a href="https://stockanalysis.com/quote/kosdaq/085660/financials/">S&amp;P 집계</a>, 나머지는 DART</p></div>
+  </div>
+  <div class="gap"><h3>숫자를 읽을 때 놓치기 쉬운 네 가지</h3>
+    <ul class="quad">
+      <li><b>미국 추가 의료수가(QAF)가 분기 매출을 흔듭니다</b>3분기 QAF 매출이 1년 전 505억원에서 53억원으로 줄었습니다. 전체 매출 감소의 72%⁠입니다. 병원 진료 매출도 7% 줄었지만, 수가가 언제 장부에 잡히느냐의 영향이 더 컸습니다. <a href="https://news.nate.com/view/20261113n29019">보도</a></li>
+      <li><b>할리우드 차병원 대출 US$1.6억이 단기부채로 잡혀 있습니다</b>신축 병동 공사가 늦어져 대출 약정을 어긴 상태이고, 은행이 바로 갚으라고 요구할 수 있습니다. 조건을 다시 협상하는 중입니다.</li>
+      <li><b>차헬스케어 투자자에게 돌려줘야 할 수도 있는 돈이 부채로 잡혀 있습니다</b>피움 조합 풋옵션이 1,692억원으로 기록돼 있습니다. 예전 투자자 몫은 530억원에서 26억원으로 거의 정리됐습니다.</li>
+      <li><b>CMG제약 지분은 장부가와 시장가 차이가 큽니다</b>본사 장부에는 527억원인데 9월 말 시장가는 202억원이었습니다. 영업권도 1,476억원 남아 있어 연말 결산의 손상 검토를 지켜볼 필요가 있습니다.</li>
+    </ul></div>
+</section>
+
+<style>
+#group{background:var(--soft)}#group .name{background:var(--soft)}.in{padding-left:18px!important}.in::before{content:"└ ";color:var(--mut)}td small{display:block;color:var(--mut);font-size:13px;font-weight:400;white-space:normal}
+.big td:first-child{font-weight:700}
+@media(max-width:600px){#gt .name{min-width:9.6em}}
+</style>
+<section class="band" id="group">
+  <h2>차헬스케어 한 곳이 연결 매출의 78%</h2>
+  <p class="sub">차바이오텍은 지주회사처럼 계열사를 거느립니다. 101개 종속회사 대부분이 차헬스케어 아래 해외 병원과 난임센터입니다.</p>
+  <div class="scroll"><table id="gt"></table></div>
+  <p class="src">단위 억원. 차헬스케어·차케어스·CMG제약은 각자의 연결 기준이며 내부거래를 빼기 전 숫자입니다. 지분율은 2026년 9월 말이고, └ 표시는 바로 위 회사를 통해 가진 지분입니다. 마티카바이오랩스의 2025년 순이익은 매출보다 훨씬 커서 일회성 이익으로 보입니다(추정). <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001539">분기보고서 종속기업 주석</a></p>
+  <div class="two gap">
+    <div><h3>2026년에 정리한 것</h3><ul class="pts">
+      <li><b>차헬스케어 지분 769만 주</b>2,000억원에 피움 조합에 매각(6월 30일). 차바이오텍도 이 조합에 600억원을 출자</li>
+      <li><b>솔리더스인베스트먼트</b>벤처투자사. 계열사가 가진 지분을 306억원에 JW홀딩스에 매각(3월 13일)</li>
+      <li><b>차백신연구소</b>38.3%⁠에서 5%⁠로 축소. 회사 이름이 아리바이오랩으로 바뀜</li>
+      <li><b>역삼동 토지와 판교 사옥 지분</b>성광의료재단에 매각해 573억원의 이익을 냄</li>
+      <li><b>카카오헬스케어</b>외부 투자로 지분율이 83.6%⁠에서 43.1%⁠로 낮아져, 매출은 빠지고 손익만 지분만큼 반영</li></ul></div>
+    <div><h3>상장 계열사 두 곳과 판교 시설</h3><ul class="pts">
+      <li><b>CMG제약 (코스닥 058820) 4,060원</b>주가가 1,000원 아래로 떨어져 8월에 관리종목으로 지정됐습니다. 10주를 1주로 합친 뒤 10월 27일 다시 거래를 시작했습니다. 시가총액은 약 600억원입니다. <a href="https://m.dailypharm.com/user/news/340728">병합</a> · <a href="https://medicaltimes.com/Users/News/NewsView.html?ID=1170431">관리종목</a></li>
+      <li><b>차AI헬스케어 (코스피 025620) 4,440원</b>옛 제이준코스메틱입니다. 카카오헬스케어 지분 26.9%⁠를 가진 디지털 헬스케어 창구이고, 시가총액은 약 810억원입니다. <a href="https://stockanalysis.com/quote/krx/025620/">시세</a></li>
+      <li><b>판교 CGB (세포·유전자 위탁생산 시설)</b>연면적 6만6천㎡, 공사비 1,160억원. 차바이오텍 50%, CMG제약 40%, 차케어스 10%⁠가 나눠 냈고 2026년 3월 4일 사용승인을 받았습니다.</li></ul></div>
+  </div>
+  <div class="gap"><h3>신약 후보 17건은 모두 초기 단계입니다</h3><p>임상 3상이나 허가 단계에 있는 후보는 없습니다. 임상에 들어갔거나 날짜가 잡힌 일곱 개만 추렸습니다.</p>
+    <div class="scroll"><table><tr><th class="name">후보물질</th><th class="l">겨냥하는 병</th><th class="l">지금 단계</th><th class="l">다음 일정</th></tr>
+      <tr><td class="name">CHANK-101</td><td class="l">재발성 뇌종양(교모세포종)</td><td class="l">첨단재생의료 임상연구, 2026년 7월 승인</td><td class="l">4분기 환자 등록 추진. 유방암은 연구계획 제출 준비</td></tr>
+      <tr><td class="name">CHATIL-101</td><td class="l">난소암</td><td class="l">첨단재생의료 임상연구 진행</td><td class="l">이달까지 환자 등록 완료, 2027년 12월 종료 목표</td></tr>
+      <tr><td class="name">CHATIL-102</td><td class="l">난소암, 두경부암</td><td class="l">전임상. 연구자 임상 2026년 7월 승인</td><td class="l">제조공정 개발 마무리</td></tr>
+      <tr><td class="name">CHAMSC-201</td><td class="l">조기난소부전</td><td class="l">전임상</td><td class="l">2027년 6월 국내, 7월 미국·일본 임상 신청 목표</td></tr>
+      <tr><td class="name">CHAB-301</td><td class="l">재발성 각막미란</td><td class="l">전임상</td><td class="l">2028년 9월까지 국가신약개발사업 지원</td></tr>
+      <tr><td class="name">CordSTEM-DD</td><td class="l">퇴행성 디스크</td><td class="l">임상 1/2a상 종료</td><td class="l">장기 추적 관찰</td></tr>
+      <tr><td class="name">CBT210-POI</td><td class="l">조기난소부전</td><td class="l">임상 1상 종료</td><td class="l">장기 추적 관찰</td></tr></table></div>
+    <p class="src">2023년 아스텔라스에 넘긴 망막 세포 기술은 US$1,500만을 이미 받았고, 판매허가 단계에서 최대 US$1,700만을 더 받을 수 있습니다. <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001539">분기보고서 연구개발 현황</a></p></div>
+</section>
+
+<style>
+.chain{display:flex;align-items:stretch;gap:0;margin-bottom:36px}.chain div{flex:1 1 0;padding:18px 16px;border-radius:12px;background:var(--blk);color:#eef4f0}.chain div.m{background:var(--field);color:var(--onf)}.chain b{display:block;font:700 19px/1.25 var(--hd)}.chain small{font-size:13px;line-height:1.45;display:block;margin-top:4px}.chain i{flex:0 0 76px;align-self:center;text-align:center;font:700 16px/1.2 var(--hd)}.chain i::after{content:"→";display:block;font-weight:500;font-size:20px;line-height:1}
+@media(max-width:860px){.chain{flex-direction:column}.chain div{flex:none;padding:14px 16px}.chain i{flex:none;padding:7px 0}.chain i::after{content:"↓";display:inline;margin-left:6px}}
+.seg{display:flex;gap:2px;height:44px;margin-bottom:12px}.seg i{border-radius:4px;font-style:normal;font-weight:700;font-size:14px;line-height:44px;text-align:center;overflow:hidden;white-space:nowrap}.leg{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:44px}.leg li::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--c);box-shadow:inset 0 0 0 1px var(--line)}
+@media(min-width:601px){#ot small{display:inline;margin-left:8px}}
+</style>
+<section class="band" id="owners">
+  <h2>오너 측은 25% 지분으로 그룹을 움직입니다</h2>
+  <p class="sub">공시상 최대주주는 창업자 차광렬 소장이지만, 지분을 가장 많이 가진 곳은 장남 차원태 대표가 최대주주인 KH그린입니다.</p>
+  <div class="chain" role="group" aria-label="지배 구조"><div class="m"><b>차원태</b><small>장남, 차바이오텍 대표</small></div><i>40.1%</i><div class="m"><b>KH그린</b><small>가족회사, 부동산 임대업</small></div><i>9.36%</i><div><b>차바이오텍</b><small>상장사, 사실상 지주회사</small></div><i>62.2%</i><div><b>차헬스케어</b><small>비상장, 상장 추진</small></div><i>100%</i><div><b>할리우드 차병원</b><small>LA. 싱가포르·호주 법인은 63.7%</small></div></div>
+  <div class="seg" id="seg" role="img" aria-label="지분 구성. 최대주주 측 25.13%, 한화 8.40%, 카카오 2.58%, LG CNS 0.83%, 그 밖의 주주 63.05%"></div>
+  <ul class="leg" id="leg"></ul>
+  <div class="two">
+    <div><h3>주요 주주</h3><div class="scroll"><table id="ot"></table></div><p class="src">주식 수는 12월 18일 <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000388">대량보유보고서</a>와 분기보고서, 평가액은 8,360원 기준</p>
+      <h3 style="margin-top:40px">외부 투자자는 왜 들어왔나</h3><ul class="pts">
+      <li><b>한화손해보험·한화생명</b>보험 고객 건강관리와 여성 웰니스 사업을 함께하려고 1,000억원을 투자했습니다. 보유 목적을 <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260206001458">‘경영권 영향’</a>으로 신고해 단순 투자자와 다릅니다.</li>
+      <li><b>카카오</b>카카오헬스케어 지분을 700억원에 넘기고, 그중 300억원으로 차바이오텍 지분을 샀습니다. 사실상 <a href="https://m.medigatenews.com/news/2943812855">지분 맞교환</a>입니다.</li>
+      <li><b>LG CNS</b>병원과 집, 웨어러블을 잇는 AI 건강관리 서비스를 함께 만들기로 하고 <a href="https://economist.co.kr/article/view/ecn202602090057">100억원을 투자</a>했습니다.</li></ul></div>
+    <div><div class="panel"><h3>KH그린은 어떤 회사인가</h3><p>1995년 세운 부동산 임대회사입니다. 차광렬 소장과 특수관계자가 99.9%⁠를 갖고, 장남 차원태가 40.1%⁠로 최대주주입니다. 공시상 대표는 유옥연입니다.</p>
+      <ul><li><b>재무</b> 2025년 말 자산 2,797억원, 부채 2,235억원(별도 기준). 부채비율 398%</li><li><b>병원 건물주</b> 차움의원이 있는 청담동 오피스텔과 일산차병원 건물을 보유</li><li><b>자회사</b> 차바이오F&amp;C 93.7%(화장품·건강식품), 케이와이엠씨 60%(산후조리원 관리)</li><li><b>그룹과의 거래</b> 차바이오텍 그룹이 임차보증금 300억원을 맡겼고, KH그린은 그룹 전환사채 357억원을 갖고 200억원을 빌려줬습니다</li><li><b>지분 확대</b> 2025년 유상증자에서 306만 주를 더 샀습니다</li></ul>
+      <p class="src"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260414001035">감사보고서</a> · <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260417000641">연결감사보고서(2025)</a> · <a href="https://news.bizwatch.co.kr/article/0112/2022/03/19/0002">비즈워치</a></p></div>
+      <h3 style="margin-top:40px">최대주주 측 지분의 40%⁠가 담보입니다</h3><div class="scroll"><table><tr><th class="name">주주</th><th class="l">담보를 잡은 곳</th><th>주식 수</th><th>빌린 돈</th><th>기한</th></tr>
+      <tr><td class="name">KH그린</td><td class="l">피움 조합</td><td>646만 주</td><td>풋옵션 보증</td><td>상장 때까지</td></tr>
+      <tr><td class="name">KH그린</td><td class="l">하나은행</td><td>224만 주</td><td>100억원</td><td>2027.12.13</td></tr>
+      <tr><td class="name">차원희</td><td class="l">대신증권</td><td>46만 주</td><td>15억원</td><td>2027.3.8</td></tr>
+      <tr><td class="name">차원태</td><td class="l">하나은행</td><td>16만 주</td><td>9억원</td><td>2027.10.23</td></tr>
+      <tr><td class="name">재단 임원</td><td class="l">유안타증권</td><td>7만 주</td><td>2.5억원</td><td>2027.3.2</td></tr></table></div>
+      <p class="src">증권사 대출 두 건은 담보비율 170%, 160% 조건입니다. 역산하면 주가 약 5,530원과 5,650원 아래에서 추가 담보를 요구받을 수 있습니다(작성자 계산).</p>
+      <h3 style="margin-top:40px">소액주주 5만7천 명이 64%⁠를 갖고 있습니다</h3><p>2025년과 2026년 정기주총에 소액주주 제안이 올라왔고 모두 부결됐습니다. 두 번 다 주주 플랫폼 액트의 운영사 컨두잇이 의결권을 모았습니다. 과거 실적 공시를 두고 소액주주가 낸 손해배상 소송은 2026년 6월 5일 대법원에서 회사 일부 패소로 확정됐고, 배상금은 이미 지급됐습니다.</p>
+      <table><tr><th>2026년 3월 정기주총</th><th>찬성</th></tr><tr><td class="l">신주 발행 제한 (주주제안)</td><td>11.3%</td></tr><tr><td class="l">권고적 주주제안 도입 (주주제안)</td><td>11.7%</td></tr><tr><td class="l">주주 측 감사 선임 (주주제안)</td><td>25.1%</td></tr><tr><td class="l">회사 측 이사 보수한도</td><td>80.0%</td></tr></table>
+      <p class="src">감사 선임은 최대주주 의결권이 3%⁠로 묶여 찬성률이 높게 나옵니다. 분기보고서 주주총회 항목</p></div>
+  </div>
+</section>
+
+<style>
+.map{position:relative;margin:0 auto}.map svg{position:absolute;inset:0}
+.map path{fill:none;stroke-width:1.75}.fam{stroke:var(--acc);stroke-width:2.5!important}.eq{stroke:var(--ink)}.ln{stroke:var(--ink);stroke-dasharray:7 5}.ed{stroke:var(--mut);stroke-dasharray:1 5;stroke-linecap:round;stroke-width:2.5!important}
+.map path.hi{stroke-width:3.5!important}.map .off{opacity:.14}
+.map button{position:absolute;width:138px;height:58px;padding:0 6px;border-radius:12px;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);line-height:1.25;font-size:15px;font-weight:700}.map button small{display:block;font-size:13px;font-weight:500}.map .f{background:var(--field);color:var(--onf);border-color:transparent}.map .c{background:var(--ink);color:var(--bg);border-color:var(--ink)}.map button.sel{outline:3px solid var(--acc);outline-offset:2px}.map button.off{opacity:.3}
+.map em{position:absolute;transform:translate(-50%,-50%);font-style:normal;font-size:13px;font-weight:600;background:var(--bg);padding:0 6px;white-space:nowrap;line-height:1.3}.map em.off{opacity:0}
+.map .gh{display:none}.map.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(31%,138px),1fr));gap:8px}.map.list svg,.map.list em{display:none}.map.list button{position:static;width:auto;height:auto;min-height:60px;padding:8px 4px;font-size:14px}.map.list .gh{display:block;grid-column:1/-1;font-size:13px;color:var(--mut);margin-top:6px}
+#mf svg{vertical-align:middle;margin-right:7px}#mf button[aria-pressed=true] path{stroke:var(--bg)}
+#mp{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:16px 40px}@media(max-width:800px){#mp{grid-template-columns:minmax(0,1fr)}}
+#mp h3{font-size:22px;margin-bottom:4px}#mp li{font-size:15px}#mp li a{font-size:13px;color:var(--mut);margin-left:6px;white-space:nowrap}#mp .chip{margin-right:8px}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:44px 48px;margin-top:52px}.who article{border-top:2px solid var(--ink);padding-top:16px}.who h3{font-size:24px;margin:0}.who .r{font-weight:600;margin-bottom:12px}.who dl{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:7px 12px;font-size:15px;line-height:1.6}.who dt{color:var(--mut)}
+</style>
+<section class="band" id="people">
+  <h2>가족, 학교, 대기업으로 이어진 연결망</h2>
+  <p class="sub">사람이나 회사를 누르면 그 연결만 남고 아래에 설명이 나옵니다. 공시와 언론에 공개된 경력과 관계만 담았고, 주소나 미성년 가족처럼 투자와 무관한 사생활은 뺐습니다. 연결이 있다는 것이 의사결정에 영향을 줬다는 뜻은 아닙니다.</p>
+  <div class="flt" id="mf" role="group" aria-label="관계 종류로 거르기"></div>
+  <div class="scroll" id="ms" style="margin-top:14px;padding:4px"><div class="map" id="map"></div></div>
+  <div class="panel" id="mp" aria-live="polite"></div>
+  <div class="who" id="who"></div>
+  <div class="two gap">
+    <div><h3>실무를 이끄는 사람들</h3><ul class="pts">
+      <li><b>남수연 · R&amp;D 총괄 사장</b>연세대 의대에서 내분비학을 전공하고 교수를 지냈습니다. BMS 글로벌 의학 책임자, 유한양행 최고과학책임자, GI이노베이션 대표를 거쳤습니다. 회사는 렉라자 등 기술수출 참여 이력을 공시에 적었습니다</li>
+      <li><b>윤경욱 · 사내이사</b>차헬스케어와 차AI헬스케어 대표를 겸합니다. 차헬스케어 대표만 두 번째로, 상장과 디지털 헬스케어의 실무 책임자입니다</li>
+      <li><b>박윤상 · 사내이사</b>영남대 경제학과, LG전자 경리팀 출신. 성광의료재단 재무본부장이면서 차헬스케어 감사와 CMG제약 이사를 겸해, 병원 재단과 회사의 돈 흐름을 함께 봅니다</li>
+      <li><b>임영호 · 전략재무 부사장</b>하나은행 리테일지원그룹장과 하나생명 대표를 지내고 2025년 12월 합류했습니다. 하나은행은 그룹이 맺은 국내 은행 대출 약정 중 가장 큰 1,829억원을 맡고 있습니다</li>
+      <li><b>문병우 · 바이오사업부 부회장</b>성균관대 약학박사, 식품의약품안전처 차장 출신. 2008년부터 재직</li>
+      <li><b>강성현 · 전략고문</b>연세대 경영학과, 롯데쇼핑 대표 출신. 2026년 4월 합류</li>
+      <li><b>이재호 · 상근감사</b>감사원에서 25년 가까이 일한 뒤 한국항공우주산업(KAI) 윤리경영지원본부장을 지냈습니다</li>
+      <li><b>이상균 · 독립이사</b>육군사관학교 출신. 유진기업 감사와 강스템바이오텍 이사를 지냈습니다. 이사회의 유일한 독립이사입니다</li></ul></div>
+    <div><h3>연세대와 세브란스에서 옮겨 온 사람들</h3><p>창업자가 연세대 의대 출신입니다. 연세의료원 요직을 지낸 인사들이 대학 재단과 차병원으로 옮겨 온 것이 공개 자료로 확인되는 가장 뚜렷한 인맥입니다.</p>
+      <table><tr><th>이름</th><th class="l">연세대에서</th><th class="l">차병원·차의과학대에서</th></tr>
+      <tr><td>김한중</td><td class="l">총장</td><td class="l">성광학원 이사장</td></tr><tr><td>김병수</td><td class="l">총장, 세브란스 암센터 원장</td><td class="l">차의과학대 총장, 재단 이사</td></tr><tr><td>윤도흠</td><td class="l">연세의료원장</td><td class="l">차의료원장</td></tr><tr><td>지훈상</td><td class="l">연세의료원장</td><td class="l">분당차병원장, 재단 이사</td></tr><tr><td>김동익</td><td class="l">세브란스 진료부원장</td><td class="l">분당차병원장, 차의과학대 총장</td></tr></table>
+      <p class="src"><a href="https://www.businesspost.co.kr/BP?command=article_view&amp;num=424545">비즈니스포스트(2025.12)</a>, <a href="https://www.businesspost.co.kr/BP?command=article_view&amp;num=375571">2024.12</a> 보도 기준. 현재 직책은 바뀌었을 수 있습니다.</p>
+      <h3 style="margin-top:36px">차바이오텍 임원 39명의 출신 대학</h3><div id="uni"></div><p class="src">2026년 9월 말 분기보고서 임원 현황 기준. 대학원을 포함하며, 여러 곳이면 국내 대학으로 셌습니다.</p></div>
+  </div>
+  <div class="two gap">
+    <div><h3>이전 직장으로 본 연결</h3><table>
+      <tr><td><b>정부·사정기관</b></td><td class="l">식약처 차장, 감사원, 검사 출신 1명씩</td></tr><tr><td><b>금융</b></td><td class="l">하나은행·하나생명, 미래에셋생명 출신 1명씩</td></tr><tr><td><b>대기업</b></td><td class="l">삼성, LG, 롯데, CJ 계열 출신 2명씩</td></tr><tr><td><b>제약·바이오</b></td><td class="l">GC녹십자, 에스엘바이젠, 큐리진 출신 2명씩</td></tr><tr><td><b>사돈 기업</b></td><td class="l">동부(현 DB) 출신 1명, IT사업본부</td></tr></table><p class="src">분기보고서에 적힌 주요 경력 기준. 한 사람이 여러 번 세어질 수 있습니다.</p></div>
+    <div><h3>지역 거점</h3><table>
+      <tr><td><b>서울 강남</b></td><td class="l">강남차병원, 차움, KH그린</td></tr><tr><td><b>성남 분당·판교</b></td><td class="l">본사와 연구소, CGB, 분당차병원</td></tr><tr><td><b>포천·대전</b></td><td class="l">차의과학대, 차메디텍</td></tr><tr><td><b>일산·대구·구미</b></td><td class="l">지역 병원</td></tr><tr><td><b>미국</b></td><td class="l">LA 할리우드 차병원, 텍사스 마티카</td></tr><tr><td><b>아시아·호주</b></td><td class="l">싱가포르 SMG, 호주 시티퍼틸리티, 도쿄</td></tr></table></div>
+  </div>
+</section>
+
+<style>
+#news{background:var(--soft)}.nw{border-top:2px solid var(--ink)}.nw li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}.nw time{font:700 16px/1.6 var(--hd)}.nw p{margin:2px 0 0;font-size:15px;color:var(--mut)}.nw a{font-weight:600}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 44px}.gl dt{font-weight:700}.gl dd{font-size:15px;color:var(--mut)}
+footer{background:var(--blk);color:#c9d3cd}footer h2{color:#fff}footer b{color:#fff}footer ul{columns:300px;column-gap:44px;font-size:14px;margin-top:24px}footer li{padding:5px 0;break-inside:avoid}
+</style>
+<section class="band" id="news">
+  <h2>최근 두 달 뉴스와 공시</h2>
+  <p class="sub">정부 과제와 협약 소식이 이어지고 있습니다. 실적이나 자금 흐름을 바꾸는 소식은 드뭅니다.</p>
+  <ol class="nw" id="nw"></ol>
+</section>
+
+<section class="band" id="terms">
+  <h2>어려운 말 풀이</h2>
+  <dl class="gl">
+    <div><dt>보호예수</dt><dd>새 주식을 받은 투자자가 정해진 기간 동안 팔지 못하게 묶어 두는 것</dd></div>
+    <div><dt>풋옵션</dt><dd>조건이 되면 산 주식을 되팔 수 있는 권리. 되사 줘야 하는 차바이오텍에는 빚과 비슷합니다</dd></div>
+    <div><dt>질권</dt><dd>약속을 지키지 못하면 대신 가져갈 수 있도록 주식을 담보로 잡는 것</dd></div>
+    <div><dt>주식연계증권</dt><dd>전환사채(CB), 신주인수권부사채(BW), 교환사채(EB), 상환전환우선주(RCPS)처럼 나중에 주식으로 바꿀 수 있는 빚이나 우선주</dd></div>
+    <div><dt>연결과 별도</dt><dd>연결은 자회사까지 합친 실적, 별도는 본사만의 실적</dd></div>
+    <div><dt>관계기업</dt><dd>지분은 있지만 지배하지는 않는 회사. 매출은 합치지 않고 손익만 지분만큼 반영합니다</dd></div>
+    <div><dt>QAF</dt><dd>미국 병원이 정부에서 추가로 받는 의료수가. 장부에 잡히는 시점이 불규칙합니다</dd></div>
+    <div><dt>CDMO</dt><dd>다른 회사의 의약품을 대신 개발하고 만들어 주는 사업</dd></div>
+    <div><dt>첨단재생의료</dt><dd>세포나 유전자를 이용한 치료. 정식 신약 허가 전에도 심의를 거쳐 환자에게 쓸 수 있습니다</dd></div>
+    <div><dt>중복상장</dt><dd>모회사와 자회사가 따로 상장하는 것. 모회사 주주 몫이 줄 수 있어 규제가 강해지고 있습니다</dd></div>
+    <div><dt>손상</dt><dd>자산의 실제 가치가 장부가보다 떨어졌을 때 그 차이를 손실로 잡는 것</dd></div>
+    <div><dt>PBR</dt><dd>시가총액을 주주 몫의 순자산으로 나눈 값. 이 종목은 지배주주 몫 3,327억원으로 계산했습니다</dd></div>
+  </dl>
+</section>
+
+<footer class="band" id="sources">
+  <h2>출처와 한계</h2>
+  <p>2026년 12월 25일에 작성했습니다. 숫자는 금융감독원 전자공시(DART) 원문을 먼저 쓰고, 언론은 배경 설명에 썼습니다. 재무는 2026년 9월 30일, 지분과 담보는 12월 18일, 주가는 12월 24일 기준입니다.</p>
+  <p><b>확인하지 못한 것:</b> 면역세포 치료제 CHANK-101의 간암 치료계획 심의 결과, 카카오헬스케어의 외부 투자자 명단, 할리우드 차병원 신축 병동의 완공 시점, 중복상장 규정안의 최종 시행 내용.</p>
+  <p><b>읽을 때 주의:</b> 혼인 관계와 가족의 직책은 언론 보도에 근거하며 일부는 2022~2025년 기사입니다. 이 문서는 AI(Claude)가 공개 자료를 정리한 것으로 매수나 매도를 권하지 않습니다.</p>
+  <ul id="sl"></ul>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), won=n=>n.toLocaleString('ko-KR'), dart=n=>'https://dart.fss.or.kr/dsaf001/main.do?rcpNo='+n, bpost=n=>'https://www.businesspost.co.kr/BP?command=article_view&num='+n, hk=n=>'https://www.hankyung.com/article/'+n;
+const S={q:['분기보고서(2026.9)',dart('20261113001539')],half:['반기보고서(2026.6)',dart('20260813001660')],fy:['사업보고서(2025)',dart('20260609000370')],big:['대량보유보고서(12.18)',dart('20261218000388')],han:['한화손보 대량보유보고(2.6)',dart('20260206001458')],kh:['KH그린 연결감사보고서',dart('20260417000641')],kh2:['KH그린 감사보고서',dart('20260414001035')],sell:['차헬스케어 지분 매각(4.24)',dart('20260424900810')],lp:['피움 조합 600억 출자(6.18)',dart('20260618900508')],eb:['교환사채 조기상환(6.26)',dart('20260626901363')],cb:['전환사채 상환(8.18)',dart('20260818900497')],put:['풋옵션 주식 매수(8.18)',dart('20260818900476')],bw:['신주인수권부사채 상환(11.16)',dart('20261116902166')],rc:['우선주 소각(11.25)',dart('20261125900597')],rd:['주주명부 기준일(12.14)',dart('20261214900785')],col:['담보제공 정정(12.23)',dart('20261223900857')],ceo:['대표이사 변경(3.4)',dart('20260304901191')],sol:['솔리더스 매각(3.13)',dart('20260313902098')],
+krx:['한국거래소 공매도','https://data.krx.co.kr/comm/srt/srtLoader/index.cmd?screenId=MDCSTAT300&isuCd=085660'],idx:['다음 금융 코스닥 지수','https://finance.daum.net/domestic/kosdaq'],flow:['다음 금융 투자자 동향','https://finance.daum.net/domestic/stocks/085660/flow'],sa:['Stock Analysis 재무','https://stockanalysis.com/quote/kosdaq/085660/financials/'],
+qaf:['네이트 뉴스','https://news.nate.com/view/20261113n29019'],ds:['딜사이트','https://dealsite.co.kr/articles/172779'],ipo:['비즈니스포스트',bpost(443331)],ed1:['이데일리 딥시크①','https://pharm.edaily.co.kr/news/read?newsId=02207446645613248'],ed2:['이데일리 딥시크②','https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02496086645615544'],ed3:['이데일리 딥시크③','https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01817126645616856'],bl:['블로터','https://www.bloter.net/news/articleView.html?idxno=667353'],tele:['한국경제',hk('2026122121106')],nk:['아시아경제','https://view.asiae.co.kr/article/2026062609053063679'],mt:['머니투데이','https://www.mt.co.kr/thebio/2026/03/03/2026030315333568397'],wow:['와우테일','https://wowtale.net/2026/12/02/268978/'],tv:['서울경제TV','https://www.sentv.co.kr/article/view/sentv202612070099'],eco:['이코노미스트','https://economist.co.kr/article/view/ecn202602090057'],pin1:['핀포인트뉴스(1.29)','https://www.pinpointnews.co.kr/news/articleView.html?idxno=423127'],pin2:['핀포인트뉴스(11.29)','https://www.pinpointnews.co.kr/news/articleView.html?idxno=509276'],mdp:['메디파나','https://www.medipana.com/news/articleView.html?idxno=424703'],bp:['비즈니스포스트(2025.12)',bpost(424545)],bp2:['비즈니스포스트(2024.12)',bpost(375571)],bw2:['비즈워치(2022.3)','https://news.bizwatch.co.kr/article/0112/2022/03/19/0002'],bh:['비즈한국(2023.9)','https://www.bizhankook.com/bk/article/26221'],db:['비즈한국(2025.9)','https://www.bizhankook.com/articles/30283.html'],wiki:['위키백과','https://ko.wikipedia.org/wiki/%EC%B0%A8%EA%B4%91%EB%A0%AC'],kk:['메디게이트','https://m.medigatenews.com/news/2943812855'],cic:['한국경제(12.3)',hk('202612038036i')]};
+const a=k=>`<a href="${S[k][1]}">${S[k][0]}</a>`;
+
+const day="251224:14460 251226:14680 251229:14610 251230:14670 260102:14850 260105:14780 260106:14420 260107:14180 260108:13950 260109:13800 260112:14160 260113:13910 260114:13860 260115:14150 260116:14890 260119:15100 260120:15950 260121:16320 260122:15840 260123:16550 260126:18100 260127:20150 260128:20150 260129:23850 260130:21850 260202:20800 260203:21100 260204:22100 260205:21550 260206:20750 260209:20750 260210:20900 260211:20900 260212:20650 260213:20350 260219:21150 260220:21400 260223:21250 260224:21250 260225:21650 260226:21450 260227:21650 260303:19910 260304:17270 260305:19040 260306:19800 260309:18320 260310:18870 260311:18200 260312:19850 260313:19760 260316:19020 260317:19200 260318:19300 260319:18750 260320:18950 260323:18160 260324:18500 260325:19680 260326:19580 260327:19680 260330:18400 260331:17350 260401:18840 260402:17830 260403:17520 260406:17130 260407:17230 260408:18100 260409:17370 260410:17600 260413:17480 260414:17710 260415:18120 260416:18080 260417:18200 260420:17800 260421:17390 260422:17270 260423:17640 260424:17940 260427:17780 260428:17530 260429:17400 260430:17090 260504:16900 260506:16090 260507:16170 260508:15740 260511:15170 260512:15410 260513:14890 260514:15390 260515:14940 260518:14310 260519:13930 260520:13500 260521:13450 260522:14180 260526:14270 260527:13900 260528:13570 260529:13470 260601:13320 260602:12840 260604:12830 260605:12310 260608:11230 260609:11610 260610:11300 260611:11740 260612:11880 260615:12190 260616:12360 260617:12580 260618:12080 260619:11930 260622:11580 260623:11470 260624:11380 260625:10930 260626:10480 260629:11610 260630:10860 260701:10810 260702:10650 260703:10460 260706:10480 260707:10380 260708:9880 260709:9840 260710:10200 260713:9700 260714:9180 260715:9530 260716:9120 260720:8720 260721:8690 260722:8550 260723:8960 260724:8880 260727:8960 260728:8460 260729:8100 260730:8030 260731:8450 260803:8930 260804:9500 260805:9110 260806:9280 260807:9300 260810:9850 260811:9720 260812:9670 260813:9490 260814:9530 260818:8870 260819:8500 260820:8650 260821:8220 260824:8110 260825:8370 260826:8260 260827:8100 260828:8160 260831:8070 260901:8360 260902:8000 260903:7920 260904:8090 260907:8090 260908:8130 260909:8120 260910:8150 260911:8040 260914:7940 260915:7950 260916:7830 260917:7780 260918:8000 260921:8040 260922:7810 260923:7960 260928:8200 260929:8180 260930:8190 261001:8670 261002:8460 261006:8660 261007:8560 261008:8200 261012:7830 261013:7700 261014:7710 261015:7370 261016:7700 261019:7790 261020:7660 261021:7570 261022:7370 261023:7160 261026:7100 261027:7030 261028:7080 261029:6760 261030:6750 261102:6800 261103:6720 261104:6880 261105:7290 261106:7290 261109:7250 261110:7340 261111:7360 261112:7330 261113:7500 261116:7390 261117:7530 261118:7460 261119:7670 261120:7310 261123:6920 261124:6920 261125:7280 261126:7320 261127:8300 261130:8460 261201:8090 261202:7910 261203:8220 261204:7920 261207:7840 261208:8120 261209:7970 261210:7800 261211:7340 261214:7880 261215:7850 261216:7710 261217:7900 261218:7950 261221:8860 261222:8360 261223:8550 261224:8360", kday="915.2 919.67 932.59 925.47 945.57 957.5 955.97 947.39 944.06 947.92 949.81 948.98 942.18 951.16 954.59 968.36 976.37 951.29 970.35 993.93 1064.41 1082.59 1133.52 1164.41 1149.44 1098.36 1144.33 1149.43 1108.41 1080.77 1127.55 1115.2 1114.87 1125.99 1106.08 1160.71 1154 1151.99 1165 1165.25 1188.15 1192.78 1137.7 978.44 1116.41 1154.67 1102.28 1137.68 1136.83 1148.4 1152.96 1138.29 1136.94 1164.38 1143.48 1161.52 1096.89 1121.44 1159.55 1136.64 1141.51 1107.05 1052.39 1116.18 1056.34 1063.75 1047.37 1036.73 1089.85 1076 1093.63 1099.84 1121.88 1152.43 1162.97 1170.04 1174.85 1179.03 1181.12 1174.31 1203.84 1226.18 1215.58 1220.26 1192.35 1213.74 1210.17 1199.18 1207.72 1207.34 1179.29 1176.93 1191.09 1129.82 1111.09 1084.36 1056.07 1105.97 1161.13 1172.52 1133.13 1104.36 1074.8 1050.03 1026.03 1049.73 1002.44 911.39 967.81 951.63 996.93 1029.05 1034.03 1018.68 1031.96 1000.93 966.59 968.4 891.52 909.31 887.81 851.37 920.57 916.18 929.35 866.72 868.41 847.07 831.23 785 794 837.43 799.36 783.98 829.43 791.84 749.64 753.34 751.09 790.28 748.22 764.86 705.85 662.68 644.78 719.76 737.35 780.72 799.59 801.67 798.81 854.47 857.84 858.91 861.37 864.65 834.2 824.46 840.89 801.94 813.33 827.15 826.87 837.65 838.41 834.29 821.25 803.98 790.21 813.5 822.19 811.88 830.37 836.92 820.64 806.79 812.41 815.98 822.18 827.12 836.27 834.38 844.48 846.58 849.8 855.91 894.29 893.29 919.92 898.43 892.27 849.19 837.03 823.88 760.82 794.78 808.89 781.97 792.76 764.1 751.69 727.21 743.83 771.28 753.23 724.38 734.36 704.39 714.95 678.41 644.27 638.97 667.61 705.1 696.53 699.66 665.65 650.06 662.81 684.81 645.68 635.45 665.88 650.64 655.71 708.99 736.55 731.72 732.2 756.13 711.39 707.27 729.53 724.63 733.78 707.88 734.17 740.52 732.52 743.46 746.92 759.19 744.27 740.53 737.23";
+const wk="210108:20400 210115:18900 210122:19000 210129:18150 210205:18500 210210:18400 210219:18500 210226:19150 210305:20250 210312:19850 210319:19800 210326:19200 210402:18650 210409:19300 210416:19850 210423:19300 210430:18900 210507:18550 210514:18350 210521:19150 210528:19200 210604:19700 210611:21850 210618:24650 210625:26100 210702:29450 210709:26900 210716:25400 210723:26550 210730:25950 210806:27500 210813:26300 210820:23900 210827:23350 210903:23900 210910:22800 210917:22250 210924:22150 211001:21050 211008:20700 211015:21450 211022:20950 211029:19550 211105:19700 211112:19300 211119:18800 211126:18600 211203:18750 211210:19150 211217:19150 211224:19000 211230:19950 220107:19350 220114:18300 220121:17600 220128:16700 220204:17250 220211:16300 220218:16550 220225:17100 220304:17450 220311:18250 220318:19000 220325:18800 220401:18900 220408:18350 220415:18100 220422:18600 220429:18800 220506:18050 220513:17400 220520:17400 220527:17150 220603:17950 220610:17250 220617:15500 220624:14700 220701:14150 220708:15000 220715:15150 220722:15800 220729:16300 220805:16800 220812:16600 220819:15650 220826:15800 220902:16650 220908:16000 220916:16200 220923:15300 220930:14250 221007:14200 221014:13400 221021:13050 221028:13050 221104:13200 221111:14450 221118:14200 221125:13850 221202:14000 221209:14600 221216:14050 221223:13350 221229:13000 230106:13350 230113:13650 230120:13650 230127:14090 230203:14590 230210:14190 230217:13990 230224:14270 230303:14170 230310:13160 230317:12510 230324:12370 230331:12500 230407:13020 230414:13480 230421:13030 230428:12960 230504:13230 230512:14140 230519:14640 230526:14910 230602:15410 230609:15070 230616:14300 230623:13990 230630:14190 230707:13000 230714:13100 230721:13240 230728:12720 230804:13270 230811:13940 230818:15380 230825:16920 230901:17130 230908:17930 230915:21100 230922:18980 230927:18330 231006:17920 231013:17840 231020:16000 231027:16120 231103:16320 231110:16750 231117:15640 231124:16460 231201:15800 231208:15670 231215:16600 231222:20150 231228:19590 240105:18630 240112:18000 240119:17150 240126:17610 240202:18560 240208:17650 240216:17970 240223:17140 240229:16730 240308:19060 240315:17470 240322:18980 240329:19460 240405:17910 240412:17730 240419:16510 240426:16900 240503:17080 240510:16800 240517:17100 240524:17060 240531:17000 240607:17130 240614:16200 240621:16090 240628:15500 240705:15920 240712:16330 240719:16110 240726:16410 240802:15930 240809:16310 240816:16700 240823:16450 240830:18140 240906:16120 240913:16200 240920:17550 240927:17600 241004:17640 241011:17230 241018:17900 241025:17060 241101:16800 241108:16820 241115:15390 241122:14970 241129:15000 241206:14400 241213:15450 241220:14860 241227:11060 250103:11650 250110:11570 250117:11220 250124:11310 250131:11400 250207:11300 250214:11290 250221:12140 250228:11620 250307:12680 250314:11710 250321:11610 250328:11100 250404:11120 250411:9380 250418:10850 250425:11450 250502:11020 250509:10230 250516:11000 250523:10690 250530:10410 250605:10000 250613:10890 250620:10120 250627:11090 250704:11410 250711:12120 250718:12080 250725:11480 250801:10720 250808:10830 250814:11080 250822:10770 250829:10380 250905:10900 250912:11450 250919:11040 250926:11020 251002:11340 251010:11230 251017:11470 251024:11300 251031:12290 251107:12210 251114:12760 251121:12550 251128:13890 251205:15480 251212:15610 251219:14690 251226:14680 260102:14850 260109:13800 260116:14890 260123:16550 260130:21850 260206:20750 260213:20350 260220:21400 260227:21650 260306:19800 260313:19760 260320:18950 260327:19680 260403:17520 260410:17600 260417:18200 260424:17940 260430:17090 260508:15740 260515:14940 260522:14180 260529:13470 260605:12310 260612:11880 260619:11930 260626:10480 260703:10460 260710:10200 260716:9120 260724:8880 260731:8450 260807:9300 260814:9530 260821:8220 260828:8160 260904:8090 260911:8040 260918:8000 260923:7960 261002:8460 261008:8200 261016:7700 261023:7160 261030:6750 261106:7290 261113:7500 261120:7310 261127:8300 261204:7920 261211:7340 261218:7950 261224:8360", kwk="987.79 964.44 979.98 928.73 967.42 964.31 965.11 913.94 923.48 925.49 952.11 956.7 970.09 989.39 1021.62 1026.82 983.45 978.3 966.72 965.63 977.46 987.58 991.13 1015.88 1012.13 1038.18 1028.93 1051.98 1055.5 1031.14 1059.8 1040.78 967.9 1023.51 1053.85 1037.91 1046.12 1037.03 983.2 953.11 990.54 995.07 992.33 1001.35 1009.07 1041.92 1005.89 998.47 1011.57 1001.26 1007.42 1033.98 995.16 971.39 942.85 872.87 902.87 877.42 881.71 872.98 900.96 891.71 922.96 934.69 940.57 934.73 924.44 922.78 904.75 884.22 853.08 879.88 873.97 891.51 869.86 798.69 750.3 729.48 766.48 762.39 789.75 803.62 831.64 831.63 814.17 802.45 785.88 777.81 770.04 729.36 672.65 698.49 678.24 674.48 687.63 693.89 731.22 731.92 733.56 732.95 719.49 717.41 691.25 679.29 688.94 711.82 717.97 741.25 766.79 772.44 775.62 778.88 802.42 788.6 797.39 824.11 847.52 880.07 903.84 868.82 842.83 845.06 822.43 841.72 843.23 868.06 883.71 887.95 874.84 868.24 867.27 896.28 934.58 913.74 918.43 912.2 877.32 899.38 919.74 914.18 899.03 857.35 841.02 816.39 822.78 769.25 748.49 782.05 789.31 799.06 815 827.24 830.37 838.31 854.62 866.57 878.33 868.08 842.67 837.24 814.77 826.58 857.6 868.57 862.96 873.18 880.46 903.98 905.5 872.29 860.47 841.91 856.82 865.59 864.16 855.06 839.41 839.98 866.18 862.19 852.67 840.44 847.49 850.37 828.72 797.56 779.33 764.43 786.33 773.26 767.66 706.59 733.2 748.33 774.49 768.98 770.98 753.22 727.41 729.05 743.38 685.42 677.01 678.19 661.33 693.73 668.31 665.97 705.76 717.89 724.69 728.74 728.29 742.9 756.32 774.65 743.96 727.7 734.26 719.41 693.76 687.39 695.59 717.77 729.69 721.86 722.52 725.07 715.98 734.35 756.23 768.86 791.53 781.56 775.8 800.47 820.67 806.95 772.79 809.27 815.26 782.51 796.91 811.4 847.08 863.11 835.19 854.25 859.49 859.54 883.08 900.42 876.81 897.9 863.95 912.67 924.74 937.34 915.27 919.67 945.57 947.92 954.59 993.93 1149.44 1080.77 1106.08 1154 1192.78 1154.67 1152.96 1161.52 1141.51 1063.75 1093.63 1170.04 1203.84 1192.35 1207.72 1129.82 1161.13 1074.8 1002.44 1029.05 966.59 851.37 868.41 837.43 791.84 748.22 719.76 798.81 864.65 801.94 838.41 813.5 820.64 827.12 844.48 893.29 892.27 794.78 751.69 724.38 644.27 699.66 645.68 708.99 711.39 707.88 746.92 737.23";
+const P=(s,k)=>{const t=s.split(' ').map(u=>u.split(':')),q=k.split(' ').map(Number),b=t[0][1]/q[0];return t.map((u,i)=>({d:u[0],v:+u[1],k:Math.round(q[i]*b)}))}, dd=P(day,kday), ww=P(wk,kwk), fd=d=>`20${d.slice(0,2)}.${+d.slice(2,4)}.${+d.slice(4)}`;
+
+const EV=[['260116','한화손해보험·한화생명, 1,000억원 투자 결정','han',1],['260129','1년 종가 최고. 비대면진료 테마 강세','pin1'],['260304','차원태 부회장, 대표이사 선임. 같은 날 코스닥이 14% 급락','ceo',1],['260424','차헬스케어 지분 2,000억원 매각 결정','sell',1],['260630','교환사채 1,409억원 조기상환, KH그린 지분에 질권 설정','bl'],['260818','기존 투자자의 풋옵션 주식 803억원어치 매수 결정','put'],['261104','장중 6,450원으로 52주 최저',null,1],['261221','비대면진료 시행 기대에 하루 11.5% 상승','tele']];
+$('ev').innerHTML=EV.map((e,i)=>`<li><i>${i+1}</i><span><time>${fd(e[0])}</time>${e[1]}${e[2]?` <a class="src" style="margin:0" href="${S[e[2]][1]}">출처</a>`:''}</span><b>${won(dd.find(p=>p.d===e[0]).v)}원</b></li>`).join('');
+
+const svg=$('pc'), tip=$('tip'); let rng='1y', geo=null, cur=-1;
+const drawP=()=>{const W=svg.clientWidth; if(!W)return; const H=W<520?310:Math.max(360,Math.min(470,W*.7)), D=rng==='1y'?dd:ww, lo=5000, hi=rng==='1y'?25000:30000, L=50,R=12,T=rng==='1y'?40:20,B=30, n=D.length;
+ const x=i=>L+i/(n-1)*(W-L-R), y=v=>T+(hi-v)/(hi-lo)*(H-T-B); geo={D,x,y,L,R,W,n};
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('height',H);
+ let s=''; for(let v=lo;v<=hi;v+=5000)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="13" fill="var(--mut)">${won(v)}</text>`;
+ const step=W<520?3:2; let prev='';
+ D.forEach((p,i)=>{const k=rng==='1y'?p.d.slice(0,4):p.d.slice(0,2); if(k!==prev){const m=+p.d.slice(2,4), show=rng==='1y'?(i>8&&(m-1)%step===0):(W>520||+k%2===1); if(show)s+=`<text x="${Math.max(L+14,x(i))}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--mut)">${rng==='1y'?m+'월':'20'+k}</text>`; prev=k}});
+ const path=f=>D.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(p[f]).toFixed(1)).join(''), pv=path('v');
+ s+=`<path d="${pv}L${x(n-1)},${y(lo)}L${x(0)},${y(lo)}Z" fill="var(--field)" opacity=".75"/><path d="${path('k')}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/><path d="${pv}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
+ if(rng==='1y')EV.forEach((e,j)=>{const i=D.findIndex(p=>p.d===e[0]), cy=y(D[i].v)+(e[3]?28:-26); s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(D[i].v)}" y2="${cy}" stroke="var(--ink)"/><circle cx="${x(i)}" cy="${cy}" r="11" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/><text x="${x(i)}" y="${cy+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bg)">${j+1}</text>`});
+ else{const i=D.reduce((m,p,k)=>p.v>D[m].v?k:m,0); s+=`<circle cx="${x(i)}" cy="${y(D[i].v)}" r="4" fill="var(--ink)"/><text x="${x(i)+10}" y="${y(D[i].v)+5}" font-size="13" font-weight="600" fill="var(--ink)">29,450원 · 2021년 7월</text>`}
+ s+=`<circle cx="${x(n-1)}" cy="${y(D[n-1].v)}" r="5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/><g id="cr" opacity="0"><line y1="${T}" y2="${H-B}" stroke="var(--ink)"/><circle r="5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/><circle r="4" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"/></g>`;
+ svg.innerHTML=s;tip.style.opacity=0;cur=-1};
+const show=i=>{const g=geo; i=Math.max(0,Math.min(g.n-1,i)); cur=i; const p=g.D[i], c=$('cr'), q=c.children, X=g.x(i); c.setAttribute('opacity',1); q[0].setAttribute('x1',X); q[0].setAttribute('x2',X); q[1].setAttribute('cx',X); q[1].setAttribute('cy',g.y(p.v)); q[2].setAttribute('cx',X); q[2].setAttribute('cy',g.y(p.k)); tip.innerHTML=`<b>${won(p.v)}원</b>${fd(p.d)}<br>코스닥만큼이면 ${won(p.k)}원`; tip.style.opacity=1; const w=tip.offsetWidth; tip.style.left=Math.max(0,Math.min(g.W-w,X>g.W/2?X-w-12:X+12))+'px'; tip.style.top='0px'};
+const hide=()=>{$('cr')?.setAttribute('opacity',0);tip.style.opacity=0};
+svg.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect(); show(Math.round((e.clientX-r.left-geo.L)/(geo.W-geo.L-geo.R)*(geo.n-1)))}); svg.addEventListener('pointerleave',hide); svg.addEventListener('blur',hide);
+svg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show((cur<0?geo.n-1:cur)+(e.key==='ArrowLeft'?-1:1))}});
+const setR=r=>{rng=r;const one=r==='1y';$('r1').setAttribute('aria-pressed',one);$('r5').setAttribute('aria-pressed',!one);$('pt').textContent=one?'최근 1년 종가와 사건 8개':'2021년부터 주간 종가';$('kl').textContent=won((one?dd:ww).at(-1).k)+'원';$('nt').hidden=!one;drawP()};
+$('r1').onclick=()=>setR('1y');$('r5').onclick=()=>setR('5y'); const roP=new ResizeObserver(drawP); roP.observe(svg);
+
+const bars=(rows,max,u)=>rows.map(r=>`<div class="row${r[3]?' on':''}"><span>${r[0]}${r[1]?`<small>${r[1]}</small>`:''}</span><div class="trk"><i style="--p:${(r[2]/max).toFixed(3)}"></i><b>${r[4]||won(r[2])+u}</b></div></div>`).join('');
+$('lad').innerHTML=bars([['52주 최고','장중',23950],['LG CNS','2026년 1월 · 100억원',12959],['한화손보·한화생명','2026년 1월 · 1,000억원',12805],['카카오','2025년 12월 · 300억원',12499],['현재가','2026년 12월 24일',8360,1],['주주 유상증자','2025년 6월 · 1,516억원',7540],['52주 최저','장중',6450]],23950,'원');
+$('shr').innerHTML=bars([['2024년 말','',5631],['2025년 말','',7930],['2026년 9월 말','',9297,1]],9297,'만 주');
+$('mix').innerHTML=bars([['병원 진료','미국·싱가포르·호주',5599,1,'5,599 (62%)'],['QAF','미국 추가 의료수가',1041,0,'1,041 (12%)'],['의약품','CMG제약',766,0,'766 (8%)'],['의료기기·시약','',594,0,'594 (7%)'],['서비스','',436,0,'436 (5%)'],['그 밖','제대혈, 유전체, IT 등',581,0,'581 (6%)']],5599,'');
+$('uni').innerHTML=bars([['서울대','',8,1],['연세대','',6],['고려대','',5],['포항공대','',3],['성균관대','',3],['한양대','',2],['그 밖·미기재','',12]],12,'명');
+
+const DR=[
+['dn','주식 수','2027.1.7 · 2.5 · 2.12',3,'보호예수 1,098만 주 해제','카카오 240만 주, LG CNS 77만 주, 한화 781만 주가 차례로 풀립니다. 세 곳 모두 사업 제휴로 들어왔고 손실 구간이라 바로 판다고 볼 근거는 없지만, 팔 수 있는 물량이 늘어나는 것만으로 부담입니다.',['q']],
+['dn','실적','2027년 2~3월 연간 실적',3,'본업 적자 확대','1~9월 영업손실 831억원, 영업활동 현금 유출 1,248억원입니다. 회사는 해외 병원 운영비와 AI 디지털 헬스케어 투자를 이유로 들었습니다.',['q','ds']],
+['bo','실적','분기 실적 때마다',3,'미국 추가 의료수가(QAF) 인식 시점','3분기에 505억원에서 53억원으로 줄어 매출 감소분의 72%⁠를 차지했습니다. 반대로 한꺼번에 잡히는 분기에는 실적이 크게 좋아 보일 수 있습니다.',['qaf','q']],
+['bo','지배구조','회사 목표 2027년, 일정 미정',3,'차헬스케어 상장','성공하면 지분가치가 드러나고 풋옵션 부담이 사라집니다. 다만 7월에 나온 규정안대로면 물적분할 자회사 상장에 모회사 주주 동의가 필요하고, 2013년 물적분할된 차헬스케어도 대상입니다.',['ipo','ed1']],
+['dn','재무','상장 기한 2028.6.30',3,'피움 조합 풋옵션 2,000억원','기한(최대 1년 연장)까지 상장하지 못하면 투자자가 연 9%⁠를 붙여 되팔 수 있습니다. 주요 계약을 어겨도 마찬가지입니다. 단순 계산으로 2년 뒤 2,376억원, 3년 뒤 2,590억원입니다.',['q','sell']],
+['bo','외부','상시',3,'코스닥과 바이오 업종 분위기','지난 1년 하루 등락의 약 47%⁠가 코스닥 지수와 함께 움직였습니다(작성자 계산). 11월 27일 13.4% 상승도 코스닥이 8.1% 오른 날이었습니다. 12월 22일에는 전날 급등분의 절반 이상을 내줬습니다.',['idx','pin2']],
+['dn','지배구조','상시',2,'최대주주 지분 전량 담보','KH그린이 가진 870만 주 중 646만 주는 피움 조합 풋옵션, 224만 주는 하나은행 대출 100억원의 담보입니다. 약속이 깨지면 경영권 지분이 흔들릴 수 있습니다.',['big','ed2']],
+['up','재무','2026.12.1 마무리',2,'주식연계증권 정리 완료','8회 전환사채, 9회 신주인수권부사채, 10회 교환사채, 상환전환우선주가 모두 없어졌습니다. 주가가 오를 때마다 새 주식이 나오던 부담이 본사에서는 사라졌습니다.',['eb','bw','rc']],
+['dn','주식 수','미정',2,'추가 유상증자 가능성','2025년 6월 이후 새 주식으로 조달한 돈이 약 2,916억원입니다. 적자가 이어지면 다시 필요할 수 있습니다. 현재 공시된 증자 계획은 없습니다.',['q']],
+['bo','실적','중재 판정 2027년 10월 예상',2,'할리우드 차병원 신축 병동','시공사와 중재 중이며, 대출 조건도 다시 협상하고 있습니다. 비용은 하방, 완공 뒤 병원 매출 증가는 상방 재료입니다.',['q']],
+['up','정책','2026.12.24 시행',2,'비대면진료 정식 시행','시행을 사흘 앞둔 12월 21일 관련주로 묶여 11.5% 올랐습니다. 계열사 가운데 카카오헬스케어가 가장 가깝지만 매출 효과는 아직 확인되지 않았습니다.',['tele','mdp']],
+['up','정책','치료계획 심의 결과',2,'NK세포 치료 위험도 완화','6월 25일 복지부가 자가 면역세포 치료를 저위험으로 낮췄습니다. 2~3년 걸리던 선행 연구 없이 치료계획을 낼 수 있어 CHANK-101에 유리합니다.',['nk','mt']],
+['up','사업','2027년 6~7월 임상 신청 목표',1,'초기 단계 신약 후보 17건','후보물질 발굴과 전임상이 대부분입니다. 난소암 CHATIL-101은 이달까지 환자 등록을 마칠 계획이고, 난소부전 CHAMSC-201은 내년 6월 국내 임상 신청이 목표입니다.',['q']],
+['bo','사업','2027년 3월 입주 시작',2,'판교 CGB 가동','연면적 6만6천㎡의 세포·유전자치료제 생산·연구 시설입니다. 위탁생산 고객을 얼마나 잡느냐가 관건이고, 처음에는 고정비가 먼저 늘어납니다.',['q','tv']],
+['up','사업','진행 중',2,'카카오·LG CNS·한화 동맹','세 곳이 1,400억원을 투자했습니다. 아직 투자와 협약 단계여서, 보험이나 AI를 묶은 서비스 매출이 나오는지가 다음 확인점입니다.',['eco','han']],
+['up','사업','2026년 11~12월 선정',1,'정부 과제 수주','5년 514억원 규모 스타트업 육성사업과 각막 치료제 CHAB-301 과제에 선정됐습니다. 1조원대 매출과 견주면 재무 효과는 작습니다.',['wow']],
+['dn','실적','분기 실적 때마다',2,'신사업 손실','미국 마티카 바이오는 1~9월 매출 37억원에 순손실 254억원, 지분법으로 반영되는 카카오헬스케어는 순손실 234억원입니다.',['q']],
+['dn','재무','2027년 3월 감사보고서',2,'연말 손상 검토','영업권 1,476억원과 시장가보다 비싸게 적힌 CMG제약 지분이 대상입니다. 손실로 잡히면 순손실이 커집니다.',['q']],
+['bo','외부','상시',2,'원·달러 환율','달러가 오르면 미국 매출이 원화로 커지지만 달러 빚 부담도 늘어납니다. 3분기에는 해외사업 환산으로 자본이 388억원 줄었습니다.',['q']],
+['bo','지배구조','2027년 3월 정기주총',2,'소액주주와의 힘겨루기','주주제안은 2년 연속 부결됐습니다. 차헬스케어 상장에 모회사 주주 동의가 필요해지면 64%⁠를 가진 소액주주의 목소리가 커질 수 있습니다.',['q','ipo']],
+['bo','지배구조','2026.3.4부터',1,'3세 직접 경영','대표가 2025년 3월과 2026년 3월 연달아 바뀐 끝에 차원태 부회장이 직접 맡았습니다. 재편 속도가 빨라진 만큼 성과 책임도 분명해졌습니다.',['ceo','q']]];
+const nm={up:'▲ 상방',dn:'▼ 하방',bo:'↕ 양방향'}, pw=['','작음','중간','큼']; let fa='전체', fb='전체', all=false;
+const drawD=()=>{const free=fa==='전체'&&fb==='전체', top=free&&!all, r=DR.filter(d=>(fa==='전체'||d[0]===fa)&&(fb==='전체'||d[1]===fb)&&(!top||d[3]===3)).sort((p,q)=>q[3]-p[3]);
+ $('cnt').textContent=top?`영향이 큰 ${r.length}개를 먼저 보여 줍니다.`:`${r.length}개를 영향이 큰 순서로 보여 줍니다.`;
+ $('dl').innerHTML=r.map(d=>`<li><span><span class="chip ${d[0]}">${nm[d[0]]}</span></span><div><h3>${d[4]}</h3><time>${d[2]}</time></div><p>${d[5]}<span>${d[6].map(a).join('')}</span></p><div class="m"><span class="dots" role="img" aria-label="영향 ${pw[d[3]]}">${'●'.repeat(d[3])}${'○'.repeat(3-d[3])}</span>${d[1]}</div></li>`).join('')||'<li>해당하는 재료가 없습니다.</li>';
+ $('more').hidden=!free;$('more').textContent=all?'영향이 큰 재료만 보기':'21개 모두 보기'};
+const btns=(id,arr,set)=>{$(id).innerHTML=arr.map((v,i)=>`<button data-v="${v[0]}" aria-pressed="${!i}">${v[1]}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);[...$(id).children].forEach(c=>c.setAttribute('aria-pressed',c===b));drawD()}};
+btns('f1',[['전체','전체 방향'],['up',nm.up],['dn',nm.dn],['bo',nm.bo]],v=>fa=v);btns('f2',[['전체','전체 분야'],...['실적','재무','주식 수','지배구조','사업','정책','외부'].map(v=>[v,v])],v=>fb=v);
+$('more').onclick=()=>{all=!all;drawD();if(!all)$('drivers').scrollIntoView()};drawD();
+
+const TL=[['2026-12-31','','정기주총 의결권 기준일. 결제에 이틀 걸려 28일(월)까지 산 주식이 해당됩니다'],['2027-01-05','','판교 K-Bio 오픈이노베이션센터 1기 입주기업 접수 마감'],['2027-01-07','hot','<b>카카오 240만 주</b> 보호예수 해제 (2.58%, 매입가 12,499원)'],['2027-02-05','hot','<b>LG CNS 77만 주</b> 보호예수 해제 (0.83%, 매입가 12,959원)'],['2027-02-12','hot','<b>한화손보·한화생명 781만 주</b> 보호예수 해제 (8.40%, 매입가 12,805원)'],['2027년 2~3월','','2026년 연간 실적, 감사보고서, 정기주총. 올해는 2월 27일, 3월 20일, 3월 31일이었습니다'],['2027년 3월','','판교 K-Bio 오픈이노베이션센터 입주 시작'],['2027년 6~7월','','난소부전 치료제 CHAMSC-201 임상 신청 목표(6월 국내, 7월 미국·일본)'],['2027년 10월','','할리우드 차병원과 시공사 스칸스카의 중재 판정 예상'],['2027-12-13','','KH그린의 하나은행 주식담보대출 만기'],['2027년 안','','차헬스케어 상장(회사 목표, 예비심사 일정은 미정)'],['2028-06-30','','피움 조합과 약속한 차헬스케어 상장 기한. 1년까지 연장할 수 있습니다']];
+const now=new Date(), t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+$('tl').innerHTML=TL.map(t=>{const m=t[0].match(/^(\d+)-(\d+)-(\d+)$/);let lab=t[0],dday='';if(m){const n=Math.round((new Date(+m[1],m[2]-1,+m[3])-t0)/864e5);lab=`${m[1]}.${+m[2]}.${+m[3]}`;dday=n>0?`D-${n}`:n===0?'오늘':'지남'}return`<li class="${t[1]}"><time>${lab}</time><em>${dday}</em><p>${t[2]}</p></li>`}).join('');
+
+const Q=[['25년 1Q',3041,125],['2Q',2989,208],['3Q',3187,81],['4Q',3465,74],['26년 1Q',3297,307],['2Q',3164,282],['3Q',2555,242]], qs=$('qc');
+const drawQ=()=>{const W=qs.clientWidth;if(!W)return;const H=330,w=W/7,bw=Math.min(28,w*.5),y0=176,h1=v=>v/3600*140,h2=v=>v/320*92;qs.setAttribute('viewBox',`0 0 ${W} ${H}`);qs.setAttribute('height',H);
+ qs.innerHTML=`<line x1="0" x2="${W}" y1="${y0}" y2="${y0}" stroke="var(--mut)"/><line x1="0" x2="${W}" y1="${y0+34}" y2="${y0+34}" stroke="var(--mut)"/>`+Q.map((q,i)=>{const c=w*i+w/2,a1=h1(q[1]),a2=h2(q[2]),b=y0+34,l=i===6;return`<g><title>${q[0]} 매출 ${won(q[1])}억원, 영업손실 ${q[2]}억원</title><path d="M${c-bw/2},${y0}V${y0-a1+4}q0,-4 4,-4h${bw-8}q4,0 4,4V${y0}Z" fill="${l?'var(--acc)':'color-mix(in srgb,var(--acc) 45%,var(--bg))'}"/><text x="${c}" y="${y0-a1-8}" text-anchor="middle" font-size="13" font-weight="${l?700:500}" fill="var(--ink)">${won(q[1])}</text><text x="${c}" y="${y0+22}" text-anchor="middle" font-size="13" fill="var(--mut)">${W<430?q[0].replace('년 ','.'):q[0]}</text><path d="M${c-bw/2},${b}V${b+a2-4}q0,4 4,4h${bw-8}q4,0 4,-4V${b}Z" fill="var(--ink)"/><text x="${c}" y="${b+a2+18}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">−${q[2]}</text></g>`}).join('')};
+const roQ=new ResizeObserver(drawQ);roQ.observe(qs);
+
+const BR=[['영업손실',-831],['기타손익 (일회성)',1731],['금융손익 (이자·파생)',-705],['관계기업 지분법',-113],['법인세',-267]];
+$('br').innerHTML=BR.map(b=>{const p=Math.abs(b[1])/1731*66,z=32;return`<div class="row"><span>${b[0]}</span><div class="ax"><i style="${b[1]>0?`left:${z}%;width:${p}%;background:var(--acc)`:`right:${100-z}%;width:${Math.min(p,z)}%;background:var(--ink)`}"></i></div><b>${b[1]>0?'+':'−'}${won(Math.abs(b[1]))}</b></div>`}).join('')+'<div class="row sum"><span>순손실</span><span></span><b>−186</b></div>';
+
+const G=[['차헬스케어','해외 병원 운영, 비상장','62.2%','9,991','−692','7,001','−532',0],['CHA 헬스시스템','LA 할리우드 차병원','100%','7,983','−201','5,461','−288',1],['CHA SMG 그룹','싱가포르 병원, 호주 난임센터','63.7%','1,958','−53','1,499','+90',1],['CMG제약','의약품, 입에서 녹는 필름 약','24.2%','1,052','−101','766','−107',0],['차케어스','병원 시설관리, 콜센터','46.5%','678','−137','665','−121',0],['차AI헬스케어','옛 제이준코스메틱. 투자조합을 통해 보유','69.4%',null,'','','',1],['카카오헬스케어','디지털 헬스케어. 관계기업','43.1%','–','–','–','−234',1],['차메디텍','의료기기','66.0%','180','+20','94','−22',0],['마티카 바이오테크놀로지','미국 텍사스, 바이러스 벡터 위탁생산','100%','39','−317','37','−254',0],['마티카바이오랩스','국내 세포치료제 위탁생산','100%','29','+231','19','−30',0],['서울CRO','임상시험 대행','77.3%','51','−10','32','−17',0]];
+$('gt').innerHTML='<tr><th class="name">회사</th><th>지분율</th><th>2025 매출</th><th>2025 순손익</th><th>2026.1~9 매출</th><th>2026.1~9 순손익</th></tr>'+G.map(g=>`<tr class="${g[7]?'':'big'}"><td class="name ${g[7]?'in':''}">${g[0]}<small>${g[1]}</small></td><td>${g[2]}</td>${g[3]===null?'<td colspan="4">차케어스 실적에 포함</td>':g.slice(3,7).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
+
+const SG=[['KH그린',9.36,'var(--acc)','#fff'],['가족 5명',10.86,'color-mix(in srgb,var(--acc) 72%,var(--bg))','light-dark(#0c0f0d,#fff)'],['재단 3곳',4.14,'color-mix(in srgb,var(--acc) 46%,var(--bg))','var(--ink)'],['계열사·임원',.78,'color-mix(in srgb,var(--acc) 24%,var(--bg))','var(--ink)'],['한화',8.40,'var(--ink)','var(--bg)'],['카카오',2.58,'color-mix(in srgb,var(--ink) 70%,var(--bg))','var(--bg)'],['LG CNS',.83,'color-mix(in srgb,var(--ink) 45%,var(--bg))','var(--bg)'],['그 밖의 주주',63.05,'var(--soft)','var(--ink)']];
+$('seg').innerHTML=SG.map(s=>`<i title="${s[0]} ${s[1]}%" style="flex:${s[1]} 0 0;background:${s[2]};color:${s[3]}"></i>`).join('');$('leg').innerHTML=SG.map(s=>`<li style="--c:${s[2]}">${s[0]} ${s[1].toFixed(2)}%</li>`).join('');
+const roS=new ResizeObserver(()=>[...$('seg').children].forEach((c,i)=>{c.textContent=c.offsetWidth>50?SG[i][1].toFixed(1)+'%':''}));roS.observe($('seg'));
+
+const O=[['KH그린','가족회사',8701938,9.36],['차광렬','창업자, 최대주주 본인',4018548,4.32],['차원태','장남, 대표이사',3062849,3.29],['성광학원','차의과학대 재단',3001359,3.23],['차원영','장녀',1272298,1.37],['차원희','차녀',1040513,1.12],['김혜숙','배우자',701276,.75],['성광의료재단','차병원 재단',668533,.72],['계열사·임원 등','',900378,.97],['최대주주 측 합계','',23367692,25.13,1],['한화손해보험','투자자',5466614,5.88],['한화생명','투자자',2342834,2.52],['카카오','투자자',2400192,2.58],['LG CNS','투자자',771664,.83]];
+$('ot').innerHTML='<tr><th class="name">주주</th><th>지분율</th><th>주식 수</th><th>평가액</th></tr>'+O.map(o=>`<tr${o[4]?' style="font-weight:700"':''}><td class="name">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</td><td>${o[3].toFixed(2)}%</td><td>${won(o[2])}</td><td>${won(Math.round(o[2]*8360/1e8))}억원</td></tr>`).join('');
+
+const N={kr:['차광렬','창업자 · 최대주주',2,0,'f','글로벌종합연구소장. 차바이오텍 등기임원은 아닙니다.',0],hs:['김혜숙','차병원 고문',3,0,'f','차광렬 소장의 배우자. KH그린을 20여 년 운영했습니다.',0],wt:['차원태','장남 · 대표이사',3,1,'f','3세 경영자. 개인 지분 3.29%⁠에 KH그린을 통해 9.36%⁠를 더 움직입니다.',0],wy:['차원영','장녀 · 전무',1,1,'f','차바이오그룹 전무로 보도됐습니다.',0],wh:['차원희','차녀',2,1,'f','경영 직책은 확인되지 않습니다.',0],
+kh:['KH그린','가족회사',3,2,'f','차바이오텍을 가장 많이 가진 부동산 임대회사입니다.',1],ct:['차바이오텍','코스닥 085660',3,3,'c','사실상 그룹 지주회사입니다.',1],hc:['차헬스케어','해외 병원',3,4,'','그룹 매출의 78%⁠를 내는 비상장 자회사입니다.',1],kc:['카카오<wbr>헬스케어','디지털 헬스',5,3,'','2025년 12월 차바이오그룹에 편입됐습니다.',1],
+yon:['연세대','학교',0,0,'','창업자부터 대표, 재단 이사장, 연구 책임자까지 거쳐 간 학교입니다.',2],ys:['연세의료원 출신','전 원장·총장 4명',0,4,'','연세의료원 요직을 지낸 뒤 차병원과 차의과학대로 옮긴 윤도흠, 지훈상, 김병수, 김동익입니다. 2024~2025년 보도 기준이라 현재 직책은 다를 수 있습니다.',2],kj:['김한중','전 연세대 총장',0,2,'','차의과학대를 운영하는 성광학원의 이사장입니다.',2],sg:['성광학원','차의과학대',1,2,'','차바이오텍 지분 3.23%⁠를 가진 학교법인입니다.',2],md:['성광의료재단','차병원',2,2,'','강남차병원과 차움의원 등을 운영하는 의료법인. 자산 9,781억원입니다.',2],
+hw:['한화 보험 2사','손보 · 생명',2,3,'','외부 투자자 중 지분이 가장 많습니다.',3],kk:['카카오','플랫폼',4,3,'','카카오헬스케어를 넘기고 차바이오텍 주주가 됐습니다.',3],lg:['LG CNS','IT 서비스',1,3,'','AI·디지털 전환 협력사입니다.',3],hn:['하나은행','주거래 은행',4,2,'','국내 은행 가운데 그룹 대출 약정이 가장 큽니다.',3],pi:['피움 조합','재무 투자자',4,4,'','피움인베스트먼트가 차헬스케어 지분을 사려고 만든 투자조합입니다.',3],
+dbg:['DB그룹','사돈 기업',0,1,'','DB손해보험, DB하이텍 등을 거느린 기업집단입니다.',4],oh:['아워홈 일가','사돈 집안',4,1,'','LG가에서 갈라져 나온 급식기업 아워홈의 창업 가문입니다.',4],ns:['남수연','R&amp;D 총괄 사장',0,3,'','유한양행과 BMS를 거친 의사 출신 연구 책임자입니다.',4]};
+const GR=['오너 가족','회사','학교·재단','투자자·은행','사돈·연구 책임자'], Yr=[34,174,314,454,594]; let C=[0,0,0,0,0,0];
+const X=k=>C[N[k][2]],Y=k=>Yr[N[k][3]],T=k=>Y(k)-29,B=k=>Y(k)+29,L=k=>X(k)-69,R=k=>X(k)+69,Gp=i=>(C[i]+C[i+1])/2,A=(r,o)=>Yr[r]+29+o;
+const kid=c=>()=>[`M${Gp(2)},${Yr[0]}V${A(0,46)}H${X(c)}V${T(c)}`,Gp(2),A(0,46)], bus=(y,x)=>`M${L('yon')},${Yr[0]}H10V${y}H${x}`;
+const E=[['kr','hs','fam','부부',()=>[`M${R('kr')},${Yr[0]}H${L('hs')}`,Gp(2),Yr[0]],'부부 사이','big'],['kr','wy','fam','자녀',kid('wy'),'아버지와 장녀','big'],['kr','wh','fam','',kid('wh'),'아버지와 차녀','big'],['kr','wt','fam','',kid('wt'),'아버지와 장남. 2018년 KH그린 최대주주 자리를 넘겼습니다','bh'],['hs','wy','fam','',kid('wy'),'어머니와 장녀','big'],['hs','wh','fam','',kid('wh'),'어머니와 차녀','big'],['hs','wt','fam','',kid('wt'),'어머니와 장남','big'],
+['wy','dbg','fam','혼인',()=>[`M${L('wy')},${Yr[1]}H${R('dbg')}`,Gp(0),Yr[1]],'배우자가 김남호 DB그룹 명예회장입니다','bw2'],['wt','oh','fam','혼인',()=>[`M${R('wt')},${Yr[1]}H${L('oh')}`,Gp(3),Yr[1]],'배우자가 구본성 전 아워홈 부회장의 장녀로 보도됐습니다. 보도 당시 KH그린 대표를 맡고 있었습니다','bp'],
+['wt','kh','eq','40.1%',()=>[`M${C[3]},${B('wt')}V${T('kh')}`,C[3],A(1,52)],'지분 40.1%⁠를 가진 최대주주','bp'],['kh','ct','eq','9.36%',()=>[`M${C[3]},${B('kh')}V${T('ct')}`,C[3],A(2,13)],'870만 주, 9.36%. 전량 담보로 잡혀 있습니다','big'],['kr','ct','eq','',null,'402만 주, 4.32%','big'],['wt','ct','eq','',null,'306만 주, 3.29%. 2026년 3월부터 대표이사','ceo'],['wy','ct','eq','',null,'127만 주, 1.37%','big'],['wh','ct','eq','',null,'104만 주, 1.12%. 이 중 46만 주는 대신증권 담보','big'],['hs','ct','eq','',null,'70만 주, 0.75%','big'],
+['sg','ct','eq','3.23%',()=>[`M${X('sg')},${B('sg')}V${A(2,58)}H${C[3]-46}V${T('ct')}`,Gp(1),A(2,58)],'300만 주, 3.23%','big'],['md','ct','eq','0.72%',()=>[`M${X('md')},${B('md')}V${A(2,32)}H${C[3]-26}V${T('ct')}`,Gp(2)-10,A(2,32)],'67만 주, 0.72%. 2026년 차바이오텍에서 역삼동 토지와 판교 사옥 지분을 샀습니다','q'],
+['hw','ct','eq','8.40%',()=>[`M${R('hw')},${Yr[3]}H${L('ct')}`,Gp(2),Yr[3]],'2026년 1월 1,000억원 투자. 보유 목적은 경영권 영향','han'],['kk','ct','eq','2.58%',()=>[`M${L('kk')},${Yr[3]}H${R('ct')}`,R('ct')+24,Yr[3]],'2025년 12월 300억원 투자','kk'],['lg','ct','eq','0.83%',()=>[`M${X('lg')},${B('lg')}V${A(3,22)}H${C[3]-42}V${B('ct')}`,Gp(1),A(3,22)],'2026년 1월 100억원 투자. AI 전환 협력','eco'],
+['ct','hc','eq','62.2%',()=>[`M${C[3]},${B('ct')}V${T('hc')}`,C[3],A(3,60)],'지분 62.2%','q'],['pi','hc','eq','30.9%',()=>[`M${L('pi')},${Yr[4]+11}H${R('hc')}`,Gp(3),Yr[4]+11],'769만 주(30.9%, 작성자 계산)를 2,000억원에 산 투자자. 차바이오텍도 이 조합에 600억원을 넣었습니다','sell'],['kk','kc','eq','30%',()=>[`M${R('kk')},${Yr[3]}H${L('kc')}`,Gp(4),Yr[3]],'2025년 11월 발표 기준 29.99%⁠를 남기기로 했습니다','kk'],['ct','kc','eq','43.1%',()=>[`M${C[3]+34},${T('ct')}V${A(2,46)}H${C[5]}V${T('kc')}`,Gp(4),A(2,46)],'차케어스와 차AI헬스케어를 통해 43.1% 보유','q'],
+['hn','kh','ln','대출',()=>[`M${L('hn')},${Yr[2]-12}H${R('kh')}`,Gp(3),Yr[2]-12],'차바이오텍 224만 주를 담보로 100억원 대출','big'],['pi','kh','ln','질권',()=>[`M${L('pi')},${Yr[4]-13}H${R('ct')+51}V${Yr[2]+13}H${R('kh')}`,R('ct')+42,A(2,14)],'차헬스케어 풋옵션 담보로 646만 주에 질권','big'],['hn','ct','ln','',null,'판교 시설자금 1,510억원을 포함해 1,829억원의 대출 약정','q'],['ct','kh','ln','',null,'임차보증금 300억원을 맡겼고, 전환사채 357억원과 차입금 200억원의 채권자가 KH그린입니다','q'],['kr','kh','ln','',null,'본인 토지와 건물을 KH그린 대출 담보로 제공','kh2'],['md','kh','ln','',null,'차움의원과 일산차병원 건물의 주인이 KH그린입니다','bw2'],['dbg','ct','ln','',null,'투자부동산 화재보험을 DB손해보험에 들었고, IT사업본부 임원이 ㈜동부 출신입니다','q'],['hs','kh','ed','',null,'1998년 3월부터 2021년 8월까지 대표이사','bw2'],
+['yon','kr','ed','의대 졸업',()=>[`M${R('yon')},${Yr[0]}H${L('kr')}`,C[1],Yr[0]],'의과대학 졸업, 의학석사','q'],['yon','wt','ed','보건학 박사',()=>[bus(A(1,22),C[3]-40)+`V${B('wt')}`,C[1],A(1,22)],'2023년 보건학 박사','bp'],['yon','kj','ed','전 총장',()=>[bus(Yr[2],L('kj')),27,A(1,56)],'총장을 지냈고 세브란스병원 교수 출신입니다','bp2'],['yon','ns','ed','의대',()=>[bus(Yr[3],L('ns')),19,A(2,42)],'의대 출신. 내분비학 박사, 교수 역임','q'],['yon','ys','ed','요직',()=>[bus(Yr[4],L('ys')),19,A(3,42)],'의료원장, 총장, 세브란스 암센터 원장 등을 지냈습니다','bp2'],
+['kj','sg','ed','이사장',()=>[`M${R('kj')},${Yr[2]-9}H${L('sg')}`,Gp(0),Yr[2]-9],'이사장. 차병원 미래전략위원회 회장도 맡았습니다','bp2'],['kr','sg','ed','설립',()=>[`M${C[2]-46},${B('kr')}V${A(0,22)}H${Gp(1)}V${Yr[2]}H${R('sg')}`,Gp(1),Yr[1]],'차의과학대 초대 총장. 재단 이사로 보도됐습니다','bp2'],['kr','md','ed','',()=>[`M${C[2]-46},${B('kr')}V${A(0,22)}H${Gp(1)}V${Yr[2]}H${L('md')}`,0,0],'1984년 강남차병원을 시작으로 병원을 세웠습니다','q'],['wt','sg','ed','',null,'2024년 4월부터 2025년 8월까지 차의과학대 총장. 재단 이사','ceo'],['wt','md','ed','',null,'2014년부터 이사','ceo'],['ys','sg','ed','이사',()=>[`M${R('ys')},${Yr[4]}H${Gp(0)}V${Yr[2]+13}H${L('sg')}`,Gp(0),Yr[3]],'지훈상과 김병수는 재단 이사, 김동익은 전 차의과학대 총장입니다','bp2'],['ys','md','ed','',null,'윤도흠은 차의료원장으로 보도됐습니다','bp2'],['ns','ct','ed','R&amp;D 총괄',()=>[`M${X('ns')},${B('ns')}V${A(3,48)}H${C[3]-20}V${B('ct')}`,C[1],A(3,48)],'2024년 6월부터 연구개발 총괄','q']];
+const TY={fam:'가족·혼인',eq:'지분',ln:'대출·담보·거래',ed:'학교·재단·직책'}, mapEl=$('map'), ms=$('ms'); let sel='', mt='전체';
+mapEl.innerHTML=`<svg aria-hidden="true">${E.map((e,i)=>e[4]?`<path class="${e[2]}" data-i="${i}"/>`:'').join('')}</svg>`+E.map((e,i)=>e[3]?`<em data-i="${i}">${e[3]}</em>`:'').join('')+GR.map((g,i)=>`<span class="gh" style="order:${i*10}">${g}</span>`).join('')+Object.entries(N).map(([k,n])=>`<button data-k="${k}" class="${n[4]}" style="order:${n[6]*10+1}">${n[0]}<small>${n[1]}</small></button>`).join('');
+const layM=()=>{const cw=ms.clientWidth-8, list=cw<1000;mapEl.classList.toggle('list',list);if(list){mapEl.style.cssText='';return}
+ const W=Math.max(1060,Math.min(cw,1232)),H=628;mapEl.style.width=W+'px';mapEl.style.height=H+'px';C=C.map((_,i)=>95+i*(W-166)/5);
+ const sv=mapEl.firstChild;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.setAttribute('width',W);sv.setAttribute('height',H);
+ mapEl.querySelectorAll('path').forEach(p=>p.setAttribute('d',E[p.dataset.i][4]()[0]));mapEl.querySelectorAll('em').forEach(m=>{const q=E[m.dataset.i][4]();m.style.left=q[1]+'px';m.style.top=q[2]+'px'});mapEl.querySelectorAll('button').forEach(b=>{b.style.left=L(b.dataset.k)+'px';b.style.top=T(b.dataset.k)+'px'})};
+const act=e=>(mt==='전체'||e[2]===mt)&&(!sel||e[0]===sel||e[1]===sel), who=k=>N[k][0].replace('<wbr>','');
+const drawM=()=>{const idle=!sel&&mt==='전체', on=new Set(sel?[sel]:[]), lit=new Set();E.forEach((e,i)=>{if(act(e)){on.add(e[0]);on.add(e[1]);lit.add(i)}});
+ const dup=i=>lit.has(i)||(E[i][3]==='자녀'&&[...lit].some(j=>j>0&&j<7))||(E[i][3]==='설립'&&[...lit].some(j=>E[j][0]==='kr'&&E[j][1]==='md'));
+ mapEl.querySelectorAll('path').forEach(p=>{const l=lit.has(+p.dataset.i);p.classList.toggle('hi',l&&!idle);p.classList.toggle('off',!l)});if(!idle)mapEl.querySelectorAll('path.hi').forEach(p=>p.parentNode.append(p));
+ mapEl.querySelectorAll('em').forEach(p=>p.classList.toggle('off',!dup(+p.dataset.i)));
+ mapEl.querySelectorAll('button').forEach(q=>{q.classList.toggle('off',!on.has(q.dataset.k));q.classList.toggle('sel',q.dataset.k===sel);q.setAttribute('aria-pressed',q.dataset.k===sel)});
+ const ls=E.filter(act), src=e=>`<a href="${S[e[6]][1]}">${S[e[6]][0]}</a>`;
+ $('mp').innerHTML=idle?`<div><h3>먼저 볼 네 갈래</h3><p style="margin:0">지배, 학교, 혼인, 돈의 흐름으로 나눠 보면 쉽습니다.</p></div><ul><li><b>지배</b> 차원태가 KH그린의 최대주주이고, KH그린이 차바이오텍의 가장 큰 주주입니다.</li><li><b>학교</b> 창업자, 대표, 재단 이사장, 연구 책임자가 모두 연세대를 거쳤습니다.</li><li><b>혼인</b> 장녀는 DB그룹, 장남은 아워홈 창업 가문과 이어집니다.</li><li><b>돈</b> 하나은행과 피움 조합이 KH그린의 차바이오텍 지분을 모두 담보로 잡았습니다.</li></ul>`
+ :sel?`<div><h3>${who(sel)}</h3><p style="margin:0">${N[sel][5]}</p></div><ul>${ls.map(e=>{const o=e[0]===sel?e[1]:e[0];return`<li><span class="chip bo">${TY[e[2]]}</span><b>${who(o)}</b> ${e[5]}${src(e)}</li>`}).join('')||'<li>고른 종류에 해당하는 연결이 없습니다.</li>'}</ul>`
+ :`<div><h3>${TY[mt]}</h3><p style="margin:0">연결 ${ls.filter(e=>e[0]!=='hs'||e[2]!=='fam').length}개입니다.</p></div><ul>${ls.filter(e=>e[0]!=='hs'||e[2]!=='fam').map(e=>`<li><b>${who(e[0])} · ${who(e[1])}</b> ${e[5]}${src(e)}</li>`).join('')}</ul>`};
+mapEl.onclick=e=>{const q=e.target.closest('button');if(q){sel=sel===q.dataset.k?'':q.dataset.k;drawM()}};
+$('mf').innerHTML=[['전체','전체'],...Object.entries(TY)].map((v,i)=>`<button data-v="${v[0]}" aria-pressed="${!i}">${i?`<svg width="26" height="8" aria-hidden="true"><path class="${v[0]}" d="M2,4H24" fill="none" stroke-width="2"/></svg>`:''}${v[1]}</button>`).join('');$('mf').onclick=e=>{const q=e.target.closest('button');if(!q)return;mt=q.dataset.v;sel='';[...$('mf').children].forEach(c=>c.setAttribute('aria-pressed',c===q));drawM()};
+layM();drawM();const roM=new ResizeObserver(layM);roM.observe(ms);
+
+const W2=[['차광렬','창업자, 공시상 최대주주',[['현재','차병원·차바이오그룹 글로벌종합연구소장'],['지분','4.32%, 336억원'],['학교','연세대 의대, 같은 대학원 의학석사. 대광고'],['지역','서울 출생'],['사업','강남차병원(1984), 분당차병원(1995), 차의과학대(1997), 차움(2010) 설립. 2004년 할리우드 차병원 인수'],['특징','산부인과와 난임에서 출발해 대학, 바이오, 해외 병원으로 넓힌 의사 창업자. 이달 초에도 미국 CIC 관계자를 직접 만났습니다'],['인맥','연세대 의대와 연세의료원']],['q','wiki','cic']],
+['차원태','3세 경영자, 지배구조의 중심',[['현재','그룹 부회장, 차바이오텍 대표이사. 성광학원·성광의료재단·세원의료재단 이사'],['지분','3.29%, 256억원. KH그린 40.1%'],['학교','듀크대 생물해부학, 예일대 공공보건학 석사, MIT 슬론 MBA, 연세대 보건학 박사'],['사업','2005년 입사. 할리우드 차병원 최고운영책임자, 미국 법인 사장, 차의과학대 총장을 거쳤습니다'],['특징','경력 대부분이 미국 병원 운영입니다. 부회장이 된 뒤 대기업 투자 유치, 자회사 매각, 주식연계 빚 정리를 잇달아 실행했습니다'],['인맥','미국 대학 동문망, 아워홈 일가와 혼인']],['ceo','bp']],
+['김혜숙','KH그린을 20여 년 운영',[['현재','차병원 고문(보도)'],['지분','0.75%, 59억원'],['사업','1998년 3월부터 2021년 8월까지 KH그린 대표'],['특징','병원 건물을 가진 가족회사의 기반을 관리해 온 인물입니다. 출신 학교와 지역은 확인하지 못했습니다']],['bw2','bp']],
+['차원영','DB그룹과 이어지는 장녀',[['현재','차바이오그룹 전무(2025년 12월 보도)'],['지분','1.37%, 106억원'],['사업','산후조리원을 관리하는 케이와이엠씨 감사(2022년 3월 보도)'],['인맥','배우자가 김남호 DB그룹 명예회장. DB그룹은 2025년 6월 전문경영인 회장 체제로 바뀌었습니다']],['bw2','bp','db']],
+['차원희','주주로만 확인되는 차녀',[['지분','1.12%, 87억원. 46만 주를 맡기고 15억원 대출'],['특징','2022년 보도에서 뚜렷한 경영 활동이 없다고 소개됐고, 이후 공시에서도 직책을 찾지 못했습니다']],['big','bw2']],
+['김한중','대학 재단 이사장',[['현재','성광학원 이사장'],['학교','세브란스병원 예방의학과 교수, 연세대 총장'],['사업','차의과학대를 운영하는 재단을 맡고 있습니다. 재단은 차바이오텍 지분 3.23%⁠를 가진 주주이기도 합니다'],['특징','차병원 미래전략위원회 회장으로 소개된, 오너 일가와 연세대를 잇는 연결점입니다']],['big','bp2']]];
+$('who').innerHTML=W2.map(p=>`<article><h3>${p[0]}</h3><p class="r">${p[1]}</p><dl>${p[2].map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl><p class="src">${p[3].map(a).join(' · ')}</p></article>`).join('');
+
+const NW=[['12.23','담보제공 금액 215억원에서 70억원으로 축소',S.col[1],'채무자가 빚을 일부 갚아 회사가 맡긴 예금 담보가 줄었습니다'],['12.21','비대면진료 24일 정식 시행 소식에 관련주 급등',S.tele[1],'차바이오텍은 11.45% 오른 8,860원에 마감했습니다'],['12.18','KH그린, 하나은행 주식담보대출 1년 연장',S.big[1],'만기가 2027년 12월 13일로 늦춰졌습니다. 최대주주 측 지분율은 25.13%⁠로 그대로입니다'],['12.17','윤석환 상무, 세계 영향력 있는 연구자 선정',hk('202612176585i'),'회사 이미지에는 좋지만 실적과는 거리가 있습니다'],['12.15','마티카바이오랩스, 큐어닉스와 AI 품질시험 협약',hk('202612150271i'),'위탁생산 품질시험을 AI로 바꾸려는 시도입니다'],['12.14','각막 치료제 CHAB-301, 국가신약개발사업 선정',hk('202612147822i'),'2028년 9월까지 비임상 연구를 지원받습니다'],['12.10','자이스와 바이오 스타트업 연구시설 협약',hk('202612102397i'),'판교에 첨단 영상분석 시설을 갖추는 협약입니다'],['12.1','상환전환우선주 6만4,828주 소각',S.rc[1],'본사에 남은 마지막 주식연계증권이 없어졌습니다'],['11.30','514억원 규모 스타트업 육성사업 선정',hk('202611308977i'),'5년 사업이고 국비는 360억원입니다'],['11.27','주가 13.39% 급등',S.pin2[1],'재생의료와 위탁생산 기대로 업종 전체가 강했고 코스닥도 8.1% 올랐습니다'],['11.13','3분기 매출 2,555억원, 영업손실 242억원',S.ds[1],'매출은 20% 줄고 영업손실은 세 배가 됐습니다']];
+$('nw').innerHTML=NW.map(n=>`<li><time>${n[0]}</time><div><a href="${n[2]}">${n[1]}</a><p>${n[3]}</p></div></li>`).join('');
+$('sl').innerHTML=Object.values(S).map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+}
+</script>
+</body>
+</html>

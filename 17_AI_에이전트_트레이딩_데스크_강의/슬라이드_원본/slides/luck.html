@@ -1,0 +1,38 @@
+<section id="luck" lang="ko">
+<h2>천 번 시도하면 실력 없는 규칙도 샤프 1이 나온다</h2>
+<p class="lead">수익이 없는 가짜 가격에서 무작위 규칙을 시도한 수와 그중 최고 샤프</p>
+<div class="chart" style="left:220px;top:340px;width:860px;height:420px">
+<svg aria-label="시도한 규칙이 1개에서 1,000개로 늘면 최고 샤프가 0에서 1.01로 오르는 선 그래프" width="860" height="420" viewBox="0 0 860 420" style="position:absolute;left:0;top:0"><line x1="0" y1="408" x2="860" y2="408" stroke="#C9D0C6" stroke-width="1"/><line x1="0" y1="276" x2="860" y2="276" stroke="#C9D0C6" stroke-width="1"/><line x1="0" y1="144" x2="860" y2="144" stroke="#C9D0C6" stroke-width="1"/><line x1="0" y1="12" x2="860" y2="12" stroke="#C9D0C6" stroke-width="1"/><line x1="0" y1="52" x2="860" y2="52" stroke="#0B6B5D" stroke-width="3" stroke-dasharray="10 8"/><path d="M20 408 L290 246 L479 170 L641 111 L830 75" fill="none" stroke="#BF4A16" stroke-width="5"/><circle cx="20" cy="408" r="10" fill="#BF4A16"/><circle cx="290" cy="246" r="10" fill="#BF4A16"/><circle cx="479" cy="170" r="10" fill="#BF4A16"/><circle cx="641" cy="111" r="10" fill="#BF4A16"/><circle cx="830" cy="75" r="10" fill="#BF4A16"/></svg>
+<p class="lab " style="left:-70px;top:392px;width:54px;text-align:right">0.0</p>
+<p class="lab " style="left:-70px;top:260px;width:54px;text-align:right">0.4</p>
+<p class="lab " style="left:-70px;top:128px;width:54px;text-align:right">0.8</p>
+<p class="lab " style="left:-70px;top:-4px;width:54px;text-align:right">1.2</p>
+<p class="lab " style="left:-40px;top:434px;width:120px;text-align:center">1개</p>
+<p class="lab " style="left:230px;top:434px;width:120px;text-align:center">10개</p>
+<p class="lab " style="left:419px;top:434px;width:120px;text-align:center">50개</p>
+<p class="lab " style="left:581px;top:434px;width:120px;text-align:center">200개</p>
+<p class="lab " style="left:770px;top:434px;width:120px;text-align:center">1,000개</p>
+<p class="lab teal" style="left:10px;top:12px;">200일 규칙의 샤프 1.08</p>
+<p class="lab orange" style="left:240px;top:264px;width:120px;text-align:center;font-weight:700">0.49</p>
+<p class="lab orange" style="left:429px;top:188px;width:120px;text-align:center;font-weight:700">0.72</p>
+<p class="lab orange" style="left:591px;top:129px;width:120px;text-align:center;font-weight:700">0.90</p>
+<p class="lab orange" style="left:780px;top:93px;width:120px;text-align:center;font-weight:700">1.01</p>
+</div>
+
+<div style="position:absolute;left:1180px;top:330px;width:612px">
+<h3>200일 규칙은 보유보다 나은가</h3>
+<p style="margin-top:12px">10년을 30일 단위로 5,000번 다시 섞어 비교했다.</p>
+<p class="big orange" style="margin-top:28px">57%</p>
+<p>규칙의 최종 금액이 더 컸던 비율</p>
+<p style="margin-top:28px">샤프 차이의 95% 구간은 -0.28에서 +0.57이다. 0을 포함하므로 낫다고 말할 근거가 부족하다.</p>
+</div>
+<div class="easy"><p><b>쉽게 말하면</b> 천 명이 동전을 열 번씩 던지면 모두 앞면인 사람이 나올 확률이 62%다. 그 사람의 실력이 아니라 던진 사람이 많았기 때문이다.</p></div>
+<p class="src">직접 실험. 난수 시드 7, experiments.py로 다시 실행할 수 있음</p>
+<aside>왼쪽 그래프는 평균 수익이 0인 가짜 가격입니다. 돈을 벌 방법이 없는 시장인데도 규칙 천 개를 시도하면 가장 운 좋은 규칙의 샤프가 1.01입니다. 에이전트는 하룻밤에 천 개를 시도할 수 있습니다. 그래서 시도 횟수를 반드시 기록해야 합니다.
+
+가짜 규칙은 실제 규칙과 같은 69번의 전환, 비슷한 하루 변동성 3.5%로 만들었습니다.
+
+오른쪽은 블록 부트스트랩입니다. 가격 흐름을 30일 덩어리로 섞어 가능한 다른 역사를 만듭니다. 규칙이 이긴 비율이 57%이니 동전 던지기에 가깝습니다.
+
+그래서 200일 규칙이 가치가 없다는 뜻은 아닙니다. 낙폭은 줄었습니다. 다만 “검증된 수익 전략”이라고 부를 수는 없습니다.</aside>
+</section>

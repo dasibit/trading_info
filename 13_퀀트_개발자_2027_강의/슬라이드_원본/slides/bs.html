@@ -1,0 +1,8 @@
+<section id="bs" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §7</p><h2>기준 과제: Black-Scholes, Greeks, 내재변동성</h2></div>
+<div class="col" style="flex:none;gap:16px"><p class="f">C = S·N(d<sub>1</sub>) − K·e<sup>−rT</sup>·N(d<sub>2</sub>)</p>
+<p class="f">d<sub>1</sub> = [ln(S/K) + (r + σ<sup>2</sup>/2)·T] / (σ√T),   d<sub>2</sub> = d<sub>1</sub> − σ√T</p></div>
+<div class="row"><div class="card o"><h3>만기 직전</h3><p>T → 0에서 d<sub>1</sub>의 분모가 0으로 간다</p></div><div class="card o"><h3>깊은 내가격·외가격</h3><p>Vega가 사라져 뉴턴법의 나눗셈이 폭주한다</p></div><div class="card o"><h3>검증</h3><p>해석적 Greeks를 유한 차분과 몬테카를로로 대조한다</p></div></div><div class="rule"><p class="rl">원칙</p><p class="rt">경계 테스트 없는 솔버는 배포하지 않는다. 변동성 0, 만기 0 근처, 극단 moneyness를 먼저 시험한다.</p></div>
+
+<aside>가격, 해석적 Greeks, 뉴턴-랩슨 내재변동성 역산까지 깔끔하게 구현하는 것이 퀀트 개발의 표준 기준 과제입니다. 유럽형 콜, 무배당 기준 공식입니다. 공식 자체는 스무 줄이면 끝납니다. 어려운 것은 아래 세 상황입니다. S는 현재가, K는 행사가, r은 무위험 이자율, T는 연 단위 만기, 시그마는 변동성입니다. 다음 슬라이드에서 뉴턴법이 실제로 실패하는 입력을 봅니다.</aside>
+</section>

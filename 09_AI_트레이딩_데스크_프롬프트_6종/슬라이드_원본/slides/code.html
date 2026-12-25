@@ -1,0 +1,40 @@
+<section id="code" class="dark">
+<p class="eyebrow">코드 · Python 3.10 이상, 표준 라이브러리</p>
+<h2>05번의 세 규칙을 서른 줄 남짓으로 옮긴다</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+<div class="box" style="padding:28px 30px"><pre>@dataclass
+class RiskManager:
+    equity: float
+    risk_pct: float = 0.01  # 1건 한도
+    cap_pct: float = 0.05   # 합계 한도
+    kill_pct: float = 0.10  # 중단선
+    peak: float = 0.0
+    open_risk: float = 0.0
+    halted: bool = False
+
+    def mark(self, equity: float) -&gt; None:
+        self.equity = equity
+        self.peak = max(self.peak, equity)
+        floor_ = self.peak * (1 - self.kill_pct)
+        if equity &lt;= floor_:
+            self.halted = True</pre></div>
+<div class="box" style="padding:28px 30px"><pre>def size(self, entry, stop) -&gt; int:
+    if entry &lt;= 0 or stop &lt;= 0 or entry == stop:
+        raise ValueError(&quot;가격을 확인하세요&quot;)
+    if self.halted:
+        return 0
+    risk = self.equity * self.risk_pct
+    cap = self.equity * self.cap_pct
+    if self.open_risk + risk &gt; cap + 1e-9:
+        return 0
+    gap = abs(entry - stop)
+    qty = floor(risk / gap)
+    # 레버리지 금지
+    qty = min(qty, floor(self.equity / entry))
+    self.open_risk += qty * gap
+    return qty</pre></div>
+</div>
+<p style="margin-top:26px">실행 확인: 계좌 1,000만 원, 진입 50,000원, 손절 48,000원이면 50주씩 다섯 번 승인되고 여섯 번째부터 0주. 계좌가 900만 원이 되면 중단.</p>
+<p class="foot">size()는 클래스 안의 메서드다. 청산 시 open_risk를 줄이는 처리와 주문 연결은 들어 있지 않다. 전체 파일은 risk_manager.py.</p>
+<aside>돌려서 확인한 코드입니다. 다섯 번 승인된 이유는 1퍼센트씩 다섯 건이면 5퍼센트 한도가 차기 때문입니다. 수강생에게 포지션을 닫을 때 위험을 돌려주는 메서드를 직접 추가해 보게 하세요. 좋은 연습 문제입니다.</aside>
+</section>

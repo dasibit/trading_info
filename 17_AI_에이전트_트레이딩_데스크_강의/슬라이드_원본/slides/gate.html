@@ -1,0 +1,24 @@
+<section id="gate" lang="ko">
+<svg aria-label="제안, 첫 검사, 승인, 재검사, 모의 체결 순서의 화살표" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#44544E"/></marker></defs><path d="M416 425 H464" fill="none" stroke="#44544E" stroke-width="4" marker-end="url(#a)"/><path d="M760 425 H808" fill="none" stroke="#44544E" stroke-width="4" marker-end="url(#a)"/><path d="M1104 425 H1152" fill="none" stroke="#44544E" stroke-width="4" marker-end="url(#a)"/><path d="M1448 425 H1496" fill="none" stroke="#44544E" stroke-width="4" marker-end="url(#a)"/></svg>
+
+<h2>주문은 두 번 검사하고 사람이 한 번 승인한다</h2>
+<p class="lead">실습용 모의 관문, 실제 거래소에는 연결하지 않는다</p>
+<div style="position:absolute;left:128px;top:330px;width:288px;height:190px;box-sizing:border-box;padding:28px 26px;background:#E6EAE1"><h3 style="color:#14231F">제안</h3><p style="font-size:28px;line-height:1.4;margin-top:8px;color:#14231F">에이전트가 만든 주문표</p></div>
+<div style="position:absolute;left:472px;top:330px;width:288px;height:190px;box-sizing:border-box;padding:28px 26px;background:#0B6B5D"><h3 style="color:#F7F6F0">첫 검사</h3><p style="font-size:28px;line-height:1.4;margin-top:8px;color:#F7F6F0">한도와 시세 확인</p></div>
+<div style="position:absolute;left:816px;top:330px;width:288px;height:190px;box-sizing:border-box;padding:28px 26px;background:#BF4A16"><h3 style="color:#F7F6F0">승인</h3><p style="font-size:28px;line-height:1.4;margin-top:8px;color:#F7F6F0">사람이 번호를 직접 입력</p></div>
+<div style="position:absolute;left:1160px;top:330px;width:288px;height:190px;box-sizing:border-box;padding:28px 26px;background:#0B6B5D"><h3 style="color:#F7F6F0">재검사</h3><p style="font-size:28px;line-height:1.4;margin-top:8px;color:#F7F6F0">새 시세로 다시 확인</p></div>
+<div style="position:absolute;left:1504px;top:330px;width:288px;height:190px;box-sizing:border-box;padding:28px 26px;background:#E6EAE1"><h3 style="color:#14231F">모의 체결</h3><p style="font-size:28px;line-height:1.4;margin-top:8px;color:#14231F">장부와 기록에 저장</p></div>
+
+<div style="position:absolute;left:128px;top:590px;width:1664px;display:flex;gap:64px">
+<div style="width:512px"><h3>금액</h3><p style="margin-top:10px">주문 한 번과 종목 전체 모두 계좌의 15%까지. 쪼개서 사도 막힌다.</p></div>
+<div style="width:512px"><h3>시간</h3><p style="margin-top:10px">시세는 2분, 승인은 10분이 지나면 무효다. 하루 주문은 3번까지.</p></div>
+<div style="width:512px"><h3>정지</h3><p style="margin-top:10px">KILL 파일이 있으면 전부 거절한다. 승인 뒤 내용이 바뀌어도 거절한다.</p></div>
+</div>
+<div class="easy"><p><b>쉽게 말하면</b> 은행 이체에 비유하면 이체 한도, 본인 확인, 지급 정지를 한곳에 모은 것이다. 하나라도 걸리면 돈이 나가지 않는다.</p></div>
+<p class="src">실습 자료의 order_gate.py와 limits.json. 숫자는 예시이므로 본인 기준으로 바꿀 것</p>
+<aside>승인과 체결 사이에 가격이 움직일 수 있어서 두 번 검사합니다. 승인한 뒤 주문 내용이 바뀌었는지는 해시, 즉 내용으로 만든 지문을 비교해 확인합니다.
+
+같은 주문표를 두 번 실행하는 것도 거절합니다. 통신이 끊겨 재시도할 때 중복 주문이 나가는 사고를 막기 위해서입니다.
+
+시연: propose, 승인 없이 execute, approve, execute, kill 순서로 보여 줍니다. 승인 없이 실행하면 “사람의 승인이 없습니다”가 나옵니다.</aside>
+</section>

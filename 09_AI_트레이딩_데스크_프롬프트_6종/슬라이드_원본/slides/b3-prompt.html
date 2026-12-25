@@ -1,0 +1,13 @@
+<section id="b3-prompt">
+<p class="eyebrow">03 Momentum Switch · 프롬프트</p>
+<h2>배당을 포함한 수익률로 비교한다</h2>
+<div class="prompt">
+<div class="box"><p class="tag">Claude Code에 줄 명세</p><p>역할: tradingkit 도구를 쓰는 포트폴리오 퀀트</p><p>시점: 매월 마지막 거래일</p><p>비교: [미국 ETF]와 [세계 ETF]의 12개월 수익률</p><p>보유: 강한 쪽이 [현금 ETF]를 이겼을 때 그 ETF</p><p>대피: 이기지 못하면 [채권 ETF]</p><p>기간: 2008년 이후, 거래 비용 반영</p><p>보고: S&amp;P 500과 연도별 비교, 최악의 낙폭</p><p>산출물: Pine Script</p><p class="add">추가 · 배당 포함 총수익 기준, 2007년 데이터로 첫 12개월 확보</p><p class="add">추가 · 체결은 다음 거래일 시가, 세금은 별도 표기</p><p class="add">추가 · 원전 순서(미국 대 현금 먼저)와 결과 비교</p><p class="add">추가 · 세계 ETF에 미국이 포함되는지 명시</p></div>
+<div class="side">
+<div class="grok"><p class="tag">Grok Bot에 줄 예약 작업</p><p>매월 1일</p><p>지난달 [1위 ETF]가 앞선 이유를 X에서 검색</p><p>한 줄로, 원인과 링크를 함께</p><p style="color:#B0390B">추가 · 이유 설명은 기록만 하고 매매 규칙은 바꾸지 말 것</p></div>
+<div><h3>바꿔 넣을 값</h3><p style="font-size:26px;color:#42504A">미국 주식, 세계 주식, 현금성, 채권 ETF 4개와 이번 달 1위 ETF.</p></div>
+</div>
+</div>
+<p class="foot">원문 프롬프트의 요구 사항을 우리말 명세로 재구성했다. “추가”로 표시한 줄은 강의에서 보완한 항목이다.</p>
+<aside>네 전략 중 유일하게 Grok에게 링크를 요구하는 프롬프트입니다. 다른 다섯 개에도 링크 요구를 넣는 편이 좋습니다. 2008년부터 시험하려면 12개월 수익률을 계산할 2007년 자료가 있어야 합니다. ETF마다 상장일이 다르니 확인이 필요합니다.</aside>
+</section>

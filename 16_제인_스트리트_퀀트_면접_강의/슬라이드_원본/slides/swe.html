@@ -1,0 +1,22 @@
+<section id="swe" lang="ko">
+<h2>소프트웨어 면접은 쉬운 첫 문제 뒤의 후속 질문이 본론이다</h2>
+<div class="row" style="align-items:stretch; gap:20px">
+<div class="panel" style="width:380px"><h3 class="key">1. 기억하기</h3><p>함수 결과를 저장해 두고 재사용하라</p><p class="small">해시 맵</p></div>
+<div class="panel" style="width:380px"><h3 class="key">2. 제한하기</h3><p>메모리가 끝없이 는다. 개수를 제한하라</p><p class="small">오래된 항목 제거 정책</p></div>
+<div class="panel" style="width:380px"><h3 class="key">3. 빠르게 하기</h3><p>제거할 때마다 전체를 훑는다. 줄여라</p><p class="small">해시 맵 + 이중 연결 리스트, O(1)</p></div>
+<div class="panel-ink" style="width:464px"><h3 class="gold">4. 되묻기</h3><p>여러 스레드가 동시에 부르면? 함수가 예외를 던지면?</p><p style="font-size:26px">조건을 먼저 확인하는 사람이 앞선다</p></div>
+</div>
+<div class="two" style="margin-top:52px; flex:none">
+<div class="stack" style="gap:16px"><h3 class="key">2026년에 바뀐 점 (공식 블로그)</h3><ul><li>캠퍼스 지원자의 일부 최종 라운드에 새 형식 도입</li><li>코드 작성량은 줄고 설계와 코드 품질 검토가 늘었다</li><li>LLM으로 코드를 만드는 라운드도 있다</li></ul></div>
+<div class="stack" style="gap:16px"><h3 class="key">그대로인 점</h3><ul><li>대부분의 라운드는 여전히 AI 없이 푸는 코딩 면접</li><li>특정 에이전트 도구나 사용법을 요구하지 않음</li><li>어떤 형식인지는 현장에서 미리 알려 준다</li></ul></div>
+</div>
+<div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">답을 메모해 두고 다시 쓰는 문제다. 메모장이 꽉 차면 무엇을 지울지가 후속 질문이다.</p></div>
+<p class="foot">4부 코드와 데이터 · 출처: blog.janestreet.com 2026.11 · 문제 흐름은 워크북이 소개한 회사 공개 문제, 4번은 자체 추가</p>
+<aside>개발자 수강생을 위한 슬라이드입니다. (3분)
+
+1~3번은 결국 LRU 캐시 구현입니다. 하지만 처음부터 “LRU 캐시네요”라고 말하고 외운 코드를 쓰면 이 면접의 취지를 놓칩니다. 단순한 버전을 먼저 동작시키고, 한계를 말하고, 고치는 과정을 보여 줘야 합니다.
+
+파이썬이라면 collections.OrderedDict로 짧게 구현할 수 있습니다. 내부 구조를 설명하라는 질문이 이어질 것을 예상하세요.
+
+AI 활용에 대한 회사의 관심은 도구가 무엇을 잘하고 어디서 실패하는지 명확하게 생각하는가에 있습니다.</aside>
+</section>

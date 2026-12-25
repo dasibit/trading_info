@@ -1,0 +1,38 @@
+<section id="bayes" class="tint" lang="ko">
+<h2>갱신: 증거가 올 때마다 믿음의 크기를 숫자로 바꾼다</h2>
+<div class="wide-left">
+<div style="position:relative; width:960px; height:584px">
+<p class="small" style="position:absolute; left:0; top:0; width:900px">앞면이 연속으로 나올 때 ‘휜 동전’일 확률</p>
+<div style="position:absolute; left:0px; top:520px; width:950px; height:3px; background:#0f2e27"></div>
+<div style="position:absolute; left:30px; top:334px; width:130px; height:186px; background:#0b6b53; border-radius:6px 6px 0 0"></div>
+<p style="position:absolute; left:10px; top:280px; width:170px; font-size:34px; line-height:1.3; font-weight:700; text-align:center">33%</p>
+<p style="position:absolute; left:10px; top:534px; width:170px; font-size:26px; line-height:1.35; text-align:center">던지기 전</p>
+<div style="position:absolute; left:214px; top:280px; width:130px; height:240px; background:#0b6b53; border-radius:6px 6px 0 0"></div>
+<p style="position:absolute; left:194px; top:226px; width:170px; font-size:34px; line-height:1.3; font-weight:700; text-align:center">43%</p>
+<p style="position:absolute; left:194px; top:534px; width:170px; font-size:26px; line-height:1.35; text-align:center">앞면 1번</p>
+<div style="position:absolute; left:398px; top:224px; width:130px; height:296px; background:#0b6b53; border-radius:6px 6px 0 0"></div>
+<p style="position:absolute; left:378px; top:170px; width:170px; font-size:34px; line-height:1.3; font-weight:700; text-align:center">53%</p>
+<p style="position:absolute; left:378px; top:534px; width:170px; font-size:26px; line-height:1.35; text-align:center">앞면 2번</p>
+<div style="position:absolute; left:582px; top:168px; width:130px; height:352px; background:#f2b134; border-radius:6px 6px 0 0"></div>
+<p style="position:absolute; left:562px; top:114px; width:170px; font-size:34px; line-height:1.3; font-weight:700; text-align:center">63%</p>
+<p style="position:absolute; left:562px; top:534px; width:170px; font-size:26px; line-height:1.35; text-align:center">앞면 3번</p>
+<div style="position:absolute; left:766px; top:118px; width:130px; height:402px; background:#0b6b53; border-radius:6px 6px 0 0"></div>
+<p style="position:absolute; left:746px; top:64px; width:170px; font-size:34px; line-height:1.3; font-weight:700; text-align:center">72%</p>
+<p style="position:absolute; left:746px; top:534px; width:170px; font-size:26px; line-height:1.35; text-align:center">앞면 4번</p>
+</div>
+<div class="stack" style="gap:26px">
+<p class="lead">상자에 공정한 동전 2개와 앞면이 3/4로 나오는 휜 동전 1개가 있다. 하나를 뽑아 던졌더니 앞면이 세 번 연속 나왔다.</p>
+<div class="panel" style="gap:14px"><p>공정: 2개 × (1/2)³ = <b>16/64</b></p><p>휜 것: 1개 × (3/4)³ = <b>27/64</b></p><p class="key"><b>27 ÷ (27 + 16) ≈ 62.8%</b></p></div>
+<p>앞면이 나올 때마다 ‘휜 동전’ 쪽 무게가 1.5배로 늘어난다.</p>
+</div>
+</div>
+<div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">의심은 한 번에 확신이 되지 않는다. 증거 하나마다 조금씩 커진다.</p></div>
+<p class="foot">1부 확률 · 문제: 워크북, 단계별 값은 직접 계산</p>
+<aside>베이즈 정리를 “무게 비교”로 설명합니다. (4분)
+
+처음 믿음은 공정 2, 휜 동전 1입니다. 앞면이 나올 때마다 휜 동전의 무게에 (3/4) ÷ (1/2) = 1.5를 곱합니다. 그래서 세 번 뒤에는 2 대 3.375가 되고, 3.375 ÷ 5.375 ≈ 62.8%입니다.
+
+후속 질문을 던져 보세요. “네 번째가 뒷면이면?” 뒷면의 배율은 (1/4) ÷ (1/2) = 0.5입니다. 무게는 1.6875 대 2가 되어 약 45.8%로 내려갑니다.
+
+3부의 역선택도 똑같은 계산입니다. 증거가 ‘앞면’에서 ‘누군가 샀다’로 바뀔 뿐입니다.</aside>
+</section>

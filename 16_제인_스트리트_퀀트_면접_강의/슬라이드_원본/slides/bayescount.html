@@ -1,0 +1,32 @@
+<section id="bayescount" class="tint" lang="ko">
+<h2>확률이 헷갈리면 192번 해 봤다고 치고 센다</h2>
+<p class="lead">상자에 공정한 동전 2개와, 앞면이 더 잘 나오는 휜 동전 1개가 있다. 하나를 골라 세 번 던지는 실험을 192번 반복한다.</p>
+<div class="two" style="grid-template-columns:900px 1fr; gap:56px; margin-top:36px; flex:none">
+<div>
+<table style="width:900px">
+<tr><th style="width:40%"></th><th style="width:30%">공정한 동전</th><th style="width:30%">휜 동전</th></tr>
+<tr><td><b>1. 뽑힌 횟수</b></td><td>128번 (2/3)</td><td>64번 (1/3)</td></tr>
+<tr><td><b>2. 세 번 모두 앞면일 확률</b></td><td>½ × ½ × ½ = 1/8</td><td>¾ × ¾ × ¾ = 27/64</td></tr>
+<tr><td><b>3. 세 번 모두 앞면인 횟수</b></td><td>128 ÷ 8 = <b>16번</b></td><td><b>27번</b></td></tr>
+</table>
+<p style="margin-top:32px">나는 ‘세 번 모두 앞면’을 봤다. 그러니 나머지 실험은 잊고, <b>앞면만 나온 43번</b> 안에서만 따지면 된다.</p>
+</div>
+<div class="panel" style="padding:32px 40px">
+<h3 class="key">앞면만 나온 43번의 정체</h3>
+<svg width="550" height="200" viewBox="0 0 550 200" aria-label="점 43개 중 27개는 휜 동전, 16개는 공정한 동전"><circle cx="25" cy="25" r="19" fill="#f2b134"/><circle cx="75" cy="25" r="19" fill="#f2b134"/><circle cx="125" cy="25" r="19" fill="#f2b134"/><circle cx="175" cy="25" r="19" fill="#f2b134"/><circle cx="225" cy="25" r="19" fill="#f2b134"/><circle cx="275" cy="25" r="19" fill="#f2b134"/><circle cx="325" cy="25" r="19" fill="#f2b134"/><circle cx="375" cy="25" r="19" fill="#f2b134"/><circle cx="425" cy="25" r="19" fill="#f2b134"/><circle cx="475" cy="25" r="19" fill="#f2b134"/><circle cx="525" cy="25" r="19" fill="#f2b134"/><circle cx="25" cy="75" r="19" fill="#f2b134"/><circle cx="75" cy="75" r="19" fill="#f2b134"/><circle cx="125" cy="75" r="19" fill="#f2b134"/><circle cx="175" cy="75" r="19" fill="#f2b134"/><circle cx="225" cy="75" r="19" fill="#f2b134"/><circle cx="275" cy="75" r="19" fill="#f2b134"/><circle cx="325" cy="75" r="19" fill="#f2b134"/><circle cx="375" cy="75" r="19" fill="#f2b134"/><circle cx="425" cy="75" r="19" fill="#f2b134"/><circle cx="475" cy="75" r="19" fill="#f2b134"/><circle cx="525" cy="75" r="19" fill="#f2b134"/><circle cx="25" cy="125" r="19" fill="#f2b134"/><circle cx="75" cy="125" r="19" fill="#f2b134"/><circle cx="125" cy="125" r="19" fill="#f2b134"/><circle cx="175" cy="125" r="19" fill="#f2b134"/><circle cx="225" cy="125" r="19" fill="#f2b134"/><circle cx="275" cy="125" r="19" fill="#0b6b53"/><circle cx="325" cy="125" r="19" fill="#0b6b53"/><circle cx="375" cy="125" r="19" fill="#0b6b53"/><circle cx="425" cy="125" r="19" fill="#0b6b53"/><circle cx="475" cy="125" r="19" fill="#0b6b53"/><circle cx="525" cy="125" r="19" fill="#0b6b53"/><circle cx="25" cy="175" r="19" fill="#0b6b53"/><circle cx="75" cy="175" r="19" fill="#0b6b53"/><circle cx="125" cy="175" r="19" fill="#0b6b53"/><circle cx="175" cy="175" r="19" fill="#0b6b53"/><circle cx="225" cy="175" r="19" fill="#0b6b53"/><circle cx="275" cy="175" r="19" fill="#0b6b53"/><circle cx="325" cy="175" r="19" fill="#0b6b53"/><circle cx="375" cy="175" r="19" fill="#0b6b53"/><circle cx="425" cy="175" r="19" fill="#0b6b53"/><circle cx="475" cy="175" r="19" fill="#0b6b53"/></svg>
+<p class="small">노란 점: 휜 동전 27번 · 초록 점: 공정한 동전 16번</p>
+<p class="mid">27 ÷ 43 ≈ 63%</p>
+</div>
+</div>
+<div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">처음에는 셋 중 하나였던 의심이, 앞면을 세 번 보고 나니 셋 중 둘에 가까워졌다.</p></div>
+<p class="foot">1부 확률 · 문제: 워크북, 횟수로 바꾼 설명은 자체 작성</p>
+<aside>베이즈 정리를 공식 없이 이해시키는 슬라이드입니다. (3분)
+
+왜 192번일까요? 계산이 정수로 떨어지는 숫자를 골랐을 뿐입니다. 192 = 3 × 64입니다.
+
+핵심은 “본 것과 맞지 않는 경우를 지운다”입니다. 앞면이 세 번 나온 43번만 남기고, 그 안에서 휜 동전이 몇 번인지 셉니다.
+
+막히는 수강생에게는 이렇게 물어보세요. “공정한 동전이 두 배 많이 뽑혔는데 왜 휜 동전이 더 많이 남았을까요?” 휜 동전은 앞면 세 번을 훨씬 자주 만들기 때문입니다.
+
+다음 슬라이드는 같은 계산을 한 번 던질 때마다 따라가 봅니다.</aside>
+</section>

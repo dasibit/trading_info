@@ -1,0 +1,31 @@
+<section id="chartseat" class="mist" lang="ko">
+<p class="tag src">원문 4단계 + 보충</p>
+<h2>CHART의 의심 표시는 신호를 취소하지 못한다</h2>
+<div class="cols" style="gap:56px">
+<div class="col">
+<h3 class="src">원문의 역할</h3>
+<p>신호마다 일봉 차트 이미지를 보고, 종가가 20일 채널을 뚜렷하게 넘었는지 아니면 갭으로 생긴 한 봉짜리 스파이크인지 가린다.</p>
+<div class="cols" style="gap:24px;margin-top:28px">
+<div class="card key col"><h3>CLEAN</h3><p class="small">뚜렷한 돌파</p></div>
+<div class="card warn col"><h3>SUSPECT</h3><p class="small">갭 스파이크 의심</p></div>
+</div>
+<p class="small" style="margin-top:24px">답은 한 단어와 이유 한 문장.</p>
+</div>
+<div class="col">
+<h3 class="add">보충: 규칙 7과의 충돌</h3>
+<p>SUSPECT를 이유로 거래를 거르면 “모든 신호를 받는다”가 깨진다. AI의 판단이 뒷문으로 다시 들어오는 셈이다.</p>
+<h3 class="add" style="margin-top:32px">보충: 이렇게 쓰자</h3>
+<ul>
+<li>라벨만 남기고 거래는 규칙대로 한다</li>
+<li>100건쯤 쌓이면 두 라벨의 결과를 비교한다</li>
+<li>차이가 뚜렷하면 코드로 옮겨 새 규칙으로 백테스트한다</li>
+<li>S2 신호는 20일이 아니라 55일 채널로 확인한다</li>
+</ul>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="note">같은 원리로 SKEPTIC의 KILL은 개별 신호가 아니라 전략 버전 전체에 내린다. 진행 중에 신호를 하나씩 KILL하면 그것도 선별이다.</p>
+<aside>이 강의에서 가장 토론하기 좋은 슬라이드입니다. 원문은 판단을 없애자고 하면서 CHART에게 판단을 맡깁니다. SUSPECT가 나오면 무엇을 하는지는 원문에 없습니다.
+제 제안은 라벨을 데이터로만 쓰는 것입니다. 쓸모가 증명되면 그때 규칙으로 승격시킵니다.
+이미지 속 글자를 지시로 받아들이지 않도록 하는 문장도 실습 키트의 지시문에 넣었습니다.</aside>
+</section>

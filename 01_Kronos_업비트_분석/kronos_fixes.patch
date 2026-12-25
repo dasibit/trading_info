@@ -1,0 +1,46 @@
+diff --git a/finetune_csv/finetune_base_model.py b/finetune_csv/finetune_base_model.py
+index d21c22d..eac8ab7 100644
+--- a/finetune_csv/finetune_base_model.py
++++ b/finetune_csv/finetune_base_model.py
+@@ -122,7 +122,9 @@ class CustomKlineDataset(Dataset):
+         x = window_data[self.feature_list].values.astype(np.float32)
+         x_stamp = window_data[self.time_feature_list].values.astype(np.float32)
+         
+-        x_mean, x_std = np.mean(x, axis=0), np.std(x, axis=0)
++        # Use lookback statistics only, as KronosPredictor.predict does at inference.
++        past_x = x[:self.lookback_window]
++        x_mean, x_std = np.mean(past_x, axis=0), np.std(past_x, axis=0)
+         x = (x - x_mean) / (x_std + 1e-5)
+         x = np.clip(x, -self.clip, self.clip)
+         
+diff --git a/model/module.py b/model/module.py
+index f2a0515..4b29ff1 100644
+--- a/model/module.py
++++ b/model/module.py
+@@ -301,9 +301,13 @@ class RotaryPositionalEmbedding(nn.Module):
+         return self.cos_cached, self.sin_cached
+ 
+     def forward(self, q, k):
+-        cos, sin = self._update_cos_sin_cache(q, q.shape[-2])
++        # Positions follow the key sequence. A shorter query (single-step decoding)
++        # is aligned to the end of the keys, matching the full-sequence training path.
++        q_len, k_len = q.shape[-2], k.shape[-2]
++        cos, sin = self._update_cos_sin_cache(k, k_len)
++        q_cos, q_sin = cos[..., k_len - q_len:, :], sin[..., k_len - q_len:, :]
+         return (
+-            (q * cos) + (self._rotate_half(q) * sin),
++            (q * q_cos) + (self._rotate_half(q) * q_sin),
+             (k * cos) + (self._rotate_half(k) * sin),
+         )
+ 
+@@ -384,7 +388,9 @@ class MultiHeadCrossAttentionWithRoPE(nn.Module):
+         else:
+             attn_mask = None
+ 
+-        is_causal_flag = self.training
++        # A full-sequence pass must stay causal in eval mode too (validation loss).
++        # A single-step query sits at the last position, so it may see every key.
++        is_causal_flag = q_len == seq_len and q_len > 1
+ 
+         attn_output = F.scaled_dot_product_attention(
+             q, k, v,

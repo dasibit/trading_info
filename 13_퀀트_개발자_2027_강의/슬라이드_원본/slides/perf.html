@@ -1,0 +1,11 @@
+<section id="perf" lang="ko" class="">
+<div class="head"><p class="eye ">원문 §4</p><h2>Linux 성능 도구를 쓰는 순서</h2></div>
+<div class="row"><div class="card b"><p class="k">1단계</p><h3>perf stat</h3><p>캐시 미스, 분기 실패, IPC를 숫자로 본다</p></div>
+<div class="card b"><p class="k">2단계</p><h3>perf record + 플레임그래프</h3><p>시간이 어느 함수에 쌓이는지 본다</p></div>
+<div class="card b"><p class="k">3단계</p><h3>코어 고정</h3><p>taskset 또는 pthread_setaffinity_np로 이동을 막는다</p></div>
+<div class="card o"><p class="k">그다음</p><h3>커널 바이패스</h3><p>앞 단계가 끝난 뒤에 검토한다</p></div></div><div class="codebox "><pre>perf stat -e cycles,instructions,cache-misses,branch-misses ./spsc_bench
+perf record -g --call-graph dwarf ./spsc_bench &amp;&amp; perf report
+taskset -c 2,3 ./my_engine        <span style="color:#8FA3B5"># 프로세스를 2, 3번 코어에 고정</span></pre></div><div class="rule"><p class="rl">병목의 실체</p><p class="rt">실제 병목은 대부분 사용자 공간에 있다. 메모리 할당, 가상 디스패치, 캐시 미스를 먼저 의심한다.</p></div>
+
+<aside>커널 바이패스는 멋있어 보이지만 마지막에 할 일입니다. 순서대로 진행하면 대부분은 1단계와 2단계에서 답이 나옵니다. perf 이벤트는 클라우드 VM에서 막혀 있는 경우가 많으니 물리 머신이나 개인 노트북의 Linux에서 실습하는 편이 좋습니다. spsc_bench는 내부에서 0번과 1번 코어에 스레드를 고정합니다.</aside>
+</section>

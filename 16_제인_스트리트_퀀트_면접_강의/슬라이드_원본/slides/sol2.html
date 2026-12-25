@@ -1,0 +1,25 @@
+<section id="sol2" lang="ko">
+<h2>풀이 C, D: 크기가 결과를 바꾸고, 정보가 가격을 바꾼다</h2>
+<div class="two">
+<div class="stack" style="gap:16px">
+<h3>C. 55% 게임, $5에서 $10까지</h3>
+<div class="fragment panel" style="padding:26px 36px; gap:8px"><h3 class="key">계산</h3><p>r = 질 확률 ÷ 이길 확률 = 0.45 ÷ 0.55 ≈ 0.818</p><p>도달 확률 = 1 ÷ (1 + r⁵), 5는 필요한 $5</p><p class="mid">약 73.2%</p></div>
+<div class="fragment panel-ink" style="padding:26px 36px; gap:8px"><h3 class="gold">같은 게임, 다른 크기</h3><p>한 번에 $5를 다 걸면 55%다. 우위가 있을 때는 잘게 나눠 여러 번 거는 편이 목표에 닿을 확률을 높인다.</p></div>
+<p class="small">검산: 우위가 없는 50% 게임이면 r = 1, 확률은 1/2이다.</p>
+</div>
+<div class="stack" style="gap:16px">
+<h3>D. 동전 10번의 앞면 수</h3>
+<div class="fragment panel" style="padding:26px 36px; gap:8px"><h3 class="key">계산</h3><p>처음 공정가 5, 표준편차 약 1.58. 예: 4.5 at 5.5</p><p>세 번 앞면 뒤 = 3 + 7 × 0.5</p><p class="mid">공정가 6.5, 예: 6 at 7</p></div>
+<div class="fragment panel-ink" style="padding:26px 36px; gap:8px"><h3 class="gold">더 강한 답</h3><p>“정보를 알려 준 사람이 이 계약을 거래할 상대입니까?” 남은 불확실성은 줄었지만, 상대가 더 많이 안다면 폭을 좁히지 않는다.</p></div>
+<p class="small">남은 7번의 표준편차는 약 1.32로 줄어든다.</p>
+</div>
+</div>
+<p class="foot">5부 말하기와 실전 · C는 도박꾼의 파산 공식, 두 답 모두 계산으로 확인</p>
+<aside>클릭하면 C 계산, C 크기 비교, D 계산, D 강한 답 순서로 나타납니다. (3분)
+
+C 유도: 도박꾼의 파산 문제에서 시작 금액 i, 목표 N일 때 확률은 (1 − r^i) ÷ (1 − r^N)입니다. i = 5, N = 10이면 1 ÷ (1 + r^5)로 간단해집니다. r^5 ≈ 0.3667이므로 0.7317입니다.
+
+앞의 켈리 슬라이드와 연결하세요. 유리한 게임에서는 작게 나눌수록 실력이 드러나고, 크게 걸수록 운에 가까워집니다. 반대로 불리한 게임이라면 한 번에 거는 편이 확률이 높습니다.
+
+D에서 “동전이 공정한가?”를 묻는 것도 좋은 질문입니다. 1부의 휜 동전 문제처럼 세 번 연속 앞면은 동전 자체에 대한 증거이기도 합니다.</aside>
+</section>

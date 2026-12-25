@@ -1,0 +1,44 @@
+<section id="code" class="dark" lang="ko">
+<h2>계산이 맞는지 의심되면 스무 줄 남짓한 코드로 검산한다</h2>
+<div class="two" style="grid-template-columns:1120px 1fr; gap:56px">
+<pre class="mono" style="margin:0; font-size:24px; line-height:1.36; color:#eef5f1">import random
+
+def simulate(informed, n=1_000_000, seed=7):
+    if not 0 &lt;= informed &lt;= 1:
+        raise ValueError("informed: 0~1")
+    rng, pnl = random.Random(seed), 0
+    for _ in range(n):
+        a, b = rng.randint(1, 6), rng.randint(1, 6)
+        if rng.random() &lt; informed:   # 주사위 a를 봄
+            est = a + 3.5
+            side = "buy" if est &gt; 8 else "sell" if est &lt; 6 else None
+        else:                         # 무작위 거래
+            side = rng.choice(("buy", "sell"))
+        if side == "buy":
+            pnl += 8 - (a + b)
+        elif side == "sell":
+            pnl += (a + b) - 6
+    return pnl / n
+
+for s in (0, 0.25, 0.5, 0.6, 1):
+    print(f"{s:&gt;4.0%} {simulate(s):+.3f}")</pre>
+<div class="stack" style="gap:28px">
+<h3 class="gold">실행 결과</h3>
+<pre class="mono" style="margin:0; font-size:28px; line-height:1.5; color:#eef5f1">  0% +1.001
+ 25% +0.584
+ 50% +0.166
+ 60% +0.001
+100% -0.667</pre>
+<p style="font-size:28px">손으로 구한 값과 소수 둘째 자리까지 같다.</p>
+<p style="font-size:28px"><span class="gold"><b>실습</b></span><br>호가를 5 at 9로 바꾸면 손익분기 비율은 어디로 움직일까?</p>
+</div>
+</div>
+<p class="foot">4부 코드와 데이터 · Python 3.8 이상, 표준 라이브러리만 사용 · 100만 회 × 5, seed 7</p>
+<aside>3부의 손익표를 코드로 검산합니다. (4분)
+
+이 코드는 실제로 실행해 확인했습니다. 파이썬 버전에 따라 소수 셋째 자리는 조금 다를 수 있습니다.
+
+실습 답: 5 at 9에서는 정보 보유자가 6을 보면 사고 1을 보면 팝니다. 거래할 확률은 1/3, 거래당 손실은 0.5달러입니다. 모르는 손님에게서는 거래당 2달러를 법니다. 손익은 2(1 − s) − s/6이고, 0이 되는 비율은 12/13, 약 92%입니다. 단, 모르는 손님이 폭과 상관없이 거래한다는 비현실적인 가정이 들어 있습니다. 이 가정을 스스로 지적하는 수강생을 칭찬해 주세요.
+
+코드를 바꿀 때는 8과 6이 나오는 네 곳을 모두 고쳐야 합니다. 변수로 빼는 리팩터링을 과제로 내도 좋습니다.</aside>
+</section>
