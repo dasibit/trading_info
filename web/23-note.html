@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>트레이더1 매매 규칙 정리</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style>html{background:#e4e8f8}body{margin:0;max-width:none;word-break:keep-all;hyphens:none;padding:22px 22px 40px 132px;font:400 17px/1.75 "IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#2a2f4d;background:#e4e8f8;overflow-wrap:anywhere}.w{background:#fff;border-radius:22px;max-width:980px;margin:0 auto;padding:34px clamp(18px,6vw,76px) 56px}@media(max-width:900px){body{padding:0 0 76px}.w{border-radius:0;padding-top:24px}}[data-theme=dark],[data-theme=dark] body{background:#12162a}[data-theme=dark] .w{background:#20253a;color:#e6e9f8}[data-theme=dark] a{color:#9db4ff}[data-theme=dark] img{background:#fff;border-radius:8px}[data-theme=dark] th,[data-theme=dark] pre{background:#2a3150}[data-theme=dark] td,[data-theme=dark] th,[data-theme=dark] h2{border-color:#3c4466}[data-theme=dark] blockquote{color:#a5adcd}
+h1{font-size:1.8em;line-height:1.35}h2{margin-top:2em;font-size:1.35em;border-bottom:1px solid #e1e5ea;padding-bottom:.25em}h3{margin-top:1.6em;font-size:1.12em}a{color:#1f5fbf}img{max-width:100%;height:auto!important}
+table{display:block;overflow-x:auto;border-collapse:collapse;font-size:.92em;line-height:1.55;overflow-wrap:normal;word-break:keep-all}td,th{border:1px solid #d9dde2;padding:7px 10px;vertical-align:top;min-width:4.5em}th{background:#f3f5f8;text-align:left}td p,th p{margin:0}
+pre{background:#f3f5f8;padding:12px 14px;overflow-x:auto;font-size:.86em;line-height:1.55}blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid #c5ccd5;color:#515a66}header{display:none}math[display=block]{overflow-x:auto;max-width:100%;padding:.7em 0}.r-rail,.r-rail *{box-sizing:border-box;margin:0;padding:0}.r-rail{position:fixed;z-index:99;left:22px;top:22px;width:88px;height:calc(100vh - 44px);max-height:836px;background:#3d5fce;border-radius:18px;padding:20px 8px;display:flex;flex-direction:column;gap:6px;overflow:auto;font:400 12px/1.3 "IBM Plex Sans KR",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.r-rail a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 7px;border-radius:12px;color:#fff;text-decoration:none;font-size:12px;text-align:center}.r-rail a:hover{background:#ffffff1c}.r-rail a.on{background:#ffffff3a;font-weight:600}.r-rail a.lg{font-size:17px;font-weight:700;line-height:1.15;margin-bottom:18px;display:block}.r-rail svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.r-rail a:focus-visible{outline:3px solid #f0a53a}
+@media(max-width:900px){.r-rail{inset:auto 0 0 0;width:auto;height:auto;flex-direction:row;gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}.r-rail a{flex:1;font-size:11px;padding:6px 0 5px}.r-rail a.lg{display:none}}@media print{.r-rail{display:none}}</style><script>try{var t=localStorage.getItem('ti_theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"></head>
+<body>
+<nav class="r-rail" aria-label="자료 분류"><a class="lg" href="../index.html">트레이딩<br>노트</a><a href="../index.html#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.500V20h-5.500v-5h-5v5H4Z"></path></svg>홈</a><a href="../index.html#all"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect></svg>전체</a><a href="../index.html#stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 14l3.5-4 3 2.500L20 7"></path></svg>종목</a><a href="../index.html#test"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v3M7 15v4M17 5v4M17 17v3"></path><rect x="4.5" y="7" width="5" height="8" rx="1"></rect><rect x="14.5" y="9" width="5" height="8" rx="1"></rect></svg>백테스트</a><a href="../index.html#study" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500V5c-3-.5-6 0-8 1.500ZM12 6.500v13"></path></svg>공부</a><a href="../index.html#desk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"></rect><path d="M12 8V4.500M9.5 13v1M14.5 13v1M2.5 12.500v3M21.5 12.500v3"></path></svg>AI 데스크</a><a href="../index.html#dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4.5 4L8 16M16 8l4.5 4L16 16M13.5 5.500l-3 13"></path></svg>개발</a></nav><div class="w">
+<h1 id="트레이더1-매매-규칙-정리">트레이더1 매매 규칙 정리</h1>
+<p>국내 주식 트레이더 한 사람(이 노트에서는 &quot;트레이더1&quot;)의 공개 유튜브 영상 1,285개에서 매매 규칙만 골라 요약한 공부 노트입니다.</p>
+<blockquote>
+<ul>
+<li>자동 자막을 읽고 요약한 것이라 숫자가 틀릴 수 있습니다. 트레이더1의 확인을 받은 내용이 아니며, 투자 권유가 아닙니다.</li>
+<li>영상 속 게스트의 규칙은 뺐습니다. 자막에는 말한 사람이 표시되지 않아, 누구의 말인지는 문맥으로 추정했습니다.</li>
+<li>원래 연구 보고서에서 규칙과 백테스트만 옮겼습니다. 개인의 매매 이력과 손익, 성격과 말투를 다룬 부분은 넣지 않았습니다.</li>
+</ul>
+</blockquote>
+<h2 id="한눈에-보기">한눈에 보기</h2>
+<ul>
+<li><strong>방식:</strong> 국내 주식에서 돈이 몰리는 주도 업종의 대장주를, 신고가를 돌파한 뒤 눌렸다가 지지받을 때 삽니다.</li>
+<li><strong>먼저 보는 것:</strong> 어떻게 사느냐보다 얼마나 사고, 틀렸을 때 얼마나 잃느냐를 먼저 봅니다.</li>
+<li><strong>시험 결과:</strong> 차트 규칙만 떼어 XRP 일봉에 쓰면 9년 동안 거의 벌지 못했습니다. 매매 신호보다 매매 전 점검표로 쓰는 편이 맞습니다.</li>
+</ul>
+<h2 id="규칙을-한-장으로">규칙을 한 장으로</h2>
+<table>
+<thead>
+<tr class="header">
+<th>질문</th>
+<th>답</th>
+<th>자주 나온 숫자</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>무엇을 사나</td>
+<td>주도 업종의 대장주. 종목을 고르는 것이 먼저이고 차트는 마지막</td>
+<td>시가총액 약 1조 원 이상, 52주나 역사적 신고가 근처</td>
+</tr>
+<tr class="even">
+<td>언제 사나</td>
+<td>돌파한 뒤 눌렸다가 지지받을 때. 돌파하는 순간에 사는 것은 예외이고 작게</td>
+<td>대형주 20일선, 중소형주 5·10일선, 손익비 3:1 이상</td>
+</tr>
+<tr class="odd">
+<td>언제 파나</td>
+<td>사기 전에 정한 지지선이 깨지면 바로. 첫 저항에서 절반. 산 이유가 사라지면 가격과 상관없이</td>
+<td>며칠 보유는 5일→10일→20일선, 장기는 120일선 절반·200일선 전량</td>
+</tr>
+<tr class="even">
+<td>얼마나 사나</td>
+<td>잠을 잘 수 있는 크기. 처음엔 작게, 맞으면 더</td>
+<td>첫 진입 20% 미만, 크게 잃은 뒤에는 1/5</td>
+</tr>
+<tr class="odd">
+<td>하지 않는 것</td>
+<td>추격 매수, 몰빵, 빚, 계획 없는 물타기, 방향을 거는 공매도</td>
+<td>추격 매수 금지가 약 84개 영상으로 가장 많음</td>
+</tr>
+<tr class="even">
+<td>시장 판단</td>
+<td>금리와 유동성, 지수의 고점과 저점, 거래대금. 내리거나 옆으로 기면 작게 하거나 쉼</td>
+<td>VIX 30 이상이면 나눠 사기 시작</td>
+</tr>
+<tr class="odd">
+<td>매매 뒤</td>
+<td>계획, 실행, 일지 순서. 손익이 아니라 계획을 지켰는지로 평가</td>
+<td>없음</td>
+</tr>
+</tbody>
+</table>
+<p>추격 매수 84개에는 뉴스를 보고 사기, 남을 따라 사기를 금지한 영상도 함께 들어 있습니다.</p>
+<h2 id="판단-순서">판단 순서</h2>
+<p>여러 영상의 규칙을 이어 붙인 순서입니다. 한 영상에서 이대로 말한 적은 없습니다.</p>
+<ol type="1">
+<li><strong>내 상태:</strong> 크게 잃은 뒤에는 금액을 줄이고, 크게 번 뒤에는 늘리지 않습니다. 화나거나 지친 날은 쉽니다.</li>
+<li><strong>시장:</strong> 오르는 장인지, 내리는 장인지, 옆으로 기는 장인지 봅니다.</li>
+<li><strong>종목:</strong> 주도 업종의 대장주이고 신고가 근처인지 봅니다.</li>
+<li><strong>계획:</strong> 진입가, 손절가, 목표가, 기간을 사기 전에 정합니다. 손익비가 3:1이 안 되면 사지 않습니다.</li>
+<li><strong>진입:</strong> 5일선보다 20% 넘게 떠 있거나 급등한 직후면 눌릴 때까지 기다립니다.</li>
+<li><strong>크기:</strong> 첫 진입은 계획한 금액의 20% 미만으로 하고, 근거가 살아 있을 때만 더 삽니다.</li>
+<li><strong>매도:</strong> 정한 지지선이 깨지면 미루지 않습니다. 당일 매매는 장 마감 전에 모두 팝니다.</li>
+</ol>
+<h2 id="매매-전-점검-질문-7개">매매 전 점검 질문 7개</h2>
+<ol type="1">
+<li>틀리면 어디서 팔고, 그때 얼마를 잃나?</li>
+<li>벌 수 있는 폭이 잃을 폭의 3배가 되나?</li>
+<li>지금 사는 자리가 추격인가?</li>
+<li>왜 이 종목인지 한 문장으로 말할 수 있나?</li>
+<li>최근에 크게 잃었나, 크게 벌었나?</li>
+<li>시장이 내리거나 옆으로 기고 있나?</li>
+<li>잠을 잘 수 있는 금액인가? 빚이나 레버리지가 들어 있나?</li>
+</ol>
+<p>하나라도 답하지 못하면 사지 않거나 금액을 줄입니다.</p>
+<h2 id="얼마나-믿을-만한-규칙인가">얼마나 믿을 만한 규칙인가</h2>
+<table>
+<thead>
+<tr class="header">
+<th>정도</th>
+<th>규칙</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>높음</td>
+<td>계획 없이 사지 않기, 손절선 미루지 않기, 나눠 사고팔기, 주도 업종 대장주, 신고가 근처, 돌파 뒤 지지 매수, 추격 금지, 손실 뒤 금액 줄이기</td>
+<td>3년 이상, 서로 다른 긴 영상에서 반복</td>
+</tr>
+<tr class="even">
+<td>보통</td>
+<td>손익비 3:1, 첫 진입 20% 미만, 손실 뒤 1/5, 120일선 절반·200일선 전량</td>
+<td>긴 영상 2~5개. &quot;예를 들면&quot; 같은 단서가 붙은 것이 많음</td>
+</tr>
+<tr class="odd">
+<td>낮음</td>
+<td>5일선보다 20% 위면 사지 않기, 장 초반 1시간 거래량이 전날의 절반</td>
+<td>긴 영상 하나와 거기서 자른 쇼츠</td>
+</tr>
+</tbody>
+</table>
+<h2 id="영상마다-말이-다른-곳">영상마다 말이 다른 곳</h2>
+<ul>
+<li><strong>돌파하는 순간 사기:</strong> 2023년에는 일단 사고 본다는 말이 있고(말한 사람이 분명하지 않음), 다른 해에는 드물게, 작게 하라고 합니다. 기본은 돌파한 뒤 지지를 확인하는 쪽입니다.</li>
+<li><strong>나눠 팔기와 버티기:</strong> 2024년에는 나눠 팔기를, 2025년에는 오래 들고 가기를 강조했습니다. 2026년 7월 영상에서는 저항을 넘을 때마다 일부를 팔아야 끝까지 들고 갈 수 있다고 정리했습니다.</li>
+</ul>
+<h2 id="xrp-일봉-백테스트">XRP 일봉 백테스트</h2>
+<p>업비트 XRP 일봉 2018년 1월부터 2026년 12월 21일까지, 1억 원으로 시작하고 수수료와 슬리피지를 넣은 결과입니다.</p>
+<table>
+<thead>
+<tr class="header">
+<th>방식</th>
+<th style="text-align: right;">수익률</th>
+<th style="text-align: right;">재투자할 때</th>
+<th style="text-align: right;">최대 낙폭</th>
+<th style="text-align: right;">거래 수</th>
+<th style="text-align: right;">승률</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>돌파 때 20%, 눌림 때 80% 매수</td>
+<td style="text-align: right;">+22%</td>
+<td style="text-align: right;">+10%</td>
+<td style="text-align: right;">42%</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">30%</td>
+</tr>
+<tr class="even">
+<td>돌파 뒤 눌림에서 매수</td>
+<td style="text-align: right;">−29%</td>
+<td style="text-align: right;">−29%</td>
+<td style="text-align: right;">44%</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">19%</td>
+</tr>
+<tr class="odd">
+<td>돌파 뒤 장기 이동평균까지 보유</td>
+<td style="text-align: right;">−97%</td>
+<td style="text-align: right;">−97%</td>
+<td style="text-align: right;">97%</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">13%</td>
+</tr>
+<tr class="even">
+<td>그냥 보유</td>
+<td style="text-align: right;">−63%</td>
+<td style="text-align: right;">해당 없음</td>
+<td style="text-align: right;">96%</td>
+<td style="text-align: right;">해당 없음</td>
+<td style="text-align: right;">해당 없음</td>
+</tr>
+</tbody>
+</table>
+<p>세 방식 모두 50일 신고가 돌파를 기준으로 했습니다.</p>
+<ul>
+<li><strong>XRP에서 약했던 이유:</strong> 이 방식은 많은 종목 중에서 신고가 대장주를 고릅니다. XRP 한 종목은 9년 동안 52주 신고가 돌파가 5번뿐이었습니다.</li>
+<li><strong>비트코인:</strong> 장기 이동평균까지 보유하는 방식이 +350%로, 그냥 보유(+216%)보다 높았습니다.</li>
+<li><strong>시험에서 빠진 것:</strong> 업종 고르기, 실적과 수급, 장중 시간대는 넣지 못했습니다. 국내 주식으로는 시험하지 않았습니다.</li>
+</ul>
+<h2 id="만든-방법">만든 방법</h2>
+<ul>
+<li>채널의 동영상, 쇼츠, 라이브 1,285개 중 한국어 자막이 있는 1,264개를 읽었습니다(2026년 12월 24일 기준).</li>
+<li>영상에서 규칙 3,780개를 뽑고, 그중 트레이더1의 것으로 본 3,001개만 썼습니다.</li>
+<li>핵심 숫자는 자막에서 다시 확인했습니다. 화면에만 나온 차트와 매매 내역은 보지 못했습니다.</li>
+<li>자막 문장은 옮기지 않고 요약했습니다.</li>
+</ul>
+</div>
+</body>
+</html>
