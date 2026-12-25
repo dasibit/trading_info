@@ -1,10 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>제인 스트리트 퀀트 면접 해부</title>
-<style>*{box-sizing:border-box}h1,h2,h3,h4,p,ul,ol,pre,figure,table{margin:0}
-.v-wrap{width:min(100%,1280px);margin:0 auto 24px;aspect-ratio:16/9;overflow:hidden;position:relative;box-shadow:0 1px 6px #0004}
-.v-in{width:1920px;height:1080px;transform-origin:0 0;position:absolute;left:0;top:0}
-.v-in>section{position:relative;width:1920px;height:1080px;overflow:hidden}
-.v-in aside{display:none}</style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>제인 스트리트 퀀트 면접 해부</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>*{box-sizing:border-box}h1,h2,h3,h4,p,ul,ol,pre,figure,table{margin:0}</style>
 <style>:root {
   --ink: #0f2e27;
   --soft: #3d5650;
@@ -80,7 +76,15 @@ td { padding: 14px 18px; }
 .plain-tag { width: 172px; box-sizing: border-box; padding: 8px 0; border-radius: 8px; background: var(--amber); color: var(--ink); font-size: 26px; line-height: 1.4; font-weight: 700; text-align: center; }
 .plain-text { width: 1464px; font-size: 30px; line-height: 1.45; font-weight: 500; }
 </style>
-<style>html,body{margin:0;background:#777;padding:12px 0}</style></head><body>
+<style>html,body{margin:0;background:#e9ebee}body{counter-reset:page slide;padding:16px 12px 48px}
+.v-wrap{width:100%;max-width:1200px;margin:22px auto 0;aspect-ratio:16/9;overflow:hidden;position:relative;background:#fff;box-shadow:0 1px 5px #0003}
+.v-in{width:1920px;height:1080px;transform-origin:0 0;position:absolute;left:0;top:0;transform:scale(.3)}
+.v-in>section{position:relative;width:1920px;height:1080px;overflow:hidden}
+.v-in .fragment{opacity:1!important;visibility:visible!important;transform:none!important}
+.v-back,.v-title,.v-note{max-width:1200px;margin:0 auto;font:400 16px/1.7 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#22272e}
+.v-title{font-size:22px;font-weight:700;line-height:1.4;padding-top:6px}.v-back a{color:#1f5fbf}
+.v-note{background:#fff;padding:8px 14px;border-top:1px solid #d9dde2}.v-note summary{cursor:pointer;color:#515a66;font-size:14px}.v-note div{white-space:pre-line;padding:8px 0;overflow-wrap:anywhere}</style></head><body>
+<p class="v-back"><a href="../index.html">← 목록으로</a></p><div class="v-title">제인 스트리트 퀀트 면접 해부</div>
 <div class="v-wrap"><div class="v-in"><section id="cover" class="dark" lang="ko">
 <div class="ladder">
 <div class="quote-line" style="top:168px"><p>ask</p><p>9.00</p></div>
@@ -96,15 +100,15 @@ td { padding: 14px 18px; }
 <p class="cover-sub">확률, 베팅, 마켓메이킹 문제로 배우는<br>불확실성 속 의사결정</p>
 </div>
 <p class="foot" style="width:1080px">X @51bodila 비공식 워크북(2026년 12월) 재구성 + 공식 자료 대조</p>
-<aside>강의 개요를 소개합니다. (1분)
+
+</section>
+</div></div><details class="v-note"><summary>1장 설명 노트</summary><div>강의 개요를 소개합니다. (1분)
 
 이 강의는 X 사용자 @51bodila가 2026년 12월 24일에 올린 14쪽짜리 비공식 워크북 “How to Get Hired at Jane Street in 2027”을 출발점으로 삼았습니다. 제인 스트리트가 만들거나 승인한 자료가 아닙니다.
 
 원문을 그대로 옮기지 않고 “면접관이 무엇을 보려고 이 질문을 하는가”라는 순서로 다시 짰습니다. 사실 관계는 공식 페이지와 언론 보도로 대조했고, 계산은 전부 스크립트로 검산했습니다.
 
-오른쪽 숫자는 주사위 두 개의 합을 거래하는 가상의 호가창입니다. 3부에서 이 호가를 직접 냅니다.</aside>
-</section>
-</div></div>
+오른쪽 숫자는 주사위 두 개의 합을 거래하는 가상의 호가창입니다. 3부에서 이 호가를 직접 냅니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="claim" lang="ko">
 <h2>제목의 ‘연 70만 달러’는 본문 14쪽에 근거가 없다</h2>
 <table>
@@ -116,7 +120,9 @@ td { padding: 14px 18px; }
 </table>
 <div class="panel-amber" style="margin-top:44px"><p class="lead">70만 달러는 비공식 추정 범위의 상단이다. 공식으로 확인되는 숫자는 기본급 30만 달러다.</p></div>
 <p class="foot">출처: janestreet.com 채용 공고 · techinterview.org · Bloomberg(2026.5) · 인턴 환산은 직접 계산</p>
-<aside>도입 질문으로 씁니다. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>2장 설명 노트</summary><div>도입 질문으로 씁니다. (3분)
 
 수강생에게 먼저 물어보세요. “제인 스트리트 신입 연봉이 70만 달러라는 말을 들었을 때, 어떤 질문을 해야 할까요?” 기본급인지 총보상인지, 평균인지 최댓값인지, 누가 말한 숫자인지를 묻는 것이 이 강의 전체의 연습입니다.
 
@@ -124,9 +130,7 @@ td { padding: 14px 18px; }
 
 비공식 추정은 출처마다 차이가 큽니다. 2026년 신입 오퍼가 80만 달러 안팎이라고 적은 사이트도 있습니다. 모두 제보 기반이라 검증할 수 없습니다.
 
-인턴 계산: 300,000 ÷ 52 ≈ 5,769달러, 11주면 약 63,462달러입니다.</aside>
-</section>
-</div></div>
+인턴 계산: 300,000 ÷ 52 ≈ 5,769달러, 11주면 약 63,462달러입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="plan" lang="ko">
 <h2>140분 동안 면접관의 질문을 순서대로 따라간다</h2>
 <table>
@@ -140,13 +144,13 @@ td { padding: 14px 18px; }
 </table>
 <div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">어려운 계산 앞에는 숫자를 직접 세어 보는 쉬운 예가 먼저 나온다. 공식은 그다음이다.</p></div>
 <p class="foot">선수 지식: 고등학교 확률과 통계, 기초 파이썬. 금융 지식은 필요 없음</p>
-<aside>시간 배분을 안내합니다. (2분)
+
+</section>
+</div></div><details class="v-note"><summary>3장 설명 노트</summary><div>시간 배분을 안내합니다. (2분)
 
 두 번에 나눈다면 도입부터 2부까지(68분)와 3부부터 5부까지(72분)로 끊으면 됩니다. 시간이 부족하면 1부의 “더하기”와 “거꾸로 풀기”, 3부의 “Figgie” 두 장, 4부 전체를 건너뛰어도 흐름이 이어집니다.
 
-각 부의 제목 아래에는 면접관이 실제로 확인하려는 질문을 하나씩 붙였습니다. 수강생이 문제를 풀 때마다 “면접관은 지금 이 질문에 대한 답을 듣고 있는가?”를 되묻게 하세요.</aside>
-</section>
-</div></div>
+각 부의 제목 아래에는 면접관이 실제로 확인하려는 질문을 하나씩 붙였습니다. 수강생이 문제를 풀 때마다 “면접관은 지금 이 질문에 대한 답을 듣고 있는가?”를 되묻게 하세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="terms" lang="ko">
 <h2>이 말들만 알면 끝까지 따라올 수 있다</h2>
 <table>
@@ -161,15 +165,15 @@ td { padding: 14px 18px; }
 <tr><td><b>백테스트</b></td><td>과거 데이터로 전략을 시험해 보는 것</td><td>지난 기출문제로 공부법을 점검하기</td></tr>
 </table>
 <p class="foot">지금 다 외울 필요는 없다. 각 용어는 해당 부에서 예제와 함께 다시 나온다</p>
-<aside>용어를 미리 소개합니다. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>4장 설명 노트</summary><div>용어를 미리 소개합니다. (3분)
 
 한 줄씩 다 읽지 마세요. “공정가”와 “엣지” 두 개만 확실히 짚으면 됩니다. 나머지는 해당 부에서 다시 설명합니다.
 
 확인 질문: “평균 5천 원이 나오는 뽑기를 6천 원에 팔면 사야 할까요? 엣지는 얼마일까요?” 답은 사지 않는다, 엣지는 −1천 원입니다. 엣지가 마이너스면 상대에게 유리하다는 뜻입니다.
 
-이 표는 유인물로 나눠 주면 좋습니다.</aside>
-</section>
-</div></div>
+이 표는 유인물로 나눠 주면 좋습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="firm" lang="ko">
 <h2>제인 스트리트는 살 가격과 팔 가격을 동시에 부르는 회사다</h2>
 <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px">
@@ -187,15 +191,15 @@ td { padding: 14px 18px; }
 </div>
 <div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">싸게 사서 조금 비싸게 파는 가게다. 다만 물건의 진짜 값이 매 순간 바뀐다.</p></div>
 <p class="foot">가격은 설명용 예시. 비상장사라 실적을 공시하지 않음. 수치 출처: Fortune, Quartz(블룸버그 인용), 2026</p>
-<aside>회사의 사업 구조를 면접과 연결합니다. (4분)
+
+</section>
+</div></div><details class="v-note"><summary>5장 설명 노트</summary><div>회사의 사업 구조를 면접과 연결합니다. (4분)
 
 핵심은 스프레드입니다. 49.99에 사서 50.01에 팔면 2센트, 공정가 기준으로는 거래마다 1센트를 법니다. 공정가 판단이 1센트 틀리면 그 이익이 사라집니다.
 
 2026년 7월 손실은 약 10년 만의 첫 월간 손실로 보도됐습니다. AI 특화 헤지펀드 Situational Awareness 투자와 기술주 하락이 원인으로 꼽혔습니다. 같은 보도에서 연초부터 8월 중순까지의 누적 수익은 400억 달러를 넘었습니다.
 
-토론 질문: “좋은 확률을 가진 회사도 한 달에 150억 달러를 잃는다. 2부에서 배울 어떤 개념과 연결될까?” 답은 베팅 크기입니다.</aside>
-</section>
-</div></div>
+토론 질문: “좋은 확률을 가진 회사도 한 달에 150억 달러를 잃는다. 2부에서 배울 어떤 개념과 연결될까?” 답은 베팅 크기입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="roles" lang="ko">
 <h2>같은 회사라도 직무마다 다른 능력을 본다</h2>
 <table>
@@ -209,13 +213,13 @@ td { padding: 14px 18px; }
 <p class="lead" style="margin-top:44px">지원서 한 장으로 전 세계 모든 포지션을 검토한다. 준비는 한 직무에 맞추는 편이 낫다.</p>
 <div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">트레이더는 가격을, 리서처는 전략을, 엔지니어는 시스템을 책임진다. 책임이 다르니 시험도 다르다.</p></div>
 <p class="foot">출처: janestreet.com Interviewing, Preparing for a Software Engineering interview. 집중 영역은 자체 판단</p>
-<aside>직무별 차이를 설명합니다. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>6장 설명 노트</summary><div>직무별 차이를 설명합니다. (3분)
 
 개발자 수강생에게 가장 중요한 줄은 소프트웨어 엔지니어입니다. 공식 페이지는 이 직무에 암산, 수학 올림피아드, 논리 퍼즐 문제가 없다고 밝힙니다. 의사코드가 아닌 실제 언어를 쓰라고 하고, OCaml은 가장 자신 있는 언어일 때만 쓰라고 합니다.
 
-그래도 1~3부를 듣는 이유가 있습니다. 숫자를 말하고, 근거를 말하고, 새 정보가 오면 바꾸는 습관은 모든 직무의 면접에서 똑같이 쓰입니다.</aside>
-</section>
-</div></div>
+그래도 1~3부를 듣는 이유가 있습니다. 숫자를 말하고, 근거를 말하고, 새 정보가 오면 바꾸는 습관은 모든 직무의 면접에서 똑같이 쓰입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="process" lang="ko">
 <h2>전형은 서류, 원격 면접, 대면 최종 라운드로 이어진다</h2>
 <div class="stack" style="gap:36px">
@@ -241,7 +245,9 @@ td { padding: 14px 18px; }
 <div class="stack" style="gap:12px"><h3 class="warn">후보자가 전한 것 (비공식)</h3><ul><li>트레이딩 전화 면접은 2~3회</li><li>전화 단계부터 베팅 게임이 나온다</li><li>최종일에 모의 트레이딩 게임이 있다</li></ul></div>
 </div>
 <p class="foot">출처: janestreet.com Trading Interviews, Interviewing · 후보자 제보: 워크북, datainterview.com</p>
-<aside>전형 절차를 설명합니다. (4분)
+
+</section>
+</div></div><details class="v-note"><summary>7장 설명 노트</summary><div>전형 절차를 설명합니다. (4분)
 
 공식 자료와 후보자 제보를 일부러 나눴습니다. 전형은 직무와 사무소, 시기에 따라 달라지므로 오른쪽 목록은 참고만 하세요.
 
@@ -249,9 +255,7 @@ td { padding: 14px 18px; }
 
 워크북이 전하는 실용적인 팁이 하나 있습니다. 이미 본 문제가 나오면 봤다고 말하라는 것입니다. 다른 문제로 바꿔 준다고 합니다.
 
-다른 회사의 오퍼 마감이 있으면 채용 담당자에게 알리면 됩니다. 공식 페이지에서 일정을 앞당겨 달라고 요청할 수 있다고 안내합니다.</aside>
-</section>
-</div></div>
+다른 회사의 오퍼 마감이 있으면 채용 담당자에게 알리면 됩니다. 공식 페이지에서 일정을 앞당겨 달라고 요청할 수 있다고 안내합니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="criteria" lang="ko">
 <h2>면접관은 정답보다 함께 푸는 과정을 채점한다</h2>
 <div class="wide-left">
@@ -273,13 +277,13 @@ td { padding: 14px 18px; }
 </div>
 </div>
 <p class="foot">출처: janestreet.com Trading Interviews, Interviewing, Preparing for a SWE interview · 암산 항목은 워크북이 인용한 공식 가이드</p>
-<aside>평가 기준을 정리합니다. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>8장 설명 노트</summary><div>평가 기준을 정리합니다. (3분)
 
 도입부의 결론입니다. 강의 후반의 모의면접 채점표는 이 네 가지 기준을 그대로 씁니다.
 
-활동: 수강생 두 명에게 “동전을 세 번 던져 앞면이 정확히 두 번 나올 확률”을 소리 내어 풀게 하세요. 나머지는 답이 맞았는지 말고 네 기준만 적습니다. 정답은 3/8입니다. 이 짧은 활동만으로도 말없이 푸는 습관이 바로 드러납니다.</aside>
-</section>
-</div></div>
+활동: 수강생 두 명에게 “동전을 세 번 던져 앞면이 정확히 두 번 나올 확률”을 소리 내어 풀게 하세요. 나머지는 답이 맞았는지 말고 네 기준만 적습니다. 정답은 3/8입니다. 이 짧은 활동만으로도 말없이 푸는 습관이 바로 드러납니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="dice" class="tint" lang="ko">
 <h2>세기: 공식보다 모든 경우의 표를 먼저 그린다</h2>
 <div class="wide-left" style="grid-template-columns:760px 1fr">
@@ -341,15 +345,15 @@ td { padding: 14px 18px; }
 </div>
 </div>
 <p class="foot">1부 확률 · 함정 사례는 워크북이 소개한 제인 스트리트 공식 가이드의 예</p>
-<aside>클릭할 때마다 함정, 풀이, 후속 질문이 차례로 나타납니다. (4분)
+
+</section>
+</div></div><details class="v-note"><summary>9장 설명 노트</summary><div>클릭할 때마다 함정, 풀이, 후속 질문이 차례로 나타납니다. (4분)
 
 먼저 답을 말하지 말고 1/11이라고 답할 사람이 있는지 물어보세요. 1/11 답의 오류는 “경우의 수를 셌지만 각 경우가 똑같이 일어나는지 확인하지 않은 것”입니다.
 
 확인 방법도 함께 가르치세요. 극단값을 넣어 보면 됩니다. 합이 2인 경우는 (1,1) 하나뿐인데 합이 7인 경우와 확률이 같을 수 있을까요?
 
-합이 8 이상인 칸: 8이 5개, 9가 4개, 10이 3개, 11이 2개, 12가 1개로 모두 15개입니다.</aside>
-</section>
-</div></div>
+합이 8 이상인 칸: 8이 5개, 9가 4개, 10이 3개, 11이 2개, 12가 1개로 모두 15개입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="ev" class="tint" lang="ko">
 <h2>기댓값은 여러 번 했을 때의 평균이다</h2>
 <p class="lead">주사위를 던져 나온 눈만큼 달러를 받는다. 이 게임을 여섯 번 했고, 운 좋게 모든 눈이 한 번씩 나왔다고 하자.</p>
@@ -369,13 +373,13 @@ td { padding: 14px 18px; }
 </div>
 <div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">전부 더해서 횟수로 나눈 값이다. 반 평균 점수를 구하는 방법과 똑같다.</p></div>
 <p class="foot">1부 확률</p>
-<aside>이 강의에서 가장 많이 쓰는 개념입니다. 반드시 이해하고 넘어가세요. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>10장 설명 노트</summary><div>이 강의에서 가장 많이 쓰는 개념입니다. 반드시 이해하고 넘어가세요. (3분)
 
 공식으로는 “결과 × 확률을 모두 더한 값”입니다. 1×1/6 + 2×1/6 + … + 6×1/6 = 21/6 = 3.5로, 위의 계산과 같습니다. 공식보다 “여섯 번 했다고 치고 세어 보기”가 먼저입니다.
 
-확인 질문: “이 게임을 $3에 할 수 있다면 하시겠습니까?” 평균 $0.50 이익이므로 하는 편이 유리합니다. “$4라면?” 평균 $0.50 손해이니 하지 않습니다.</aside>
-</section>
-</div></div>
+확인 질문: “이 게임을 $3에 할 수 있다면 하시겠습니까?” 평균 $0.50 이익이므로 하는 편이 유리합니다. “$4라면?” 평균 $0.50 손해이니 하지 않습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="linearity" class="tint" lang="ko">
 <h2>더하기: 기댓값은 서로 얽혀 있어도 더할 수 있다</h2>
 <p class="lead">트럼프 52장을 섞어 한 줄로 놓는다. 이웃한 두 장의 색이 다른 자리는 평균 몇 군데일까?</p>
@@ -396,7 +400,9 @@ td { padding: 14px 18px; }
 </div>
 <div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">전체를 한꺼번에 세지 말고, 한 자리의 평균만 구해서 자리 수만큼 더한다.</p></div>
 <p class="foot">1부 확률 · 자체 제작 문제</p>
-<aside>카드 줄은 예시 여덟 장입니다. 색이 바뀌는 자리를 함께 세어 보세요. 예시에서는 다섯 군데입니다. (4분)
+
+</section>
+</div></div><details class="v-note"><summary>11장 설명 노트</summary><div>카드 줄은 예시 여덟 장입니다. 색이 바뀌는 자리를 함께 세어 보세요. 예시에서는 다섯 군데입니다. (4분)
 
 많은 사람이 52장의 모든 배열을 세려다 막힙니다. 기댓값의 선형성을 쓰면 두 줄로 끝납니다.
 
@@ -404,9 +410,7 @@ td { padding: 14px 18px; }
 
 검산은 가장 작은 경우로 합니다. 빨강 1장, 검정 1장뿐이면 자리는 1개이고 색은 항상 다릅니다. 공식에 넣으면 1 × 1/1 = 1로 맞습니다.
 
-추가 연습: 주사위 12개의 합의 평균은 12 × 3.5 = 42입니다.</aside>
-</section>
-</div></div>
+추가 연습: 주사위 12개의 합의 평균은 12 × 3.5 = 42입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="bayescount" class="tint" lang="ko">
 <h2>확률이 헷갈리면 192번 해 봤다고 치고 센다</h2>
 <p class="lead">상자에 공정한 동전 2개와, 앞면이 더 잘 나오는 휜 동전 1개가 있다. 하나를 골라 세 번 던지는 실험을 192번 반복한다.</p>
@@ -429,7 +433,9 @@ td { padding: 14px 18px; }
 </div>
 <div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">처음에는 셋 중 하나였던 의심이, 앞면을 세 번 보고 나니 셋 중 둘에 가까워졌다.</p></div>
 <p class="foot">1부 확률 · 문제: 워크북, 횟수로 바꾼 설명은 자체 작성</p>
-<aside>베이즈 정리를 공식 없이 이해시키는 슬라이드입니다. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>12장 설명 노트</summary><div>베이즈 정리를 공식 없이 이해시키는 슬라이드입니다. (3분)
 
 왜 192번일까요? 계산이 정수로 떨어지는 숫자를 골랐을 뿐입니다. 192 = 3 × 64입니다.
 
@@ -437,9 +443,7 @@ td { padding: 14px 18px; }
 
 막히는 수강생에게는 이렇게 물어보세요. “공정한 동전이 두 배 많이 뽑혔는데 왜 휜 동전이 더 많이 남았을까요?” 휜 동전은 앞면 세 번을 훨씬 자주 만들기 때문입니다.
 
-다음 슬라이드는 같은 계산을 한 번 던질 때마다 따라가 봅니다.</aside>
-</section>
-</div></div>
+다음 슬라이드는 같은 계산을 한 번 던질 때마다 따라가 봅니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="bayes" class="tint" lang="ko">
 <h2>갱신: 증거가 올 때마다 믿음의 크기를 숫자로 바꾼다</h2>
 <div class="wide-left">
@@ -470,15 +474,15 @@ td { padding: 14px 18px; }
 </div>
 <div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">의심은 한 번에 확신이 되지 않는다. 증거 하나마다 조금씩 커진다.</p></div>
 <p class="foot">1부 확률 · 문제: 워크북, 단계별 값은 직접 계산</p>
-<aside>베이즈 정리를 “무게 비교”로 설명합니다. (4분)
+
+</section>
+</div></div><details class="v-note"><summary>13장 설명 노트</summary><div>베이즈 정리를 “무게 비교”로 설명합니다. (4분)
 
 처음 믿음은 공정 2, 휜 동전 1입니다. 앞면이 나올 때마다 휜 동전의 무게에 (3/4) ÷ (1/2) = 1.5를 곱합니다. 그래서 세 번 뒤에는 2 대 3.375가 되고, 3.375 ÷ 5.375 ≈ 62.8%입니다.
 
 후속 질문을 던져 보세요. “네 번째가 뒷면이면?” 뒷면의 배율은 (1/4) ÷ (1/2) = 0.5입니다. 무게는 1.6875 대 2가 되어 약 45.8%로 내려갑니다.
 
-3부의 역선택도 똑같은 계산입니다. 증거가 ‘앞면’에서 ‘누군가 샀다’로 바뀔 뿐입니다.</aside>
-</section>
-</div></div>
+3부의 역선택도 똑같은 계산입니다. 증거가 ‘앞면’에서 ‘누군가 샀다’로 바뀔 뿐입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="backstep" class="tint" lang="ko">
 <h2>4가 나왔다면 멈출까? 남은 기회에 따라 답이 다르다</h2>
 <p class="lead">주사위 눈만큼 달러를 받는다. 마음에 안 들면 다시 던질 수 있지만, 방금 나온 눈은 버려야 한다.</p>
@@ -500,13 +504,13 @@ td { padding: 14px 18px; }
 </div>
 <div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">집을 구할 때 볼 집이 많이 남았으면 까다롭게 고르고, 마지막 집이면 웬만하면 계약한다.</p></div>
 <p class="foot">1부 확률 · $4.25가 나오는 계산은 다음 슬라이드에서 설명</p>
-<aside>거꾸로 풀기의 직관을 먼저 잡습니다. (2분)
+
+</section>
+</div></div><details class="v-note"><summary>14장 설명 노트</summary><div>거꾸로 풀기의 직관을 먼저 잡습니다. (2분)
 
 손을 들게 해 보세요. “4가 나왔습니다. 멈출 사람?” 대부분 기회가 몇 번 남았는지 묻지 않고 답합니다. 그때 “몇 번 남았는지 먼저 물어보셔야죠”라고 짚어 주면 호기심 기준까지 함께 가르칠 수 있습니다.
 
-비교 대상은 언제나 “지금 가진 것”과 “계속했을 때의 평균”입니다. 그 평균을 구하려면 뒤쪽 상황부터 알아야 하므로 거꾸로 계산합니다.</aside>
-</section>
-</div></div>
+비교 대상은 언제나 “지금 가진 것”과 “계속했을 때의 평균”입니다. 그 평균을 구하려면 뒤쪽 상황부터 알아야 하므로 거꾸로 계산합니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="backward" class="tint" lang="ko">
 <h2>역산: 멈출지 말지는 마지막 기회부터 거꾸로 계산한다</h2>
 <p class="lead">주사위 눈만큼 달러를 받는다. 마음에 안 들면 최대 두 번까지 다시 던질 수 있다. 이 게임의 가치는?</p>
@@ -521,13 +525,13 @@ td { padding: 14px 18px; }
 <div class="panel"><h3 class="key">숙제</h3><p>10면 주사위이고, 다시 던질 때마다 $1를 낸다면? 두 번까지 다시 던질 수 있다. 답은 <b>$6.65</b></p></div>
 </div>
 <p class="foot">1부 확률 · 본문 문제는 고전 문제, 숙제는 워크북 문제</p>
-<aside>거꾸로 풀기를 설명합니다. (4분)
+
+</section>
+</div></div><details class="v-note"><summary>15장 설명 노트</summary><div>거꾸로 풀기를 설명합니다. (4분)
 
 앞에서부터 생각하면 “첫 번째에 4가 나오면 멈춰야 하나?”에서 막힙니다. 마지막 기회부터 계산하면 매 단계가 단순 평균이 됩니다. 4가 나왔을 때 재도전이 2번 남았으면 다시 던지고, 1번 남았으면 멈춥니다.
 
-숙제 풀이: 마지막 가치는 5.5입니다. 1달러를 내면 4.5이므로 5 이상에서 멈춥니다. (5+…+10 + 4×4.5) ÷ 10 = (45+18) ÷ 10 = 6.3입니다. 그 앞 단계의 계속 가치는 5.3이므로 6 이상에서 멈춥니다. (6+…+10 + 5×5.3) ÷ 10 = (40+26.5) ÷ 10 = 6.65입니다.</aside>
-</section>
-</div></div>
+숙제 풀이: 마지막 가치는 5.5입니다. 1달러를 내면 4.5이므로 5 이상에서 멈춥니다. (5+…+10 + 4×4.5) ÷ 10 = (45+18) ÷ 10 = 6.3입니다. 그 앞 단계의 계속 가치는 5.3이므로 6 이상에서 멈춥니다. (6+…+10 + 5×5.3) ÷ 10 = (40+26.5) ÷ 10 = 6.65입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="tickets36" lang="ko">
 <h2>티켓 36장을 샀다고 치면 공정가가 보인다</h2>
 <p class="lead">주사위 두 개의 합이 8 이상이면 $10를 받는 티켓이다. 36가지 경우가 한 번씩 나왔다고 하자.</p>
@@ -539,15 +543,15 @@ td { padding: 14px 18px; }
 <p class="lead" style="margin-top:44px">한 장당 이익 $0.37이 바로 <span class="key">엣지</span>다. 공정가보다 싸게 샀기 때문에 생긴다.</p>
 <div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">4,170원어치 물건을 3,800원에 산 셈이다. 다만 한 장만 사면 꽝일 확률이 더 높다.</p></div>
 <p class="foot">2부 베팅 · 문제: 워크북, 36장으로 바꾼 설명은 자체 작성</p>
-<aside>다음 슬라이드의 네 단계를 준비하는 쉬운 예입니다. (2분)
+
+</section>
+</div></div><details class="v-note"><summary>16장 설명 노트</summary><div>다음 슬라이드의 네 단계를 준비하는 쉬운 예입니다. (2분)
 
 1부에서 센 15칸을 다시 떠올리게 하세요. 주사위 표에서 합이 8 이상인 칸이 15개였습니다.
 
 확인 질문: “상대가 $4.50를 부르면?” 36장에 $162를 내고 $150를 받으니 $12 손해입니다. 사지 않습니다.
 
-마지막 줄이 중요합니다. 한 장만 사면 58.3% 확률로 꽝입니다. 유리한 내기도 한 번의 결과는 나쁠 수 있습니다. 그래서 얼마나 걸지가 다음 문제가 됩니다.</aside>
-</section>
-</div></div>
+마지막 줄이 중요합니다. 한 장만 사면 58.3% 확률로 꽝입니다. 유리한 내기도 한 번의 결과는 나쁠 수 있습니다. 그래서 얼마나 걸지가 다음 문제가 됩니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="ticket" lang="ko">
 <h2>확률을 구했으면 가격, 엣지, 크기 순서로 답한다</h2>
 <p class="lead">주사위 두 개의 합이 8 이상이면 $10를 주는 티켓을 누군가 $3.80에 판다. 가진 돈은 $1,000다.</p>
@@ -560,15 +564,15 @@ td { padding: 14px 18px; }
 <div class="panel-amber" style="margin-top:44px"><p class="lead">7장을 사면 평균 +$2.57이지만, 실제 결과는 +$43.40 아니면 −$26.60이다.</p></div>
 <p class="small" style="margin-top:32px">켈리 비율 = p − (1 − p) ÷ b, p = 15/36, b = 순이익 ÷ 투입액 = 6.20 ÷ 3.80 ≈ 1.63</p>
 <p class="foot">2부 베팅 · 문제: 워크북, 계산 검산 완료</p>
-<aside>2부의 뼈대가 되는 예제입니다. (5분)
+
+</section>
+</div></div><details class="v-note"><summary>17장 설명 노트</summary><div>2부의 뼈대가 되는 예제입니다. (5분)
 
 확률만 말하고 멈추는 것이 가장 흔한 실수입니다. 면접관의 다음 질문은 언제나 “그래서 하겠습니까? 얼마나요?”입니다.
 
 계산 과정: 공정가 4.1667, 엣지 0.3667, 켈리 = 0.41667 − 0.58333 ÷ 1.6316 ≈ 0.0591입니다. 절반은 약 2.96%, 1,000달러의 29.6달러이므로 3.80달러짜리 7장(26.60달러)입니다.
 
-켈리 공식을 외워 말할 필요는 없습니다. “엣지가 있어도 전부 걸지 않는다, 추정이 틀릴 수 있으니 줄인다”는 판단이 들리면 충분합니다.</aside>
-</section>
-</div></div>
+켈리 공식을 외워 말할 필요는 없습니다. “엣지가 있어도 전부 걸지 않는다, 추정이 틀릴 수 있으니 줄인다”는 판단이 들리면 충분합니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="kellywhy" lang="ko">
 <h2>크게 걸면 한 번 질 때 잃는 것이 너무 크다</h2>
 <p class="lead">$1,000로 같은 게임을 열 판 한다. 이기면 건 돈의 두 배를 벌고, 지면 건 돈을 잃는다. 네 번 이기고 여섯 번 졌다.</p>
@@ -584,15 +588,15 @@ td { padding: 14px 18px; }
 </div>
 <div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">좋은 내기를 찾는 것만큼, 나쁜 날에도 살아남을 만큼만 거는 것이 중요하다.</p></div>
 <p class="foot">2부 베팅 · 계산: 1.25⁴ × 0.875⁶, 1.6⁴ × 0.7⁶</p>
-<aside>켈리 그래프를 보기 전에 이유를 이해시키는 슬라이드입니다. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>18장 설명 노트</summary><div>켈리 그래프를 보기 전에 이유를 이해시키는 슬라이드입니다. (3분)
 
 돈이 덧셈이 아니라 곱셈으로 움직인다는 점이 핵심입니다. 매번 ‘가진 돈의 몇 퍼센트’를 걸기 때문에 결과가 계속 곱해집니다.
 
 직접 계산해 보기: 30%를 거는 사람이 한 번 지고 한 번 이기면 0.7 × 1.6 = 1.12배입니다. 두 번 지고 한 번 이기면 0.7 × 0.7 × 1.6 = 0.784배로 줄어듭니다. 이 게임은 이기는 날보다 지는 날이 많다는 점을 상기시키세요. 승률이 41.7%입니다.
 
-다음 슬라이드에서는 열 판을 백 판으로 늘려 봅니다.</aside>
-</section>
-</div></div>
+다음 슬라이드에서는 열 판을 백 판으로 늘려 봅니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="kelly" lang="ko">
 <h2>좋은 베팅도 크기가 틀리면 돈을 잃는다</h2>
 <div class="wide-left">
@@ -620,7 +624,9 @@ td { padding: 14px 18px; }
 </div>
 </div>
 <p class="foot">2부 베팅 · 계산: (1 + 2f)^42 × (1 − f)^58, 문제 설정은 워크북</p>
-<aside>베팅 크기를 직관으로 보여 주는 슬라이드입니다. (4분)
+
+</section>
+</div></div><details class="v-note"><summary>19장 설명 노트</summary><div>베팅 크기를 직관으로 보여 주는 슬라이드입니다. (4분)
 
 먼저 막대를 가리고 “한 판에 30%씩 걸면 100판 뒤 얼마가 될까?”를 물어보세요. 평균 이익이 플러스이므로 대부분 늘어난다고 답합니다.
 
@@ -628,9 +634,7 @@ td { padding: 14px 18px; }
 
 42승은 15/36 × 100 ≈ 41.7을 반올림한 전형적인 결과입니다. 평균 자산은 이보다 훨씬 크지만, 극소수의 운 좋은 결과가 끌어올린 값입니다. 평균과 중앙값의 차이를 짚어 주세요.
 
-앞에서 본 7월 손실 이야기와 연결하면 좋습니다.</aside>
-</section>
-</div></div>
+앞에서 본 7월 손실 이야기와 연결하면 좋습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="answers" lang="ko">
 <h2>같은 질문에도 숫자와 근거가 있는 답이 이긴다</h2>
 <table>
@@ -642,13 +646,13 @@ td { padding: 14px 18px; }
 </table>
 <div class="panel" style="margin-top:44px"><p class="lead">강한 답의 공통 구조: <span class="key">숫자 → 근거 → 마음을 바꿀 조건</span></p></div>
 <p class="foot">2부 베팅 · 대화는 강의용으로 새로 쓴 예시이며 실제 면접 기록이 아님</p>
-<aside>말하기 훈련 슬라이드입니다. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>20장 설명 노트</summary><div>말하기 훈련 슬라이드입니다. (3분)
 
 활동: 두 명씩 짝을 지어 한 명이 왼쪽 질문을 읽고 다른 한 명이 강한 답의 구조로 답합니다. 오른쪽 문장을 그대로 읽지 말고 자기 숫자로 바꾸게 하세요.
 
-마지막 질문은 3부의 예고편입니다. 상대가 정보를 가졌을 때는 싸 보이는 가격이 더 이상 싸지 않을 수 있습니다.</aside>
-</section>
-</div></div>
+마지막 질문은 3부의 예고편입니다. 상대가 정보를 가졌을 때는 싸 보이는 가격이 더 이상 싸지 않을 수 있습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="ranges" lang="ko">
 <h2>모르는 값은 정직한 구간으로 답한다</h2>
 <div class="two">
@@ -670,7 +674,9 @@ td { padding: 14px 18px; }
 </div>
 </div>
 <p class="foot">2부 베팅 · 규칙: Estimathon 규칙 문서(berkeley.edu), 점수 예시는 워크북</p>
-<aside>신뢰구간을 다룹니다. (4분)
+
+</section>
+</div></div><details class="v-note"><summary>21장 설명 노트</summary><div>신뢰구간을 다룹니다. (4분)
 
 구간은 “가장 작은 값부터 가장 큰 값까지”의 범위입니다. 슬라이드의 5만~9만 대는 말하는 방법을 보여 주는 예시이고 실제 통계가 아닙니다.
 
@@ -678,9 +684,7 @@ td { padding: 14px 18px; }
 
 점수식에서 ⌊ ⌋는 소수점 아래를 버린다는 뜻입니다. 오답이나 빈칸 하나마다 점수가 두 배가 됩니다.
 
-면접에서의 화법: “80% 확신으로 5만에서 9만 대 사이입니다. 인구와 1인당 이용 횟수로 추정했습니다.”</aside>
-</section>
-</div></div>
+면접에서의 화법: “80% 확신으로 5만에서 9만 대 사이입니다. 인구와 1인당 이용 횟수로 추정했습니다.”</div></details>
 <div class="v-wrap"><div class="v-in"><section id="fxbooth" class="tint" lang="ko">
 <h2>환전소를 떠올리면 마켓메이킹이 보인다</h2>
 <div class="row" style="gap:32px; align-items:stretch">
@@ -695,15 +699,15 @@ td { padding: 14px 18px; }
 </div>
 <div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">마켓메이커는 가격표를 1초에도 몇 번씩 고쳐 쓰는 환전소다.</p></div>
 <p class="foot">3부 마켓메이킹 · 환율은 설명을 위해 만든 숫자이며 실제 시세가 아님</p>
-<aside>3부 전체를 비유 하나로 미리 보여 줍니다. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>22장 설명 노트</summary><div>3부 전체를 비유 하나로 미리 보여 줍니다. (3분)
 
 아래 세 질문이 3부의 순서와 같습니다. “어떻게 버나”는 호가 내기, “언제 위험한가”는 역선택, “어떻게 대응하나”는 호가 옮기기입니다.
 
 자주 헷갈리는 점: bid와 ask는 언제나 가격을 부르는 쪽, 즉 환전소의 입장에서 말합니다. 내가 환전소라고 생각하면 bid는 “내가 살 가격”, ask는 “내가 팔 가격”입니다.
 
-확인 질문: “달러를 산 손님이 유난히 많았다면 환전소는 무엇이 부족할까요?” 달러 재고입니다. 재고 때문에 가격을 옮기는 이유로 이어집니다.</aside>
-</section>
-</div></div>
+확인 질문: “달러를 산 손님이 유난히 많았다면 환전소는 무엇이 부족할까요?” 달러 재고입니다. 재고 때문에 가격을 옮기는 이유로 이어집니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="quote" class="tint" lang="ko">
 <h2>“호가를 내 보세요”는 살 가격과 팔 가격을 함께 달라는 말이다</h2>
 <div class="two" style="grid-template-columns:760px 1fr">
@@ -730,15 +734,15 @@ td { padding: 14px 18px; }
 </div>
 </div>
 <p class="foot">3부 마켓메이킹 · 용어: 워크북이 정리한 제인 스트리트 “The Language of Market Making”</p>
-<aside>3부의 규칙과 용어를 소개합니다. (4분)
+
+</section>
+</div></div><details class="v-note"><summary>23장 설명 노트</summary><div>3부의 규칙과 용어를 소개합니다. (4분)
 
 호가 표현은 영어 그대로 쓰는 편이 좋습니다. 면접이 영어로 진행되기 때문입니다.
 
 헷갈리기 쉬운 점은 순서입니다. 살 때는 가격이 먼저, 팔 때는 수량이 먼저 옵니다.
 
-활동: “동전 10번을 던져 나오는 앞면의 수”에 대한 호가를 5초 안에 내게 하세요. 공정가는 5입니다. 이 문제는 5부에서 다시 다룹니다.</aside>
-</section>
-</div></div>
+활동: “동전 10번을 던져 나오는 앞면의 수”에 대한 호가를 5초 안에 내게 하세요. 공정가는 5입니다. 이 문제는 5부에서 다시 다룹니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="adversecount" class="tint" lang="ko">
 <h2>손님 90명을 세어 보면 역선택이 보인다</h2>
 <p class="lead">주사위 두 개의 합만큼 주는 계약을 6에 사고 8에 판다고 불렀다. 손님 셋 중 한 명은 주사위 하나를 몰래 봤다.</p>
@@ -763,7 +767,9 @@ td { padding: 14px 18px; }
 </div>
 <div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">산 손님만 모아 보니 계약의 평균 가치가 $7에서 $7.50로 올라 있었다. 이익이 반으로 줄었다.</p></div>
 <p class="foot">3부 마켓메이킹 · 문제: 워크북, 90명으로 바꾼 설명은 자체 작성</p>
-<aside>역선택을 공식 없이 세어 보는 슬라이드입니다. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>24장 설명 노트</summary><div>역선택을 공식 없이 세어 보는 슬라이드입니다. (3분)
 
 표를 1번부터 5번까지 한 줄씩 함께 채우듯 읽으세요.
 
@@ -773,9 +779,7 @@ td { padding: 14px 18px; }
 
 한 명당 $8를 받고 평균 $7.50를 주니 이익은 $0.50입니다. 모두가 모르는 손님이었다면 $1였습니다.
 
-다음 슬라이드는 똑같은 계산을 확률로 씁니다.</aside>
-</section>
-</div></div>
+다음 슬라이드는 똑같은 계산을 확률로 씁니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="adverse" class="tint" lang="ko">
 <h2>역선택: 체결됐다는 사실 자체가 정보다</h2>
 <p class="lead">방문자 셋 중 한 명은 주사위 하나를 몰래 봤다. 내가 6 at 8을 냈는데 누군가 $8에 샀다. 공정가는 아직 $7일까?</p>
@@ -790,15 +794,15 @@ td { padding: 14px 18px; }
 <div class="fragment panel-ink"><h3 class="gold">방금 거래의 이익</h3><p class="mid">$1.00 → $0.50</p><p>팔았다는 이유만으로 이익의 절반이 사라졌다.</p></div>
 </div>
 <p class="foot">3부 마켓메이킹 · 문제: 워크북, 확률 계산 검산 완료</p>
-<aside>이 강의의 핵심 슬라이드입니다. 시간을 충분히 쓰세요. (6분)
+
+</section>
+</div></div><details class="v-note"><summary>25장 설명 노트</summary><div>이 강의의 핵심 슬라이드입니다. 시간을 충분히 쓰세요. (6분)
 
 1부의 동전 문제와 같은 계산입니다. 증거가 “앞면”에서 “누군가 샀다”로 바뀌었습니다.
 
 몰래 본 사람의 행동: 첫 주사위가 5면 예상 합은 8.5, 6이면 9.5라서 8에 삽니다. 4면 7.5라서 사지 않습니다. 1이나 2면 예상 합이 4.5나 5.5라서 6에 팝니다. 3이나 4면 거래하지 않습니다. 그래서 살 확률은 2/6 = 1/3이고, 샀을 때 평균 합은 (8.5 + 9.5) ÷ 2 = 9입니다.
 
-토론 질문: “누군가 내 호가를 반갑게 받아들인다면 기뻐해야 할까요?” 상대가 무엇을 아는지부터 물어야 합니다. 중고차, 채용, 부동산 거래에서도 같은 일이 일어납니다.</aside>
-</section>
-</div></div>
+토론 질문: “누군가 내 호가를 반갑게 받아들인다면 기뻐해야 할까요?” 상대가 무엇을 아는지부터 물어야 합니다. 중고차, 채용, 부동산 거래에서도 같은 일이 일어납니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="breakeven" class="tint" lang="ko">
 <h2>정보를 가진 손님이 60%를 넘으면 이 호가는 손해다</h2>
 <div class="wide-left" style="grid-template-columns:1080px 1fr">
@@ -830,15 +834,15 @@ td { padding: 14px 18px; }
 </div>
 </div>
 <p class="foot">3부 마켓메이킹 · 정확한 계산과 100만 회 시뮬레이션 결과가 일치 (4부에서 코드 공개)</p>
-<aside>손익분기점을 확인합니다. (4분)
+
+</section>
+</div></div><details class="v-note"><summary>26장 설명 노트</summary><div>손익분기점을 확인합니다. (4분)
 
 90명 계산: 몰래 본 손님은 54명이고, 그중 5, 6을 보면 사고 1, 2를 보면 팝니다. 3, 4를 보면 거래하지 않습니다. 그래서 54명의 2/3인 36명이 거래하고, 우리는 한 명당 평균 1달러를 잃습니다. 모르는 손님 36명에게서는 한 명당 평균 1달러를 법니다.
 
 몰래 본 사람은 5, 6일 때 사고 1, 2일 때 팝니다. 그래서 전체의 2/3가 거래하고, 거래할 때마다 우리는 평균 1달러를 잃습니다(9 − 8 = 1, 6 − 5 = 1). 식을 0으로 놓으면 1 − s = 2s/3, s = 0.6입니다.
 
-5 at 9로 넓히면 어떻게 될까요? 첫 주사위가 6일 때 9.5라서 9에 사고, 1일 때 4.5라서 5에 팝니다. 정보 보유자가 거래할 확률이 2/3에서 1/3로 줄고, 거래당 손실도 0.5달러로 줍니다. 대신 현실에서는 폭이 넓으면 일반 손님도 떠납니다. 이 상충 관계를 스스로 말하게 유도하세요.</aside>
-</section>
-</div></div>
+5 at 9로 넓히면 어떻게 될까요? 첫 주사위가 6일 때 9.5라서 9에 사고, 1일 때 4.5라서 5에 팝니다. 정보 보유자가 거래할 확률이 2/3에서 1/3로 줄고, 거래당 손실도 0.5달러로 줍니다. 대신 현실에서는 폭이 넓으면 일반 손님도 떠납니다. 이 상충 관계를 스스로 말하게 유도하세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="skew" class="tint" lang="ko">
 <h2>체결 뒤에는 정보와 재고, 두 가지 이유로 호가를 옮긴다</h2>
 <div style="position:relative; width:1664px; height:470px">
@@ -869,15 +873,15 @@ td { padding: 14px 18px; }
 <div class="panel"><h3 class="key">재고 때문에 옮기기</h3><p>이미 1개를 팔아 부담이 있다. 남에게서 <b>되사기 쉽도록</b> 양쪽 가격을 더 올린다. skew라고 부른다.</p></div>
 </div>
 <p class="foot">3부 마켓메이킹 · 수치: 워크북 예제</p>
-<aside>호가를 옮기는 두 가지 이유를 구분합니다. (4분)
+
+</section>
+</div></div><details class="v-note"><summary>27장 설명 노트</summary><div>호가를 옮기는 두 가지 이유를 구분합니다. (4분)
 
 면접에서 가장 많이 놓치는 부분입니다. 체결된 뒤에도 같은 호가를 그대로 부르면 다음 사람에게 돈을 나눠 주는 셈입니다.
 
 정보 조정은 공정가가 바뀐 것이고, 재고 조정은 공정가는 그대로인데 내 위험을 줄이려고 호가를 기울인 것입니다. 마지막 줄에서 공정가 7.5가 호가의 한가운데인 8이 아니라는 점을 짚어 주세요.
 
-역할극: 강의자가 손님, 수강생 전체가 마켓메이커입니다. 호가를 받고 사거나 판 뒤 바로 “다음 호가는?”이라고 묻습니다. 세 번 연속 사면 호가가 어디까지 올라가는지 봅니다.</aside>
-</section>
-</div></div>
+역할극: 강의자가 손님, 수강생 전체가 마켓메이커입니다. 호가를 받고 사거나 판 뒤 바로 “다음 호가는?”이라고 묻습니다. 세 번 연속 사면 호가가 어디까지 올라가는지 봅니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="figgie" class="tint" lang="ko">
 <h2>Figgie는 남의 거래에서 정보를 읽는 연습용 카드 게임이다</h2>
 <div class="two">
@@ -898,15 +902,15 @@ td { padding: 14px 18px; }
 </div>
 </div>
 <p class="foot">3부 마켓메이킹 · 규칙: figgie.com, janestreet.com/figgie · 38%는 6만 회 시뮬레이션으로 확인</p>
-<aside>시간이 부족하면 건너뛰어도 됩니다. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>28장 설명 노트</summary><div>시간이 부족하면 건너뛰어도 됩니다. (3분)
 
 예를 들어 하트가 12장이면 같은 빨간색인 다이아몬드가 목표 무늬입니다. 목표 무늬는 8장이거나 10장입니다.
 
 개발자 수강생에게는 좋은 프로젝트 주제입니다. 손패로 사후확률을 계산하는 봇을 만들고, 봇이 60%라고 말한 상황에서 실제로 60번 정도 맞는지 확인하면 보정 훈련까지 됩니다.
 
-38%는 워크북에 나온 숫자이고, 12가지 덱 구성을 모두 비교하는 베이즈 계산으로 다시 확인했습니다(38.4%).</aside>
-</section>
-</div></div>
+38%는 워크북에 나온 숫자이고, 12가지 덱 구성을 모두 비교하는 베이즈 계산으로 다시 확인했습니다(38.4%).</div></details>
 <div class="v-wrap"><div class="v-in"><section id="figgieex" class="tint" lang="ko">
 <h2>손패 열 장으로 Figgie 추리를 연습해 본다</h2>
 <p class="lead">카드 열 장을 받았다. 네 무늬 중 하나는 12장이고, 그 무늬와 색이 같은 무늬가 돈이 되는 목표 무늬다.</p>
@@ -923,13 +927,13 @@ td { padding: 14px 18px; }
 </div>
 <div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">누군가 클럽을 자꾸 비싸게 산다면, 그 사람도 같은 추리를 했을지 모른다.</p></div>
 <p class="foot">3부 마켓메이킹 · 손패는 자체 제작 예시, 확률은 가능한 덱 12가지를 모두 비교해 계산</p>
-<aside>규칙이 헷갈리는 수강생을 위한 예시입니다. (2분)
+
+</section>
+</div></div><details class="v-note"><summary>29장 설명 노트</summary><div>규칙이 헷갈리는 수강생을 위한 예시입니다. (2분)
 
 가장 흔한 실수는 “스페이드가 많으니 스페이드가 목표”라고 답하는 것입니다. 돈이 되는 것은 12장짜리 무늬가 아니라 그 짝입니다.
 
-그래서 이 손패라면 스페이드를 팔고 클럽을 모으는 쪽이 자연스럽습니다. 다만 확률이 100%가 아니므로 너무 비싸게 사지는 않습니다. 2부의 “가격과 크기” 이야기가 여기서도 이어집니다.</aside>
-</section>
-</div></div>
+그래서 이 손패라면 스페이드를 팔고 클럽을 모으는 쪽이 자연스럽습니다. 다만 확률이 100%가 아니므로 너무 비싸게 사지는 않습니다. 2부의 “가격과 크기” 이야기가 여기서도 이어집니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="code" class="dark" lang="ko">
 <h2>계산이 맞는지 의심되면 스무 줄 남짓한 코드로 검산한다</h2>
 <div class="two" style="grid-template-columns:1120px 1fr; gap:56px">
@@ -966,15 +970,15 @@ for s in (0, 0.25, 0.5, 0.6, 1):
 </div>
 </div>
 <p class="foot">4부 코드와 데이터 · Python 3.8 이상, 표준 라이브러리만 사용 · 100만 회 × 5, seed 7</p>
-<aside>3부의 손익표를 코드로 검산합니다. (4분)
+
+</section>
+</div></div><details class="v-note"><summary>30장 설명 노트</summary><div>3부의 손익표를 코드로 검산합니다. (4분)
 
 이 코드는 실제로 실행해 확인했습니다. 파이썬 버전에 따라 소수 셋째 자리는 조금 다를 수 있습니다.
 
 실습 답: 5 at 9에서는 정보 보유자가 6을 보면 사고 1을 보면 팝니다. 거래할 확률은 1/3, 거래당 손실은 0.5달러입니다. 모르는 손님에게서는 거래당 2달러를 법니다. 손익은 2(1 − s) − s/6이고, 0이 되는 비율은 12/13, 약 92%입니다. 단, 모르는 손님이 폭과 상관없이 거래한다는 비현실적인 가정이 들어 있습니다. 이 가정을 스스로 지적하는 수강생을 칭찬해 주세요.
 
-코드를 바꿀 때는 8과 6이 나오는 네 곳을 모두 고쳐야 합니다. 변수로 빼는 리팩터링을 과제로 내도 좋습니다.</aside>
-</section>
-</div></div>
+코드를 바꿀 때는 8과 6이 나오는 네 곳을 모두 고쳐야 합니다. 변수로 빼는 리팩터링을 과제로 내도 좋습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="codewalk" lang="ko">
 <h2>이 코드는 손님 백만 명을 상대로 장사해 보는 것이다</h2>
 <table>
@@ -988,7 +992,9 @@ for s in (0, 0.25, 0.5, 0.6, 1):
 <div class="panel" style="margin-top:28px; padding:22px 36px; gap:6px"><h3 class="key">왜 굳이 백만 번이나 할까?</h3><p>열 번만 하면 운에 따라 결과가 크게 흔들린다. 횟수가 많을수록 평균이 진짜 값에 가까워진다.</p></div>
 <div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">머리로 푼 답이 맞는지 컴퓨터로 직접 해 보고 확인하는 것이다.</p></div>
 <p class="foot">4부 코드와 데이터</p>
-<aside>코드가 낯선 수강생을 위한 설명입니다. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>31장 설명 노트</summary><div>코드가 낯선 수강생을 위한 설명입니다. (3분)
 
 앞 슬라이드의 코드를 띄워 두고 한 줄씩 짚어도 좋습니다. 개발자만 있는 자리라면 건너뛰세요.
 
@@ -996,9 +1002,7 @@ for s in (0, 0.25, 0.5, 0.6, 1):
 
 3번 줄은 몰래 본 손님의 규칙입니다. 모르는 손님은 rng.choice로 사기와 팔기를 반반으로 정합니다.
 
-직접 해 보기: n을 10, 1,000, 100,000으로 바꿔 가며 결과가 얼마나 흔들리는지 관찰하게 하세요.</aside>
-</section>
-</div></div>
+직접 해 보기: n을 10, 1,000, 100,000으로 바꿔 가며 결과가 얼마나 흔들리는지 관찰하게 하세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="edge" lang="ko">
 <h2>진짜 실력은 작게 나타난다. 너무 좋으면 버그부터 찾는다</h2>
 <div style="display:grid; grid-template-columns:900px 180px 536px; gap:24px; margin-top:4px">
@@ -1022,15 +1026,15 @@ for s in (0, 0.25, 0.5, 0.6, 1):
 </div>
 <div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">시험지를 미리 보고 100점을 받으면 실력을 알 수 없다. 과거 데이터 시험도 마찬가지다.</p></div>
 <p class="foot">4부 코드와 데이터 · 설명력은 R² 약 0.014, 워크북 인용(별도 확인 못 함) · 참가팀과 상금: mlcontests.com</p>
-<aside>데이터 분석 라운드와 리서처 직무에 해당합니다. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>32장 설명 노트</summary><div>데이터 분석 라운드와 리서처 직무에 해당합니다. (3분)
 
 간격을 두는 이유: 학습 구간 마지막의 레이블이 시험 구간 초반의 데이터와 겹칠 수 있기 때문입니다. 예를 들어 5일 뒤 수익률을 예측한다면 최소 5일은 비워야 합니다.
 
 간단한 검사법도 알려 주세요. 레이블을 무작위로 섞고 같은 파이프라인을 돌립니다. 그래도 성능이 0보다 뚜렷하게 높으면 검증 과정에 누출이 있습니다.
 
-면접 화법: 우상향 그래프 한 장보다 “아홉 개를 시도했고, 여덟 개는 이런 시험에서 떨어졌습니다”가 더 믿음을 줍니다.</aside>
-</section>
-</div></div>
+면접 화법: 우상향 그래프 한 장보다 “아홉 개를 시도했고, 여덟 개는 이런 시험에서 떨어졌습니다”가 더 믿음을 줍니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="swe" lang="ko">
 <h2>소프트웨어 면접은 쉬운 첫 문제 뒤의 후속 질문이 본론이다</h2>
 <div class="row" style="align-items:stretch; gap:20px">
@@ -1045,15 +1049,15 @@ for s in (0, 0.25, 0.5, 0.6, 1):
 </div>
 <div class="plain"><p class="plain-tag">쉽게 말하면</p><p class="plain-text">답을 메모해 두고 다시 쓰는 문제다. 메모장이 꽉 차면 무엇을 지울지가 후속 질문이다.</p></div>
 <p class="foot">4부 코드와 데이터 · 출처: blog.janestreet.com 2026.11 · 문제 흐름은 워크북이 소개한 회사 공개 문제, 4번은 자체 추가</p>
-<aside>개발자 수강생을 위한 슬라이드입니다. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>33장 설명 노트</summary><div>개발자 수강생을 위한 슬라이드입니다. (3분)
 
 1~3번은 결국 LRU 캐시 구현입니다. 하지만 처음부터 “LRU 캐시네요”라고 말하고 외운 코드를 쓰면 이 면접의 취지를 놓칩니다. 단순한 버전을 먼저 동작시키고, 한계를 말하고, 고치는 과정을 보여 줘야 합니다.
 
 파이썬이라면 collections.OrderedDict로 짧게 구현할 수 있습니다. 내부 구조를 설명하라는 질문이 이어질 것을 예상하세요.
 
-AI 활용에 대한 회사의 관심은 도구가 무엇을 잘하고 어디서 실패하는지 명확하게 생각하는가에 있습니다.</aside>
-</section>
-</div></div>
+AI 활용에 대한 회사의 관심은 도구가 무엇을 잘하고 어디서 실패하는지 명확하게 생각하는가에 있습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="recap" class="dark" lang="ko">
 <h2>지금까지 배운 것을 네 문장으로 정리한다</h2>
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px">
@@ -1064,16 +1068,16 @@ AI 활용에 대한 회사의 관심은 도구가 무엇을 잘하고 어디서 
 </div>
 <p class="lead" style="margin-top:44px">네 문장의 공통점: <span class="gold">숫자를 말하고, 이유를 말하고, 새 정보가 오면 바꾼다.</span></p>
 <p class="foot">1~4부 정리</p>
-<aside>5부로 넘어가기 전에 숨을 고르는 슬라이드입니다. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>34장 설명 노트</summary><div>5부로 넘어가기 전에 숨을 고르는 슬라이드입니다. (3분)
 
 옆 사람에게 네 문장 중 하나를 자기 말로 1분 동안 설명하게 하세요. 설명이 막히는 부가 있으면 그 부의 첫 슬라이드로 돌아가면 됩니다.
 
 - 1부가 어렵다면 기댓값 슬라이드
 - 2부가 어렵다면 티켓 36장 슬라이드
 - 3부가 어렵다면 환전소와 손님 90명 슬라이드
-- 4부가 어렵다면 코드 설명 슬라이드</aside>
-</section>
-</div></div>
+- 4부가 어렵다면 코드 설명 슬라이드</div></details>
 <div class="v-wrap"><div class="v-in"><section id="aloud" class="tint" lang="ko">
 <h2>여섯 단계를 모두 소리 내어 말한다</h2>
 <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px">
@@ -1091,13 +1095,13 @@ AI 활용에 대한 회사의 관심은 도구가 무엇을 잘하고 어디서 
 <tr><td>아까 말씀드렸듯이…</td><td>맞습니다. 그 경우를 두 번 셌네요. 두 줄 위로 돌아가겠습니다.</td></tr>
 </table>
 <p class="foot">5부 말하기와 실전 · 단계 구성: 워크북, 대화 예시: 자체 작성</p>
-<aside>말하기 순서를 정리합니다. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>35장 설명 노트</summary><div>말하기 순서를 정리합니다. (3분)
 
 침묵이 왜 손해일까요? 4분 침묵 후 틀린 답을 내면 면접관이 아는 것은 “틀렸다” 하나입니다. 말하면서 풀면 좋은 단계 여섯 개와 실수 하나가 보이고, 면접관이 그 실수를 도와줄 수 있습니다.
 
-집에서 할 연습: 열 문제를 풀며 녹음하고 다시 들으세요. 20초가 넘는 침묵과 듣는 사람이 이해하지 못할 문장에 표시한 뒤, 가장 나쁜 세 문제를 다시 풉니다.</aside>
-</section>
-</div></div>
+집에서 할 연습: 열 문제를 풀며 녹음하고 다시 들으세요. 20초가 넘는 침묵과 듣는 사람이 이해하지 못할 문장에 표시한 뒤, 가장 나쁜 세 문제를 다시 풉니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="quiz" class="dark" lang="ko">
 <h2>실전 문제: 문제마다 5분, 소리 내어 푼다</h2>
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px">
@@ -1108,15 +1112,15 @@ AI 활용에 대한 회사의 관심은 도구가 무엇을 잘하고 어디서 
 </div>
 <p class="lead" style="margin-top:40px">채점 기준은 네 가지다. <span class="gold">방법, 명료함, 자기 수정, 호기심.</span> 정답 여부는 마지막에 본다.</p>
 <p class="foot">5부 말하기와 실전 · 자체 제작(B는 워크북 변형) 문제이며 실제 기출이 아님</p>
-<aside>실전 문제입니다. (A, B만 수업 중에 풀면 10분)
+
+</section>
+</div></div><details class="v-note"><summary>36장 설명 노트</summary><div>실전 문제입니다. (A, B만 수업 중에 풀면 10분)
 
 두 명씩 짝을 지어 한 명은 풀고 한 명은 듣습니다. 수업에서는 A와 B를 풀고 C와 D는 과제로 내는 구성입니다. 네 문제를 모두 풀려면 10분을 더 잡으세요.
 
 면접관 역할에게 주는 지시: 3분이 지나면 숫자 하나를 바꾸세요. A는 “주사위가 세 개라면?”, B는 “내 주사위가 6이었다면?”, C는 “한 번에 5달러를 다 건다면?”, D는 “방금 누군가 당신의 매도 호가를 가져갔다면?”입니다.
 
-실제 기출이 아니라 이 강의를 위해 만든 문제입니다. 유출 문제라며 파는 목록은 진위를 확인할 방법이 없으니 권하지 마세요.</aside>
-</section>
-</div></div>
+실제 기출이 아니라 이 강의를 위해 만든 문제입니다. 유출 문제라며 파는 목록은 진위를 확인할 방법이 없으니 권하지 마세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="sol1" lang="ko">
 <h2>풀이 A, B: 먼저 세고, 상대의 이유를 묻는다</h2>
 <div class="two">
@@ -1134,13 +1138,13 @@ AI 활용에 대한 회사의 관심은 도구가 무엇을 잘하고 어디서 
 </div>
 </div>
 <p class="foot">5부 말하기와 실전 · B는 워크북 문제를 변형, 두 답 모두 전수 계산으로 확인</p>
-<aside>클릭하면 A 계산, A 답, B 계산, B 답 순서로 나타납니다. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>37장 설명 노트</summary><div>클릭하면 A 계산, A 답, B 계산, B 답 순서로 나타납니다. (3분)
 
 A 유도: 큰 눈이 k 이하이려면 두 주사위 모두 k 이하여야 하므로 (k/6)²입니다. 평균은 0부터 5까지 “k보다 클 확률”을 더한 값이고, 6 − 55/36 = 161/36입니다. 후속 질문인 주사위 세 개의 평균은 6 − (1+8+27+64+125)/216 = 6 − 225/216 ≈ 4.96입니다.
 
-B는 상대가 내 눈을 모르고, 자기 정보만으로 유리할 때 판다고 가정했습니다. 상대가 더 영리하게 우리의 추론까지 고려한다면 답이 달라질 수 있습니다. 이런 가정을 먼저 말하는 것이 강한 답입니다.</aside>
-</section>
-</div></div>
+B는 상대가 내 눈을 모르고, 자기 정보만으로 유리할 때 판다고 가정했습니다. 상대가 더 영리하게 우리의 추론까지 고려한다면 답이 달라질 수 있습니다. 이런 가정을 먼저 말하는 것이 강한 답입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="sol2" lang="ko">
 <h2>풀이 C, D: 크기가 결과를 바꾸고, 정보가 가격을 바꾼다</h2>
 <div class="two">
@@ -1158,15 +1162,15 @@ B는 상대가 내 눈을 모르고, 자기 정보만으로 유리할 때 판다
 </div>
 </div>
 <p class="foot">5부 말하기와 실전 · C는 도박꾼의 파산 공식, 두 답 모두 계산으로 확인</p>
-<aside>클릭하면 C 계산, C 크기 비교, D 계산, D 강한 답 순서로 나타납니다. (3분)
+
+</section>
+</div></div><details class="v-note"><summary>38장 설명 노트</summary><div>클릭하면 C 계산, C 크기 비교, D 계산, D 강한 답 순서로 나타납니다. (3분)
 
 C 유도: 도박꾼의 파산 문제에서 시작 금액 i, 목표 N일 때 확률은 (1 − r^i) ÷ (1 − r^N)입니다. i = 5, N = 10이면 1 ÷ (1 + r^5)로 간단해집니다. r^5 ≈ 0.3667이므로 0.7317입니다.
 
 앞의 켈리 슬라이드와 연결하세요. 유리한 게임에서는 작게 나눌수록 실력이 드러나고, 크게 걸수록 운에 가까워집니다. 반대로 불리한 게임이라면 한 번에 거는 편이 확률이 높습니다.
 
-D에서 “동전이 공정한가?”를 묻는 것도 좋은 질문입니다. 1부의 휜 동전 문제처럼 세 번 연속 앞면은 동전 자체에 대한 증거이기도 합니다.</aside>
-</section>
-</div></div>
+D에서 “동전이 공정한가?”를 묻는 것도 좋은 질문입니다. 1부의 휜 동전 문제처럼 세 번 연속 앞면은 동전 자체에 대한 증거이기도 합니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="mock" class="tint" lang="ko">
 <h2>45분 모의면접은 역할과 채점표를 정하고 시작한다</h2>
 <div class="wide-right" style="grid-template-columns:560px 1fr">
@@ -1190,15 +1194,15 @@ D에서 “동전이 공정한가?”를 묻는 것도 좋은 질문입니다. 1
 </div>
 </div>
 <p class="foot">5부 말하기와 실전 · 시간 배분: 워크북, 채점표: 자체 제작(회사 기준이 아님)</p>
-<aside>모의면접을 과제로 안내합니다. (2분)
+
+</section>
+</div></div><details class="v-note"><summary>39장 설명 노트</summary><div>모의면접을 과제로 안내합니다. (2분)
 
 채점표는 회사가 공개한 네 가지 태도에 “가격과 크기”를 더해 만들었습니다. 제인 스트리트의 내부 채점 기준이 아니라는 점을 분명히 말해 주세요.
 
 면접관 역할의 팁: 정답을 맞혀도 “확실합니까?”라고 한 번 물어보세요. 흔들리지 않고 다시 확인하는지, 근거 없이 답을 바꾸는지 볼 수 있습니다.
 
-목표는 실제 사람과 열 번입니다.</aside>
-</section>
-</div></div>
+목표는 실제 사람과 열 번입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="prep" lang="ko">
 <h2>12주 동안 매주 10시간씩 준비한다</h2>
 <table>
@@ -1214,15 +1218,15 @@ D에서 “동전이 공정한가?”를 묻는 것도 좋은 질문입니다. 1
 <div class="panel-amber"><h3>곧 마감되는 2027년 학생 프로그램</h3><p>런던 SEE, Bridge, INSIGHT, FTTP: 1월 3일로 안내됨. 참가 자격은 유럽·영국 재학생 중심</p></div>
 </div>
 <p class="foot">주차 구성은 자체 제안, 시간 배분과 마감일은 워크북 기준. 지원 전 janestreet.com에서 반드시 재확인</p>
-<aside>준비 계획을 안내합니다. (2분)
+
+</section>
+</div></div><details class="v-note"><summary>40장 설명 노트</summary><div>준비 계획을 안내합니다. (2분)
 
 수학 전공자는 1–3주를 한 주로 줄이고, 개발자는 코드 주차를 줄여 확률에 더 쓰는 식으로 조정하면 됩니다.
 
 프로그램 날짜는 바뀔 수 있습니다. 워크북은 SEE 시작일을 3월 29일로 적었지만, 공식 신청서에는 3월 30일부터 4월 3일까지로 나옵니다. 이런 차이가 있으니 신청 전에 공식 페이지를 직접 확인하라고 강조하세요.
 
-프로그램마다 거주 지역과 학년 조건이 있습니다. 예를 들어 INSIGHT 런던은 EMEA 지역 재학생이 대상입니다. 한국 재학생이라면 자격 조건부터 확인해야 합니다.</aside>
-</section>
-</div></div>
+프로그램마다 거주 지역과 학년 조건이 있습니다. 예를 들어 INSIGHT 런던은 EMEA 지역 재학생이 대상입니다. 한국 재학생이라면 자격 조건부터 확인해야 합니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="facts" lang="ko">
 <h2>이 자료의 사실 확인 결과도 공개한다</h2>
 <table>
@@ -1237,15 +1241,15 @@ D에서 “동전이 공정한가?”를 묻는 것도 좋은 질문입니다. 1
 <tr><td>퀀트 신입 연 70만 달러</td><td class="warn"><b>근거 부족</b></td><td>본문에 없음. 비공식 추정 범위의 상단</td></tr>
 </table>
 <p class="foot">확인 시점: 2026년 12월 24일</p>
-<aside>자료의 신뢰도를 공개하는 슬라이드입니다. (2분)
+
+</section>
+</div></div><details class="v-note"><summary>41장 설명 노트</summary><div>자료의 신뢰도를 공개하는 슬라이드입니다. (2분)
 
 강의에서 배운 태도를 이 자료에도 적용합니다. 무엇을 알고, 무엇을 모르고, 얼마나 확신하는지 밝힙니다.
 
 공식 확률 가이드 PDF는 자동 수집이 막혀 있어 직접 읽지 못했습니다. 가이드의 내용으로 소개한 부분은 워크북의 인용을 거친 것입니다. 강의 전에 원문을 한 번 읽어 보시길 권합니다.
 
-전형과 보상, 일정은 자주 바뀝니다. 몇 달 뒤 이 자료를 다시 쓴다면 이 표부터 갱신하세요.</aside>
-</section>
-</div></div>
+전형과 보상, 일정은 자주 바뀝니다. 몇 달 뒤 이 자료를 다시 쓴다면 이 표부터 갱신하세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="sources" class="dark" lang="ko">
 <h2>주말 하루만 쓸 수 있다면 이 다섯 가지를 한다</h2>
 <div class="two" style="grid-template-columns:800px 1fr; gap:80px">
@@ -1270,11 +1274,11 @@ D에서 “동전이 공정한가?”를 묻는 것도 좋은 질문입니다. 1
 </div>
 </div>
 <p class="foot">독립적으로 만든 교육 자료이며 제인 스트리트와 관련이 없음. 투자 조언이나 채용 보장이 아님</p>
-<aside>마무리합니다. (2분)
+
+</section>
+</div></div><details class="v-note"><summary>42장 설명 노트</summary><div>마무리합니다. (2분)
 
 마지막 질문으로 강의를 닫으세요. “오늘 배운 것 중 내일 바로 써먹을 수 있는 한 가지는 무엇입니까?”
 
-한 문장으로 요약하면 이렇습니다. 가격을 말하고, 크기를 말하고, 이유를 말하고, 새 정보가 오면 바꾼다.</aside>
-</section>
-</div></div>
-<script>function f(){document.querySelectorAll('.v-wrap').forEach(w=>w.firstElementChild.style.transform='scale('+w.clientWidth/1920+')')}addEventListener('resize',f);f()</script></body></html>
+한 문장으로 요약하면 이렇습니다. 가격을 말하고, 크기를 말하고, 이유를 말하고, 새 정보가 오면 바꾼다.</div></details>
+<script>function f(){document.querySelectorAll('.v-wrap').forEach(function(w){w.firstElementChild.style.transform='scale('+w.clientWidth/1920+')'})}addEventListener('resize',f);f()</script></body></html>

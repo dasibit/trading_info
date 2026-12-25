@@ -1,10 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>AI 트레이딩 데스크 프롬프트 6종 분석</title>
-<style>*{box-sizing:border-box}h1,h2,h3,h4,p,ul,ol,pre,figure,table{margin:0}
-.v-wrap{width:min(100%,1280px);margin:0 auto 24px;aspect-ratio:16/9;overflow:hidden;position:relative;box-shadow:0 1px 6px #0004}
-.v-in{width:1920px;height:1080px;transform-origin:0 0;position:absolute;left:0;top:0}
-.v-in>section{position:relative;width:1920px;height:1080px;overflow:hidden}
-.v-in aside{display:none}</style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 트레이딩 데스크 프롬프트 6종 분석</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>*{box-sizing:border-box}h1,h2,h3,h4,p,ul,ol,pre,figure,table{margin:0}</style>
 <style>:root {
   --ink: #17231E;
   --body: #42504A;
@@ -84,30 +80,38 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 .sand .flow .hot { background: #17231E; }
 .sand .grok { background: #F7F6F0; }
 </style>
-<style>html,body{margin:0;background:#777;padding:12px 0}</style></head><body>
+<style>html,body{margin:0;background:#e9ebee}body{counter-reset:page slide;padding:16px 12px 48px}
+.v-wrap{width:100%;max-width:1200px;margin:22px auto 0;aspect-ratio:16/9;overflow:hidden;position:relative;background:#fff;box-shadow:0 1px 5px #0003}
+.v-in{width:1920px;height:1080px;transform-origin:0 0;position:absolute;left:0;top:0;transform:scale(.3)}
+.v-in>section{position:relative;width:1920px;height:1080px;overflow:hidden}
+.v-in .fragment{opacity:1!important;visibility:visible!important;transform:none!important}
+.v-back,.v-title,.v-note{max-width:1200px;margin:0 auto;font:400 16px/1.7 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#22272e}
+.v-title{font-size:22px;font-weight:700;line-height:1.4;padding-top:6px}.v-back a{color:#1f5fbf}
+.v-note{background:#fff;padding:8px 14px;border-top:1px solid #d9dde2}.v-note summary{cursor:pointer;color:#515a66;font-size:14px}.v-note div{white-space:pre-line;padding:8px 0;overflow-wrap:anywhere}</style></head><body>
+<p class="v-back"><a href="../index.html">← 목록으로</a></p><div class="v-title">AI 트레이딩 데스크 프롬프트 6종 분석</div>
 <div class="v-wrap"><div class="v-in"><section id="cover" class="dark">
 <p class="eyebrow">강의자료 · X 게시물 분석 (@DaviddDotTech, 2026년 12월 24일)</p>
 <h1 style="margin-top:150px">AI 트레이딩 데스크<br>프롬프트 6종 분석</h1>
 <p class="lead" style="margin-top:40px;width:1300px">진입 전략 4종, 위험 관리 1종, 검증 1종. 규칙과 프롬프트를 해부하고, 그대로 붙여 넣으면 생기는 빈틈을 메웁니다.</p>
 <p class="foot">교육용 자료이며 투자 권유가 아닙니다.</p>
-<aside>오늘은 X에서 화제가 된 게시물 하나를 재료로 삼습니다. 프롬프트 여섯 개로 AI 트레이딩 데스크를 만든다는 내용입니다. 따라 하기가 목적은 아닙니다. 규칙이 어디서 왔는지, 프롬프트에 무엇이 빠졌는지, 검증은 어떻게 해야 하는지를 개발자의 눈으로 봅니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>1장 설명 노트</summary><div>오늘은 X에서 화제가 된 게시물 하나를 재료로 삼습니다. 프롬프트 여섯 개로 AI 트레이딩 데스크를 만든다는 내용입니다. 따라 하기가 목적은 아닙니다. 규칙이 어디서 왔는지, 프롬프트에 무엇이 빠졌는지, 검증은 어떻게 해야 하는지를 개발자의 눈으로 봅니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="conclusion">
 <p class="eyebrow">결론부터</p>
 <h2>규칙은 쓸 만한 교재, 프롬프트는 미완성 명세</h2>
 <div class="rows"><div class="row"><h3>규칙의 뿌리는 실재한다</h3><p>네 전략은 Connors·Alvarez, Crabel, Antonacci, Bollinger의 공개된 아이디어에서 왔다. 다만 원전과 다르게 바뀐 대목이 있다.</p></div><div class="row"><h3>프롬프트에는 구멍이 있다</h3><p>체결 시점, 손절, 재진입, 합격 기준이 비어 있다. 비어 있으면 AI가 임의로 채우고, 백테스트 결과가 그 가정에 좌우된다.</p></div><div class="row"><h3>가장 값진 것은 05번과 06번</h3><p>진입 신호보다 손실 한도와 검증 절차가 재사용하기 좋다. 실습에서도 01번 전략을 이 둘로 걸러 본다.</p></div><div class="row"><h3>수익은 입증되지 않았다</h3><p>게시물에는 백테스트 결과나 계좌 기록이 없다. 그림도 모두 예시라고 적혀 있다.</p></div></div>
-<aside>결론부터 말씀드립니다. 규칙 자체는 공부할 가치가 있습니다. 하지만 프롬프트를 명세서로 보면 빈칸이 많습니다. 개발자라면 이 빈칸이 어디인지 찾는 일이 오늘의 핵심입니다. 그리고 게시물 어디에도 실제 성과 자료는 없다는 점을 먼저 분명히 해 두겠습니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>2장 설명 노트</summary><div>결론부터 말씀드립니다. 규칙 자체는 공부할 가치가 있습니다. 하지만 프롬프트를 명세서로 보면 빈칸이 많습니다. 개발자라면 이 빈칸이 어디인지 찾는 일이 오늘의 핵심입니다. 그리고 게시물 어디에도 실제 성과 자료는 없다는 점을 먼저 분명히 해 두겠습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="post">
 <p class="eyebrow">원문 읽기</p>
 <h2>게시물이 말한 것과 말하지 않은 것</h2>
 <div class="rows"><div class="row"><h3>본문의 주장</h3><p>프롬프트 6개를 Claude Opus 5.6과 Grok Bot에 붙여 넣으면 눌림목 매수, 돌파 포착, 거래 크기 계산, 지는 전략 폐기까지 하는 데스크가 생긴다. 돈을 걸기 전에 걸러 준다는 약속이다.</p></div><div class="row"><h3>이미지 6장</h3><p>장마다 봇 하나. 규칙 설명, 예시 그림, 작동 3단계, 버는 조건과 잃는 조건, 한 줄 원칙, Claude Code용과 Grok Bot용 프롬프트가 같은 틀로 들어 있다.</p></div><div class="row"><h3>모든 장의 바닥글</h3><p>실제 돈을 넣기 전에 봇마다 3개월 모의 거래를 하라고 적었다. “오늘 밤 붙여 넣기”라는 본문의 속도감과는 온도가 다르다.</p></div><div class="row"><h3>반응</h3><p>조회 2.4만, 답글 8, 재게시 27, 마음에 들어요 191, 북마크 564. 보이는 답글 2개 중 하나는 이런 아이디어가 실전에서 잘 안 됐고 대부분 실패하지만 시험하기는 쉬워졌다고 했다. 다른 하나는 눈 모양 이모지뿐이다.</p></div></div>
 <p class="foot">출처: x.com/DaviddDotTech/status/2135797585592094900 · 수치는 2026-12-24 22시경(한국 시간) 화면 기준</p>
-<aside>본문은 짧고 내용은 거의 이미지에 있습니다. 여섯 장이 같은 틀이라 비교하기 좋습니다. 북마크가 마음에 들어요보다 세 배쯤 많습니다. 저장해 두고 나중에 해 보겠다는 사람이 많다는 신호로 읽을 수 있지만, 이건 추측입니다. 로그인하지 않은 화면에서는 답글 여덟 개 중 두 개만 보였습니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>3장 설명 노트</summary><div>본문은 짧고 내용은 거의 이미지에 있습니다. 여섯 장이 같은 틀이라 비교하기 좋습니다. 북마크가 마음에 들어요보다 세 배쯤 많습니다. 저장해 두고 나중에 해 보겠다는 사람이 많다는 신호로 읽을 수 있지만, 이건 추측입니다. 로그인하지 않은 화면에서는 답글 여덟 개 중 두 개만 보였습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="tools" class="sand">
 <p class="eyebrow">도구 확인</p>
 <h2>네 가지 도구, 각각 확인된 것과 남은 것</h2>
@@ -120,9 +124,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 </table>
 <p style="margin-top:26px;color:#42504A">게시물은 게시자의 제품으로 이어지는 홍보 성격도 있다. 도구 추천은 그 점을 감안해 읽는다.</p>
 <p class="foot">출처: 게시자의 다른 X 게시물, tradingkit.com 소개문, chasingnext.com (2026-12-24 확인)</p>
-<aside>tradingkit이 게시자 본인의 제품이라는 점은 이 게시물 이미지에는 나오지 않습니다. 게시자의 다른 글에서 확인했습니다. 사이트에서 제가 읽을 수 있던 것은 짧은 소개문뿐이고, 거기 나온 거래소는 암호화폐 거래소입니다. 주식 데이터가 없다는 뜻은 아닙니다. 확인하지 못했다는 뜻입니다. 실습 전에 꼭 확인해 주세요.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>4장 설명 노트</summary><div>tradingkit이 게시자 본인의 제품이라는 점은 이 게시물 이미지에는 나오지 않습니다. 게시자의 다른 글에서 확인했습니다. 사이트에서 제가 읽을 수 있던 것은 짧은 소개문뿐이고, 거기 나온 거래소는 암호화폐 거래소입니다. 주식 데이터가 없다는 뜻은 아닙니다. 확인하지 못했다는 뜻입니다. 실습 전에 꼭 확인해 주세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="map">
 <p class="eyebrow">전체 지도</p>
 <h2>여섯 봇의 역할이 다르다</h2>
@@ -135,9 +139,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 <tr><td class="k">05 Risk Manager</td><td>위험 관리</td><td>1건 1%, 합계 5%, 고점 대비 −10%면 중단</td><td>모든 신호마다</td><td>전략은 거래를 찾고, 이 봇은 살아남게 한다</td></tr>
 <tr><td class="k">06 Strategy Killer</td><td>검증</td><td>5가지 시험 중 2개 실패하면 버린다</td><td>전략을 만들 때마다</td><td>나쁜 전략은 돈 들기 전에 없앤다</td></tr>
 </table>
-<aside>01부터 04까지가 언제 살지를 정하는 봇입니다. 05는 얼마나 살지, 06은 이 전략을 써도 되는지를 정합니다. 성격이 서로 다르기 때문에 여섯 개를 나란히 고르는 메뉴로 보면 안 됩니다. 오른쪽 원칙은 원문의 인용구를 제가 우리말로 풀어 쓴 것입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>5장 설명 노트</summary><div>01부터 04까지가 언제 살지를 정하는 봇입니다. 05는 얼마나 살지, 06은 이 전략을 써도 되는지를 정합니다. 성격이 서로 다르기 때문에 여섯 개를 나란히 고르는 메뉴로 보면 안 됩니다. 오른쪽 원칙은 원문의 인용구를 제가 우리말로 풀어 쓴 것입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="loop" class="sand">
 <p class="eyebrow">공통 구조</p>
 <h2>만들고, 시험하고, 뉴스를 확인하고, 모의로 돌린다</h2>
@@ -151,9 +155,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 <tr><td class="k">06 Strategy Killer</td><td>전략 공격</td><td>재실행</td><td>시장 참여자의 걱정 3가지</td><td>시험 5개, 3개월 모의 먼저</td></tr>
 </table>
 <p style="margin-top:34px;color:#42504A">Grok Bot의 답은 어느 봇에서도 매매 규칙에 연결되지 않는다. 사람이 읽는 참고 메모다. 자동으로 거래를 막으려면 조건을 따로 정의해야 한다.</p>
-<aside>여섯 장의 상단에 있는 네 개의 배지를 표로 모았습니다. 05와 06의 배지에는 Grok이 없지만 카드 아래에 Grok용 프롬프트가 있어서 그 역할을 적었습니다. 중요한 관찰은 표 아래 문장입니다. 뉴스 확인 결과를 받아서 매매를 취소하는 로직은 원문 어디에도 없습니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>6장 설명 노트</summary><div>여섯 장의 상단에 있는 네 개의 배지를 표로 모았습니다. 05와 06의 배지에는 Grok이 없지만 카드 아래에 Grok용 프롬프트가 있어서 그 역할을 적었습니다. 중요한 관찰은 표 아래 문장입니다. 뉴스 확인 결과를 받아서 매매를 취소하는 로직은 원문 어디에도 없습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b1-rule">
 <p class="eyebrow">01 Dip Buyer · 규칙</p>
 <h2>오르는 추세에서 잠깐 눌린 자리만 산다</h2>
@@ -163,9 +167,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 </div>
 <div class="flow"><div class="cell"><p class="t">탐색</p><p>RSI(2) 일봉</p></div><div class="cell"><p class="t">추세</p><p>200일 평균 필터</p></div><div class="cell hot"><p class="t">백테스트</p><p>tradingkit</p></div><div class="cell"><p class="t">손절</p><p>시간 + 가격</p></div><div class="cell"><p class="t">알림</p><p>TradingView</p></div></div>
 <p class="foot">그림: 합성 데이터에 규칙을 실제로 계산해 그린 예시. 하단은 원문의 작업 흐름 5단계다.</p>
-<aside>위쪽은 가격, 아래쪽은 RSI입니다. 핵심은 필터의 순서입니다. 먼저 200일 평균 위인지 보고, 그다음에 눌림을 봅니다. 폭락장에서도 RSI는 10 아래로 내려가기 때문에 필터가 없으면 떨어지는 칼을 잡게 됩니다. 그림은 제가 만든 합성 가격으로, 규칙을 코드로 계산해 표시했습니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>7장 설명 노트</summary><div>위쪽은 가격, 아래쪽은 RSI입니다. 핵심은 필터의 순서입니다. 먼저 200일 평균 위인지 보고, 그다음에 눌림을 봅니다. 폭락장에서도 RSI는 10 아래로 내려가기 때문에 필터가 없으면 떨어지는 칼을 잡게 됩니다. 그림은 제가 만든 합성 가격으로, 규칙을 코드로 계산해 표시했습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b1-prompt">
 <p class="eyebrow">01 Dip Buyer · 프롬프트</p>
 <h2>종가 신호라면 체결 시점부터 정한다</h2>
@@ -177,9 +181,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 </div>
 </div>
 <p class="foot">원문 프롬프트의 요구 사항을 우리말 명세로 재구성했다. “추가”로 표시한 줄은 강의에서 보완한 항목이다.</p>
-<aside>왼쪽 흰 줄이 원문이 요구한 내용이고 주황 줄이 제가 보탠 것입니다. 원문 영어 프롬프트는 게시물 첫 번째 이미지에 있습니다. 가장 중요한 추가는 마지막 줄입니다. AI가 임의로 정한 가정을 목록으로 뽑게 하면 빈 명세가 드러납니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>8장 설명 노트</summary><div>왼쪽 흰 줄이 원문이 요구한 내용이고 주황 줄이 제가 보탠 것입니다. 원문 영어 프롬프트는 게시물 첫 번째 이미지에 있습니다. 가장 중요한 추가는 마지막 줄입니다. AI가 임의로 정한 가정을 목록으로 뽑게 하면 빈 명세가 드러납니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b1-review">
 <p class="eyebrow">01 Dip Buyer · 검토</p>
 <h2>떨어지는 칼을 피하는 필터, 손절은 빈칸</h2>
@@ -188,9 +192,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 <div class="gaps"><div class="gap"><h3>신호와 체결이 같은 종가에 있다</h3><p>RSI(2)는 종가가 나와야 확정된다. Pine Script 전략은 기본적으로 <b>다음 봉 시가</b>에 체결된다. 종가 체결은 옵션을 켜야 하고 결과가 더 좋게 나올 수 있다.</p></div><div class="gap"><h3>손절이 그림에만 있다</h3><p>흐름도에는 시간·가격 손절 칸이 있는데 규칙과 프롬프트에는 없다. 원전은 오히려 손절이 성과를 해친다고 본다. 둘 다 시험해 고른다.</p></div><div class="gap"><h3>뉴스 확인이 매수보다 늦다</h3><p>매수는 16:00 종가, Grok 확인은 16:30이다. 매수를 거르는 용도로 쓰려면 마감 전에 확인해야 한다.</p></div><div class="gap"><h3>예시 그림이 규칙과 어긋난다</h3><p>원문 그림의 매수점은 200일선 바로 아래에 찍힌 것으로 보인다. 규칙대로면 사지 않는 자리다.</p></div></div>
 </div>
 <p class="foot">출처: TradingView 도움말(주문 체결 시점), Connors·Alvarez 2008 목차 5번 규칙과 CXO Advisory 요약</p>
-<aside>원전 책에는 손절이 해롭다는 장이 따로 있습니다. 그래서 손절이 빠진 것 자체는 원전과 맞습니다. 문제는 그림에는 있다고 해 놓고 프롬프트에는 없다는 점, 그리고 05번 위험 관리 봇이 손절가를 필요로 한다는 점입니다. 그림의 매수점은 눈으로 판독한 것이라 보인다고 표현했습니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>9장 설명 노트</summary><div>원전 책에는 손절이 해롭다는 장이 따로 있습니다. 그래서 손절이 빠진 것 자체는 원전과 맞습니다. 문제는 그림에는 있다고 해 놓고 프롬프트에는 없다는 점, 그리고 05번 위험 관리 봇이 손절가를 필요로 한다는 점입니다. 그림의 매수점은 눈으로 판독한 것이라 보인다고 표현했습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b2-rule" class="sand">
 <p class="eyebrow">02 Range Breaker · 규칙</p>
 <h2>첫 30분의 범위를 먼저 벗어난 쪽으로 간다</h2>
@@ -200,9 +204,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 </div>
 <div class="flow"><div class="cell"><p class="t">범위</p><p>첫 30분</p></div><div class="cell"><p class="t">돌파</p><p>고가 또는 저가</p></div><div class="cell hot"><p class="t">백테스트</p><p>tradingkit</p></div><div class="cell"><p class="t">손절</p><p>반대편</p></div><div class="cell"><p class="t">청산</p><p>장 마감</p></div></div>
 <p class="foot">그림: 합성 5분봉 78개로 그린 예시. 하단은 원문의 작업 흐름 5단계다.</p>
-<aside>첫 30분은 밤사이 쌓인 주문이 부딪히는 시간입니다. 그 범위를 벗어나면 한쪽이 이겼다고 보는 발상입니다. 그림은 매수가 성공한 날이라 깔끔해 보입니다. 실제로는 위아래로 번갈아 뚫는 날이 많고, 그날들이 이 전략의 비용입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>10장 설명 노트</summary><div>첫 30분은 밤사이 쌓인 주문이 부딪히는 시간입니다. 그 범위를 벗어나면 한쪽이 이겼다고 보는 발상입니다. 그림은 매수가 성공한 날이라 깔끔해 보입니다. 실제로는 위아래로 번갈아 뚫는 날이 많고, 그날들이 이 전략의 비용입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b2-prompt" class="sand">
 <p class="eyebrow">02 Range Breaker · 프롬프트</p>
 <h2>하루 한 번만 들어간다고 못 박는다</h2>
@@ -214,9 +218,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 </div>
 </div>
 <p class="foot">원문 프롬프트의 요구 사항을 우리말 명세로 재구성했다. “추가”로 표시한 줄은 강의에서 보완한 항목이다.</p>
-<aside>설명문에는 먼저 뚫린 쪽을 거래한다고 되어 있지만 프롬프트에는 하루 한 번이라는 말이 없습니다. 그러면 위로 뚫렸다가 손절되고 아래로 다시 들어가는 코드가 나올 수 있습니다. 원문은 요일과 달별 손실을 보자고 하는데, 그 결과로 나쁜 요일을 빼기 시작하면 과최적화가 됩니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>11장 설명 노트</summary><div>설명문에는 먼저 뚫린 쪽을 거래한다고 되어 있지만 프롬프트에는 하루 한 번이라는 말이 없습니다. 그러면 위로 뚫렸다가 손절되고 아래로 다시 들어가는 코드가 나올 수 있습니다. 원문은 요일과 달별 손실을 보자고 하는데, 그 결과로 나쁜 요일을 빼기 시작하면 과최적화가 됩니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b2-review" class="sand">
 <p class="eyebrow">02 Range Breaker · 검토</p>
 <h2>장중 데이터의 양과 질이 성패를 가른다</h2>
@@ -225,9 +229,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 <div class="gaps"><div class="gap"><h3>3년 5분봉은 차트 한도를 넘는다</h3><p>정규장 78봉 × 252일 × 3년 = <b>58,968봉</b>. TradingView 차트의 장중 봉은 요금제에 따라 5,000~40,000개다. Premium 이상의 Deep Backtesting이나 별도 데이터가 필요하다.</p></div><div class="gap"><h3>Crabel의 원래 규칙과 다르다</h3><p>원전은 시가 범위에 과거 변동폭으로 구한 값(stretch)을 더한 지점에서 들어간다. 30분 고저가 돌파는 후대에 널리 쓰인 단순형이다.</p></div><div class="gap"><h3>손절 폭이 매일 달라진다</h3><p>범위가 넓은 날은 손실도 크다. 05번의 1% 규칙과 묶어야 하루 손실이 일정해진다.</p></div><div class="gap"><h3>미국 단타 규정이 바뀌었다</h3><p>2만 5천 달러 요건은 2026년 6월 4일 장중 증거금 기준으로 대체됐다. 증권사 적용은 2027년 10월 20일까지 단계적이다.</p></div></div>
 </div>
 <p class="foot">출처: TradingView 도움말(장중 봉 수, Deep Backtesting), Crabel의 Stocks &amp; Commodities 기고 소개, FINRA Regulatory Notice 26-10</p>
-<aside>봉 수 계산은 정규장 여섯 시간 반을 5분으로 나눈 78봉, 연 252거래일 기준입니다. 가장 높은 요금제의 차트 한도도 약 2년치입니다. 미국 규정은 한국 증권사를 쓰는 분에게는 그대로 적용되지 않을 수 있으니 이용하는 증권사에 확인하세요.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>12장 설명 노트</summary><div>봉 수 계산은 정규장 여섯 시간 반을 5분으로 나눈 78봉, 연 252거래일 기준입니다. 가장 높은 요금제의 차트 한도도 약 2년치입니다. 미국 규정은 한국 증권사를 쓰는 분에게는 그대로 적용되지 않을 수 있으니 이용하는 증권사에 확인하세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b3-rule">
 <p class="eyebrow">03 Momentum Switch · 규칙</p>
 <h2>강한 자산을 들고, 모두 약하면 채권으로 피한다</h2>
@@ -237,9 +241,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 </div>
 <div class="flow"><div class="cell"><p class="t">순위</p><p>12개월 수익률</p></div><div class="cell"><p class="t">비교</p><p>현금 대비</p></div><div class="cell hot"><p class="t">백테스트</p><p>tradingkit</p></div><div class="cell"><p class="t">교체</p><p>월 1회</p></div><div class="cell"><p class="t">알림</p><p>TradingView</p></div></div>
 <p class="foot">그림: 12개월 수익률은 모두 설명용 가상 숫자. 원문 그림은 상황 A에 해당하며 수치 없이 막대만 있다.</p>
-<aside>상황 B의 막대는 길이가 크기를, 부호와 색이 방향을 나타냅니다. 원문은 상황 A만 그렸습니다. 이 전략의 가치는 상황 B에서 나오기 때문에 함께 그렸습니다. 채권 수익률은 선택 조건이 아닙니다. 주식이 현금을 못 이기면 채권 수익률이 얼마든 채권으로 갑니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>13장 설명 노트</summary><div>상황 B의 막대는 길이가 크기를, 부호와 색이 방향을 나타냅니다. 원문은 상황 A만 그렸습니다. 이 전략의 가치는 상황 B에서 나오기 때문에 함께 그렸습니다. 채권 수익률은 선택 조건이 아닙니다. 주식이 현금을 못 이기면 채권 수익률이 얼마든 채권으로 갑니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b3-prompt">
 <p class="eyebrow">03 Momentum Switch · 프롬프트</p>
 <h2>배당을 포함한 수익률로 비교한다</h2>
@@ -251,9 +255,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 </div>
 </div>
 <p class="foot">원문 프롬프트의 요구 사항을 우리말 명세로 재구성했다. “추가”로 표시한 줄은 강의에서 보완한 항목이다.</p>
-<aside>네 전략 중 유일하게 Grok에게 링크를 요구하는 프롬프트입니다. 다른 다섯 개에도 링크 요구를 넣는 편이 좋습니다. 2008년부터 시험하려면 12개월 수익률을 계산할 2007년 자료가 있어야 합니다. ETF마다 상장일이 다르니 확인이 필요합니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>14장 설명 노트</summary><div>네 전략 중 유일하게 Grok에게 링크를 요구하는 프롬프트입니다. 다른 다섯 개에도 링크 요구를 넣는 편이 좋습니다. 2008년부터 시험하려면 12개월 수익률을 계산할 2007년 자료가 있어야 합니다. ETF마다 상장일이 다르니 확인이 필요합니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b3-review">
 <p class="eyebrow">03 Momentum Switch · 검토</p>
 <h2>적게 거래하는 대신 늦게 반응한다</h2>
@@ -262,9 +266,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 <div class="gaps"><div class="gap"><h3>원전과 판단 순서가 다르다</h3><p>Antonacci의 공식 규칙은 <b>미국 주식 대 단기 국채</b>를 먼저 본다. 원문은 미국·세계 중 승자를 먼저 뽑는다. 미국은 현금보다 약하고 세계는 강한 달에 보유 자산이 달라진다.</p></div><div class="gap"><h3>Pine Script 하나로는 어렵다</h3><p>전략 스크립트는 한 번에 <b>한 데이터셋</b>에서 돈다. 네 ETF를 오가는 포트폴리오는 합성 수익률로 흉내 내거나 Python으로 시험하는 편이 맞다.</p></div><div class="gap"><h3>채권도 안전지대가 아니다</h3><p>금리가 급히 오르면 주식과 채권이 함께 내린다. 2022년이 그랬다. 대피처를 현금성 ETF로 바꾼 결과도 비교한다.</p></div><div class="gap"><h3>표본이 적다</h3><p>판단은 월 1회지만 실제 교체는 더 드물다. 몇 번의 교체가 성과 전체를 좌우할 수 있다.</p></div></div>
 </div>
 <p class="foot">출처: Index Swing Trader(GEM 공식 규칙 해설), TradingView Pine Script 전략 FAQ</p>
-<aside>원문 규칙이 틀렸다는 뜻은 아닙니다. 다른 전략이라는 뜻입니다. 책의 성과를 인용하면서 바뀐 규칙을 쓰면 비교가 성립하지 않습니다. 네 번째 항목은 06번의 최고 거래 5개 제거 시험과 연결됩니다. 거래 수가 적은 전략에는 이 시험이 특히 가혹합니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>15장 설명 노트</summary><div>원문 규칙이 틀렸다는 뜻은 아닙니다. 다른 전략이라는 뜻입니다. 책의 성과를 인용하면서 바뀐 규칙을 쓰면 비교가 성립하지 않습니다. 네 번째 항목은 06번의 최고 거래 5개 제거 시험과 연결됩니다. 거래 수가 적은 전략에는 이 시험이 특히 가혹합니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b4-rule" class="sand">
 <p class="eyebrow">04 Squeeze Hunter · 규칙</p>
 <h2>폭이 가장 좁아진 뒤 위로 터질 때 산다</h2>
@@ -274,9 +278,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 </div>
 <div class="flow"><div class="cell"><p class="t">측정</p><p>밴드 폭</p></div><div class="cell"><p class="t">스퀴즈</p><p>6개월 최저</p></div><div class="cell hot"><p class="t">백테스트</p><p>tradingkit</p></div><div class="cell"><p class="t">진입</p><p>밴드 밖 마감</p></div><div class="cell"><p class="t">손절</p><p>중간 밴드</p></div></div>
 <p class="foot">그림: 합성 데이터에 20일·2표준편차 밴드와 125봉 최저를 계산해 그린 예시. 하단은 원문의 작업 흐름이다.</p>
-<aside>변동성은 줄었다 늘었다를 반복한다는 관찰에서 나온 전략입니다. 아래 패널의 빨간 점이 밴드 폭이 최근 125일 중 가장 좁은 날입니다. 이날 사는 게 아니라 기다립니다. 종가가 상단 위로 나온 날 삽니다. 원문이 종가 확인을 강조하는 이유는 장중에 잠깐 뚫고 되돌아오는 일이 잦기 때문입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>16장 설명 노트</summary><div>변동성은 줄었다 늘었다를 반복한다는 관찰에서 나온 전략입니다. 아래 패널의 빨간 점이 밴드 폭이 최근 125일 중 가장 좁은 날입니다. 이날 사는 게 아니라 기다립니다. 종가가 상단 위로 나온 날 삽니다. 원문이 종가 확인을 강조하는 이유는 장중에 잠깐 뚫고 되돌아오는 일이 잦기 때문입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b4-prompt" class="sand">
 <p class="eyebrow">04 Squeeze Hunter · 프롬프트</p>
 <h2>“6개월 최저”를 숫자로 바꾼다</h2>
@@ -288,9 +292,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 </div>
 </div>
 <p class="foot">원문 프롬프트의 요구 사항을 우리말 명세로 재구성했다. “추가”로 표시한 줄은 강의에서 보완한 항목이다.</p>
-<aside>원문에는 밴드 설정값이 없습니다. 흔히 20일과 2표준편차를 쓰지만 명시하지 않으면 AI가 알아서 정합니다. 거래 30건은 통계 관행에서 빌린 어림값이지 절대 기준이 아닙니다. 봇이 Grok에게 신호를 보낸다고 되어 있는데 그 연결을 만드는 방법은 원문에 없습니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>17장 설명 노트</summary><div>원문에는 밴드 설정값이 없습니다. 흔히 20일과 2표준편차를 쓰지만 명시하지 않으면 AI가 알아서 정합니다. 거래 30건은 통계 관행에서 빌린 어림값이지 절대 기준이 아닙니다. 봇이 Grok에게 신호를 보낸다고 되어 있는데 그 연결을 만드는 방법은 원문에 없습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b4-review" class="sand">
 <p class="eyebrow">04 Squeeze Hunter · 검토</p>
 <h2>조용함은 예고일 뿐, 방향은 알려 주지 않는다</h2>
@@ -299,9 +303,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 <div class="gaps"><div class="gap"><h3>거짓 돌파는 원저자도 경고했다</h3><p>Bollinger는 한쪽으로 튀었다가 반대로 크게 가는 움직임을 <b>head fake</b>라 불렀다. 원문 규칙은 상단 돌파 매수만 다루고 하단 이탈은 다루지 않는다.</p></div><div class="gap"><h3>순위표가 착시를 만든다</h3><p>여러 종목을 시험해 손익비로 줄 세우면 우연히 좋았던 종목이 위에 온다. 1위만 고르지 말고 목록 전체의 평균도 본다.</p></div><div class="gap"><h3>목표가가 정의되지 않았다</h3><p>버는 조건은 첫 목표가를 말하지만 규칙에는 목표가가 없다. 청산은 중간 밴드 이탈 하나뿐이다.</p></div><div class="gap"><h3>신호 전달 경로가 없다</h3><p>Grok 프롬프트는 봇이 신호를 보내 준다고 가정한다. 알림이나 웹훅 연결은 직접 만들어야 한다.</p></div></div>
 </div>
 <p class="foot">출처: StockCharts ChartSchool, LuxAlgo(6개월 ≈ 일봉 125개), Bollinger on Bollinger Bands 121쪽 인용 기사</p>
-<aside>스퀴즈는 변동성이 줄었다는 사실만 말해 줍니다. 위로 갈지 아래로 갈지는 모릅니다. 원문 설명도 큰 움직임이 온다고만 했지 상승이라고 하지는 않았습니다. 순위표 문제는 뒤의 과최적화 슬라이드에서 숫자로 보겠습니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>18장 설명 노트</summary><div>스퀴즈는 변동성이 줄었다는 사실만 말해 줍니다. 위로 갈지 아래로 갈지는 모릅니다. 원문 설명도 큰 움직임이 온다고만 했지 상승이라고 하지는 않았습니다. 순위표 문제는 뒤의 과최적화 슬라이드에서 숫자로 보겠습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b5-rule">
 <p class="eyebrow">05 Risk Manager · 규칙</p>
 <h2>얼마나 살지를 손절가에서 거꾸로 계산한다</h2>
@@ -311,9 +315,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 </div>
 <div class="flow"><div class="cell"><p class="t">손절</p><p>전략에서 받음</p></div><div class="cell"><p class="t">크기</p><p>1% 위험</p></div><div class="cell hot"><p class="t">한도</p><p>합계 5%</p></div><div class="cell"><p class="t">감시</p><p>계좌 고점</p></div><div class="cell"><p class="t">중단</p><p>−10%</p></div></div>
 <p class="foot">그림: 1% 손실과 1.5% 이익을 임의 순서로 늘어놓은 예시. 하단은 원문의 작업 흐름 5단계다.</p>
-<aside>전략이 언제를 정한다면 이 봇은 얼마를 정합니다. 계산 예를 같이 해 보겠습니다. 천만 원의 1퍼센트는 10만 원입니다. 주당 2천 원을 잃을 수 있으니 50주입니다. 손절 폭이 넓으면 수량이 줄고 좁으면 늘어납니다. 이 계산은 뒤의 코드 슬라이드에서 그대로 돌려 봅니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>19장 설명 노트</summary><div>전략이 언제를 정한다면 이 봇은 얼마를 정합니다. 계산 예를 같이 해 보겠습니다. 천만 원의 1퍼센트는 10만 원입니다. 주당 2천 원을 잃을 수 있으니 50주입니다. 손절 폭이 넓으면 수량이 줄고 좁으면 늘어납니다. 이 계산은 뒤의 코드 슬라이드에서 그대로 돌려 봅니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b5-prompt">
 <p class="eyebrow">05 Risk Manager · 프롬프트</p>
 <h2>재개 조건까지 써야 중단 장치가 완성된다</h2>
@@ -325,9 +329,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 </div>
 </div>
 <p class="foot">원문 프롬프트의 요구 사항을 우리말 명세로 재구성했다. “추가”로 표시한 줄은 강의에서 보완한 항목이다.</p>
-<aside>원문은 중단하고 이유를 알려 준다고만 되어 있습니다. 중단된 뒤 보유 종목을 팔지, 언제 다시 시작할지가 없습니다. 이걸 정하지 않으면 사람이 기분에 따라 재개하게 됩니다. 원문이 말한 잃는 조건이 바로 그 상황입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>20장 설명 노트</summary><div>원문은 중단하고 이유를 알려 준다고만 되어 있습니다. 중단된 뒤 보유 종목을 팔지, 언제 다시 시작할지가 없습니다. 이걸 정하지 않으면 사람이 기분에 따라 재개하게 됩니다. 원문이 말한 잃는 조건이 바로 그 상황입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b5-review" class="sand">
 <p class="eyebrow">05 Risk Manager · 검토</p>
 <h2>1%는 계획된 손실이지 최대 손실이 아니다</h2>
@@ -336,9 +340,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 <div class="gaps"><div class="gap"><h3>손절가가 없으면 계산도 없다</h3><p>01번과 03번에는 손절가가 없다. 수량 = 위험 금액 ÷ (진입가 − 손절가)이므로 그대로는 <b>연결되지 않는다</b>.</p></div><div class="gap"><h3>갭은 손절가를 건너뛴다</h3><p>밤사이 급락하면 1%보다 크게 잃는다. 손절 폭이 아주 좁으면 수량이 커져 계좌 금액을 넘을 수도 있다.</p></div><div class="gap"><h3>중단선까지의 거리는 짧다</h3><p>매번 1%씩 잃으면 10연패에 −9.56%, <b>11연패에 −10.47%</b>로 멈춘다. 5건이 한꺼번에 손절되면 두 번이면 거의 닿는다.</p></div><div class="gap"><h3>5% 합계는 계좌 전체를 봐야 한다</h3><p>Pine 전략은 데이터셋 하나만 본다. 여러 전략의 위험을 합치려면 바깥에 계좌 상태를 아는 프로그램이 필요하다.</p></div></div>
 </div>
 <p class="foot">계산: 1 − 0.99ⁿ, 매번 현재 잔액의 1% 손실 가정 · 출처: TradingView Pine Script 전략 FAQ</p>
-<aside>다섯 건이 동시에 손절되면 약 5퍼센트입니다. 두 번 겹치면 약 9.75퍼센트이고 비용까지 더하면 중단선에 닿습니다. 서로 비슷하게 움직이는 종목을 다섯 개 들고 있으면 드문 일이 아닙니다. 마지막 항목은 단일 데이터셋이라는 공식 문서의 설명에서 제가 끌어낸 결론입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>21장 설명 노트</summary><div>다섯 건이 동시에 손절되면 약 5퍼센트입니다. 두 번 겹치면 약 9.75퍼센트이고 비용까지 더하면 중단선에 닿습니다. 서로 비슷하게 움직이는 종목을 다섯 개 들고 있으면 드문 일이 아닙니다. 마지막 항목은 단일 데이터셋이라는 공식 문서의 설명에서 제가 끌어낸 결론입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b6-rule">
 <p class="eyebrow">06 Strategy Killer · 규칙</p>
 <h2>다섯 번 때려서 두 번 쓰러지면 버린다</h2>
@@ -352,9 +356,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 </table><div class="flow"><div class="cell"><p class="t">수수료</p><p>두 배</p></div><div class="cell"><p class="t">설정</p><p>±20%</p></div><div class="cell hot"><p class="t">연도</p><p>처음 보는 구간</p></div><div class="cell"><p class="t">시장</p><p>새로운 2곳</p></div><div class="cell"><p class="t">거래</p><p>상위 5개 제거</p></div></div>
 <p style="margin-top:28px">원문 예시 보고서의 판정: 3개 통과, 2개 실패이므로 <span class="neg">폐기</span>. 5번에서 이익이 사라지면 우위가 아니라 운이었다고 본다.</p>
 <p class="foot">원문 예시 보고서는 실제 전략의 결과가 아니라고 명시돼 있다. “무엇을 잡아내나” 열은 강의에서 붙인 해설이다.</p>
-<aside>좋아 보이는 백테스트는 대개 과거에 맞춰진 것이라는 전제에서 출발합니다. 다섯 시험은 각각 다른 거짓말을 잡아냅니다. 예시 보고서에서 세 개나 통과했는데도 버린다는 점을 강조해 주세요. 평균 점수를 매기는 시험이 아니라 결격 사유를 찾는 시험입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>22장 설명 노트</summary><div>좋아 보이는 백테스트는 대개 과거에 맞춰진 것이라는 전제에서 출발합니다. 다섯 시험은 각각 다른 거짓말을 잡아냅니다. 예시 보고서에서 세 개나 통과했는데도 버린다는 점을 강조해 주세요. 평균 점수를 매기는 시험이 아니라 결격 사유를 찾는 시험입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b6-prompt">
 <p class="eyebrow">06 Strategy Killer · 프롬프트</p>
 <h2>판정 기준을 프롬프트 안에 적는다</h2>
@@ -366,9 +370,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 </div>
 </div>
 <p class="foot">원문 프롬프트의 요구 사항을 우리말 명세로 재구성했다. “추가”로 표시한 줄은 강의에서 보완한 항목이다.</p>
-<aside>원문 카드에는 두 개 실패하면 버린다고 되어 있지만 정작 붙여 넣을 프롬프트에는 그 문장이 없습니다. 한 개 실패했을 때 어떻게 할지도 비어 있습니다. 저는 바닥글의 3개월 모의 거래 원칙에 맞춰, 모두 통과해도 바로 진행이 아니라 모의 거래로 보냈습니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>23장 설명 노트</summary><div>원문 카드에는 두 개 실패하면 버린다고 되어 있지만 정작 붙여 넣을 프롬프트에는 그 문장이 없습니다. 한 개 실패했을 때 어떻게 할지도 비어 있습니다. 저는 바닥글의 3개월 모의 거래 원칙에 맞춰, 모두 통과해도 바로 진행이 아니라 모의 거래로 보냈습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="b6-review">
 <p class="eyebrow">06 Strategy Killer · 검토</p>
 <h2>시험도 반복하면 연습 문제가 된다</h2>
@@ -377,9 +381,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 <div class="gaps"><div class="gap"><h3>“본 적 없는 연도”가 남아 있지 않다</h3><p>01~04번은 2015년 이후, 최근 3년, 2008년 이후, 2018년 이후를 통째로 시험하라고 한다. 처음부터 <b>검증 구간을 떼어 두지 않으면</b> 이 시험은 성립하지 않는다.</p></div><div class="gap"><h3>프롬프트에 폐기 기준이 없다</h3><p>2개 실패면 버린다는 규칙은 카드 설명에만 있다. 프롬프트만 붙이면 AI가 판정선을 스스로 정한다.</p></div><div class="gap"><h3>“진행” 판정이 바닥글과 충돌한다</h3><p>모든 카드가 3개월 모의 거래를 먼저 하라고 한다. 통과의 최고 등급도 모의 거래로 두는 편이 일관된다.</p></div><div class="gap"><h3>최고 거래 제거는 전략마다 의미가 다르다</h3><p>추세를 타는 전략은 원래 소수의 큰 수익으로 산다. 실패하면 폐기 전에 거래 수와 수익 분포를 함께 본다.</p></div></div>
 </div>
 <p class="foot">원문의 “2개 실패 = 폐기”는 예시 보고서와 설명문에 나온다.</p>
-<aside>이 강의에서 하나만 기억한다면 첫 번째 항목입니다. 검증용 기간은 전략을 만들기 전에 떼어 놓아야 합니다. 두 번째로 잃는 조건의 마지막 줄이 가장 무섭습니다. 통과할 때까지 고치면 다섯 가지 시험이 전부 학습 데이터가 됩니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>24장 설명 노트</summary><div>이 강의에서 하나만 기억한다면 첫 번째 항목입니다. 검증용 기간은 전략을 만들기 전에 떼어 놓아야 합니다. 두 번째로 잃는 조건의 마지막 줄이 가장 무섭습니다. 통과할 때까지 고치면 다섯 가지 시험이 전부 학습 데이터가 됩니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="combine" class="sand">
 <p class="eyebrow">통합</p>
 <h2>여섯 개를 고르지 말고 한 줄로 잇는다</h2>
@@ -391,9 +395,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 <div class="row"><h3>모의 결과가 다르다</h3><p>체결 가격, 거래 수, 신호 시각을 백테스트와 줄 단위로 맞춰 본다. 코드 문제인지 시장 문제인지 먼저 가른다.</p></div>
 <div class="row"><h3>전략을 함께 돌린다</h3><p>같은 날 같은 방향으로 움직이면 5% 한도도 분산이 아니다. 신호가 겹친 날을 센다.</p></div>
 </div>
-<aside>원문은 여섯 장을 나란히 보여 주지만 순서를 말해 주지는 않습니다. 이 순서는 제가 제안하는 것입니다. 핵심은 검증 기간을 1단계에서 떼어 놓고 4단계에서 딱 한 번 여는 것입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>25장 설명 노트</summary><div>원문은 여섯 장을 나란히 보여 주지만 순서를 말해 주지는 않습니다. 이 순서는 제가 제안하는 것입니다. 핵심은 검증 기간을 1단계에서 떼어 놓고 4단계에서 딱 한 번 여는 것입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="schedule">
 <p class="eyebrow">운영 시간표</p>
 <h2>뉴욕 시각을 한국 시각으로 옮기면</h2>
@@ -409,9 +413,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 <tr><td class="k">06 Strategy Killer</td><td>Grok: 이번 주 걱정 3가지</td><td>매주 일요일</td><td>시각 지정 없음</td><td>시각 지정 없음</td></tr>
 </table>
 <p style="margin-top:22px;color:#42504A">예약할 때는 시간대를 America/New_York으로 지정한다. 한국 시각으로 고정하면 서머타임이 바뀔 때 한 시간 어긋난다.</p>
-<aside>원문의 시각은 전부 뉴욕 기준입니다. 한국에서 운영한다면 2번 전략은 밤 11시 반에 시작해 새벽 6시에 끝납니다. 사람이 지켜볼 수 없는 시간이라 중단 장치와 알림이 더 중요합니다. 미국 휴장일과 조기 폐장일도 따로 처리해야 합니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>26장 설명 노트</summary><div>원문의 시각은 전부 뉴욕 기준입니다. 한국에서 운영한다면 2번 전략은 밤 11시 반에 시작해 새벽 6시에 끝납니다. 사람이 지켜볼 수 없는 시간이라 중단 장치와 알림이 더 중요합니다. 미국 휴장일과 조기 폐장일도 따로 처리해야 합니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="traps">
 <p class="eyebrow">백테스트의 함정</p>
 <h2>같은 규칙도 가정에 따라 다른 결과가 나온다</h2>
@@ -424,9 +428,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 <tr><td class="k">과최적화</td><td>많이 시도할수록 우연히 좋은 결과가 하나쯤 나온다</td><td>모두</td><td>시도 횟수를 기록하고 검증 구간을 봉인한다</td></tr>
 </table>
 <p class="foot">출처: TradingView 도움말·Pine Script FAQ, Bailey·López de Prado (Significance, 2021). 생존 편향 항목은 일반 원칙이다.</p>
-<aside>이 다섯 가지는 AI가 코드를 써 줘도 사라지지 않습니다. 오히려 빨리 많이 시험할 수 있어서 마지막 함정은 더 커집니다. 다음 슬라이드에서 숫자로 보겠습니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>27장 설명 노트</summary><div>이 다섯 가지는 AI가 코드를 써 줘도 사라지지 않습니다. 오히려 빨리 많이 시험할 수 있어서 마지막 함정은 더 커집니다. 다음 슬라이드에서 숫자로 보겠습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="trials" class="sand">
 <p class="eyebrow">과최적화 실험</p>
 <h2>실력이 0인 전략도 151개면 하나는 훌륭해 보인다</h2>
@@ -440,9 +444,9 @@ pre, .code { margin: 0; font-family: 'JetBrains Mono', 'IBM Plex Sans KR', 'Cour
 </div>
 <p style="margin-top:34px" class="lead">그래서 결과를 볼 때 “몇 개 중 1등인가”를 함께 묻는다.</p>
 <p class="foot">직접 시뮬레이션: 정규분포 월 수익률 60개월, 반복 1,500~4,000회. 실제 전략끼리는 서로 비슷해 효과가 더 작을 수 있다.</p>
-<aside>샤프 지수는 수익을 변동성으로 나눈 값입니다. 보통 1이 넘으면 괜찮다고 말합니다. 그런데 완전한 난수에서도 많이 뽑으면 1을 넘깁니다. 전략을 AI로 대량 생산하는 시대에 가장 조심할 지점입니다. 게시자의 151개는 서로 독립이 아닐 테니 이 숫자를 그대로 적용할 수는 없고, 방향을 보여 주는 실험으로 이해해 주세요.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>28장 설명 노트</summary><div>샤프 지수는 수익을 변동성으로 나눈 값입니다. 보통 1이 넘으면 괜찮다고 말합니다. 그런데 완전한 난수에서도 많이 뽑으면 1을 넘깁니다. 전략을 AI로 대량 생산하는 시대에 가장 조심할 지점입니다. 게시자의 151개는 서로 독립이 아닐 테니 이 숫자를 그대로 적용할 수는 없고, 방향을 보여 주는 실험으로 이해해 주세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="code" class="dark">
 <p class="eyebrow">코드 · Python 3.10 이상, 표준 라이브러리</p>
 <h2>05번의 세 규칙을 서른 줄 남짓으로 옮긴다</h2>
@@ -481,9 +485,9 @@ class RiskManager:
 </div>
 <p style="margin-top:26px">실행 확인: 계좌 1,000만 원, 진입 50,000원, 손절 48,000원이면 50주씩 다섯 번 승인되고 여섯 번째부터 0주. 계좌가 900만 원이 되면 중단.</p>
 <p class="foot">size()는 클래스 안의 메서드다. 청산 시 open_risk를 줄이는 처리와 주문 연결은 들어 있지 않다. 전체 파일은 risk_manager.py.</p>
-<aside>돌려서 확인한 코드입니다. 다섯 번 승인된 이유는 1퍼센트씩 다섯 건이면 5퍼센트 한도가 차기 때문입니다. 수강생에게 포지션을 닫을 때 위험을 돌려주는 메서드를 직접 추가해 보게 하세요. 좋은 연습 문제입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>29장 설명 노트</summary><div>돌려서 확인한 코드입니다. 다섯 번 승인된 이유는 1퍼센트씩 다섯 건이면 5퍼센트 한도가 차기 때문입니다. 수강생에게 포지션을 닫을 때 위험을 돌려주는 메서드를 직접 추가해 보게 하세요. 좋은 연습 문제입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="lab">
 <p class="eyebrow">실습 · 90분</p>
 <h2>01번 하나를 끝까지 밀어 본다</h2>
@@ -498,31 +502,31 @@ class RiskManager:
 <tr><td class="k">5분</td><td>모의 거래로 보낼지 폐기할지 발표한다</td><td>한 문장 결론</td></tr>
 </table>
 <p style="margin-top:24px;color:#42504A">tradingkit이 주식 데이터를 지원하지 않으면 보유한 일봉 CSV와 Python으로 대신한다. 실제 계좌와 API 키는 연결하지 않는다.</p>
-<aside>15분짜리 손 검산을 절대 빼지 마세요. AI가 만든 백테스트의 오류는 대부분 거래 세 건만 직접 따라가 보면 드러납니다. 판정이 폐기로 나와도 실습은 성공입니다. 시간이 부족하면 05번 단계를 과제로 돌립니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>30장 설명 노트</summary><div>15분짜리 손 검산을 절대 빼지 마세요. AI가 만든 백테스트의 오류는 대부분 거래 세 건만 직접 따라가 보면 드러납니다. 판정이 폐기로 나와도 실습은 성공입니다. 시간이 부족하면 05번 단계를 과제로 돌립니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="quiz" class="sand">
 <p class="eyebrow">확인 문제</p>
 <h2>답을 먼저 적고, 이유를 말해 본다</h2>
 <div class="rows"><div class="row" style="grid-template-columns:70px 1fr;padding:24px 0"><h3 class="neg">1</h3><p style="color:#17231E">RSI(2)가 4인데 종가가 200일 평균 아래다. 01번은 사는가?</p></div><div class="row" style="grid-template-columns:70px 1fr;padding:24px 0"><h3 class="neg">2</h3><p style="color:#17231E">02번이 고가 돌파로 샀다가 손절됐고, 이어서 저가를 뚫었다. 원문 프롬프트대로라면 어떻게 되는가?</p></div><div class="row" style="grid-template-columns:70px 1fr;padding:24px 0"><h3 class="neg">3</h3><p style="color:#17231E">12개월 수익률이 미국 2%, 세계 6%, 현금 4%다. 원문 규칙과 Antonacci의 공식 순서는 각각 무엇을 보유하는가?</p></div><div class="row" style="grid-template-columns:70px 1fr;padding:24px 0"><h3 class="neg">4</h3><p style="color:#17231E">계좌 2,000만 원, 진입 80,000원, 손절 76,000원이다. 1% 규칙의 수량은?</p></div><div class="row" style="grid-template-columns:70px 1fr;padding:24px 0"><h3 class="neg">5</h3><p style="color:#17231E">06번에서 4개 통과, 1개 실패가 나왔다. 원문은 뭐라고 하는가?</p></div><div class="row" style="grid-template-columns:70px 1fr;padding:24px 0"><h3 class="neg">6</h3><p style="color:#17231E">2015년부터 오늘까지 전부 백테스트했다. “처음 보는 연도” 시험을 할 수 있는가?</p></div></div>
 <p class="foot">정답과 풀이는 발표자 노트에 있다.</p>
-<aside>1번. 사지 않는다. 추세 필터가 먼저다.
+
+</section>
+</div></div><details class="v-note"><summary>31장 설명 노트</summary><div>1번. 사지 않는다. 추세 필터가 먼저다.
 2번. 정해져 있지 않다. 설명문은 먼저 뚫린 쪽이라고 하지만 프롬프트에는 재진입 규칙이 없다. 명세에 적어야 한다.
 3번. 원문 규칙은 승자인 세계 6%가 현금 4%를 이겼으므로 세계 주식. 공식 순서는 미국 2%가 현금 4%보다 약하므로 채권.
 4번. 20만 원 ÷ 4,000원 = 50주. 매수 금액 400만 원.
 5번. 답이 없다. 2개 실패만 정의돼 있다. 이 강의의 보완안은 3개월 모의 거래다.
-6번. 할 수 없다. 이미 모두 봤다. 앞으로 쌓일 기간, 즉 모의 거래만 남는다.</aside>
-</section>
-</div></div>
+6번. 할 수 없다. 이미 모두 봤다. 앞으로 쌓일 기간, 즉 모의 거래만 남는다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="terms">
 <p class="eyebrow">용어</p>
 <h2>강의에 나온 말 정리</h2>
 <div class="two">
 <div class="rows"><div style="padding:17px 0;border-top:1px solid #C3C8BA"><p style="font-size:26px"><b>RSI(2)</b> · 최근 2일의 상승·하락 비율. 0에 가까울수록 많이 눌렸다</p></div><div style="padding:17px 0;border-top:1px solid #C3C8BA"><p style="font-size:26px"><b>이동평균</b> · 최근 며칠 종가의 평균. 200일은 긴 추세, 5일은 짧은 흐름</p></div><div style="padding:17px 0;border-top:1px solid #C3C8BA"><p style="font-size:26px"><b>시가 범위</b> · 개장 직후 일정 시간의 고가와 저가</p></div><div style="padding:17px 0;border-top:1px solid #C3C8BA"><p style="font-size:26px"><b>볼린저 밴드</b> · 이동평균 위아래로 표준편차의 배수만큼 벌린 띠</p></div><div style="padding:17px 0;border-top:1px solid #C3C8BA"><p style="font-size:26px"><b>모멘텀</b> · 오르던 것이 계속 오르는 경향. 12개월 수익률로 잰다</p></div><div style="padding:17px 0;border-top:1px solid #C3C8BA"><p style="font-size:26px"><b>슬리피지</b> · 주문한 가격과 실제 체결 가격의 차이</p></div></div><div class="rows"><div style="padding:17px 0;border-top:1px solid #C3C8BA"><p style="font-size:26px"><b>최대 낙폭</b> · 고점에서 저점까지 가장 크게 줄어든 비율</p></div><div style="padding:17px 0;border-top:1px solid #C3C8BA"><p style="font-size:26px"><b>손익비(profit factor)</b> · 총이익 ÷ 총손실. 1보다 커야 이익</p></div><div style="padding:17px 0;border-top:1px solid #C3C8BA"><p style="font-size:26px"><b>샤프 지수</b> · 수익을 변동성으로 나눈 값</p></div><div style="padding:17px 0;border-top:1px solid #C3C8BA"><p style="font-size:26px"><b>과최적화</b> · 과거 자료의 잡음에까지 맞춰 버린 상태</p></div><div style="padding:17px 0;border-top:1px solid #C3C8BA"><p style="font-size:26px"><b>모의 거래</b> · 실시간 시세로 돌리되 돈은 넣지 않는 시험</p></div><div style="padding:17px 0;border-top:1px solid #C3C8BA"><p style="font-size:26px"><b>Pine Script</b> · TradingView에서 지표와 전략을 쓰는 언어</p></div><div style="padding:17px 0;border-top:1px solid #C3C8BA"><p style="font-size:26px"><b>MCP</b> · AI가 외부 도구를 불러 쓰는 연결 규격</p></div></div>
 </div>
-<aside>처음 듣는 분이 있으면 이 장을 먼저 보여 주셔도 됩니다. 손익비는 흔히 평균 이익 나누기 평균 손실로도 쓰입니다. 여기서는 총이익 나누기 총손실, 즉 profit factor를 뜻합니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>32장 설명 노트</summary><div>처음 듣는 분이 있으면 이 장을 먼저 보여 주셔도 됩니다. 손익비는 흔히 평균 이익 나누기 평균 손실로도 쓰입니다. 여기서는 총이익 나누기 총손실, 즉 profit factor를 뜻합니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="sources" class="dark">
 <p class="eyebrow">출처와 유의 사항</p>
 <h2>AI는 미래를 예측하지 못한다</h2>
@@ -532,7 +536,7 @@ class RiskManager:
 <div class="rows"><div style="padding:13px 0;border-top:1px solid #4A5A52"><p style="font-size:25px"><a href="https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/bollinger-band-squeeze" style="color:#F6C9A8">볼린저 스퀴즈와 head fake</a> · chartschool.stockcharts.com</p></div><div style="padding:13px 0;border-top:1px solid #4A5A52"><p style="font-size:25px"><a href="https://tradingview.com/pine-script-docs/faq/strategies" style="color:#F6C9A8">Pine Script 전략 FAQ</a> · tradingview.com</p></div><div style="padding:13px 0;border-top:1px solid #4A5A52"><p style="font-size:25px"><a href="https://tradingview.com/support/solutions/43000619439" style="color:#F6C9A8">TradingView 주문 체결 시점</a> · tradingview.com</p></div><div style="padding:13px 0;border-top:1px solid #4A5A52"><p style="font-size:25px"><a href="https://www.tradingview.com/support/solutions/43000480679" style="color:#F6C9A8">TradingView 장중 봉 수 한도</a> · tradingview.com</p></div><div style="padding:13px 0;border-top:1px solid #4A5A52"><p style="font-size:25px"><a href="https://academic.oup.com/jrssig/article/18/6/22/7038278" style="color:#F6C9A8">Bailey·López de Prado, 과최적화</a> · academic.oup.com</p></div><div style="padding:13px 0;border-top:1px solid #4A5A52"><p style="font-size:25px"><a href="https://www.finra.org/sites/default/files/2026-04/Regulatory-Notice-26-10.pdf" style="color:#F6C9A8">FINRA Regulatory Notice 26-10</a> · finra.org</p></div><div style="padding:13px 0;border-top:1px solid #4A5A52"><p style="font-size:25px"><a href="https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/aitradingbots.html" style="color:#F6C9A8">CFTC 투자자 경보: AI 트레이딩 봇</a> · cftc.gov</p></div></div>
 </div>
 <p class="foot">교육용 자료이며 투자 권유나 자문이 아니다. 링크 확인일 2026-12-24.</p>
-<aside>마지막으로 다시 강조합니다. 이 자료는 특정 전략이나 제품을 권하지 않습니다. 게시물의 전략을 실제 돈으로 돌리기 전에 원문도 말하는 3개월 모의 거래를 반드시 거치세요. 세금과 규정은 이용하는 증권사와 거래소에서 확인해야 합니다.</aside>
+
 </section>
-</div></div>
-<script>function f(){document.querySelectorAll('.v-wrap').forEach(w=>w.firstElementChild.style.transform='scale('+w.clientWidth/1920+')')}addEventListener('resize',f);f()</script></body></html>
+</div></div><details class="v-note"><summary>33장 설명 노트</summary><div>마지막으로 다시 강조합니다. 이 자료는 특정 전략이나 제품을 권하지 않습니다. 게시물의 전략을 실제 돈으로 돌리기 전에 원문도 말하는 3개월 모의 거래를 반드시 거치세요. 세금과 규정은 이용하는 증권사와 거래소에서 확인해야 합니다.</div></details>
+<script>function f(){document.querySelectorAll('.v-wrap').forEach(function(w){w.firstElementChild.style.transform='scale('+w.clientWidth/1920+')'})}addEventListener('resize',f);f()</script></body></html>

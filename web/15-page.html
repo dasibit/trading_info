@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>매매법 36가지 검증</title>
+<meta name="claude:search" content="차트 핸들러 채널의 코인 매매법 36가지를 백테스트한 결과를 보여 주는 한국어 레포트 웹페이지. 판정별 탭에서 매매법 카드를 넘겨 보고, 카드를 눌러 규칙과 실제 매매 차트, 계좌 곡선을 확인한다. 회색조의 둥근 카드로 구성한 랜딩 페이지 형태. 백테스트 리포트, 트레이딩 전략 검증, 손익비 비교표.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<style>
+/* 회색조 한 벌: 바탕(page) 위에 둥근 구역(sec), 그 안에 흰 카드(card), 그림 자리(img), 검은 알약 버튼(btn) */
+:root{color-scheme:light dark;--page:light-dark(#fff,#111);--sec:light-dark(#f2f2f2,#1c1c1c);--card:light-dark(#fff,#2a2a2a);--img:light-dark(#d9d9d9,#3b3b3b);--ink:light-dark(#101010,#f3f3f3);--mut:light-dark(#595959,#b8b8b8);--soft:light-dark(#9a9a9a,#8a8a8a);--line:light-dark(#e1e1e1,#404040);--btn:light-dark(#000,#fff);--onbtn:light-dark(#fff,#000);--hero:light-dark(#6b6b6b,#474747);--orn:light-dark(#dedede,#2d2d2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 Poppins,Pretendard,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+main{max-width:1180px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+section{background:var(--sec);border-radius:28px;padding:clamp(22px,3.4vw,44px)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.25;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:18px;line-height:1.4;font-weight:600}
+p{text-wrap:pretty}
+.mut{color:var(--mut)}.sm{font-size:14px;line-height:1.6}
+.card{background:var(--card);border-radius:20px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:8px 22px;border:1px solid var(--btn);border-radius:99px;background:var(--btn);color:var(--onbtn);font:500 15px/1.3 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.arrow{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--btn);color:var(--onbtn);cursor:pointer;display:grid;place-items:center}
+.arrow:disabled{background:var(--img);color:var(--mut);cursor:default}
+.arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+:focus-visible{outline:3px solid var(--soft);outline-offset:2px}
+svg.ch{display:block;width:100%}svg text{font-family:inherit;font-size:13px;fill:var(--ink)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.nav{display:flex;gap:8px;flex:none}
+.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><div style="padding:10px 16px;font:400 15px/1.5 system-ui,sans-serif;background:#fff"><a style="color:#1f5fbf" href="../index.html">← 목록으로</a></div>
+<main>
+
+<style>
+#top{position:relative;padding:0;background:var(--hero);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);overflow:hidden}
+#top>div{padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}
+#top h1{font-size:clamp(34px,4.5vw,54px);line-height:1.18;font-weight:500;letter-spacing:-.03em}
+#top p{max-width:34em}
+#top .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+#top .pill{background:#000;border-color:#000;color:#fff}#top .ghost{background:none;border-color:#fff}
+#top figure{background:var(--img);color:var(--ink);border-radius:28px 0 0 28px;margin:0 0 0 0;padding:22px 20px 58px}
+#top figcaption{font-size:14px;font-weight:500;margin-bottom:4px}
+#top .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}
+#top .key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:var(--ink);vertical-align:-1px}#top .key i.o{background:var(--card);border:2px solid var(--soft)}
+#top .notch{position:absolute;right:0;bottom:0;background:var(--page);color:var(--mut);font-size:13px;padding:12px 8px 6px 34px;border-radius:26px 0 0 0;clip-path:polygon(26px 0,100% 0,100% 100%,0 100%)}
+@media(max-width:820px){#top{grid-template-columns:minmax(0,1fr)}#top>div{align-items:center;text-align:center}#top .go{justify-content:center}#top figure{border-radius:24px;margin:0 12px 12px;padding:18px 14px 52px}}
+</style>
+<section id="top">
+  <div>
+    <h1>매매법 36가지 중<br>통한 것은 6개</h1>
+    <p>차트 핸들러 영상 36개의 규칙을 코드로 옮겨 바이낸스 현물 일봉으로 시험했습니다. 2022년 이후에도 이익이 우연이 아니라고 볼 만한 것은 6개였습니다.</p>
+    <div class="go"><a class="pill" href="#methods">36개 보기</a><a class="pill ghost" href="#how">시험 방법</a></div>
+  </div>
+  <figure>
+    <figcaption>매매법별 손익비, 전반기와 후반기</figcaption>
+    <div class="key"><span><i class="o"></i>2018~2021년</span><span><i></i>2022~2026년</span></div>
+    <svg class="ch" id="dumb" height="330" role="img" aria-label="36개 매매법의 손익비. 33개가 2022년 이후 낮아졌고 통과한 6개는 2.3 이상을 지켰다."></svg>
+  </figure>
+  <span class="notch">2026년 12월 25일 기준</span>
+</section>
+
+<style>
+#facts{padding:20px clamp(18px,3vw,36px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#facts div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center}
+#facts i{width:52px;height:52px;border-radius:50%;background:var(--hero);display:grid;place-items:center}
+#facts svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#facts b{display:block;font-weight:600;line-height:1.4}
+@media(max-width:820px){#facts{grid-template-columns:minmax(0,1fr)}#facts div{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:8px}}
+</style>
+<section id="facts" aria-label="시험 개요">
+  <div><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p class="sm"><b>채널 수치는 재현됨</b><span class="mut">34개 중 33개가 ±25% 안에서 일치. 영상 속 매매 예시는 150건 중 145건 일치.</span></p></div>
+  <div><i><svg viewBox="0 0 24 24"><path d="M4 18V9M10 18V5M16 18v-7M21 18H3"/></svg></i><p class="sm"><b>코인 160개, 9년치 일봉</b><span class="mut">2018년 1월~2026년 12월 19일. 살 때마다 당시 거래대금 상위 24개만 대상.</span></p></div>
+  <div><i><svg viewBox="0 0 24 24"><path d="M12 4v16M5 8h14M5 8l-2.5 6h5zM19 8l-2.5 6h5z"/></svg></i><p class="sm"><b>손익비 1.0이 본전</b><span class="mut">100만 원 잃는 동안 번 돈입니다. 2.0이면 200만 원을 벌었다는 뜻입니다.</span></p></div>
+</section>
+
+<style>
+#methods .tabs{display:flex;gap:4px;background:var(--card);border-radius:14px;padding:5px;overflow-x:auto}
+#methods .tabs button{flex:none;min-height:44px;padding:6px 18px;border:0;border-radius:10px;background:none;color:var(--mut);font:500 15px/1.2 inherit;font-family:inherit;cursor:pointer}
+#methods .tabs button[aria-selected=true]{color:var(--ink);font-weight:600;background:var(--sec)}
+#rule{margin:-4px 0 18px}
+.rail{display:grid;grid-auto-flow:column;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}
+.rail::-webkit-scrollbar{display:none}.rail>*{scroll-snap-align:start}
+#list{grid-auto-columns:calc((100% - 32px)/3)}
+.m{overflow:hidden;display:flex;flex-direction:column}
+.m .pic{background:var(--img)}
+.m .txt{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.m .txt p{flex:1}
+.m .foot{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-top:8px}
+.m .foot .v{color:var(--ink);font-size:19px!important}.m .foot b{display:block;font-size:30px;line-height:1.1;font-weight:500;letter-spacing:-.02em}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:18px}.dots i{width:8px;height:8px;border-radius:9px;background:var(--img)}.dots i.on{width:26px;background:var(--btn)}
+#all{display:none;margin:18px auto 0}
+@media(max-width:960px){#list{grid-auto-columns:calc((100% - 16px)/2)}}
+@media(max-width:620px){#methods .nav,#methods .dots{display:none}#list{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible}#list.cut>:nth-child(n+4){display:none}#list.cut~#all{display:flex}}
+</style>
+<section id="methods">
+  <div class="head"><div class="tabs" role="tablist" aria-label="판정" id="tabs"></div><div class="nav"><button class="arrow" data-rail="list" data-d="-1" aria-label="이전 매매법"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button><button class="arrow" data-rail="list" data-d="1" aria-label="다음 매매법"><svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button></div></div>
+  <p class="mut sm" id="rule"></p>
+  <div class="rail" id="list" tabindex="0" aria-label="매매법 카드"></div>
+  <button class="pill" id="all">모두 보기</button>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+</section>
+
+<style>
+#guide{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,70px);align-items:center;overflow:hidden}
+#guide>svg{position:absolute;left:28px;top:-14px;width:112px;fill:var(--orn)}
+#guide h2{position:relative;font-size:clamp(34px,4.6vw,56px);line-height:1.15}
+#guide ol{list-style:none;border-left:4px solid var(--btn);padding-left:clamp(18px,3vw,34px);display:grid;gap:18px}
+#guide li b{display:block;font-weight:600}
+@media(max-width:820px){#guide{grid-template-columns:minmax(0,1fr)}#guide>svg{display:none}}
+</style>
+<section id="guide">
+  <svg viewBox="0 0 112 84" aria-hidden="true"><path d="M0 0h48v40L26 84H4l14-38H0zM62 0h48v40L88 84H66l14-38H62z"/></svg>
+  <h2>실전에<br>쓴다면</h2>
+  <ol>
+    <li><b>1단계. 브란트와 와이코프부터</b><span class="mut">다섯 가지 시험과 무작위 진입 비교를 모두 통과했고, 2022년 이후 낙폭도 -15% 안팎입니다. 코브너는 규칙이 가장 단순해 다음 후보입니다.</span></li>
+    <li><b>2단계. 거래대금 상위 코인에서만</b><span class="mut">나머지 136개 코인에서는 36개 매매법의 2022년 이후 손익비 중앙값이 1.17에 그쳤습니다.</span></li>
+    <li><b>3단계. 한 번에 잃을 돈은 계좌의 1% 이하, 현물로</b><span class="mut">매매법별 연수익과 낙폭은 이 조건에서 나온 숫자입니다.</span></li>
+    <li><b>4단계. 파는 규칙을 먼저</b><span class="mut">20일선이나 10일 최저가 이탈에 파는 편이 10% 익절보다 확실히 나았습니다.</span></li>
+    <li><b>5단계. 연속 손실을 예상하고 소액으로</b><span class="mut">통과한 6개도 승률은 31~51%입니다. 여섯을 합쳐 신호가 한 달에 10번 안팎이니 몇 달 기록한 뒤 금액을 늘리는 편이 안전합니다.</span></li>
+  </ol>
+</section>
+
+<style>
+#advice>h2{text-align:center;margin-bottom:26px}
+#advice .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center}
+#advice .pics{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+#advice .a{grid-area:1/1/2/8;background:var(--img);border-radius:22px;padding:22px 22px 60px;align-self:start}
+#advice .a b{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1.2;font-weight:500;letter-spacing:-.02em;white-space:nowrap}
+#advice .b{grid-area:1/3/2/13;margin-top:138px;background:var(--card);border-radius:22px;padding:18px 18px 12px;box-shadow:0 0 0 8px var(--sec)}
+#advice .b figcaption{font-size:14px;font-weight:500}
+.q{padding:22px;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.q i{grid-row:1/3;width:48px;height:48px;border-radius:50%;background:var(--img);display:grid;place-items:center;font-style:normal;font-weight:600}
+.q .who{font-size:14px;color:var(--mut)}.q h3{font-size:16px;grid-column:2}
+.q .tag{grid-area:1/3/3/4;align-self:start}.q p{grid-column:1/-1;margin-top:8px}
+.tag{display:inline-block;font-size:13px;font-weight:500;line-height:1.3;padding:5px 12px;border-radius:99px;border:1px solid var(--soft);white-space:nowrap}.tag.yes{background:var(--btn);border-color:var(--btn);color:var(--onbtn)}
+#advice .side{display:grid;gap:12px}#more{width:100%}
+#rest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}#rest[hidden]{display:none}#rest .q{align-content:start}
+@media(max-width:820px){#advice .two,#rest{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.q{grid-template-columns:48px minmax(0,1fr)}.q .tag{grid-area:auto;grid-column:2;justify-self:start;margin-top:4px}.q i{grid-row:1/4;align-self:start}#advice .a{grid-column:1/11}#advice .b{grid-column:1/13;padding:16px 12px 8px}}
+</style>
+<section id="advice">
+  <h2>영상의 조언, 맞았을까</h2>
+  <div class="two">
+    <div class="pics">
+      <div class="a"><span class="sm">좋은 신호에 사도 ±10%에 팔면</span><b>1.95 → 1.05</b></div>
+      <figure class="b"><figcaption>파는 방법만 바꿨을 때의 손익비</figcaption><svg class="ch" id="exits" height="250" role="img" aria-label="파는 방법별 손익비. 20일선 이탈 1.71, 10일 최저가 이탈 1.64, 20일 뒤 1.50, 고점 추적 1.46, ±10% 1.05"></svg></figure>
+    </div>
+    <div class="side"><div id="first"></div><button class="pill" id="more" aria-expanded="false" aria-controls="rest">나머지 조언 8개 보기</button></div>
+  </div>
+  <div id="rest" hidden></div>
+</section>
+
+<style>
+#years{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center}
+#years dl{display:grid;gap:18px}#years dt{font-size:clamp(34px,4vw,46px);line-height:1.1;font-weight:500;letter-spacing:-.03em}#years dd{font-size:14px;color:var(--mut)}
+#years figure{background:var(--img);border-radius:22px;padding:20px 16px 10px}#years figcaption{font-size:14px;font-weight:500}
+#years .t{display:grid;gap:12px}#years .t h2{font-size:24px}
+@media(max-width:960px){#years{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}#years .t{grid-column:1/-1}}
+@media(max-width:620px){#years{grid-template-columns:minmax(0,1fr)}#years dl{text-align:center}}
+</style>
+<section id="years">
+  <dl>
+    <div><dt>2.72</dt><dd>채널이 말한 손익비 (34개 중앙값)</dd></div>
+    <div><dt>1.96</dt><dd>당시 상위 코인으로 고르고 비용을 뺀 값</dd></div>
+    <div><dt>1.34</dt><dd>그중 2022년 이후만 본 값</dd></div>
+  </dl>
+  <figure><figcaption>그해 이익을 낸 매매법 수 (36개 중)</figcaption><svg class="ch" id="yr" height="280" role="img" aria-label="연도별 이익을 낸 매매법 수. 2018년 5, 2019년 28, 2020년 36, 2021년 30, 2022년 3, 2023년 34, 2024년 30, 2025년 8, 2026년 28"></svg></figure>
+  <div class="t">
+    <h2>기대치는 절반으로 낮춰야 합니다</h2>
+    <p class="mut">36개는 같은 해에 함께 벌고 함께 잃습니다. 2022년에 이익을 낸 것은 와이코프, 아펠, BNF 셋뿐입니다.</p>
+    <p class="mut">지금 살아남은 24개 코인을 2018년부터 들고 있었다면 연 +13.5%, 그때그때 상위 24개였다면 연 -14.2%입니다. 살아남은 코인으로 시험하면 무엇이든 좋아 보입니다.</p>
+    <p class="mut">가장 크게 번 5건이 전체 이익의 약 30%를 차지합니다(중앙값).</p>
+  </div>
+</section>
+
+<style>
+#tests{padding-right:0}#tests .head,#tests .cut1{padding-right:clamp(22px,3.4vw,44px)}#tests .head{margin-bottom:8px}
+#exp{grid-auto-columns:minmax(230px,calc((100% - 48px)/3.5));margin-top:20px;padding-right:clamp(22px,3.4vw,44px)}
+#exp .pic{padding:18px 18px 16px;display:grid;gap:8px}
+.hb{display:grid;grid-template-columns:52px minmax(0,1fr) 38px;gap:8px;align-items:center;font-size:13px}.hb i{height:16px;border-radius:0 4px 4px 0;background:var(--soft)}.hb.k i{background:var(--btn)}.hb.k b{font-weight:600}.hb b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums}
+#ab{margin:20px clamp(22px,3.4vw,44px) 0 0;padding:clamp(18px,2.6vw,30px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:20px clamp(20px,4vw,50px)}
+#ab .txt{display:grid;gap:12px;align-content:start}#abr{display:grid;gap:14px}
+.ab{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;align-items:center;font-size:14px}.ab .bars{display:grid;gap:3px}.ab .bars span{display:flex;align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums}.ab .bars i{height:13px;border-radius:0 4px 4px 0;background:var(--soft)}.ab .bars .k i{background:var(--btn)}.ab .bars .k{font-weight:600}
+@media(max-width:820px){#ab{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.ab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="tests">
+  <div class="head"><h2>더해 본 조건 여섯 가지</h2><div class="nav"><button class="arrow" data-rail="exp" data-d="-1" aria-label="이전 실험"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button><button class="arrow" data-rail="exp" data-d="1" aria-label="다음 실험"><svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button></div></div>
+  <p class="mut cut1">영상에 없는 조건을 모든 매매법에 똑같이 붙였습니다. 두 시기 모두에서 좋아진 것은 좁은 폭과 거래량뿐입니다.</p>
+  <div class="rail" id="exp" tabindex="0" aria-label="추가 실험 카드"></div>
+  <div class="card" id="ab">
+    <div class="txt"><h3>조건 하나를 빼면 성적이 크게 떨어집니다</h3><p class="mut sm">규칙에서 조건 하나만 빼고 다시 돌린 2022년 이후 손익비입니다. 위 막대가 영상 규칙 그대로, 아래 회색 막대가 조건을 뺀 결과입니다.</p><p class="mut sm">통과한 6개는 박스 길이나 거래량 배수를 바꿔도 1.29 아래로 내려가지 않았습니다. 다만 무작위 날짜에 사서 같은 기간 들고 있는 것과 비교하면 코브너와 뉴먼은 차이가 뚜렷하지 않았습니다. 뉴먼은 2022년 이후 가장 크게 번 5건을 빼면 0.97입니다.</p></div>
+    <div id="abr"></div>
+  </div>
+</section>
+
+<style>
+#money>h2{text-align:center;margin-bottom:26px}
+#money .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#money .s{padding:22px 24px 26px;display:grid;align-content:start;gap:10px}#money .s:first-child{background:var(--btn);color:var(--onbtn)}#money .s:first-child .mut{color:inherit;opacity:.8}
+#money .s>span{justify-self:end;font-size:26px;line-height:1.2}#money .s h3{font-size:clamp(21px,2.3vw,27px);font-weight:500;line-height:1.3;margin-top:14px;letter-spacing:-.02em}
+#money .s b{font-size:18px;font-weight:600}
+#money figure{margin-top:16px;padding:clamp(18px,2.6vw,30px)}#money figcaption{font-weight:600;margin-bottom:6px}
+@media(max-width:820px){#money .three{grid-template-columns:minmax(0,1fr)}#money .s h3{margin-top:0}}
+</style>
+<section id="money">
+  <h2>계좌 하나로 굴렸다면</h2>
+  <div class="three">
+    <div class="card s"><span>01</span><h3>2021년까지<br>성적 상위 8개</h3><b>연 12.9%, 최대 낙폭 -31%</b><p class="sm mut">가장 현실적인 숫자입니다. 2021년 말에 그때까지 성적이 좋은 8개를 골랐다면 얻었을 결과입니다.</p></div>
+    <div class="card s"><span>02</span><h3>200일선 위에서만<br>비트코인 보유</h3><b>연 19.6%, 최대 낙폭 -36%</b><p class="sm mut">매매법 없이 이 규칙 하나로 얻은 결과입니다. 이보다 수익률이 높은 매매법은 와이코프 하나였습니다.</p></div>
+    <div class="card s"><span>03</span><h3>통과한<br>6개만 묶음</h3><b>연 35.0%, 최대 낙폭 -30%</b><p class="sm mut">2022년 이후 성적을 보고 고른 묶음이라 그대로 기대하면 안 됩니다. 2024년 11월 한 달을 빼면 4.4배가 2.4배로 줄어듭니다.</p></div>
+  </div>
+  <figure class="card"><figcaption>2022년 1월에 1로 시작한 계좌</figcaption><svg class="ch" id="acct" height="340" role="img" aria-label="2022년 이후 계좌 배수. 통과한 6개 4.43배, 비트코인 200일선 2.43배, 36개 전부 1.58배, 비트코인 보유 0.99배"></svg>
+  <p class="sm mut" style="margin-top:14px">매매법 묶음은 평균 투자 비중이 30% 안팎이 되도록 금액을 맞췄습니다. 36개를 모두 켠 계좌는 연 9.7%, 최대 낙폭 -36%이고, 여기에 좁은 폭과 거래량 조건을 붙이면 연 11.5%, -35%입니다. 비트코인을 그냥 들고 있었다면 연 -0.3%, -67%입니다. 매매당 위험 0.25%로 36개를 동시에 켰을 때는 2018년 이후 최대 낙폭이 -91%까지 커졌습니다.</p></figure>
+</section>
+
+<style>
+#table .head{margin-bottom:14px}#table .scroll{border-radius:18px;background:var(--card);padding:6px 16px}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{font-weight:600;vertical-align:bottom;font-size:13px;line-height:1.35}tr:last-child td{border:0}
+.name{position:sticky;left:-16px;background:var(--card);text-align:left;padding-left:16px}td:nth-child(2),th:nth-child(2){text-align:left}td:nth-child(5){font-weight:600}
+.name button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px;padding:4px 0}.name button:focus-visible{outline:3px solid var(--soft)}
+@media(max-width:620px){table{font-size:13px}.name{width:36vw;white-space:normal}}
+</style>
+<section id="table">
+  <div class="head"><h2>36개 전체 판정표</h2></div>
+  <div class="scroll"><table><thead><tr><th class="name">매매법</th><th>판정</th><th>채널 주장</th><th>2018~21</th><th>2022~</th><th>나머지 코인<br>2022~</th><th>승률</th><th>매매 수</th><th>연수익<br>2022~</th><th>최대 낙폭<br>2022~</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="sm mut" style="margin-top:14px">손익비 기준이며 채널 주장을 빼고 모두 비용을 뺀 값입니다. 승률과 매매 수는 전체 기간입니다. 계좌는 매매당 위험 1%, 현물, 레버리지 없음입니다. "—"는 영상이 수치를 밝히지 않은 경우입니다.</p>
+</section>
+
+<style>
+#how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#how .card{padding:clamp(20px,2.6vw,32px)}#how h2{font-size:24px;margin-bottom:14px}
+#how ul{list-style:none;display:grid;gap:12px;font-size:15px}#how li b{display:block;font-weight:600}
+@media(max-width:820px){#how{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--hero);color:#fff;border-radius:28px;padding:clamp(22px,3.4vw,40px);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}footer p{max-width:44em}footer a{color:#fff;text-underline-offset:4px}
+</style>
+<section id="how">
+  <div class="card"><h2>시험 방법</h2><ul>
+    <li><b>데이터</b><span class="mut">바이낸스 현물 1분봉을 일봉으로 합쳤습니다. 주요 10개 코인은 다른 출처의 일봉과 대조했습니다.</span></li>
+    <li><b>종목</b><span class="mut">매일 직전 30일 평균 거래대금 상위 24개를 새로 골랐습니다. 채널의 24개 목록은 공개되지 않아, 주장 재현에는 현재의 대형 코인 24개를 추정해 썼습니다.</span></li>
+    <li><b>비용과 금액</b><span class="mut">사고팔 때마다 0.15%를 뺐습니다. 손절까지 갔을 때 계좌의 2%를 잃도록 금액을 정하고, 계좌보다 큰 금액은 사지 않았습니다. 계좌 시뮬레이션은 1%입니다.</span></li>
+    <li><b>재추첨 시험</b><span class="mut">같은 달의 매매를 한 묶음으로 보고 4,000번 다시 뽑아, 평균이 본전 이하로 나온 비율을 셌습니다.</span></li>
+    <li><b>채널 주장 비교</b><span class="mut">채널이 계산법을 밝히지 않아 세 가지 방식(같은 위험, 10배 이익 상한, 같은 금액)으로 계산한 뒤 가장 가까운 값과 비교했습니다.</span></li>
+  </ul></div>
+  <div class="card"><h2>한계</h2><ul>
+    <li><b>6개도 확정은 아닙니다</b><span class="mut">36개를 한꺼번에 시험하면 몇 개는 운으로도 통과합니다. 이를 보정하면 와이코프 하나만 남습니다.</span></li>
+    <li><b>매매 수가 적습니다</b><span class="mut">2022년 이후 와이코프는 55건, 코브너는 89건입니다. 한두 건이 결과를 바꿀 수 있습니다.</span></li>
+    <li><b>영상에 없는 세부 값은 추정했습니다</b><span class="mut">"선에 가깝다", "좁아진다" 같은 표현은 영상 속 예시가 맞아떨어지는 값으로 정했습니다. 대부분의 숫자 조건은 트레이더 본인이 아니라 채널이 정한 값입니다.</span></li>
+    <li><b>사라진 코인 일부가 빠져 있습니다</b><span class="mut">루나처럼 폐지된 코인과 헤데라 데이터가 없어 실제보다 조금 좋게 나왔을 수 있습니다.</span></li>
+    <li><b>인물의 이력과 일화는 확인하지 않았습니다</b><span class="mut">유튜브 영상 정보에는 "AI로 제작"이라는 표시가 있었습니다.</span></li>
+  </ul></div>
+</section>
+<footer><p>과거 데이터 분석이며 투자 권유가 아닙니다. 과거에 통한 규칙이 앞으로도 통한다는 보장은 없습니다.</p><a href="https://youtube.com/channel/UCCMAXhAQY6EEujqOxhptYKw">차트 핸들러 채널</a></footer>
+</main>
+
+<style>
+dialog{border:0;padding:0;margin:auto;width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:28px;background:var(--sec);color:var(--ink);overflow:auto}dialog::backdrop{background:#000a}
+#d{padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+#d .top{display:flex;justify-content:space-between;gap:14px;align-items:start}#d .top h2{display:inline;margin-right:10px;vertical-align:middle}#d .top p{margin-top:8px}
+#d .pair{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}#d figure{padding:16px 16px 10px}#d figcaption{font-size:14px;font-weight:600}#d .lg{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:2px 14px;min-height:22px}
+#d .lg i{display:inline-block;width:18px;border-top:2px solid var(--ink);vertical-align:4px;margin-right:6px}#d .lg i.da{border-top-style:dashed}#d .lg i.st{border-top:2px dotted var(--mut)}
+#d dl{padding:6px 20px}#d dl div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}#d dl div:last-child{border:0}#d dt{font-weight:600}
+#d .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#d .nums div{padding:12px 16px}#d .nums b{display:block;font-size:23px;font-weight:500;line-height:1.3}#d .nums .k{background:var(--btn);color:var(--onbtn)}#d .nums .k .mut{color:inherit;opacity:.8}
+@media(max-width:760px){#d .pair{grid-template-columns:minmax(0,1fr)}#d .nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<dialog id="dlg" aria-labelledby="dn"><div id="d"></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+// 매매법: 판정 순. pre 2018~21, post 2022~, out 나머지 136개 코인(2022~), cagr와 mdd는 2022~ 계좌
+const M=[
+{"id": 19, "name": "와이코프 가짜 이탈", "g": "통과", "claim": "5.27", "pre": "3.89", "post": "7.15", "out": "2.90", "cagr": "+27%", "mdd": "-15%", "win": "44%", "n": "79", "vid": "3Fi3F5nWS2M", "idea": "박스 바닥이 깨졌을 때 던지지 말고, 5일 안에 다시 박스 안으로 돌아오면 산다.", "buy": "30일 박스(폭 35% 이내) 바닥 아래로 마감한 뒤, 얕게 빠지고 거래량이 크지 않은 상태로 5일 안에 바닥 위로 복귀 마감.", "stop": "이탈 구간의 최저가.", "sell": "종가가 직전 10일 최저가 아래로 마감.", "ev": "36개 중 가장 좋은 결과입니다. 여러 번 시험한 효과를 보정한 뒤에도 2022년 이후 성과가 유의한 유일한 전략입니다. 박스 길이 20일만 빼면 설정을 바꿔도 손익비 3.7 이상이었습니다. 다만 상위 24개 코인에서 9년간 79번뿐이고, 2024년 리플 +402% 한 건의 비중이 큽니다."},
+{"id": 4, "name": "브루스 코브너 좁은 박스 돌파", "g": "통과", "claim": "—", "pre": "8.33", "post": "2.90", "out": "2.73", "cagr": "+12%", "mdd": "-22%", "win": "44%", "n": "108", "vid": "kejsSObPuu0", "idea": "폭이 좁은 박스일수록 뚫렸을 때 힘이 세다. 손절은 박스 바닥에 두고, 살 금액은 손절폭이 정한다.", "buy": "직전 20일 고가와 저가의 차이가 15% 이내이고, 종가가 그 고가를 넘은 날.", "stop": "20일 최저가(박스 바닥).", "sell": "20일 최저가를 따라 손절선을 올리다가 닿으면 매도.", "ev": "규칙이 가장 단순한데 성적은 상위권입니다. 박스 길이를 15~30일, 폭을 10~25%로 바꿔도 2022년 이후 손익비가 모두 2.0 이상이라 숫자 하나에 기댄 결과가 아닙니다. 폭 조건을 빼면 2.90에서 1.34로 떨어져 좁은 박스가 핵심임을 보여 줍니다. 단점은 두 가지입니다. 상위 24개 코인에서 9년간 108번으로 신호가 드물고, 무작위 날짜에 사서 같은 기간 들고 있는 것과의 차이가 뚜렷하지 않습니다."},
+{"id": 13, "name": "워뇨띠 추세 필터", "g": "통과", "claim": "6.57", "pre": "11.62", "post": "2.74", "out": "1.63", "cagr": "+18%", "mdd": "-19%", "win": "37%", "n": "215", "vid": "uPMhgapomUE", "idea": "추세 쪽으로만, 작게, 틀리면 바로. 바닥에서 너무 멀리 온 급등 캔들은 건너뛴다.", "buy": "20일선이 50일선 위이고 종가도 50일선 위. 몸통이 평균보다 크고 거래량 1.5배 이상인 양봉. 최근 바닥까지 20% 이내.", "stop": "최근 바닥(양옆 8일 기준) 아래 마감.", "sell": "새 바닥이 생기면 선을 올리고, 그 선이나 50일선 아래로 마감하면 매도. 한 번에 계좌의 20%만 사용.", "ev": "모든 검증 항목을 통과한 넷 중 하나입니다(나머지는 와이코프, 브란트, 그랜빌). \"바닥에서 20% 이내\" 조건이 핵심으로, 빼면 2022년 이후 손익비가 2.74에서 1.69로 떨어집니다. 조건 값을 바꿔도 2022년 이후 손익비가 1.5~3.4로 유지됐습니다."},
+{"id": 6, "name": "제프리 뉴먼 하락추세선 돌파", "g": "통과", "claim": "5.50", "pre": "2.22", "post": "2.65", "out": "1.53", "cagr": "+10%", "mdd": "-17%", "win": "31%", "n": "197", "vid": "MhXk0g6YS24", "idea": "크게 빠진 코인이 하락 추세선을 큰 거래량과 함께 뚫는 날만 산다.", "buy": "고점 대비 30% 이상 하락한 뒤, 종가가 하락 추세선을 처음 넘고 거래량이 20일 평균의 2배 이상.", "stop": "최근 10일 최저가.", "sell": "종가가 추세선 아래로 돌아오면 바로, 또는 30일선 아래로 마감.", "ev": "거래량 조건이 핵심입니다(2022년 이후 손익비가 조건을 빼면 1.45, 넣으면 2.65). 틀리면 며칠 안에 나오므로 낙폭이 얕았습니다(2022년 이후 최대 -17%). 다만 2022년 이후 이익은 상위 5건을 빼면 본전이라 통과한 6개 중에서는 근거가 약한 편입니다."},
+{"id": 29, "name": "그랜빌 OBV 선행", "g": "통과", "claim": "2.50", "pre": "18.29", "post": "2.55", "out": "2.18", "cagr": "+10%", "mdd": "-19%", "win": "42%", "n": "126", "vid": "auivt-dDS64", "idea": "가격은 제자리인데 거래량(OBV)이 먼저 신고점을 만들고, 가격이 뒤따라올 때 산다.", "buy": "20일 박스 폭이 20% 이내일 때 OBV가 20일 최고를 먼저 넘고, 10일 안에 종가가 박스 천장을 넘은 날.", "stop": "20일 최저가.", "sell": "OBV가 20일 최저 아래로 내려간 날.", "ev": "전체 기간 손익비는 가장 높지만 상위 5건이 이익의 71%라 숫자를 그대로 믿으면 안 됩니다. 2022년 이후 2.55가 현실적인 기대치입니다. 박스 폭 조건을 빼면 1.06으로 떨어져, 핵심은 OBV보다 좁은 박스로 보입니다."},
+{"id": 25, "name": "피터 브란트 수평 돌파", "g": "통과", "claim": "4.36", "pre": "13.18", "post": "2.29", "out": "3.10", "cagr": "+11%", "mdd": "-13%", "win": "51%", "n": "137", "vid": "pcrOaWyn4fA", "idea": "비스듬한 추세선은 버리고, 두 번 이상 막힌 수평선을 종가로 넘을 때만 산다.", "buy": "8주(56일) 고점에 두 번 이상 막힌 폭 30% 이내 박스를 종가가 넘은 날.", "stop": "돌파 캔들의 저가(캔들이 이미 선 위에 있으면 전날 저가).", "sell": "박스 높이만큼 오르면 절반, 나머지는 20일 최저가 이탈.", "ev": "모든 검증 항목을 통과했고 통과한 6개 중 낙폭이 가장 얕습니다(2022년 이후 -13%). 나머지 코인에서도 2022년 이후 손익비 3.1로 가장 고르게 통했습니다."},
+{"id": 20, "name": "혼마 장대양봉 쉼 돌파", "g": "조건부", "claim": "4.08", "pre": "2.61", "post": "1.84", "out": "1.46", "cagr": "+12%", "mdd": "-25%", "win": "34%", "n": "295", "vid": "CpP1i4BeCYc", "idea": "큰 양봉을 바로 쫓지 말고, 2~5일 쉬면서 버틴 뒤 그 고가를 다시 넘을 때 산다.", "buy": "몸통이 평균의 2배 이상인 양봉 뒤, 몸통 중간 위에서 거래량이 줄며 2~5일 쉬고, 양봉이 큰 양봉 고가를 넘어 마감. 비트코인이 200일선 위일 때만.", "stop": "큰 양봉의 저가.", "sell": "종가가 직전 10일 최저가 아래로 마감.", "ev": "통과 기준에 가장 가까웠던 전략입니다. 2022년 이후 재추첨 시험에서 본전 이하가 나온 비율이 7%로, 기준인 5%를 조금 넘었습니다. 계좌도 연 12%에 낙폭 -25%로 준수했습니다. 관찰 목록에 둘 만합니다."},
+{"id": 28, "name": "스티브 니슨 반전캔들+확인", "g": "조건부", "claim": "2.31", "pre": "2.71", "post": "1.73", "out": "2.09", "cagr": "+10%", "mdd": "-28%", "win": "34%", "n": "456", "vid": "xiJ4pA0QJJI", "idea": "망치형이나 장악형이 떴다고 바로 사지 말고, 다음 캔들이 그 고가 위로 마감하면 산다.", "buy": "20일선 아래에서 20일 최저가 3% 이내에 망치형·상승장악형이 나오고, 다음 날 종가가 패턴 고가를 넘은 날.", "stop": "패턴의 저가.", "sell": "20일선 위로 올라선 뒤 다시 아래로 마감.", "ev": "확인 캔들을 기다리라는 조언은 유효했습니다(2022년 이후 즉시 매수 1.50, 확인 후 1.73). 나머지 코인에서도 전체 기간 손익비 2.08로 고른 편입니다. 손절이 가까워 비용 영향이 큰 점과 2022년 이후 재추첨 시험(본전 이하 13%)을 넘지 못한 점이 아쉽습니다."},
+{"id": 12, "name": "이정윤 무릎·어깨", "g": "조건부", "claim": "6.20", "pre": "4.09", "post": "1.73", "out": "1.29", "cagr": "+8%", "mdd": "-45%", "win": "30%", "n": "494", "vid": "P8BR_YpDvvE", "idea": "바닥을 맞히지 말고, 앞 바닥을 깨지 않은 두 번째 바닥(무릎)에서 사서 고점이 낮아지면(어깨) 판다.", "buy": "양옆 5일보다 낮은 바닥이 직전 바닥보다 높고, 반등폭의 절반 이상 되밀렸으며, 종가가 200일선 위인 날(5일 뒤 확정).", "stop": "무릎의 저가.", "sell": "새 고점이 앞 고점보다 낮게 확정된 날.", "ev": "전체 기간 계좌 수익은 상위권(연 32%)이지만 대부분 2020~21년에 나왔습니다. 채널의 620만 원 수치는 가까운 손절 덕에 몇 건이 수십 배로 계산된 영향이 큽니다. 피벗 길이를 3~8일로 바꾸면 2022년 이후 손익비가 0.88~1.48로 흔들립니다."},
+{"id": 32, "name": "CIS 20일 고점+거래량", "g": "조건부", "claim": "3.11", "pre": "2.40", "post": "1.67", "out": "1.42", "cagr": "+6%", "mdd": "-41%", "win": "30%", "n": "729", "vid": "PSpan5zEd08", "idea": "떨어질 때가 아니라 사람들이 몰려와 살 때 산다. 첫 눌림은 참고 두 번째 눌림에서 판다.", "buy": "종가가 20일 최고가를 넘고 거래량이 20일 평균의 2배 이상인 날.", "stop": "매수 캔들의 저가.", "sell": "종가가 20일선 아래로 두 번째로 내려온 날.", "ev": "돌파형 가운데 근거가 탄탄한 편입니다. 이익이 몇 건에 몰리지 않았고(상위 5건 제외 1.62) 기간과 거래량 값을 바꿔도 1.45~1.93으로 안정적입니다. 폭이 좁을 때만 받으면 2022년 이후 손익비가 2.12로 올라갑니다."},
+{"id": 10, "name": "불장단타왕 VWMA 돌파", "g": "조건부", "claim": "2.87", "pre": "2.63", "post": "1.61", "out": "0.70", "cagr": "+9%", "mdd": "-31%", "win": "21%", "n": "520", "vid": "ch3enEtNZws", "idea": "많이 빠졌다고 중간에서 사지 말고, 200일선까지 온 뒤 거래량 가중 이평선을 다시 넘을 때 산다.", "buy": "저가가 200일선에 닿은 뒤 60일 안에, 완만해진 VWMA(100)를 종가가 위로 넘은 날.", "stop": "최근 10일 최저가.", "sell": "최근 100일 최고가에서 절반, 종가가 VWMA(100) 아래로 마감하면 나머지.", "ev": "열 번 중 여덟 번 가까이 작게 지고 가끔 크게 버는 구조입니다. 거래대금 상위 코인에서는 2022년 이후에도 버텼지만(연 9.4%), 나머지 코인에서는 2022년 이후 손익비 0.70으로 손해였습니다."},
+{"id": 22, "name": "커티스 페이스 터틀", "g": "조건부", "claim": "3.18", "pre": "2.41", "post": "1.52", "out": "1.14", "cagr": "-3%", "mdd": "-51%", "win": "22%", "n": "1463", "vid": "x8yzCGFxLm8", "idea": "20일 신고가를 넘는 순간 사고, 오를 때마다 4번까지 더 산다. 직전 돌파가 이겼으면 한 번 쉰다.", "buy": "20일 최고가를 넘는 순간(장중). 변동폭 N의 절반만큼 오를 때마다 한 단위씩 최대 4단위. 직전 돌파가 이겼으면 55일 최고가 돌파만.", "stop": "마지막 매수가에서 2N 아래(전체 물량).", "sell": "10일 최저가 이탈.", "ev": "2018~21년에는 최고 수준이었지만 2022년 이후 계좌는 연 -3%, 낙폭 -51%입니다. 열 번 중 여덟 번 지는 데다 불어난 4단위가 한꺼번에 꺾여 알트코인에서 버티기 어렵습니다."},
+{"id": 33, "name": "일목 삼역호전", "g": "조건부", "claim": "3.21", "pre": "4.91", "post": "1.46", "out": "1.28", "cagr": "+12%", "mdd": "-32%", "win": "40%", "n": "881", "vid": "HMfw_E-C-68", "idea": "구름만 뚫었다고 사지 말고, 일목균형표의 세 조건이 모두 켜진 날 산다.", "buy": "전환선이 기준선 위, 종가가 구름 위, 후행스팬이 26일 전 고가 위. 셋이 처음 모두 충족된 날.", "stop": "26일 최저가.", "sell": "전환선이 기준선 아래로 내려온 날.", "ev": "추세 지표형 중에서는 계좌 수익이 워뇨띠 다음으로 좋습니다. 전체 기간 계좌 수익이 연 38%로 높고 상위 5건을 빼도 2.14입니다. 2022년 이후는 연 12%에 낙폭 -32%로 효과가 줄었습니다."},
+{"id": 35, "name": "볼린저 W 바닥", "g": "조건부", "claim": "2.71", "pre": "2.41", "post": "1.40", "out": "1.73", "cagr": "+5%", "mdd": "-18%", "win": "35%", "n": "460", "vid": "WJ81j0ML05A", "idea": "밴드 하단에 닿은 것은 신호가 아니다. 밖에서 첫 바닥, 안에서 둘째 바닥, 꼭대기를 넘으면 산다.", "buy": "하단 밴드 밖 마감 → 중심선까지 반등 → 반등의 절반 이상 되밀리되 밴드 안 → 가운데 봉우리 위로 마감한 날.", "stop": "W의 최저가.", "sell": "상단 밴드에 닿은 뒤 종가가 중심선 아래로 마감.", "ev": "바닥 반전형 가운데 낙폭이 얕은 편입니다(2022년 이후 -18%, 연 5%). 하단 이탈에 바로 사는 흔한 매매(손익비 0.71)보다 확실히 나았지만, 우연과 구분될 정도는 아닙니다."},
+{"id": 16, "name": "찰스 다우 계단 돌파", "g": "조건부", "claim": "2.79", "pre": "2.97", "post": "1.37", "out": "1.15", "cagr": "+5%", "mdd": "-34%", "win": "33%", "n": "679", "vid": "-IT9AeJQ-t8", "idea": "고점과 저점이 함께 높아지는 계단을 확인하고 산다.", "buy": "양옆 2일 기준으로 저점이 앞 저점보다 높고, 종가가 직전 고점과 200일선 위로 마감한 날.", "stop": "높아진 저점.", "sell": "새 저점이 높아질 때마다 손절선을 올리고 닿으면 매도.", "ev": "2022년 이후에도 손익비 1.37로 플러스지만 우연과 구분될 정도는 아닙니다. 원리가 단순해 추세를 읽는 기본기로는 쓸 만합니다."},
+{"id": 17, "name": "알 브룩스 신호봉", "g": "조건부", "claim": "2.14", "pre": "1.80", "post": "1.34", "out": "1.38", "cagr": "+12%", "mdd": "-33%", "win": "34%", "n": "1146", "vid": "R9wC0988fwE", "idea": "바닥에 주문을 걸지 말고, 고가 근처에서 끝난 좋은 양봉을 다음 캔들이 넘을 때 산다.", "buy": "종가가 20일선 위. 평소 폭의 1~2.5배인 양봉이 윗꼬리 10% 이내로 마감하고, 다음 날 그 고가를 넘는 순간.", "stop": "신호 양봉의 저가.", "sell": "손절폭의 2배에서 절반, 20일선 아래 마감 시 나머지.", "ev": "신호가 많고(9년간 1146번) 특정 몇 건에 덜 기댑니다. 2022년 이후 계좌도 연 12%였지만 낙폭이 -33%라 편하게 들고 갈 수준은 아닙니다."},
+{"id": 30, "name": "아펠 듀얼 MACD", "g": "조건부", "claim": "1.60", "pre": "2.13", "post": "1.33", "out": "1.16", "cagr": "-4%", "mdd": "-61%", "win": "36%", "n": "1857", "vid": "jc77eLE_RUg", "idea": "MACD를 두 개 써서 빨리 사고 천천히 판다. 0선 아래에 다녀온 뒤의 골든크로스만 산다.", "buy": "매수용 MACD(상승장 6·19·6, 그 외 12·26·9)가 0 아래에 다녀온 뒤 시그널을 상향 돌파한 날.", "stop": "크로스 직전 하락 구간의 최저가.", "sell": "두 MACD가 모두 0 위로 올라선 뒤, 느린 MACD(19·39·9)가 데드크로스 나는 날.", "ev": "\"천천히 팔라\"는 조언은 맞지만 신호가 너무 잦습니다(9년간 1857번). 하락장에서도 계속 사게 되어 2022년 이후 계좌 낙폭이 -61%였습니다."},
+{"id": 2, "name": "레이너 테오 50일선 눌림", "g": "조건부", "claim": "2.02", "pre": "4.02", "post": "1.32", "out": "1.23", "cagr": "+6%", "mdd": "-40%", "win": "20%", "n": "1169", "vid": "i03N34azgV4", "idea": "골든크로스를 기다리지 말고, 큰 추세가 위일 때 50일선까지 내려온 가격을 산다.", "buy": "종가가 200일선 위, 저가가 50일선 위 1ATR 안까지 접근, 전날보다 높게 마감한 날.", "stop": "최근 5일 최저가에서 1ATR 아래.", "sell": "종가가 50일선 아래로 마감.", "ev": "\"골든크로스에 사는 것보다 낫다\"는 말은 맞았습니다. 다만 2022년 이후에는 가장 크게 번 5건을 빼면 본전 아래로 내려갑니다. 몇 번의 큰 상승에 올라탔는지가 성적을 정합니다."},
+{"id": 34, "name": "고지로 이평 정배열", "g": "조건부", "claim": "2.20", "pre": "5.06", "post": "1.27", "out": "1.08", "cagr": "-1%", "mdd": "-51%", "win": "30%", "n": "1076", "vid": "QLjvgO9yzLQ", "idea": "5·20·40일선이 위에서부터 차례로 서고 셋 다 오를 때만 산다.", "buy": "지수이동평균 5·20·40일선이 정배열이고 셋 다 상승하는 첫날.", "stop": "최근 10일 최저가.", "sell": "5일선이 40일선 아래로 내려온 날.", "ev": "2018~21년 손익비 5.06에서 2022년 이후 1.27로 크게 줄었고 계좌는 연 -1.3%입니다. 횡보장에서 정배열이 자주 켜졌다 꺼지며 손실이 쌓입니다."},
+{"id": 11, "name": "김직선 22일선 되돌림", "g": "조건부", "claim": "2.36", "pre": "1.93", "post": "1.25", "out": "1.18", "cagr": "+5%", "mdd": "-24%", "win": "48%", "n": "456", "vid": "s4JTMuFCNnY", "idea": "급락 뒤 첫 반등은 믿지 않고, 하락폭의 75%를 되돌린 뒤 눌림이 바닥을 지킬 때 산다.", "buy": "저가가 22일선보다 10% 이상 아래로 벌어진 뒤, 반등이 하락폭의 75%를 넘고, 이후 눌림 캔들의 고가를 종가가 넘은 날.", "stop": "눌림의 저가.", "sell": "손절폭의 1배, 2배에서 3분의 1씩, 나머지는 22일선 아래 마감.", "ev": "\"반등이 75%를 넘어야 바닥\"이라는 진입 신호는 평균보다 나은 자리를 골랐습니다(진입 후 20일 수익이 평균보다 5.5%p 높음). 다만 2022년 이후에는 그 차이가 1.1%p로 줄어 뚜렷하지 않습니다."},
+{"id": 1, "name": "후지모토 RSI 1·2·6 분할", "g": "조건부", "claim": "2.72", "pre": "3.30", "post": "1.24", "out": "1.02", "cagr": "+1%", "mdd": "-37%", "win": "27%", "n": "659", "vid": "0lmHM8pB-S4", "idea": "RSI가 30 아래로 빠졌을 때 한 번에 사지 않고, 돌아서는 것을 보면서 1:2:6으로 나눠 사고 나눠 판다.", "buy": "RSI(14)가 30 아래에서 다시 30 위로 올라온 날 1몫. 그보다 높게 마감하고 MACD 막대가 0 위면 2몫. 또 더 높고 MACD선이 0 위면 6몫.", "stop": "첫 매수일까지 20일 최저가.", "sell": "RSI가 70을 처음 넘으면 1몫, 70 아래로 돌아오면 2몫, MACD선이 0 아래면 나머지 6몫.", "ev": "2022년 이후 계좌는 연 0.7%로 본전 수준입니다. 같은 기간만큼 아무 날에나 들고 있던 것과 통계적으로 구분되지 않았습니다. 처음에 작게 사서 손실을 줄이는 효과는 있지만 신호 자체의 힘은 약합니다."},
+{"id": 3, "name": "래리 코너스 RSI(2)", "g": "조건부", "claim": "1.75", "pre": "1.92", "post": "1.23", "out": "1.27", "cagr": "+1%", "mdd": "-6%", "win": "64%", "n": "719", "vid": "XjEE9Gfsdso", "idea": "큰 추세가 위일 때 이틀 급락을 사서 며칠 안에 짧게 먹고 나온다.", "buy": "종가가 200일선 위이고 RSI(2)가 5 아래로 마감한 날.", "stop": "산값의 절반에 비상선만 둠(코너스는 촘촘한 손절이 성적을 깎는다고 주장).", "sell": "종가가 5일선 위로 올라선 날.", "ev": "36개 중 유일하게 세 번 중 두 번 가까이 이기는 매매법입니다. 승률 주장은 그대로 재현됐습니다. 한 번에 버는 폭이 작아 수수료에 민감하고, 비상선이 멀어 작게 사야 해서 계좌 수익은 연 1~2%대에 그칩니다. 단독보다 보조용입니다."},
+{"id": 9, "name": "댄 쟁거 거래량 돌파", "g": "약함", "claim": "3.51", "pre": "2.64", "post": "1.89", "out": "0.86", "cagr": "+2%", "mdd": "-6%", "win": "22%", "n": "114", "vid": "d3qqaTWma-Y", "idea": "거래량이 마르며 쉬던 고점을, 거래량이 터지며 넘고, 다음 날도 버틸 때만 산다.", "buy": "30일 고점을 거래량 1.5배로 넘은 다음 날, 종가가 그 고점 위 0~5% 안에서 마감.", "stop": "쉬던 구간의 최저가.", "sell": "종가가 고점 아래로 돌아오면 바로. 고점 대비 +15%에서 1/4, 20일간 신고가가 없으면 나머지.", "ev": "평균 손익비는 좋아 보이지만 가장 크게 번 5건을 빼면 0.90으로 손해입니다. 나머지 코인에서는 2022년 이후 손해였습니다. 영상도 2022년 이후 다른 코인에서는 손해라고 밝힙니다."},
+{"id": 15, "name": "쿨라매기 브레이크아웃", "g": "약함", "claim": "1.94", "pre": "1.67", "post": "1.28", "out": "0.87", "cagr": "+7%", "mdd": "-24%", "win": "46%", "n": "928", "vid": "Ua6048bgPIs", "idea": "크게 오른 뒤 좁아지며 쉰 코인이 천장을 뚫을 때 사서 절반은 일찍, 절반은 10일선까지.", "buy": "60일 안에 30% 이상 오른 뒤 10~40일 쉬며 폭이 좁아지고(깊이 25% 이내), 10일선이 20일선 위일 때 종가가 천장을 넘은 날.", "stop": "돌파 캔들 저가(최대 1ATR).", "sell": "3일 뒤 절반을 팔고 손절선을 산값으로. 나머지는 10일선 아래 마감.", "ev": "거래대금 상위 코인에서는 통했지만 나머지 136개 코인에서는 전체 기간 손익비도 0.97로 손해였습니다. 유동성이 큰 코인에서만 볼 만합니다."},
+{"id": 26, "name": "엘리엇 3파 돌파", "g": "약함", "claim": "5.31", "pre": "4.62", "post": "1.19", "out": "0.75", "cagr": "+1%", "mdd": "-19%", "win": "40%", "n": "335", "vid": "CC9jbzENsgU", "idea": "피보나치 0.618에 닿았다고 사지 말고, 1파 시작점을 지킨 뒤 1파 꼭대기를 넘을 때(3파) 산다.", "buy": "3ATR 이상 되돌림으로 정한 1파 상승 뒤, 절반 이상 되밀렸지만 시작점을 지키고, 종가가 1파 꼭대기를 넘은 날.", "stop": "2파의 저점.", "sell": "1파 길이의 1.618배에서 절반, 나머지는 새 저점을 따라 올린 손절선.", "ev": "채널의 531만 원은 그대로 재현됐지만 지금의 대형 코인에서만 나온 수치입니다. 나머지 코인에서는 전체 기간 손익비가 1.78로 떨어지고, 상위 코인에서도 2024년 이후는 0.81로 손해입니다."},
+{"id": 5, "name": "배진한 3지표 반등", "g": "약함", "claim": "2.29", "pre": "1.88", "post": "1.17", "out": "1.25", "cagr": "-7%", "mdd": "-64%", "win": "35%", "n": "1078", "vid": "7v41UYHiffk", "idea": "이격도, 스토캐스틱, 심리도 가운데 둘 이상이 동시에 과매도를 벗어날 때만 산다.", "buy": "이격도 95, 스토캐스틱(5,3) 20, 심리도(10) 25를 이틀 안에 둘 이상 상향 돌파한 날.", "stop": "20일 최저가.", "sell": "둘 이상이 이틀 안에 과열 구간(105·80·75)을 벗어난 날.", "ev": "지표 하나만 볼 때(손익비 1.01)보다 둘 이상일 때(1.17)가 낫다는 주장은 맞았습니다. 하지만 2022년 이후 계좌가 최대 -64%까지 빠졌습니다. 과열 신호가 나와야 파는 구조라 하락장에서 오래 물립니다."},
+{"id": 8, "name": "곤잘레스 3터치 반등", "g": "약함", "claim": "1.95", "pre": "3.03", "post": "1.11", "out": "0.90", "cagr": "-2%", "mdd": "-37%", "win": "32%", "n": "538", "vid": "-UjPrZ15vug", "idea": "여러 번 멈췄던 가격대로 돌아왔을 때, 닿은 날이 아니라 앞 캔들을 덮는 양봉이 마감한 날 산다.", "buy": "주봉과 일봉이 모두 오름세이고, 두 번 이상 멈춘 가격대에 다시 닿은 뒤 장악형 양봉이 마감한 날.", "stop": "장악형과 앞 캔들의 저가, 가격대 바닥 중 낮은 쪽.", "sell": "직전 고점에서 절반, 일봉의 마지막 저점이 깨지면 나머지.", "ev": "2022년 이후 손익비 1.11, 계좌는 연 -2.2%입니다. 무작위로 들고 있던 것과 차이가 없었습니다. \"두 번 멈춘 가격대\"를 찾는 기간과 기준을 바꾸면 손익비가 0.65~1.28로 흔들려, 손으로 그릴 때는 주관이 더 크게 작용합니다."},
+{"id": 18, "name": "올리버 켈 EMA 크로스백", "g": "약함", "claim": "2.06", "pre": "2.11", "post": "1.11", "out": "1.46", "cagr": "+4%", "mdd": "-26%", "win": "29%", "n": "383", "vid": "53bu9gM77aY", "idea": "이평선에서 멀리 뜬 날은 지켜보고, 10일선 아래로 밀렸다가 다시 올라선 날 산다.", "buy": "10일선이 20일선 위. 종가가 10일선보다 2ATR 이상 뜬 뒤 10일선 아래로 밀렸다가, 10일 안에 양봉으로 다시 올라선 날.", "stop": "되밀림의 최저가.", "sell": "종가가 20일선 아래로 마감.", "ev": "2022년 이후 손익비 1.11, 상위 5건을 빼면 0.50입니다. 이 채널이 보여 준 도지코인 +186% 같은 매매가 없으면 남는 것이 없습니다."},
+{"id": 14, "name": "리버모어 리테스트", "g": "약함", "claim": "3.66", "pre": "3.78", "post": "1.10", "out": "0.90", "cagr": "-14%", "mdd": "-71%", "win": "19%", "n": "873", "vid": "5pQvPhx5cXs", "idea": "떨어질 때 물타지 말고, 첫 바닥이 다시 시험받고 버틸 때 20%만 산 뒤 오를 때만 더 산다.", "buy": "30% 이상 빠진 뒤 생긴 바닥에서 15% 이상 반등했다가 바닥 근처(±7.5%)로 되돌아온 뒤, 그 위로 마감한 날 계획금액의 20%.", "stop": "바닥보다 7.5% 아래로 마감.", "sell": "반등 꼭대기를 넘으면 20%, 이후 한 칸씩 오를 때 20%·40% 추가. 새 저점을 따라 올린 선 아래로 마감하면 전부 매도.", "ev": "손익비만 보면 플러스지만, 계좌로 굴리면 2022년 이후 연 -14%, 최대 낙폭 -71%였습니다. 하락장에서 여러 코인에 동시에 신호가 나면 작은 손실이 한꺼번에 쌓입니다."},
+{"id": 7, "name": "테드 장 주봉 2단계", "g": "약함", "claim": "4.37", "pre": "13.05", "post": "1.01", "out": "0.43", "cagr": "0%", "mdd": "-26%", "win": "33%", "n": "105", "vid": "jnnSEWULj38", "idea": "주봉에서 이동평균선 네 개가 정배열인 \"2단계\"에서만 산다.", "buy": "주봉 10·20·30·40주선 정배열에 30·40주선이 상승 중일 때, 거래량 1.5배 양봉으로 진입하거나 10주선까지 눌렸다 받친 주.", "stop": "40주선.", "sell": "주봉이 10주선 아래면 절반, 40주선 아래면 나머지.", "ev": "2020~21년에 몇 배씩 오른 매매 몇 건이 성적의 대부분입니다. 2022년 이후 손익비는 1.01, 2024년 이후는 0.35로 사실상 작동하지 않았습니다. 9년간 105건뿐이라 판단 근거도 얇습니다."},
+{"id": 27, "name": "존 카터 스퀴즈", "g": "약함", "claim": "2.31", "pre": "2.97", "post": "0.92", "out": "1.12", "cagr": "-5%", "mdd": "-41%", "win": "35%", "n": "552", "vid": "xEnVDL9dIKw", "idea": "볼린저밴드가 켈트너 채널 안으로 조여 있다가 풀릴 때, 힘이 위쪽이면 산다.", "buy": "조임이 5일 이상 이어진 뒤 풀린 첫날, 모멘텀 막대가 0 위에서 커지는 중.", "stop": "조임 구간의 최저가.", "sell": "모멘텀 막대가 0 아래로 내려간 날.", "ev": "2019~21년에는 좋았지만 2022년 이후 손익비 0.92, 계좌 연 -5%로 손해입니다. \"좁아지면 터진다\"는 원리는 맞는데, 가격이 실제로 천장을 넘었는지 확인하지 않는 점이 통과한 전략들과 다릅니다."},
+{"id": 31, "name": "남석관 5일선 첫 눌림", "g": "약함", "claim": "2.05", "pre": "3.04", "post": "0.89", "out": "1.08", "cagr": "-3%", "mdd": "-40%", "win": "30%", "n": "441", "vid": "tkaf5ZD_yWU", "idea": "급등한 날 따라 사지 말고, 처음 5일선까지 내려온 날 산다.", "buy": "한 달 폭 35% 이내에서 나온 첫 장대양봉(1.5ATR) 뒤 10일 안에 5일선에 처음 닿고, 종가가 10일선 위인 날.", "stop": "산값 -10%.", "sell": "종가가 10일선 아래로 마감.", "ev": "2022년 이후 손익비 0.89, 2024년 이후 0.58로 손해입니다. 영상도 최근 2년은 롱이 손실이었다고 말합니다. 10일선 이탈은 코인에서는 너무 빨라 작은 손실이 쌓입니다."},
+{"id": 23, "name": "와일더 RSI 실패 스윙", "g": "탈락", "claim": "2.20", "pre": "1.18", "post": "1.88", "out": "0.99", "cagr": "+13%", "mdd": "-26%", "win": "40%", "n": "298", "vid": "-u2q44yD81g", "idea": "RSI 30은 사는 자리가 아니라 세기 시작하는 자리. 30을 다시 깨지 않고 앞 꼭대기를 넘으면 산다.", "buy": "RSI가 30 아래 → 30 위 꼭대기 → 10포인트 이상 눌리되 30은 지킴 → 앞 꼭대기 돌파한 날.", "stop": "산값 -10%.", "sell": "+20%에서 절반, 나머지는 70 위에서 거꾸로 된 모양이 나올 때.", "ev": "2022년 이후 손익비는 1.88로 좋지만 2018~21년에는 1.18로 약했습니다. 시기마다 결과가 들쭉날쭉해 전체 기간 재추첨 시험에서 본전 이하가 10% 나왔습니다. 지금 좋다는 이유로 믿기는 이릅니다."},
+{"id": 21, "name": "드마크 TD9", "g": "탈락", "claim": "1.71", "pre": "1.54", "post": "1.35", "out": "1.16", "cagr": "-1%", "mdd": "-47%", "win": "31%", "n": "538", "vid": "9mssVB7avrg", "idea": "4일 전보다 낮은 종가가 9번 이어지면 하락이 지쳤다고 보고, 올라서는 캔들을 확인해 산다.", "buy": "하락 9개를 센 뒤 저가가 한 번 더 밀리고, 5일 안에 종가가 전날 고가 위로 마감.", "stop": "세기 시작한 날부터의 최저가.", "sell": "상승 9개를 센 뒤 종가가 전날 저가 아래로 마감.", "ev": "전체 기간으로 봐도 재추첨 시험에서 본전 이하가 7% 나와 기준에 못 미쳤습니다. 무작위로 들고 있던 것과도 차이가 없고, 계좌 낙폭은 -47%였습니다."},
+{"id": 36, "name": "BNF 25일선 이격", "g": "탈락", "claim": "—", "pre": "2.15", "post": "1.09", "out": "0.86", "cagr": "+1%", "mdd": "-27%", "win": "55%", "n": "354", "vid": "U3cNmROeQ40", "idea": "25일선에서 20% 이상 멀어지고 RSI 30 아래까지 간 뒤, MACD가 돌아서면 산다.", "buy": "종가가 25일선보다 20% 이상 아래, RSI(14) 30 미만을 거친 뒤 MACD 막대가 0 위로 올라선 첫날.", "stop": "이번 급락의 최저가.", "sell": "25일선에 닿은 뒤 그 아래로 마감한 날.", "ev": "승률은 55%로 높지만 이익이 짧고 손절이 멉니다. 나머지 코인에서는 전체 기간 손익비가 0.97, 상위 코인에서도 2024년 이후는 0.70으로 손해였습니다. 일본 주식 600종목에서 고르던 방식을 코인으로 옮긴 결과입니다."},
+{"id": 24, "name": "크리스 캐커 포켓 피벗", "g": "탈락", "claim": "3.44", "pre": "3.12", "post": "0.84", "out": "1.06", "cagr": "-6%", "mdd": "-40%", "win": "28%", "n": "418", "vid": "1zTbCuzHjUg", "idea": "박스를 뚫기 전에, 상승일 거래량이 최근 10일 하락일 거래량을 모두 넘는 날 먼저 산다.", "buy": "종가가 50·200일선 위(200일선 상승 중), 10일선 근처, 오른 날 거래량이 직전 10일 하락일 최대 거래량보다 큼.", "stop": "산값 -8%.", "sell": "+20%에서 절반, 나머지는 50일선 아래 마감.", "ev": "2022년 이후 손익비 0.84로 36개 중 최하위입니다. 영상도 2022년 이후 성적이 크게 떨어진다고 밝혔는데, 비용과 당시 종목 기준을 넣으면 손해로 바뀝니다."}];
+const RULE={'통과':'2022년 이후만 떼어 매매를 다시 뽑아도 본전 이하가 5% 미만이고, 나머지 시험도 통과한 매매법입니다.','조건부':'전체 기간은 통과했고 2022년 이후도 플러스지만, 우연과 구분될 만큼 뚜렷하지 않습니다.','약함':'전체 기간은 플러스지만 2022년 이후, 나머지 코인, 상위 5건 제외 중 하나 이상에서 무너졌습니다.','탈락':'전체 기간으로 봐도 재추첨 시험을 통과하지 못했습니다.'};
+const EXIT=[['20일선\n이탈',1.37,1.71],['10일 최저\n이탈',1.34,1.64],['20일 뒤',1.26,1.50],['고점에서\n3ATR',1.21,1.46],['+10%\n/-10%',.88,1.05]];
+const YEAR=[[2018,5],[2019,28],[2020,36],[2021,30],[2022,3],[2023,34],[2024,30],[2025,8],[2026,28]];
+const ADV=[['여러 영상','전','10% 올랐다고 바로 팔지 마라','맞음','35개 매매법의 손익비 중앙값은 원래 1.95인데, ±10%에 팔도록 바꾸면 1.05입니다. 그래프의 회색 막대는 무작위 날짜에 산 결과입니다. 아무 날에나 사도 추세가 꺾일 때까지 들고 있으면 1.37이었습니다.'],
+['여러 영상','전','RSI 30, 볼린저 하단, 급등 캔들에 바로 사지 마라','맞음','±10% 매매로 시험하면 RSI 30 진입 0.80, 하단 이탈 0.71, 골든크로스 0.83, 급등 추격 0.89로 모두 손해입니다.'],
+['뉴먼, CIS, 쟁거','거','거래량이 붙은 돌파만 사라','맞음','거래량 조건을 넣으면 2022년 이후 손익비가 뉴먼 1.45→2.65, CIS 1.34→1.67, 쟁거 1.13→1.89로 올랐습니다.'],
+['스티브 니슨','니','캔들 하나 더 확인하고 사라','대체로 맞음','2022년 이후 즉시 사면 1.50, 확인하고 사면 1.73입니다.'],
+['배진한','배','지표는 둘 이상 겹칠 때만','맞지만 약함','2022년 이후 하나만 보면 1.01, 둘 이상이면 1.17입니다.'],
+['브루스 코브너','코','손절을 3%로 바짝 붙이면 안 된다','확인 안 됨','승률은 45%에서 28%로 떨어지지만 손익비는 3.32로, 박스 바닥 손절(2.90)보다 낮지 않습니다.'],
+['커티스 페이스','터','오를 때 네 번까지 더 사라','차이 없음','2022년 이후 네 번 나눠 사면 1.52, 한 번만 사면 1.53입니다.'],
+['CIS','C','첫 눌림은 참고 두 번째에 팔아라','차이 없음','2022년 이후 첫 눌림에 팔면 1.76, 두 번째에 팔면 1.67입니다.'],
+['여러 영상','숏','하락장에서는 거꾸로 숏을 쳐라','권하지 않음','비트코인이 200일선 아래일 때 숏 20개를 시험했습니다. 재추첨 시험을 통과한 것은 와일더와 브란트 2개뿐입니다.']];
+const TEST=[['좁은 폭','20일 가격 폭이 최근 1년 중 좁은 쪽 1/3일 때만','3.1',1.68,'효과 있음'],['거래량','20일 평균의 1.5배 이상일 때만','3.0',1.68,'효과 있음'],['좁은 폭과 거래량 함께','매매 수는 약 1/5로 줄어듭니다. 다시 뽑아 보면 90% 구간이 1.0~3.3으로 넓습니다.','3.4',2.04,'가장 좋음'],['비트코인 200일선 위','손익비는 비슷하고 매매 수만 33% 줄었습니다.','2.5',1.39,'차이 없음'],['강한 코인만','최근 60일 상승률이 상위권인 코인만 샀습니다.','2.7',1.25,'효과 없음'],['4시간봉으로','일봉 대신 4시간봉을 썼습니다. 비용과 잡음이 커집니다.','1.4',.98,'손해']];
+const AB=[['코브너','박스 폭 15% 이내',1.34,2.90],['브란트','박스 폭 30% 이내',1.33,2.29],['그랜빌','박스 폭 20% 이내',1.06,2.55],['워뇨띠','바닥에서 20% 이내',1.69,2.74],['뉴먼','거래량 2배 이상',1.45,2.65],['CIS','거래량 2배 이상',1.34,1.67],['쟁거','거래량 1.5배 이상',1.13,1.89]];
+// 2022-01-01부터 10일 간격 계좌 배수
+const ACC={"hold": [1.0, 0.895, 0.764, 0.806, 0.911, 0.804, 0.92, 0.813, 0.888, 0.97, 0.828, 0.848, 0.806, 0.61, 0.617, 0.666, 0.61, 0.431, 0.418, 0.437, 0.487, 0.495, 0.485, 0.437, 0.425, 0.405, 0.407, 0.407, 0.407, 0.405, 0.431, 0.431, 0.35, 0.344, 0.353, 0.352, 0.35, 0.355, 0.444, 0.482, 0.481, 0.51, 0.485, 0.465, 0.574, 0.568, 0.587, 0.635, 0.595, 0.604, 0.566, 0.56, 0.539, 0.536, 0.638, 0.639, 0.635, 0.612, 0.61, 0.617, 0.549, 0.544, 0.549, 0.557, 0.575, 0.563, 0.693, 0.732, 0.777, 0.784, 0.827, 0.869, 0.921, 0.926, 0.971, 0.871, 0.892, 1.0, 1.1, 1.31, 1.51, 1.37, 1.49, 1.48, 1.36, 1.27, 1.27, 1.5, 1.43, 1.46, 1.36, 1.28, 1.22, 1.4, 1.4, 1.29, 1.22, 1.24, 1.13, 1.26, 1.38, 1.3, 1.41, 1.43, 1.58, 1.9, 1.93, 2.09, 2.22, 2.01, 2.06, 2.11, 2.19, 2.05, 2.04, 1.92, 1.88, 1.73, 1.82, 1.75, 1.75, 1.98, 1.99, 2.17, 2.28, 2.19, 2.21, 2.22, 2.26, 2.51, 2.48, 2.39, 2.58, 2.42, 2.33, 2.43, 2.36, 2.53, 2.41, 2.25, 2.31, 2.16, 1.78, 1.81, 1.94, 1.86, 1.84, 1.9, 1.85, 1.77, 1.47, 1.4, 1.38, 1.47, 1.44, 1.43, 1.53, 1.59, 1.6, 1.72, 1.63, 1.55, 1.29, 1.33, 1.26, 1.32, 1.36, 1.34, 1.36, 1.36, 1.63, 1.66, 1.6, 1.77, 1.75, 1.71, 1.7, 1.59, 1.36, 1.27, 0.973, 0.923, 0.986], "trend": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.987, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.919, 0.975, 0.972, 1.03, 0.982, 0.941, 1.14, 1.13, 1.17, 1.26, 1.19, 1.2, 1.13, 1.11, 1.07, 1.05, 1.24, 1.25, 1.24, 1.19, 1.19, 1.2, 1.09, 1.01, 1.01, 0.986, 0.994, 0.972, 1.18, 1.25, 1.33, 1.34, 1.41, 1.48, 1.57, 1.58, 1.66, 1.49, 1.52, 1.71, 1.87, 2.23, 2.58, 2.34, 2.55, 2.53, 2.32, 2.17, 2.17, 2.56, 2.44, 2.49, 2.32, 2.18, 2.04, 2.29, 2.29, 2.0, 1.79, 1.72, 1.72, 1.67, 1.82, 1.72, 1.87, 1.88, 2.09, 2.51, 2.55, 2.76, 2.94, 2.65, 2.72, 2.78, 2.9, 2.71, 2.7, 2.54, 2.43, 2.18, 2.12, 2.06, 2.02, 2.24, 2.24, 2.46, 2.58, 2.48, 2.5, 2.51, 2.56, 2.84, 2.8, 2.7, 2.92, 2.73, 2.63, 2.75, 2.67, 2.85, 2.72, 2.49, 2.44, 2.36, 2.36, 2.36, 2.36, 2.36, 2.36, 2.36, 2.36, 2.36, 2.36, 2.36, 2.36, 2.36, 2.36, 2.36, 2.36, 2.36, 2.36, 2.36, 2.34, 2.34, 2.34, 2.34, 2.34, 2.34, 2.34, 2.34, 2.34, 2.34, 2.49, 2.53, 2.45, 2.71, 2.67, 2.61, 2.59, 2.43, 2.43, 2.43, 2.43, 2.43, 2.43], "all": [1.0, 0.993, 0.972, 0.973, 0.986, 0.958, 0.956, 0.941, 0.957, 1.03, 0.946, 0.942, 0.925, 0.908, 0.907, 0.907, 0.89, 0.877, 0.877, 0.88, 0.894, 0.905, 0.91, 0.86, 0.848, 0.846, 0.827, 0.83, 0.828, 0.814, 0.827, 0.849, 0.768, 0.771, 0.768, 0.749, 0.748, 0.758, 0.896, 0.999, 1.04, 0.993, 0.953, 0.925, 0.95, 0.914, 0.925, 0.977, 0.885, 0.874, 0.866, 0.861, 0.846, 0.831, 0.842, 0.844, 0.86, 0.835, 0.822, 0.824, 0.795, 0.789, 0.784, 0.79, 0.801, 0.774, 0.843, 0.894, 1.07, 1.01, 1.06, 1.13, 1.23, 1.28, 1.22, 1.16, 1.15, 1.2, 1.25, 1.36, 1.52, 1.4, 1.48, 1.4, 1.32, 1.3, 1.3, 1.36, 1.32, 1.3, 1.25, 1.24, 1.23, 1.25, 1.22, 1.18, 1.18, 1.18, 1.16, 1.17, 1.3, 1.21, 1.21, 1.2, 1.22, 1.51, 1.56, 1.95, 1.82, 1.64, 1.7, 1.7, 1.67, 1.58, 1.59, 1.55, 1.53, 1.51, 1.53, 1.49, 1.48, 1.54, 1.5, 1.6, 1.59, 1.53, 1.5, 1.48, 1.48, 1.59, 1.69, 1.62, 1.77, 1.7, 1.6, 1.69, 1.61, 1.62, 1.53, 1.51, 1.52, 1.49, 1.47, 1.45, 1.45, 1.43, 1.42, 1.44, 1.39, 1.37, 1.36, 1.35, 1.35, 1.35, 1.35, 1.35, 1.36, 1.34, 1.33, 1.47, 1.37, 1.35, 1.32, 1.32, 1.3, 1.3, 1.3, 1.28, 1.29, 1.28, 1.48, 1.6, 1.61, 1.93, 1.81, 1.7, 1.68, 1.65, 1.61, 1.6, 1.57, 1.56, 1.58], "six": [1.0, 0.986, 0.981, 0.981, 0.981, 0.981, 0.981, 0.981, 0.981, 1.02, 0.923, 0.932, 0.928, 0.932, 0.929, 0.929, 0.925, 0.92, 0.92, 0.92, 0.931, 0.938, 0.935, 0.916, 0.909, 0.909, 0.882, 0.899, 0.905, 0.894, 0.902, 0.95, 0.801, 0.806, 0.805, 0.796, 0.798, 0.833, 1.02, 1.1, 1.19, 1.12, 1.06, 1.02, 1.07, 1.02, 1.05, 1.14, 1.01, 0.999, 0.986, 0.992, 0.98, 0.93, 0.963, 0.958, 0.938, 0.92, 0.896, 0.895, 0.864, 0.861, 0.869, 0.893, 0.938, 0.895, 1.04, 1.07, 1.28, 1.18, 1.26, 1.28, 1.37, 1.46, 1.43, 1.35, 1.3, 1.34, 1.45, 1.69, 2.0, 1.81, 2.0, 1.95, 1.78, 1.78, 1.78, 1.8, 1.77, 1.79, 1.74, 1.73, 1.72, 1.72, 1.72, 1.72, 1.72, 1.77, 1.75, 1.8, 1.89, 1.87, 1.9, 1.92, 2.12, 3.13, 3.28, 4.46, 4.38, 3.86, 4.1, 4.35, 4.25, 3.89, 3.88, 3.88, 3.85, 3.88, 3.92, 3.93, 3.94, 3.89, 3.92, 4.08, 4.1, 4.0, 3.83, 3.79, 3.8, 4.05, 4.25, 4.11, 4.61, 4.42, 4.11, 4.77, 4.44, 4.45, 4.34, 4.25, 4.26, 4.22, 4.21, 4.21, 4.21, 4.18, 4.11, 4.25, 4.0, 3.97, 3.97, 3.97, 3.96, 3.94, 3.9, 3.86, 3.98, 3.88, 3.92, 4.41, 4.23, 3.96, 3.78, 3.79, 3.78, 3.76, 3.76, 3.7, 3.73, 3.69, 4.4, 4.84, 4.7, 5.21, 5.05, 4.69, 4.67, 4.51, 4.43, 4.43, 4.43, 4.43, 4.43]};
+
+// ── 그리기 도구
+const T=(x,y,s,a='middle',o='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" ${o}>${esc(s)}</text>`;
+const L=(x1,y1,x2,y2,o)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" ${o}/>`;
+const path=(v,x,y,o)=>{let p='',on=0;v.forEach((q,i)=>{if(q==null){on=0;return}p+=(on?'L':'M')+x(i).toFixed(1)+' '+y(q).toFixed(1);on=1});return `<path d="${p}" fill="none" stroke-linejoin="round" ${o}/>`};
+const fmt=v=>v>=1000?Math.round(v).toLocaleString('en-US'):String(+v.toPrecision(4));
+const day=(s,n)=>{const d=new Date(Date.parse(s)+n*864e5);return [d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()]};
+const jobs=new Map(),ro=new ResizeObserver(es=>es.forEach(e=>jobs.get(e.target)?.()));
+const draw=(el,f)=>{jobs.set(el,()=>{const w=el.clientWidth;if(w>0&&w!==el._w){el._w=w;el.innerHTML=f(w,+el.getAttribute('height'))}});ro.observe(el);jobs.get(el)()};
+const redraw=el=>{el._w=0;jobs.get(el)?.()};
+
+draw($('dumb'),(w,h)=>{const lo=Math.log(.75),hi=Math.log(20),t=8,b=h-34,l=26,y=v=>b-(Math.log(v)-lo)/(hi-lo)*(b-t),R=w-34,sx=(R-l)/36,x=i=>l+sx*(i+.5);let s='';
+ for(const v of[2,5,10])s+=L(l,y(v),R,y(v),'stroke="var(--soft)" stroke-opacity=".35"')+T(l-6,y(v)+4,v,'end');
+ s+=L(l,y(1),R,y(1),'stroke="var(--ink)" stroke-dasharray="5 4"')+T(l-6,y(1)+4,1,'end')+T(R+6,y(1)+4,'본전','start');
+ M.forEach((m,i)=>{const a=+m.pre,c=+m.post,k=m.g==='통과',r=Math.min(5.5,sx*.42);s+=L(x(i),y(a),x(i),y(c),`stroke="var(--soft)" stroke-width="${k?2:1.3}"`)+`<circle cx="${x(i).toFixed(1)}" cy="${y(a).toFixed(1)}" r="${r*.8}" fill="var(--card)" stroke="var(--soft)" stroke-width="1.5"/><circle cx="${x(i).toFixed(1)}" cy="${y(c).toFixed(1)}" r="${k?r*1.15:r*.85}" fill="${k?'var(--ink)':'var(--mut)'}"/>`});
+ let i=0;for(const g of Object.keys(RULE)){const n=M.filter(m=>m.g===g).length,x0=l+sx*i+2,x1=l+sx*(i+n)-2;s+=L(x0,h-24,x1,h-24,`stroke="var(--ink)" stroke-width="${g==='통과'?3:1}"`)+T((x0+x1)/2,h-6,sx*n>62?`${g} ${n}`:g,'middle',g==='통과'?'font-weight="600"':'');i+=n}return s});
+
+draw($('exits'),(w,h)=>{const b=h-46,t=34,y=v=>b-v/1.8*(b-t),sx=w/5,bw=Math.min(26,sx*.36);let q0='',s=`<rect x="0" y="4" width="11" height="11" rx="2" fill="var(--soft)"/>`+T(17,14,'무작위 날짜에 매수','start')+`<rect x="146" y="4" width="11" height="11" rx="2" fill="var(--btn)"/>`+T(163,14,'영상 신호에 매수','start');
+ EXIT.forEach(([n,a,c],i)=>{const x=sx*(i+.5);s+=`<rect x="${x-bw-1}" y="${y(a)}" width="${bw}" height="${b-y(a)}" rx="3" fill="var(--soft)"/><rect x="${x+1}" y="${y(c)}" width="${bw}" height="${b-y(c)}" rx="3" fill="var(--btn)"/>`;const hz='stroke="var(--card)" stroke-width="4" paint-order="stroke" ';q0+=T(x+1+bw/2,y(c)-6,c.toFixed(2),'middle',hz+'font-weight="600"')+(sx>66?T(x-1-bw/2-3,y(a)-6,a.toFixed(2),'middle',hz):'');n.split('\n').forEach((q,j)=>s+=T(x,b+18+j*16,q))});
+ return s+L(0,y(1),w,y(1),'stroke="var(--mut)" stroke-dasharray="4 4"')+q0});
+
+draw($('yr'),(w,h)=>{const b=h-28,t=26,y=v=>b-v/36*(b-t),sx=w/9;let s='';YEAR.forEach(([n,v],i)=>{const x=sx*i+sx*.16,k=v<12;s+=`<rect x="${x}" y="${y(36)}" width="${sx*.68}" height="${b-y(36)}" rx="4" fill="var(--card)" fill-opacity=".5"/><rect x="${x}" y="${y(v)}" width="${sx*.68}" height="${b-y(v)}" rx="4" fill="${k?'var(--btn)':'var(--soft)'}"/>`+T(x+sx*.34,y(v)-6,v,'middle',k?'font-weight="600"':'')+T(x+sx*.34,h-8,"'"+String(n).slice(2))});return s});
+
+draw($('acct'),(w,h)=>{const small=w<560,N=ACC.six.length,l=30,r=small?96:176,t=12,b=h-26,mx=5.4,y=v=>b-v/mx*(b-t),x=i=>l+i/(N-1)*(w-l-r);let s='';
+ for(let v=0;v<=5;v++)s+=L(l,y(v),w-r,y(v),`stroke="${v===1?'var(--mut)':'var(--line)'}" ${v===1?'stroke-dasharray="5 4"':''}`)+T(l-8,y(v)+4,v,'end');
+ for(let q=2022;q<=2026;q++)s+=T(x((Date.UTC(q,0,1)-Date.UTC(2022,0,1))/864e6),h-6,small?"'"+String(q).slice(2):q,'start');
+ const S=[['hold',small?'비트코인':'비트코인 보유','var(--soft)',1.5,''],['all',small?'36개':'36개 전부','var(--mut)',2,'stroke-dasharray="2 3"'],['trend',small?'200일선':'200일선 위에서만','var(--mut)',2,''],['six',small?'6개':'통과한 6개 (사후 선정)','var(--ink)',3,'']];
+ for(const[k,n,c,sw,o]of S){const v=ACC[k],e=v[v.length-1];s+=path(v,x,y,`stroke="${c}" stroke-width="${sw}" ${o}`)+T(w-r+8,y(e)+4,n+' '+e.toFixed(2)+(small?'':'배'),'start',k==='six'?'font-weight="600"':'')}
+ return s});
+
+// ── 캔들, 계좌 곡선 (charts.json)
+let C={};
+const candle=(r,big)=>(w,h)=>{const n=r.k.length,l=8,rr=big?58:8,t=34,b=h-(big?26:10);let lo=r.stop,hi=0;for(const k of r.k){lo=Math.min(lo,k[2]);hi=Math.max(hi,k[1])}const pd=(hi-lo)*.05;lo-=pd;hi+=pd*(big?1:2);
+ const y=v=>b-(v-lo)/(hi-lo)*(b-t),sx=(w-l-rr)/n,x=i=>l+sx*(i+.5);let s='';
+ if(big){const p0=10**Math.floor(Math.log10((hi-lo)/4)),st=p0*[1,2,2.5,5,10].find(q=>q*p0>=(hi-lo)/5);for(let v=Math.ceil(lo/st)*st;v<hi;v+=st){s+=L(l,y(v),w-rr,y(v),'stroke="var(--line)"')+T(w-rr+6,y(v)+4,fmt(v),'start')}const g=w<440?3:5;for(let i=0;i<g;i++){const j=Math.round((n-1)*i/(g-1)),d=day(r.start,j*r.step);s+=T(x(j),h-6,`${String(d[0]).slice(2)}.${d[1]}.${d[2]}`,i===0?'start':i===g-1?'end':'middle')}}
+ r.k.forEach((k,i)=>{const u=k[3]>=k[0],a=y(Math.max(k[0],k[3])),q=Math.max(1,y(Math.min(k[0],k[3]))-a);s+=L(x(i),y(k[1]),x(i),y(k[2]),'stroke="var(--mut)" stroke-width="1"')+`<rect x="${(x(i)-sx*.36).toFixed(1)}" y="${a.toFixed(1)}" width="${(sx*.72).toFixed(1)}" height="${q.toFixed(1)}" fill="${u?'var(--card)':'var(--mut)'}" stroke="var(--mut)" stroke-width=".7"/>`});
+ if(big)r.lines.forEach((q,i)=>s+=path(q.v.map(v=>v!=null&&v>=lo&&v<=hi?v:null),x,y,`stroke="var(--ink)" stroke-width="1.6" ${i?'stroke-dasharray="6 4"':''}`));
+ s+=L(x(r.i0),y(r.stop),x(r.i1),y(r.stop),'stroke="var(--mut)" stroke-width="1.8" stroke-dasharray="2 4"');
+ const z=big?7:6;for(const[i,p,d]of r.fills){const v=d>0?r.k[i][2]:r.k[i][1],yy=d>0?Math.min(y(v)+6,b-z):y(v)-6;s+=`<path d="M${x(i)} ${yy}l${z} ${d*z*1.6}h${-2*z}z" fill="var(--ink)" stroke="var(--card)" stroke-width="1.5"/>`}
+ const e=r.fills[r.fills.length-1],lx=Math.min(Math.max(x(e[0]),46),w-rr-46);let ey=y(r.k[e[0]][1])-24;r.k.forEach((k,i)=>{if(Math.abs(x(i)-lx)<48)ey=Math.min(ey,y(k[1])-9)});ey=Math.max(14,ey);s+=T(lx,ey,`매도 +${r.ret}%`,'middle','font-weight="600" stroke="var(--'+(big?'card':'img')+')" stroke-width="4" paint-order="stroke"');return s};
+const equity=r=>(w,h)=>{const B=C[0].eq,v=r.eq,n=v.length,l=34,b=h-26,t=10,mx=Math.max(...B,...v)*1.15,mn=Math.min(...B,...v)*.88,y=q=>b-Math.log(q/mn)/Math.log(mx/mn)*(b-t),x=i=>l+i/(n-1)*(w-l-4),at=q=>(Date.UTC(q,0,1)-Date.UTC(2018,0,1))/864e5/14;let s=`<rect x="${x(at(2022))}" y="${t}" width="${x(n-1)-x(at(2022))}" height="${b-t}" fill="var(--sec)"/>`;
+ for(const q of[.1,.2,.5,1,2,5,10,20,50])if(q>mn&&q<mx)s+=L(l,y(q),w-4,y(q),`stroke="${q===1?'var(--mut)':'var(--line)'}" ${q===1?'stroke-dasharray="4 4"':''}`)+T(l-6,y(q)+4,q,'end');
+ for(const q of[2018,2020,2022,2024,2026])s+=T(x(at(q)),h-6,"'"+String(q).slice(2),'start');return s+path(B,x,y,'stroke="var(--soft)" stroke-width="1.5"')+path(v,x,y,'stroke="var(--ink)" stroke-width="2.4"')};
+
+// ── 매매법 목록
+let tab='통과';const gs=Object.keys(RULE),list=$('list');
+const pics=()=>{for(const p of list.querySelectorAll('svg.ch')){const r=C[p.dataset.i];if(r)draw(p,candle(r,0))}};
+const dots=()=>{const n=list.children.length,p=Math.max(1,Math.round(list.clientWidth/(list.children[0]?.offsetWidth||1))),k=Math.ceil(n/p),end=list.scrollLeft>=list.scrollWidth-list.clientWidth-4,c=end?k-1:Math.round(list.scrollLeft/list.clientWidth);$('dots').innerHTML=k>1?Array.from({length:k},(_,i)=>`<i class="${i===c?'on':''}"></i>`).join(''):''};
+const show=()=>{$('tabs').innerHTML=gs.map(g=>`<button role="tab" aria-selected="${g===tab}" data-g="${g}">${g} ${M.filter(m=>m.g===g).length}</button>`).join('');$('rule').textContent=RULE[tab];
+ const a=M.filter(m=>m.g===tab);list.className='rail'+(a.length>3?' cut':'');$('all').textContent=`${tab} ${a.length}개 모두 보기`;
+ list.innerHTML=a.map(m=>`<article class="card m"><div class="pic"><svg class="ch" data-i="${m.id}" height="196" role="img" aria-label="${esc(m.name)} 매매 예시 차트"></svg></div><div class="txt"><h3>${esc(m.name)}</h3><p class="mut sm">${esc(m.idea)}</p><div class="foot"><span class="sm mut">2022년 이후 손익비<b style="color:var(--ink)">${m.post}</b></span><button class="pill" data-m="${m.id}" aria-label="${esc(m.name)} 자세히 보기">보기</button></div></div></article>`).join('');list.scrollLeft=0;pics();arrows()};
+$('tabs').onclick=e=>{const g=e.target.dataset.g;if(g){tab=g;show();$('tabs').querySelector(`[data-g="${g}"]`).focus()}};
+$('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){tab=gs[(gs.indexOf(tab)+d+4)%4];show();$('tabs').querySelector(`[data-g="${tab}"]`).focus()}};
+$('all').onclick=()=>{list.classList.remove('cut');pics()};
+// ── 가로 넘기기
+const nav=[...document.querySelectorAll('[data-rail]')];
+const arrows=()=>{dots();for(const b of nav){const r=$(b.dataset.rail);b.disabled=b.dataset.d<0?r.scrollLeft<4:r.scrollLeft>r.scrollWidth-r.clientWidth-4}};
+const go=(r,d)=>r.scrollBy({left:d*r.clientWidth*.98,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+nav.forEach(b=>b.onclick=()=>go($(b.dataset.rail),+b.dataset.d));
+for(const i of['list','exp']){$(i).addEventListener('scroll',arrows,{passive:true});$(i).addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&e.target===$(i)){e.preventDefault();go($(i),d)}})}
+addEventListener('resize',arrows);
+
+// ── 조언, 실험, 표
+const card=a=>`<div class="card q"><i aria-hidden="true">${a[1]}</i><span class="who">${esc(a[0])}</span><h3>${esc(a[2])}</h3><span class="tag ${a[3].endsWith('맞음')?'yes':''}">${a[3]}</span><p class="mut sm">${esc(a[4])}</p></div>`;
+$('first').innerHTML=card(ADV[0]);$('rest').innerHTML=ADV.slice(1).map(card).join('');
+$('more').onclick=()=>{const h=$('rest').hidden;$('rest').hidden=!h;$('more').setAttribute('aria-expanded',h);$('more').textContent=h?'접기':'나머지 조언 8개 보기'};
+$('exp').innerHTML=TEST.map(([n,t,a,v,k])=>`<article class="card m"><div class="pic"><div class="hb"><span>기준</span><i style="width:${1.35/2.04*100}%"></i><b>1.35</b></div><div class="hb k"><span>추가</span><i style="width:${v/2.04*100}%"></i><b>${v.toFixed(2)}</b></div><span class="sm">2022년 이후 손익비 중앙값</span></div><div class="txt"><h3>${n}</h3><p class="mut sm">${t}</p><div class="foot"><span class="sm mut">2018~21년<b class="v">2.7 → ${a}</b></span><span class="tag ${v>1.5?'yes':''}">${k}</span></div></div></article>`).join('');
+$('abr').innerHTML=AB.map(([n,c,a,b])=>`<div class="ab"><span><b style="font-weight:600">${n}</b> <span class="mut">${c}</span></span><div class="bars"><span class="k"><i style="width:${b/2.9*84}%"></i>${b.toFixed(2)}</span><span><i style="width:${a/2.9*84}%"></i>${a.toFixed(2)}</span></div></div>`).join('');
+$('rows').innerHTML=M.map(m=>`<tr><td class="name"><button data-m="${m.id}">${esc(m.name)}</button></td><td>${m.g}</td><td>${m.claim}</td><td>${m.pre}</td><td>${m.post}</td><td>${m.out}</td><td>${m.win}</td><td>${m.n}</td><td>${m.cagr}</td><td>${m.mdd}</td></tr>`).join('');
+
+// ── 상세 창
+const open=id=>{const m=M.find(q=>q.id===id),r=C[id];if(!m)return;
+ $('d').innerHTML=`<div class="top"><div><h2 id="dn">${esc(m.name)}</h2> <span class="tag ${m.g==='통과'?'yes':''}">${m.g}</span><p class="mut">${esc(m.idea)}</p></div><button class="arrow" id="x" aria-label="닫기">${X}</button></div>
+ ${r?`<div class="pair"><figure class="card"><figcaption>영상 속 예시: ${r.sym} ${r.buy} 매수, ${r.sell} 매도 +${r.ret}%${r.note?` (${r.note})`:''}</figcaption><div class="lg">${r.lines.map((q,i)=>`<span><i class="${i?'da':''}"></i>${esc(q.n)}</span>`).join('')}<span><i class="st"></i>처음 손절선</span></div><svg class="ch" id="c1" height="300" role="img" aria-label="매매 예시 캔들 차트"></svg></figure><figure class="card"><figcaption>2018년부터 굴린 계좌 (배)</figcaption><div class="lg"><span><i></i>이 매매법</span><span><i style="border-color:var(--soft)"></i>비트코인 보유</span></div><svg class="ch" id="c2" height="300" role="img" aria-label="계좌 곡선"></svg></figure></div>`:''}
+ <dl class="card"><div><dt>사는 날</dt><dd>${esc(m.buy)}</dd></div><div><dt>손절</dt><dd>${esc(m.stop)}</dd></div><div><dt>파는 날</dt><dd>${esc(m.sell)}</dd></div></dl>
+ <div class="nums">${[['2022년 이후 손익비',m.post,1],['2018~21년 손익비',m.pre],['채널 주장',m.claim],['나머지 코인 2022~',m.out],['연수익 2022~',m.cagr],['최대 낙폭 2022~',m.mdd],['승률',m.win],['매매 수',m.n]].map(([a,b,k])=>`<div class="card ${k?'k':''}"><span class="sm mut">${a}</span><b>${b}</b></div>`).join('')}</div>
+ <p>${esc(m.ev)}</p><div><a class="pill" href="https://www.youtube.com/watch?v=${m.vid}">영상 보기</a></div>`;
+ $('dlg').showModal();$('dlg').scrollTop=0;$('x').onclick=()=>$('dlg').close();if(r){draw($('c1'),candle(r,1));draw($('c2'),equity(r))}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)open(+b.dataset.m);else if(e.target===$('dlg'))$('dlg').close()});
+show();
+fetch('charts.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{a.forEach(o=>C[o.id]=o);pics()}).catch(()=>{$('rule').textContent+=' 차트를 불러오지 못했습니다. 새로고침해 주세요.'});
+}
+</script>
+</body>
+</html>

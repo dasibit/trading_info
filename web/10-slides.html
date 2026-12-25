@@ -1,10 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>포지션 사이징 강의: 얼마나 살 것인가</title>
-<style>*{box-sizing:border-box}h1,h2,h3,h4,p,ul,ol,pre,figure,table{margin:0}
-.v-wrap{width:min(100%,1280px);margin:0 auto 24px;aspect-ratio:16/9;overflow:hidden;position:relative;box-shadow:0 1px 6px #0004}
-.v-in{width:1920px;height:1080px;transform-origin:0 0;position:absolute;left:0;top:0}
-.v-in>section{position:relative;width:1920px;height:1080px;overflow:hidden}
-.v-in aside{display:none}</style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>포지션 사이징 강의: 얼마나 살 것인가</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Hahmlet:wght@400;600;700;900&display=swap">
+<style>*{box-sizing:border-box}h1,h2,h3,h4,p,ul,ol,pre,figure,table{margin:0}</style>
 <style>section { padding:128px; box-sizing:border-box; background:#F6F5F0; color:#33433F; font-family:'IBM Plex Sans KR', Arial, sans-serif; font-size:32px; line-height:1.5; word-break:keep-all; }
 section.tint { background:#E6EBE5; }
 section.dark { background:#12312B; color:#C9DAD3; }
@@ -39,7 +35,15 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 .tight th { padding:8px 20px; }
 .foot a { color:#B93E1B; }
 </style>
-<style>html,body{margin:0;background:#777;padding:12px 0}</style></head><body>
+<style>html,body{margin:0;background:#e9ebee}body{counter-reset:page slide;padding:16px 12px 48px}
+.v-wrap{width:100%;max-width:1200px;margin:22px auto 0;aspect-ratio:16/9;overflow:hidden;position:relative;background:#fff;box-shadow:0 1px 5px #0003}
+.v-in{width:1920px;height:1080px;transform-origin:0 0;position:absolute;left:0;top:0;transform:scale(.3)}
+.v-in>section{position:relative;width:1920px;height:1080px;overflow:hidden}
+.v-in .fragment{opacity:1!important;visibility:visible!important;transform:none!important}
+.v-back,.v-title,.v-note{max-width:1200px;margin:0 auto;font:400 16px/1.7 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#22272e}
+.v-title{font-size:22px;font-weight:700;line-height:1.4;padding-top:6px}.v-back a{color:#1f5fbf}
+.v-note{background:#fff;padding:8px 14px;border-top:1px solid #d9dde2}.v-note summary{cursor:pointer;color:#515a66;font-size:14px}.v-note div{white-space:pre-line;padding:8px 0;overflow-wrap:anywhere}</style></head><body>
+<p class="v-back"><a href="../index.html">← 목록으로</a></p><div class="v-title">포지션 사이징 강의: 얼마나 살 것인가</div>
 <div class="v-wrap"><div class="v-in"><section id="cover" class="dark" data-transition="fade">
 <div style="position:absolute;left:1240px;top:0;width:680px;height:1080px;background:#1B443B;box-sizing:border-box">
 <div style="position:absolute;left:90px;top:820px;width:120px;height:260px;background:#3F7566"></div>
@@ -52,11 +56,11 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <p class="lead" style="margin-top:48px;width:960px">무엇을 살지 고른 다음, 비중을 정하고 늘리고 줄이는 방법</p>
 </div>
 <p class="foot">원자료: X @FlippieFinance, 8쪽 안내서 (2026년 12월 23일 게시)</p>
-<aside>안녕하세요. 오늘은 종목 고르는 법을 다루지 않습니다. 이미 고른 종목을 얼마나 살지, 언제 늘리고 언제 줄일지를 다룹니다.
-원자료는 X의 @FlippieFinance 계정이 올린 8쪽짜리 영문 안내서입니다. 그 안의 개념과 숫자를 바탕으로, 강의에 맞게 순서를 다시 짜고 계산 예제와 실습을 더했습니다.
-교육용 자료이며 특정 종목이나 비중을 권하는 내용이 아닙니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>1장 설명 노트</summary><div>안녕하세요. 오늘은 종목 고르는 법을 다루지 않습니다. 이미 고른 종목을 얼마나 살지, 언제 늘리고 언제 줄일지를 다룹니다.
+원자료는 X의 @FlippieFinance 계정이 올린 8쪽짜리 영문 안내서입니다. 그 안의 개념과 숫자를 바탕으로, 강의에 맞게 순서를 다시 짜고 계산 예제와 실습을 더했습니다.
+교육용 자료이며 특정 종목이나 비중을 권하는 내용이 아닙니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="map">
 <p class="eyebrow">강의 흐름</p>
 <h2>네 단계로 배우는 비중 관리</h2>
@@ -69,11 +73,11 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <tr><td class="hot">실습</td><td class="key">내 계좌에 적용하면?</td><td>종합 사례 1개, 문제 4개</td></tr>
 </table>
 <p class="foot">수업이 끝나면 각자 작성한 한 장 계획서가 남습니다.</p>
-<aside>전체 흐름입니다. 1부에서 비중이 중요한 이유를 숫자로 확인하고, 2부에서 처음 비중을 정합니다. 3부는 보유 중의 규칙, 4부는 점검과 계획서입니다.
-마지막에 실습 문제가 있으니 계산기를 준비해 주세요.
-시작 질문: 최근에 산 종목을 떠올려 보세요. 종목을 고르는 데 쓴 시간과 금액을 정하는 데 쓴 시간은 각각 얼마였나요?</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>2장 설명 노트</summary><div>전체 흐름입니다. 1부에서 비중이 중요한 이유를 숫자로 확인하고, 2부에서 처음 비중을 정합니다. 3부는 보유 중의 규칙, 4부는 점검과 계획서입니다.
+마지막에 실습 문제가 있으니 계산기를 준비해 주세요.
+시작 질문: 최근에 산 종목을 떠올려 보세요. 종목을 고르는 데 쓴 시간과 금액을 정하는 데 쓴 시간은 각각 얼마였나요?</div></details>
 <div class="v-wrap"><div class="v-in"><section id="same-stock">
 <p class="eyebrow">1부 · 비중이 왜 결과를 가르나</p>
 <h2>같은 종목, 같은 하락, 다른 계좌</h2>
@@ -88,12 +92,12 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <p><span class="key">계좌 손실 = 비중 × 종목 하락률.</span> 종목 판단은 똑같이 틀렸지만 A는 넘어갈 수 있고, B는 긴 회복 구간에 들어갑니다.</p>
 </div>
 <p class="foot">수치: 원자료 1쪽의 교육용 예시</p>
-<aside>A와 B는 같은 실수를 했습니다. 차이는 주문 화면에서 몇 초 만에 정한 금액뿐입니다.
+
+</section>
+</div></div><details class="v-note"><summary>3장 설명 노트</summary><div>A와 B는 같은 실수를 했습니다. 차이는 주문 화면에서 몇 초 만에 정한 금액뿐입니다.
 계산을 직접 보여 주세요. 5% 곱하기 50%는 2.5%, 30% 곱하기 50%는 15%입니다.
 회복 수익률은 1 나누기 0.975 빼기 1이 약 2.6%, 1 나누기 0.85 빼기 1이 약 17.6%입니다. 이 공식은 다음 장에서 설명합니다.
-질문: 여러분의 가장 큰 종목이 내일 반 토막 나면 계좌는 몇 퍼센트 줄어드나요?</aside>
-</section>
-</div></div>
+질문: 여러분의 가장 큰 종목이 내일 반 토막 나면 계좌는 몇 퍼센트 줄어드나요?</div></details>
 <div class="v-wrap"><div class="v-in"><section id="recovery">
 <p class="eyebrow">1부 · 비중이 왜 결과를 가르나</p>
 <h2>깊이 빠질수록 가팔라지는 회복</h2>
@@ -127,11 +131,11 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 </div>
 <p style="position:absolute;left:1300px;top:660px;width:492px">손실 뒤에는 줄어든 원금으로 벌어야 합니다. 그래서 같은 퍼센트의 수익으로는 돌아오지 못합니다.</p>
 <p class="foot">수치: 원자료 2쪽의 회복 계산 표 (산술 계산으로 재확인)</p>
-<aside>100만 원이 50만 원이 되면 50% 손실입니다. 50만 원이 다시 100만 원이 되려면 두 배, 즉 100% 수익이 필요합니다.
-10% 손실은 11.1%로 돌아오지만 75% 손실은 네 배가 되어야 합니다.
-핵심은 비대칭입니다. 손실이 커질수록 필요한 수익률은 훨씬 빠르게 늘어납니다. 그래서 큰 손실을 피하는 일이 큰 수익을 노리는 일보다 먼저입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>4장 설명 노트</summary><div>100만 원이 50만 원이 되면 50% 손실입니다. 50만 원이 다시 100만 원이 되려면 두 배, 즉 100% 수익이 필요합니다.
+10% 손실은 11.1%로 돌아오지만 75% 손실은 네 배가 되어야 합니다.
+핵심은 비대칭입니다. 손실이 커질수록 필요한 수익률은 훨씬 빠르게 늘어납니다. 그래서 큰 손실을 피하는 일이 큰 수익을 노리는 일보다 먼저입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="grid">
 <p class="eyebrow">1부 · 비중이 왜 결과를 가르나</p>
 <h2>비중과 하락률로 미리 보는 계좌 손실</h2>
@@ -146,12 +150,12 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <p><span class="key">활동.</span> 가장 큰 종목의 비중을 찾고, −50% 칸을 읽어 보세요. 그 손실을 견딜 수 없다면 비중이 큰 것입니다.</p>
 </div>
 <p class="foot">강의용으로 추가한 표. 나머지 종목은 가격이 그대로라고 가정했으며, 주황색은 계좌 손실 15% 이상입니다.</p>
-<aside>이 표는 원자료에 없고, 앞의 두 공식을 합쳐 강의용으로 만든 것입니다.
+
+</section>
+</div></div><details class="v-note"><summary>5장 설명 노트</summary><div>이 표는 원자료에 없고, 앞의 두 공식을 합쳐 강의용으로 만든 것입니다.
 읽는 법: 비중 20% 종목이 50% 빠지면 계좌는 10% 줄고, 본전까지 11.1%가 필요합니다.
 실제 하락장에서는 다른 종목도 함께 빠지기 쉬우므로, 이 표는 한 종목만 문제가 생긴 경우의 최소 추정치로 보세요.
-2분 동안 각자 자기 숫자를 찾아보게 하세요.</aside>
-</section>
-</div></div>
+2분 동안 각자 자기 숫자를 찾아보게 하세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="control" class="accent">
 <p class="eyebrow">1부 정리</p>
 <p style="font-family:'Hahmlet', Georgia, serif;font-size:84px;font-weight:700;line-height:1.3;color:#F6F5F0;margin-top:88px">주가는 내 뜻대로 안 되지만<br>보유량은 내가 정합니다</p>
@@ -160,11 +164,11 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <div class="col" style="gap:12px"><h3>너무 크게 샀을 때</h3><p>괜찮은 종목이라도 한 번의 하락이 계좌 전체를 흔듭니다.</p></div>
 <div class="col" style="gap:12px"><h3>목표로 삼을 크기</h3><p>판단이 틀려도 며칠 속상한 정도로 끝나고, 한 해를 망치지는 않는 비중입니다.</p></div>
 </div>
-<aside>1부의 결론입니다. 투자에서 우리가 온전히 정할 수 있는 것은 얼마나 가질지입니다.
-비중의 실수는 양쪽에 있습니다. 작아도 문제, 커도 문제입니다. 다만 피해의 크기는 같지 않습니다. 너무 작으면 기회를 놓치고, 너무 크면 회복하기 어려운 손실을 봅니다.
-원자료는 투자자가 시간의 95%를 종목 선택에, 5%를 비중에 쓴다고 말합니다. 출처가 제시되지 않은 수치이니 통계가 아니라 강조 표현으로 소개해 주세요.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>6장 설명 노트</summary><div>1부의 결론입니다. 투자에서 우리가 온전히 정할 수 있는 것은 얼마나 가질지입니다.
+비중의 실수는 양쪽에 있습니다. 작아도 문제, 커도 문제입니다. 다만 피해의 크기는 같지 않습니다. 너무 작으면 기회를 놓치고, 너무 크면 회복하기 어려운 손실을 봅니다.
+원자료는 투자자가 시간의 95%를 종목 선택에, 5%를 비중에 쓴다고 말합니다. 출처가 제시되지 않은 수치이니 통계가 아니라 강조 표현으로 소개해 주세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="buckets">
 <p class="eyebrow">2부 · 처음에 얼마로 정하나</p>
 <h2>먼저 역할부터 나누는 세 가지 버킷</h2>
@@ -179,11 +183,11 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <div><h3>핵심: 10년을 들고 갈 사업</h3><p>검증됐고, 이익을 내며, 경쟁 우위가 오래갑니다. 5년 동안 시장이 닫혀도 편히 잘 수 있는 기업입니다.</p></div>
 </div>
 <p class="foot">도형의 너비는 순서를 나타낼 뿐, 권장 비율이 아닙니다.</p>
-<aside>비중을 정하기 전에 이 종목이 내 계좌에서 무슨 일을 하는지부터 정합니다. 역할이 다르면 위험이 다르고, 위험이 다르면 크기도 달라야 합니다.
-아래에서 위로 쌓습니다. 핵심이 토대이고, 그 위에 성장, 맨 위에 작은 투기가 올라갑니다.
-주의: 원자료는 버킷별 비율을 숫자로 제시하지 않습니다. 가장 큰 몫이 핵심이라는 순서만 말합니다. 수강생이 비율을 물으면 정답은 없고 각자 정할 몫이라고 답해 주세요.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>7장 설명 노트</summary><div>비중을 정하기 전에 이 종목이 내 계좌에서 무슨 일을 하는지부터 정합니다. 역할이 다르면 위험이 다르고, 위험이 다르면 크기도 달라야 합니다.
+아래에서 위로 쌓습니다. 핵심이 토대이고, 그 위에 성장, 맨 위에 작은 투기가 올라갑니다.
+주의: 원자료는 버킷별 비율을 숫자로 제시하지 않습니다. 가장 큰 몫이 핵심이라는 순서만 말합니다. 수강생이 비율을 물으면 정답은 없고 각자 정할 몫이라고 답해 주세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="bucket-test">
 <p class="eyebrow">2부 · 처음에 얼마로 정하나</p>
 <h2>버킷을 가르는 기준표</h2>
@@ -197,11 +201,11 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <p><span class="key">활동.</span> 보유 종목 옆에 핵심, 성장, 투기 중 하나를 적어 보세요. 답이 막힌 종목부터 살펴봅니다.</p>
 </div>
 <p class="foot">앞의 네 열은 원자료 3쪽 내용, ‘스스로 묻기’ 열은 강의용으로 정리한 질문입니다.</p>
-<aside>표를 가로로 한 줄씩 읽어 주세요. 역할, 위험, 확인 질문이 이어집니다.
-특히 투기는 0이 될 수 있다고 전제하고 시작합니다. 그래야 금액이 저절로 작아집니다.
-흔한 함정: 손실이 난 투기 종목을 나중에 핵심이라고 바꿔 부르는 경우입니다. 버킷은 사기 전에 적어 두어야 합니다. 이 함정은 강의용으로 덧붙인 설명입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>8장 설명 노트</summary><div>표를 가로로 한 줄씩 읽어 주세요. 역할, 위험, 확인 질문이 이어집니다.
+특히 투기는 0이 될 수 있다고 전제하고 시작합니다. 그래야 금액이 저절로 작아집니다.
+흔한 함정: 손실이 난 투기 종목을 나중에 핵심이라고 바꿔 부르는 경우입니다. 버킷은 사기 전에 적어 두어야 합니다. 이 함정은 강의용으로 덧붙인 설명입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="matrix" class="tint">
 <p class="eyebrow">2부 · 처음에 얼마로 정하나</p>
 <h2>확신과 하방으로 고르는 크기</h2>
@@ -220,12 +224,12 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <div><h3>하방: 틀렸을 때의 피해</h3><p>과한 빚, 현금 소진, 큰 고객 한 곳 의존, 완벽을 이미 반영한 주가가 위험을 키웁니다.</p></div>
 <div><h3>큰 비중의 조건</h3><p>네 칸 중 한 칸뿐입니다. 두 조건을 함께 만족해야 합니다.</p></div>
 </div>
-<aside>버킷이 역할이라면, 매트릭스는 크기를 정하는 도구입니다.
+
+</section>
+</div></div><details class="v-note"><summary>9장 설명 노트</summary><div>버킷이 역할이라면, 매트릭스는 크기를 정하는 도구입니다.
 확신이 높아도 하방이 크면 작게 갑니다. 많은 분이 여기서 실수합니다. 잘 안다는 사실이 틀렸을 때의 피해를 줄여 주지는 않기 때문입니다.
 반대로 안전해 보여도 내가 잘 모르면 역시 작게 갑니다.
-질문: 여러분의 1등 종목은 어느 칸에 있나요?</aside>
-</section>
-</div></div>
+질문: 여러분의 1등 종목은 어느 칸에 있나요?</div></details>
 <div class="v-wrap"><div class="v-in"><section id="six-questions">
 <p class="eyebrow">2부 · 처음에 얼마로 정하나</p>
 <h2>매트릭스 자리를 찾는 여섯 가지 질문</h2>
@@ -250,12 +254,12 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <p>1~3번은 ‘예’가 좋은 신호이고, 4~6번은 ‘예’가 경고입니다. 여섯 개를 한꺼번에 더해 점수를 내면 안 됩니다.</p>
 </div>
 <p class="foot">질문 여섯 개: 원자료 5쪽을 우리말로 풀어 정리</p>
-<aside>한 종목을 골라 여섯 질문에 답해 보게 하세요. 3분이면 충분합니다.
+
+</section>
+</div></div><details class="v-note"><summary>10장 설명 노트</summary><div>한 종목을 골라 여섯 질문에 답해 보게 하세요. 3분이면 충분합니다.
 국내 기업은 전자공시시스템 DART의 사업보고서, 미국 기업은 SEC EDGAR의 10-K가 연차보고서에 해당합니다.
 2번에 아니오라고 답했다면 확신이 높다고 말하기 어렵습니다. 남의 요약만 읽은 상태이기 때문입니다.
-원자료는 몇 개 이상이면 높음이라는 기준선을 주지 않습니다. 판단은 각자의 몫입니다.</aside>
-</section>
-</div></div>
+원자료는 몇 개 이상이면 높음이라는 기준선을 주지 않습니다. 판단은 각자의 몫입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="cap">
 <p class="eyebrow">2부 · 처음에 얼마로 정하나</p>
 <h2>사기 전에 적어 두는 종목당 상한</h2>
@@ -269,10 +273,10 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <div class="col" style="gap:14px"><h3>숫자는 어떻게 고르나</h3><p>맞았을 때 의미가 있을 만큼 높고, 틀렸을 때 한 해가 무너지지 않을 만큼 낮은 선을 찾습니다.</p></div>
 </div>
 <p class="foot">원자료의 예시 상한은 10%입니다. 권장값이 아니라 계산을 보여 주기 위한 숫자입니다.</p>
-<aside>상한은 감정이 끼어들기 전에 정해야 합니다. 지금 이 자리에서 숫자 하나를 적어 보세요. 나중에 고쳐도 되지만, 고칠 때도 시장이 조용한 날에 고칩니다.
-숫자를 찾는 방법으로 1부의 손실 표를 다시 쓰세요. 그 종목이 50%, 75% 빠졌을 때 계좌 손실을 보고, 견딜 수 있는 칸에서 비중을 고르면 됩니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>11장 설명 노트</summary><div>상한은 감정이 끼어들기 전에 정해야 합니다. 지금 이 자리에서 숫자 하나를 적어 보세요. 나중에 고쳐도 되지만, 고칠 때도 시장이 조용한 날에 고칩니다.
+숫자를 찾는 방법으로 1부의 손실 표를 다시 쓰세요. 그 종목이 50%, 75% 빠졌을 때 계좌 손실을 보고, 견딜 수 있는 칸에서 비중을 고르면 됩니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="trim">
 <p class="eyebrow">3부 · 언제 늘리고 언제 줄이나</p>
 <h2>상한을 넘으면 넘친 만큼 줄이기</h2>
@@ -298,11 +302,11 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <p style="margin-top:36px">상한은 미리 한 약속이므로, 그 자리에서 다시 따지지 않습니다. 전부 파는 것이 아니라 선까지만 되돌립니다.</p>
 </div>
 <p class="foot">금액: 원자료 4쪽의 교육용 예시. ‘살 때’ 막대는 상한보다 낮게 시작했다는 뜻이며 정확한 값은 없습니다.</p>
-<aside>계산을 따라 해 봅시다. 3,000 나누기 22,000은 약 13.6%입니다. 상한 10%는 2,200유로이니 800유로를 줄입니다.
-판 돈이 현금으로 계좌에 남으면 전체 금액은 그대로 22,000유로이고, 비중은 정확히 10%가 됩니다. 돈을 계좌 밖으로 빼면 분모가 줄어 비중이 10%보다 조금 높습니다.
-실제로는 매매 비용과 세금이 있으니 매번 소액을 줄일지, 정기 점검일에 줄일지도 함께 정해 두면 좋습니다. 이 부분은 강의용 보충입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>12장 설명 노트</summary><div>계산을 따라 해 봅시다. 3,000 나누기 22,000은 약 13.6%입니다. 상한 10%는 2,200유로이니 800유로를 줄입니다.
+판 돈이 현금으로 계좌에 남으면 전체 금액은 그대로 22,000유로이고, 비중은 정확히 10%가 됩니다. 돈을 계좌 밖으로 빼면 분모가 줄어 비중이 10%보다 조금 높습니다.
+실제로는 매매 비용과 세금이 있으니 매번 소액을 줄일지, 정기 점검일에 줄일지도 함께 정해 두면 좋습니다. 이 부분은 강의용 보충입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="steps" class="tint">
 <p class="eyebrow">3부 · 언제 늘리고 언제 줄이나</p>
 <h2>절반으로 시작해 증거로 채우는 비중</h2>
@@ -318,11 +322,11 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <div><h3>치러야 할 비용</h3><p>오르는 종목에서 수익 일부를 놓칩니다. 그 대신 지는 종목을 전체 비중까지 키우는 일을 막습니다.</p></div>
 </div>
 <p class="foot">원자료 6쪽의 3단계 구조. ‘추가’ 단계의 정확한 비율은 제시되지 않았습니다.</p>
-<aside>전체 비중을 한 번에 사면 첫날의 판단이 맞아야만 합니다. 절반으로 시작하면 배울 시간이 생깁니다.
-여기서 전체란 계좌 전부가 아니라, 그 종목에 정해 둔 목표 비중 전체를 뜻합니다. 꼭 짚어 주세요.
-이 방식에는 비용이 있습니다. 바로 오르는 종목이라면 절반만 산 것이 아쉽습니다. 그 아쉬움이 지는 종목을 크게 키우지 않는 보험료라고 설명해 주세요.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>13장 설명 노트</summary><div>전체 비중을 한 번에 사면 첫날의 판단이 맞아야만 합니다. 절반으로 시작하면 배울 시간이 생깁니다.
+여기서 전체란 계좌 전부가 아니라, 그 종목에 정해 둔 목표 비중 전체를 뜻합니다. 꼭 짚어 주세요.
+이 방식에는 비용이 있습니다. 바로 오르는 종목이라면 절반만 산 것이 아쉽습니다. 그 아쉬움이 지는 종목을 크게 키우지 않는 보험료라고 설명해 주세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="proof">
 <p class="eyebrow">3부 · 언제 늘리고 언제 줄이나</p>
 <h2>비중을 늘릴 증거와 기다릴 신호</h2>
@@ -344,11 +348,11 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <div class="col" style="gap:12px"><h3>주가가 올랐을 때</h3><p>오른 가격은 사업이 좋아졌다는 증명이 아닙니다. 다음 실적을 확인합니다.</p></div>
 <div class="col" style="gap:12px"><h3>주가가 내렸을 때</h3><p>투자 논리가 그대로 살아 있을 때만 할인입니다. 논리부터 다시 점검합니다.</p></div>
 </div>
-<aside>늘리는 자격은 차트가 아니라 사업이 줍니다. 왼쪽 세 가지는 모두 공시나 실적 발표에서 확인할 수 있습니다. 오른쪽 세 가지는 확인할 사업 내용이 없습니다.
-토론 질문: 보유 종목이 30% 떨어졌습니다. 이때 추가 매수를 결정하려면 무엇을 먼저 확인해야 할까요?
-기대하는 답: 처음에 적은 투자 논리와 최근 실적을 비교한다. 논리가 깨졌다면 싼 것이 아니라 틀린 것이다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>14장 설명 노트</summary><div>늘리는 자격은 차트가 아니라 사업이 줍니다. 왼쪽 세 가지는 모두 공시나 실적 발표에서 확인할 수 있습니다. 오른쪽 세 가지는 확인할 사업 내용이 없습니다.
+토론 질문: 보유 종목이 30% 떨어졌습니다. 이때 추가 매수를 결정하려면 무엇을 먼저 확인해야 할까요?
+기대하는 답: 처음에 적은 투자 논리와 최근 실적을 비교한다. 논리가 깨졌다면 싼 것이 아니라 틀린 것이다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="mistakes">
 <p class="eyebrow">4부 · 어떻게 습관으로 만드나</p>
 <h2>계좌를 망치는 다섯 가지 습관</h2>
@@ -361,11 +365,11 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <tr><td class="hot">5</td><td class="key">계획을 적지 않기</td><td>그날 기분이 매번 결정을 대신합니다</td><td>한 장 계획서</td></tr>
 </table>
 <p class="foot">원자료 7쪽 표를 강의용으로 다시 풀어 쓴 내용</p>
-<aside>다섯 가지 모두 어떤 종목을 골랐는지와는 관계가 없습니다. 얼마나, 언제 가졌는지의 문제입니다. 고치는 도구는 전부 앞에서 배운 것들입니다.
-2번에 대해: 동일 비중은 지수나 규칙 기반 전략에서는 정당하게 쓰이는 방법입니다. 여기서는 종목마다 확신이 다른데도 습관적으로 똑같이 담는 경우를 말합니다. 이 구분은 강의용 보충입니다.
-3번과 4번은 함께 나타나기 쉽습니다. 지는 것은 키우고 이기는 것은 잘라 내는 조합입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>15장 설명 노트</summary><div>다섯 가지 모두 어떤 종목을 골랐는지와는 관계가 없습니다. 얼마나, 언제 가졌는지의 문제입니다. 고치는 도구는 전부 앞에서 배운 것들입니다.
+2번에 대해: 동일 비중은 지수나 규칙 기반 전략에서는 정당하게 쓰이는 방법입니다. 여기서는 종목마다 확신이 다른데도 습관적으로 똑같이 담는 경우를 말합니다. 이 구분은 강의용 보충입니다.
+3번과 4번은 함께 나타나기 쉽습니다. 지는 것은 키우고 이기는 것은 잘라 내는 조합입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="selfcheck" class="dark">
 <p class="eyebrow">4부 · 어떻게 습관으로 만드나</p>
 <h2>오늘 바로 하는 10분 자가 점검</h2>
@@ -374,11 +378,11 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <div class="row" style="gap:40px"><p class="num" style="width:80px;color:#F2A07F">2</p><div style="flex:1"><h3>1위 종목과 확신 비교하기</h3><p>비중이 가장 큰 종목이 가장 확신하는 종목인가요? 다르다면 이유를 적습니다.</p></div></div>
 <div class="row" style="gap:40px"><p class="num" style="width:80px;color:#F2A07F">3</p><div style="flex:1"><h3>종목마다 버킷 이름 붙이기</h3><p>한 종목이라도 답이 막히면 5번 습관에 해당합니다. 다른 일보다 계획서를 먼저 씁니다.</p></div></div>
 </div>
-<aside>실제 계좌를 열어 해 보는 시간입니다. 금액을 옆 사람에게 보여 줄 필요는 없습니다. 비중만 보면 됩니다.
-1위 종목이 가장 확신하는 종목이 아니라면 어떻게 커졌는지 확인합니다. 정해서 키웠는지, 올라서 커졌는지, 물타기로 커졌는지에 따라 할 일이 다릅니다.
-버킷을 말하지 못한 종목이 있다면 다음 장의 계획서로 바로 넘어갑니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>16장 설명 노트</summary><div>실제 계좌를 열어 해 보는 시간입니다. 금액을 옆 사람에게 보여 줄 필요는 없습니다. 비중만 보면 됩니다.
+1위 종목이 가장 확신하는 종목이 아니라면 어떻게 커졌는지 확인합니다. 정해서 키웠는지, 올라서 커졌는지, 물타기로 커졌는지에 따라 할 일이 다릅니다.
+버킷을 말하지 못한 종목이 있다면 다음 장의 계획서로 바로 넘어갑니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="plan" class="tint">
 <p class="eyebrow">4부 · 어떻게 습관으로 만드나</p>
 <h2>나의 한 장 계획서</h2>
@@ -391,11 +395,11 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 </table>
 <p class="lead" style="margin-top:44px"><span class="key">사용법.</span> 다음 매수 전에 쓰고, 주문하는 자리 가까이에 두고, 비중을 바꿀 때마다 다시 읽습니다.</p>
 <p class="foot">예시는 원자료 8쪽의 설명용 문구이며 투자 조언이 아닙니다.</p>
-<aside>오늘 수업의 결과물입니다. 5분 동안 오른쪽 칸을 채워 주세요. 완벽하지 않아도 됩니다. 비어 있는 것보다 어설픈 숫자가 낫습니다.
-차분할 때 쓴 계획은 들뜨거나 겁이 난 날의 나를 막아 주는 장치입니다.
-종이에 쓰거나 이 슬라이드의 표에 직접 입력해 출력해도 됩니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>17장 설명 노트</summary><div>오늘 수업의 결과물입니다. 5분 동안 오른쪽 칸을 채워 주세요. 완벽하지 않아도 됩니다. 비어 있는 것보다 어설픈 숫자가 낫습니다.
+차분할 때 쓴 계획은 들뜨거나 겁이 난 날의 나를 막아 주는 장치입니다.
+종이에 쓰거나 이 슬라이드의 표에 직접 입력해 출력해도 됩니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="case">
 <p class="eyebrow">실습 · 종합 사례</p>
 <h2>가상의 A사로 따라가는 전체 과정</h2>
@@ -409,12 +413,12 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <tr><td class="key">6. 정리</td><td>상한 8%인 440만 원까지 되돌린다</td><td class="hot">220만 원 매도</td></tr>
 </table>
 <p class="foot">강의용 가상 사례. 2~4단계는 계산을 쉽게 하려고 주가와 계좌 금액이 그대로라고 가정했습니다.</p>
-<aside>지금까지 배운 도구를 순서대로 씁니다. 버킷, 매트릭스, 상한, 단계별 매수, 증거, 줄이기입니다.
+
+</section>
+</div></div><details class="v-note"><summary>18장 설명 노트</summary><div>지금까지 배운 도구를 순서대로 씁니다. 버킷, 매트릭스, 상한, 단계별 매수, 증거, 줄이기입니다.
 목표 비중 6%와 상한 8%를 따로 둔 이유: 둘이 같으면 조금만 올라도 바로 줄여야 합니다. 여유를 두는 방식은 강의용 보충이며 원자료에는 없습니다.
 스트레스 점검: 상한 8%에서 A사가 50% 빠지면 계좌는 4% 줄고, 본전까지 약 4.2%가 필요합니다.
-6%, 8%는 계산용 숫자일 뿐 권장 비중이 아닙니다.</aside>
-</section>
-</div></div>
+6%, 8%는 계산용 숫자일 뿐 권장 비중이 아닙니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="practice">
 <p class="eyebrow">실습 · 문제</p>
 <h2>직접 풀어 보는 네 문제</h2>
@@ -427,11 +431,11 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <div class="panel" style="flex:1"><h3>문제 4. 추가 매수</h3><p>절반만 산 종목이 30% 떨어졌습니다. 새 실적은 아직 없고, 싸 보입니다. 지금 더 살까요?</p></div>
 </div>
 <p class="foot">제한 시간 8분. 계산기를 써도 됩니다.</p>
-<aside>혼자 5분, 옆 사람과 3분 비교하게 하세요.
-1번과 2번은 계산 문제이고, 3번과 4번은 이유를 말하는 문제입니다. 답보다 근거를 물어봐 주세요.
-힌트: 1번은 회복 계산식, 2번은 상한과 비중 공식, 3번은 버킷 기준표와 매트릭스, 4번은 증거 목록을 다시 보면 됩니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>19장 설명 노트</summary><div>혼자 5분, 옆 사람과 3분 비교하게 하세요.
+1번과 2번은 계산 문제이고, 3번과 4번은 이유를 말하는 문제입니다. 답보다 근거를 물어봐 주세요.
+힌트: 1번은 회복 계산식, 2번은 상한과 비중 공식, 3번은 버킷 기준표와 매트릭스, 4번은 증거 목록을 다시 보면 됩니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="answers">
 <p class="eyebrow">실습 · 풀이</p>
 <h2>네 문제의 답과 근거</h2>
@@ -442,12 +446,12 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <tr><td class="key">3. 분류와 크기</td><td class="hot">투기, 작게 또는 아주 작게</td><td>현금 소진으로 하방이 큽니다. 이해가 깊어도 ‘크게’ 칸에는 들어가지 않습니다</td></tr>
 <tr><td class="key">4. 추가 매수</td><td class="hot">기다린다</td><td>하락과 싸다는 느낌은 증거가 아닙니다. 다음 실적으로 논리를 확인한 뒤 정합니다</td></tr>
 </table>
-<aside>1번: 0.2 곱하기 0.6은 0.12입니다. 남은 0.88을 1로 되돌리려면 약 13.6%가 필요합니다.
+
+</section>
+</div></div><details class="v-note"><summary>20장 설명 노트</summary><div>1번: 0.2 곱하기 0.6은 0.12입니다. 남은 0.88을 1로 되돌리려면 약 13.6%가 필요합니다.
 2번: 판 돈이 계좌에 현금으로 남는다고 가정했습니다.
 3번: 숫자로 확인한 근거까지 부족하다고 보면 확신도 낮아져 아주 작게가 됩니다. 두 답 모두 이유가 맞으면 정답입니다.
-4번: 논리가 깨졌다면 추가가 아니라 매도 여부를 검토해야 합니다. 원자료는 전량 매도 기준은 다루지 않으니 다음 장에서 짚습니다.</aside>
-</section>
-</div></div>
+4번: 논리가 깨졌다면 추가가 아니라 매도 여부를 검토해야 합니다. 원자료는 전량 매도 기준은 다루지 않으니 다음 장에서 짚습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="limits" class="tint">
 <p class="eyebrow">비판적으로 읽기</p>
 <h2>원자료가 답하지 않는 질문</h2>
@@ -460,11 +464,11 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <div class="panel" style="flex:1"><h3>언제 전부 파나</h3><p>늘리고 줄이는 규칙은 있지만, 투자 논리가 깨졌을 때의 매도 기준은 따로 다루지 않습니다.</p></div>
 </div>
 <p class="foot">‘시간의 95%’, ‘90%보다 나은 투자자’라는 표현에는 근거 자료가 제시되지 않았습니다.</p>
-<aside>좋은 안내서이지만 빈칸도 있습니다. 이 장은 강의용으로 덧붙인 비판적 읽기입니다.
-가장 중요한 빈칸은 상관관계입니다. 반도체 종목 다섯 개를 10%씩 들고 있으면 각각은 상한을 지켰지만 업종 하나에 50%가 걸려 있습니다. 업종 상한을 따로 정하는 방법이 있습니다.
-더 배우고 싶은 분께: 원 게시물 댓글에서 다른 이용자(@jimmyinvest)가 켈리 기준을 다룬 자기 글을 소개했습니다. 켈리 기준은 승률과 손익비로 베팅 크기를 계산하는 방법이며, 입력값을 잘못 추정하면 비중이 지나치게 커질 수 있습니다. 해당 글의 내용은 이 강의에서 확인하지 않았습니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>21장 설명 노트</summary><div>좋은 안내서이지만 빈칸도 있습니다. 이 장은 강의용으로 덧붙인 비판적 읽기입니다.
+가장 중요한 빈칸은 상관관계입니다. 반도체 종목 다섯 개를 10%씩 들고 있으면 각각은 상한을 지켰지만 업종 하나에 50%가 걸려 있습니다. 업종 상한을 따로 정하는 방법이 있습니다.
+더 배우고 싶은 분께: 원 게시물 댓글에서 다른 이용자(@jimmyinvest)가 켈리 기준을 다룬 자기 글을 소개했습니다. 켈리 기준은 승률과 손익비로 베팅 크기를 계산하는 방법이며, 입력값을 잘못 추정하면 비중이 지나치게 커질 수 있습니다. 해당 글의 내용은 이 강의에서 확인하지 않았습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="summary" class="dark">
 <p class="eyebrow">정리</p>
 <h2>주문 버튼을 누르기 전 여섯 단계</h2>
@@ -480,11 +484,11 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <div><h3>6. 계획서를 다시 읽는다</h3><p>비중을 바꾸는 날마다 같은 종이를 폅니다.</p></div>
 </div>
 </div>
-<aside>오늘 배운 내용을 주문 직전의 순서로 다시 묶었습니다. 여섯 단계 모두 5분 안에 할 수 있습니다.
-마무리 질문: 오늘 적은 상한은 몇 퍼센트인가요? 지금 그 선을 넘은 종목이 있나요?
-과제: 다음 매수 전까지 한 장 계획서의 네 칸을 모두 채워 오세요.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>22장 설명 노트</summary><div>오늘 배운 내용을 주문 직전의 순서로 다시 묶었습니다. 여섯 단계 모두 5분 안에 할 수 있습니다.
+마무리 질문: 오늘 적은 상한은 몇 퍼센트인가요? 지금 그 선을 넘은 종목이 있나요?
+과제: 다음 매수 전까지 한 장 계획서의 네 칸을 모두 채워 오세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="source">
 <p class="eyebrow">부록</p>
 <h2>출처와 원자료 대조표</h2>
@@ -501,8 +505,8 @@ td.hot, .hot { font-weight:600; color:#B93E1B; }
 <tr><td class="key">강의 추가</td><td>손실 표, 종합 사례, 문제와 풀이, 원자료의 한계, 정리</td><td>5, 18~22</td></tr>
 </table>
 <p class="foot">Flip (@FlippieFinance), “How to size your positions like a pro (8-page manual)”, X, 2026년 12월 23일. <a href="https://x.com/FlippieFinance/status/2135739452630945911">원문 보기</a><br>교육용 자료이며 투자 조언이 아닙니다.</p>
-<aside>원자료의 각 쪽이 강의 어디에 들어갔는지 보여 주는 표입니다.
-원문을 옮겨 적지 않고 개념과 숫자를 우리말로 다시 설명했습니다. 그림도 모두 새로 그렸습니다. 외부에 배포할 때는 원작성자 표기를 남겨 주세요.</aside>
+
 </section>
-</div></div>
-<script>function f(){document.querySelectorAll('.v-wrap').forEach(w=>w.firstElementChild.style.transform='scale('+w.clientWidth/1920+')')}addEventListener('resize',f);f()</script></body></html>
+</div></div><details class="v-note"><summary>23장 설명 노트</summary><div>원자료의 각 쪽이 강의 어디에 들어갔는지 보여 주는 표입니다.
+원문을 옮겨 적지 않고 개념과 숫자를 우리말로 다시 설명했습니다. 그림도 모두 새로 그렸습니다. 외부에 배포할 때는 원작성자 표기를 남겨 주세요.</div></details>
+<script>function f(){document.querySelectorAll('.v-wrap').forEach(function(w){w.firstElementChild.style.transform='scale('+w.clientWidth/1920+')'})}addEventListener('resize',f);f()</script></body></html>

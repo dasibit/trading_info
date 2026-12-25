@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>주식 저평가 판단법 검증</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style>body{margin:0 auto;max-width:820px;padding:20px 18px 64px;font:400 17px/1.75 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#22272e;background:#fff;overflow-wrap:anywhere}
+h1{font-size:1.8em;line-height:1.35}h2{margin-top:2em;font-size:1.35em;border-bottom:1px solid #e1e5ea;padding-bottom:.25em}h3{margin-top:1.6em;font-size:1.12em}a{color:#1f5fbf}img{max-width:100%;height:auto!important}
+table{display:block;overflow-x:auto;border-collapse:collapse;font-size:.92em;line-height:1.55;overflow-wrap:normal;word-break:keep-all}td,th{border:1px solid #d9dde2;padding:7px 10px;vertical-align:top;min-width:4.5em}th{background:#f3f5f8;text-align:left}td p,th p{margin:0}
+pre{background:#f3f5f8;padding:12px 14px;overflow-x:auto;font-size:.86em;line-height:1.55}blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid #c5ccd5;color:#515a66}header{display:none}math[display=block]{overflow-x:auto;max-width:100%;padding:.7em 0}</style>
+</head>
+<body>
+<p class="v-back"><a href="../index.html">← 목록으로</a></p>
+<blockquote>
+<p>이 채팅은 파일을 만들지 않았거나 파일을 옮길 수 없어서, <strong>Claude의 답변 본문</strong>을 저장한 문서입니다. 진행 중 안내 문장은 뺐고 나머지는 그대로입니다. 채팅: 주식 저평가 판단법 검증 · 마지막 업데이트 2026-12-24 11:55 (UTC)</p>
+</blockquote>
+<h1 id="1-판단법-검증">1. 판단법 검증</h1>
+<p><strong>숫자는 대부분 맞습니다. 하지만 이 방법으로 &quot;싼지 비싼지&quot;를 판정하기는 어렵고, 10분짜리 1차 필터로만 쓸 만합니다.</strong> 가이드는 &quot;일회성 이익을 확인하라&quot;고 하면서 예시로 든 타깃과 엔비디아에서는 그 확인을 빠뜨렸습니다.</p>
+<h2 id="1-숫자-검증">1. 숫자 검증</h2>
+<p>나눗셈, PEG, 하락률 등 계산은 다시 해 보니 모두 맞았습니다.</p>
+<table>
+<thead>
+<tr class="header">
+<th>항목</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>엔비디아 $134.93, 4.6% 하락</td>
+<td>✅ 12월 22일 종가와 일치</td>
+</tr>
+<tr class="even">
+<td>엔비디아 분기 EPS $2.70, 1년 전 $1.30</td>
+<td>✅ 회사 발표와 일치</td>
+</tr>
+<tr class="odd">
+<td>엔비디아 과거 P/E 59→115→51→48→38</td>
+<td>✅ Stock Analysis와 일치</td>
+</tr>
+<tr class="even">
+<td>코스트코 $1,047.70, 팔란티어 $206</td>
+<td>✅ 종가 일치</td>
+</tr>
+<tr class="odd">
+<td>브로드컴 42, AMD 111</td>
+<td>✅ 일치</td>
+</tr>
+<tr class="even">
+<td>포드 특별비용 $155억</td>
+<td>✅ 2025년 4분기 수치와 일치</td>
+</tr>
+<tr class="odd">
+<td>시장 P/E 약 25</td>
+<td>⚠️ 출처에 따라 19.4~25.0. 25는 높은 쪽 값</td>
+</tr>
+<tr class="even">
+<td>포드 주당 손실 $1.83</td>
+<td>⚠️ Stock Analysis는 11월 말 기준 $1.97. 차이의 원인은 확인 못 함</td>
+</tr>
+<tr class="odd">
+<td>월마트 45</td>
+<td>❓ 12월 자료는 못 찾음. 11월 28일에는 50.8</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-가이드의-문제점">2. 가이드의 문제점</h2>
+<p><strong>타깃의 P/E 15.5는 일회성 이익 덕분에 낮아 보입니다.</strong></p>
+<ul>
+<li>올해 이익에는 관세 환급분이 주당 약 $2.14 들어 있습니다.</li>
+<li>이를 빼면 P/E는 약 19입니다.</li>
+<li>가이드는 타깃이 코스트코의 3분의 1 가격이라면서 이 점을 언급하지 않습니다.</li>
+</ul>
+<p><strong>엔비디아의 이익에도 투자 평가이익이 섞여 있습니다.</strong></p>
+<ul>
+<li>1분기에만 지분증권 이익이 약 $159억이었습니다.</li>
+<li>회사의 조정 EPS로 계산하면 P/E는 14가 아니라 약 16입니다. 결론이 뒤집힐 정도는 아닙니다.</li>
+</ul>
+<p><strong>&quot;반토막 테스트&quot;는 가이드가 든 함정 사례를 걸러내지 못합니다.</strong></p>
+<ul>
+<li>모더나는 P/E 9에서 이익을 반으로 줄여도 18이라, 시장 평균 25보다 낮아 통과합니다. 이후 주가는 88% 떨어졌습니다.</li>
+<li>다만 &quot;이익이 갑자기 뛰었나?&quot; 항목에서는 걸립니다.</li>
+</ul>
+<p><strong>모더나의 P/E 9는 당시에 볼 수 없던 숫자입니다.</strong></p>
+<ul>
+<li>2021년 말에 공개된 실적은 9개월 누적 EPS $17.00까지였습니다.</li>
+<li>당시 투자자가 본 P/E는 약 15였습니다.</li>
+</ul>
+<p><strong>판정표대로라면 엔비디아의 큰 상승을 놓쳤습니다.</strong></p>
+<ul>
+<li>2023년 1월은 P/E가 115이고 이익은 줄던 때라 &quot;비쌈&quot; 칸에 들어갑니다.</li>
+<li>그 뒤 주가는 약 6.7배가 됐습니다.</li>
+</ul>
+<p><strong>PEG는 계산 방식에 따라 판정이 바뀝니다.</strong></p>
+<ul>
+<li>가이드는 타깃을 1.3(적정에 가까움)으로 계산했습니다.</li>
+<li>같은 출처인 Stock Analysis가 표시한 PEG는 2.45로, 가이드 기준으로는 &quot;비쌈&quot;입니다.</li>
+</ul>
+<h2 id="3-방법론의-한계">3. 방법론의 한계</h2>
+<ul>
+<li><strong>점검 5개가 서로 독립적이지 않습니다.</strong> 모두 P/E를 쓰므로 이익이 일시적으로 부풀면 다섯 개가 함께 틀립니다. &quot;다섯 번 모두 싸다&quot;는 증거 다섯 개가 아닙니다.</li>
+<li><strong>P/E의 예측력은 제한적입니다.</strong> FTSE Russell의 미국 주식 분석에서 선행 P/E와 이후 10년 수익률의 R²는 약 0.39였고, 소형주는 0에 가까웠습니다. 이는 지수 기준이며, 개별 종목은 보통 더 불확실합니다.</li>
+<li><strong>부채, 현금흐름, 주식 희석이 빠져 있습니다.</strong> 특히 매출 대비 주가(P/S)만 보면 빚이 많은 회사가 싸 보일 수 있습니다.</li>
+</ul>
+<h2 id="4-보완해서-쓰는-방법">4. 보완해서 쓰는 방법</h2>
+<ol type="1">
+<li>GAAP EPS와 조정 EPS를 비교하고, 실적 발표문에서 일회성 항목을 찾습니다. 타깃의 환급분은 조정 EPS에도 들어 있어 비교만으로는 안 보입니다.</li>
+<li>후행 P/E와 선행 P/E를 함께 봅니다. 타깃은 선행 17.3이 후행 15.5보다 높은데, 이익 감소가 예상된다는 신호입니다.</li>
+<li>이익을 반으로 줄이는 대신, 급증하기 전 이익이나 5년 평균 이익으로 P/E를 다시 계산합니다.</li>
+<li>순부채와 잉여현금흐름을 확인합니다.</li>
+</ol>
+<p>&quot;숫자는 무엇을 살지가 아니라 무엇을 믿어야 하는지를 알려준다&quot;는 가이드의 결론은 타당합니다. 제목의 &quot;어떤 주식이든 10분 만에&quot;가 과장입니다.</p>
+<p>저는 투자자문사가 아니며, 이 내용은 특정 종목의 매수·매도 의견이 아닙니다.</p>
+<hr />
+<h1 id="2-보완한-방법을-네-종목에-적용">2. 보완한 방법을 네 종목에 적용</h1>
+<p>가이드에 나온 네 종목에 보완한 방법을 적용했습니다. <strong>엔비디아는 여전히 낮은 편이지만 가이드의 숫자만큼은 아니고, 타깃은 &quot;아주 쌈&quot;에서 &quot;보통&quot;으로 바뀝니다. 코스트코와 팔란티어는 그대로 높습니다.</strong></p>
+<h2 id="결과">결과</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>엔비디아</th>
+<th>타깃</th>
+<th>코스트코</th>
+<th>팔란티어</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>기준 주가</td>
+<td>$140.81 (12/23)</td>
+<td>$166.83 (12/18)</td>
+<td>$1,047.70 (12/22)</td>
+<td>$205.75 (12/22)</td>
+</tr>
+<tr class="even">
+<td>현재 P/E</td>
+<td>15.1</td>
+<td>15.5</td>
+<td>47.8</td>
+<td>145</td>
+</tr>
+<tr class="odd">
+<td><strong>① 일회성 이익 제외 P/E</strong></td>
+<td><strong>16.8</strong></td>
+<td><strong>19.4</strong></td>
+<td><strong>49.8</strong></td>
+<td><strong>145</strong></td>
+</tr>
+<tr class="even">
+<td>② 선행 P/E</td>
+<td>9.8</td>
+<td>17.3</td>
+<td>45.7</td>
+<td>89</td>
+</tr>
+<tr class="odd">
+<td>③ 직전 회계연도 이익 기준 P/E</td>
+<td>28.7</td>
+<td>20.5</td>
+<td>50.5</td>
+<td>327</td>
+</tr>
+<tr class="even">
+<td>③ 5년 평균 이익 기준 P/E</td>
+<td>73</td>
+<td>18.1</td>
+<td>63</td>
+<td>의미 없음</td>
+</tr>
+<tr class="odd">
+<td>④ 주가/잉여현금흐름</td>
+<td>22.8</td>
+<td>18.2</td>
+<td>48.8</td>
+<td>121</td>
+</tr>
+<tr class="even">
+<td>④ 순현금(+)/순부채(−)</td>
+<td>+$380억</td>
+<td>−$147억</td>
+<td>+$147억</td>
+<td>+$103억</td>
+</tr>
+<tr class="odd">
+<td><strong>P/E 25가 되는 이익 수준</strong></td>
+<td><strong>33% 감소</strong></td>
+<td><strong>23% 감소</strong></td>
+<td><strong>2배로 증가</strong></td>
+<td><strong>5.8배로 증가</strong></td>
+</tr>
+</tbody>
+</table>
+<p>마지막 줄은 ①의 이익에서 얼마나 변해야 가이드가 말한 시장 평균(25)과 같아지는지를 뜻합니다.</p>
+<h2 id="종목별-해석">종목별 해석</h2>
+<ul>
+<li><strong>엔비디아:</strong> 이익이 3분의 1 줄어도 시장 평균 수준입니다. 다만 이익이 직전 회계연도 수준으로 돌아가면 P/E는 약 29입니다. 최근 12개월 잉여현금흐름도 순이익의 약 66%라서, 현금 기준으로는 P/E만큼 싸지 않습니다.</li>
+<li><strong>타깃:</strong> 올해 이익에 관세 환급분이 주당 약 $2.14 포함돼 있습니다. 이를 빼면 주가/잉여현금흐름도 18에서 약 24로 오릅니다(제 추정). 네 종목 중 유일하게 순부채 상태입니다.</li>
+<li><strong>코스트코:</strong> 최근 분기에도 일회성 이익이 주당 $0.73 있었습니다. 그 전 분기에는 $0.15였습니다. 이익이 매년 10% 늘어도 지금 주가가 P/E 25가 되려면 약 7년이 걸립니다.</li>
+<li><strong>팔란티어:</strong> 3분기 GAAP EPS와 조정 EPS가 $0.44로 같아 이익이 부풀려진 흔적은 보이지 않습니다. 문제는 기대치입니다. 가이드의 연 72% 성장이 3년 넘게 이어져야 P/E 25가 됩니다.</li>
+</ul>
+<h2 id="제-방법에서-고칠-점">제 방법에서 고칠 점</h2>
+<ol type="1">
+<li><strong>5년 평균 이익은 급성장 기업에 맞지 않습니다.</strong> 엔비디아 73, 팔란티어 2,000 이상처럼 쓸모없는 값이 나옵니다. 타깃처럼 안정적인 기업에만 쓰고, 성장 기업은 마지막 줄의 역산이 낫습니다.</li>
+<li><strong>앞서 타깃의 선행 P/E가 더 높은 것을 &quot;이익 감소 신호&quot;라고 한 설명은 부정확했습니다.</strong> 환급분이 빠지는 영향이 크고, 이를 제외하면 예상 이익은 오히려 약 12% 늘어납니다.</li>
+</ol>
+<p>그래서 최종 순서는 이렇게 추천합니다: <strong>일회성 이익 제외 → 선행 P/E 비교 → 현금흐름과 부채 확인 → &quot;이익이 얼마나 변해야 시장 평균인가&quot; 역산.</strong> 마지막에는 그 변화가 현실적인지 스스로 판단하면 됩니다.</p>
+<p><strong>확인하지 못한 부분:</strong> 코스트코의 일회성 항목은 최근 두 분기만 확인했습니다. 선행 P/E는 애널리스트 추정치라 틀릴 수 있습니다. 이 결과는 계산 예시이며 매수·매도 의견이 아닙니다.</p>
+<hr />
+<h1 id="3-차바이오텍-이더리움-리플-솔라나">3. 차바이오텍, 이더리움, 리플, 솔라나</h1>
+<p><strong>네 개 모두 &quot;이익 대비 싸다&quot;고 볼 근거가 없습니다.</strong> 차바이오텍은 매출 대비로는 싸 보이지만 적자와 부채가 문제입니다. 코인 셋은 수수료 수입 대비 매우 비싸며, 셋 중에서는 솔라나가 가장 낮고 XRP가 압도적으로 높습니다.</p>
+<h2 id="차바이오텍-8430원-12월-24일-종가">차바이오텍 (8,430원, 12월 24일 종가)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>단계</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>① 일회성 이익 제외</td>
+<td>최근 12개월 영업손실 약 900억, 순손실 약 540억 원. P/E 계산 불가</td>
+</tr>
+<tr class="even">
+<td>② 대신 매출로 비교</td>
+<td>시가총액 약 7,800억 원, 매출의 0.63배. 순부채를 더하면 약 1.0배</td>
+</tr>
+<tr class="odd">
+<td>③ 현금흐름과 부채</td>
+<td>잉여현금흐름 −2,831억, 순부채 4,511억 원 (6월 말까지 12개월)</td>
+</tr>
+<tr class="even">
+<td>④ P/E 25가 되려면</td>
+<td>연 순이익 약 310억 원(순이익률 2.5%)이 필요</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>포털의 PER 40배대는 믿기 어렵습니다.</strong> 상반기 순이익 281억 원은 사업 재편과 자산 효율화 덕분이었고, 본업은 589억 원 적자였습니다. 3분기에는 다시 순손실 466억 원이 났습니다.</li>
+<li><strong>현금 소진과 희석이 가장 큰 위험입니다.</strong> 보유 현금 3,642억 원은 같은 속도로 쓰면 1년 남짓 분량입니다(추가 조달이 없을 때). 주식 수는 1년 새 약 49% 늘었습니다.</li>
+<li><strong>필요한 이익률 2.5%는 낮아 보이지만,</strong> 2021년 이후 연간 순이익을 낸 해가 없습니다.</li>
+</ul>
+<h2 id="이더리움xrp솔라나">이더리움·XRP·솔라나</h2>
+<p>코인에는 주당 이익이 없어서 <strong>시가총액 ÷ 연간 네트워크 수수료</strong>로 바꿨습니다. 수수료는 이익이 아니라 매출에 가까우므로, 코인에 후한 기준입니다.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>이더리움</th>
+<th>솔라나</th>
+<th>XRP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>가격</td>
+<td>$1,530</td>
+<td>$59.46</td>
+<td>$0.76</td>
+</tr>
+<tr class="even">
+<td>시가총액</td>
+<td>$1,872억</td>
+<td>$355억</td>
+<td>$486억</td>
+</tr>
+<tr class="odd">
+<td>연간 수수료</td>
+<td>$1.77억</td>
+<td>$2.25억</td>
+<td>약 $29만*</td>
+</tr>
+<tr class="even">
+<td><strong>시가총액 ÷ 수수료</strong></td>
+<td><strong>약 1,060배</strong></td>
+<td><strong>약 160배</strong> (최근 30일 기준 300배)</td>
+<td><strong>약 17만 배</strong></td>
+</tr>
+<tr class="odd">
+<td>공급 증가(연)</td>
+<td>약 0.9%</td>
+<td>약 3.7%</td>
+<td>약 6%**</td>
+</tr>
+<tr class="even">
+<td><strong>25배가 되려면 수수료가</strong></td>
+<td><strong>약 42배로 증가</strong></td>
+<td><strong>약 6~12배로 증가</strong></td>
+<td><strong>약 6,600배로 증가</strong></td>
+</tr>
+</tbody>
+</table>
+<p>* 최근 30일 수수료 $24,051을 연으로 환산한 값입니다. ** 에스크로에서 풀린 물량을 유통량으로 나눈 제 추정입니다. 전부 시장에 팔렸다는 뜻은 아닙니다.</p>
+<ul>
+<li><strong>이더리움:</strong> 지난주 소각량은 신규 발행량의 1.08%에 그쳤습니다. 스테이킹 수익률 2.46%에서 공급 증가분을 빼면 실질 약 1.6%입니다.</li>
+<li><strong>솔라나:</strong> 셋 중 배수는 가장 낮지만 수입이 급감했습니다. 상반기 네트워크 수입은 1년 전보다 87% 줄었습니다. 급증했던 이익이 꺼진 모더나와 비슷한 모습입니다.</li>
+<li><strong>XRP:</strong> 수수료가 극히 낮게 설계돼 이 방법으로는 가격을 설명할 수 없습니다. 또 XRP 보유는 리플사 지분이 아니므로, 회사 실적이 좋아져도 그 이익에 대한 권리는 없습니다. 2026년 에스크로 잔량은 순 36억 XRP 줄었습니다.</li>
+</ul>
+<h2 id="이-결과를-어디까지-믿을-수-있나">이 결과를 어디까지 믿을 수 있나</h2>
+<ul>
+<li><strong>차바이오텍:</strong> 적자 바이오 기업이라 자회사 가치와 신약 임상 결과가 더 중요한데, 이 계산에는 빠져 있습니다. 현금과 부채는 6월 말 기준이라 최신 분기보고서 확인이 필요합니다. 최근 12개월 손익은 공시 수치를 더하고 빼서 구한 값입니다.</li>
+<li><strong>코인:</strong> 가격은 수수료보다 수요, 유동성, 규제의 영향을 크게 받습니다. 따라서 &quot;비싸다&quot;는 결과가 곧 &quot;떨어진다&quot;는 뜻은 아닙니다. 현재 가격에 사용량보다 기대가 훨씬 많이 담겨 있다는 뜻입니다.</li>
+</ul>
+<p>저는 투자자문사가 아니며, 이 내용은 계산 결과일 뿐 매수·매도 의견이 아닙니다.</p>
+</body>
+</html>

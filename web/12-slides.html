@@ -1,10 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>AI 터틀 트레이딩 데스크 만들기 강의</title>
-<style>*{box-sizing:border-box}h1,h2,h3,h4,p,ul,ol,pre,figure,table{margin:0}
-.v-wrap{width:min(100%,1280px);margin:0 auto 24px;aspect-ratio:16/9;overflow:hidden;position:relative;box-shadow:0 1px 6px #0004}
-.v-in{width:1920px;height:1080px;transform-origin:0 0;position:absolute;left:0;top:0}
-.v-in>section{position:relative;width:1920px;height:1080px;overflow:hidden}
-.v-in aside{display:none}</style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 터틀 트레이딩 데스크 만들기 강의</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>*{box-sizing:border-box}h1,h2,h3,h4,p,ul,ol,pre,figure,table{margin:0}</style>
 <style>:root {
   --ink: #16203A;
   --soft: #46516B;
@@ -51,7 +47,15 @@ table { font-size: 28px; line-height: 1.4; width: 100%; }
 .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
 .lab { margin: 0; white-space: nowrap; font-size: 24px; line-height: 1.3; }
 </style>
-<style>html,body{margin:0;background:#777;padding:12px 0}</style></head><body>
+<style>html,body{margin:0;background:#e9ebee}body{counter-reset:page slide;padding:16px 12px 48px}
+.v-wrap{width:100%;max-width:1200px;margin:22px auto 0;aspect-ratio:16/9;overflow:hidden;position:relative;background:#fff;box-shadow:0 1px 5px #0003}
+.v-in{width:1920px;height:1080px;transform-origin:0 0;position:absolute;left:0;top:0;transform:scale(.3)}
+.v-in>section{position:relative;width:1920px;height:1080px;overflow:hidden}
+.v-in .fragment{opacity:1!important;visibility:visible!important;transform:none!important}
+.v-back,.v-title,.v-note{max-width:1200px;margin:0 auto;font:400 16px/1.7 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#22272e}
+.v-title{font-size:22px;font-weight:700;line-height:1.4;padding-top:6px}.v-back a{color:#1f5fbf}
+.v-note{background:#fff;padding:8px 14px;border-top:1px solid #d9dde2}.v-note summary{cursor:pointer;color:#515a66;font-size:14px}.v-note div{white-space:pre-line;padding:8px 0;overflow-wrap:anywhere}</style></head><body>
+<p class="v-back"><a href="../index.html">← 목록으로</a></p><div class="v-title">AI 터틀 트레이딩 데스크 만들기 강의</div>
 <div class="v-wrap"><div class="v-in"><section id="cover" class="dark" lang="ko">
 <svg style="position:absolute;left:0;top:560px" width="1920" height="520" viewBox="0 0 1920 520" data-alt="decorative">
 <path d="M0 400 L110 372 L200 410 L300 352 L390 388 L480 360 L560 392 L640 356 L720 372 L790 330 L850 250 L910 282 L980 200 L1050 226 L1130 130 L1200 164 L1290 82 L1370 60 L1440 112 L1520 88 L1600 170 L1690 150 L1780 236 L1920 300" fill="none" stroke="#7FA9E8" stroke-width="5" stroke-linejoin="round"/>
@@ -64,11 +68,11 @@ table { font-size: 28px; line-height: 1.4; width: 100%; }
 <h1>AI 터틀 트레이딩<br>데스크 만들기</h1>
 <p style="font-size:34px;color:#D5DDEC;margin-top:36px;width:1300px">규칙은 코드가 지키고, AI는 의심하고, 주문은 사람이 승인한다</p>
 <p style="font-size:24px;color:#D5DDEC;margin-top:28px">원문: Evan Mori(@evanmori), X 아티클, 2026년 12월 15일 · 교육용이며 투자 조언이 아닙니다</p>
-<aside>오늘은 X에 올라온 글 하나를 교재로 씁니다. 1983년 터틀 트레이딩 규칙을 AI 봇 여러 개가 나눠 맡는 데스크로 옮기는 방법입니다.
-원문의 내용을 전부 다루고, 원문이 설명하지 않았거나 실제로 돌리면 걸리는 부분은 따로 보충했습니다.
-처음부터 끝까지 모의 계좌만 씁니다. 수익을 약속하는 강의가 아니라, 규칙 기반 시스템을 어떻게 설계하고 검증하는지 배우는 강의입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>1장 설명 노트</summary><div>오늘은 X에 올라온 글 하나를 교재로 씁니다. 1983년 터틀 트레이딩 규칙을 AI 봇 여러 개가 나눠 맡는 데스크로 옮기는 방법입니다.
+원문의 내용을 전부 다루고, 원문이 설명하지 않았거나 실제로 돌리면 걸리는 부분은 따로 보충했습니다.
+처음부터 끝까지 모의 계좌만 씁니다. 수익을 약속하는 강의가 아니라, 규칙 기반 시스템을 어떻게 설계하고 검증하는지 배우는 강의입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="goals" lang="ko">
 <h2>이 강의에서 얻어 갈 것과 진행 순서</h2>
 <div class="cols">
@@ -99,11 +103,11 @@ table { font-size: 28px; line-height: 1.4; width: 100%; }
 <p class="note" style="margin-top:24px">실습을 직접 돌리면 30~40분을 더 잡으세요.</p>
 </div>
 </div>
-<aside>수강 대상은 파이썬을 읽을 수 있는 개발자입니다. 트레이딩 지식은 없어도 됩니다.
-슬라이드 위에 파란색 “원문”이 있으면 아티클 내용이고, 주황색 “보충”이 있으면 제가 더한 내용입니다. 둘을 섞지 않으려고 표시했습니다.
-시간 배분은 제안이니 수강생에 맞게 조정하세요.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>2장 설명 노트</summary><div>수강 대상은 파이썬을 읽을 수 있는 개발자입니다. 트레이딩 지식은 없어도 됩니다.
+슬라이드 위에 파란색 “원문”이 있으면 아티클 내용이고, 주황색 “보충”이 있으면 제가 더한 내용입니다. 둘을 섞지 않으려고 표시했습니다.
+시간 배분은 제안이니 수강생에 맞게 조정하세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="dennis" class="mist" lang="ko">
 <p class="tag src">원문</p>
 <h2>1983년, 초보자 23명에게 규칙집을 준 실험</h2>
@@ -125,11 +129,11 @@ table { font-size: 28px; line-height: 1.4; width: 100%; }
 </div>
 <div class="spacer"></div>
 <p class="note"><b class="add">보충</b>  위키백과에 따르면 23명은 1983년 12월과 1984년 12월, 두 기수로 나뉘어 선발됐다. 교육 기간은 2주였다.</p>
-<aside>핵심은 데니스가 재능이 아니라 규칙을 전수하려 했다는 점입니다.
-인용문을 읽어 주고, 여러분의 업무에서 “판단” 때문에 결과가 흔들린 경험이 있는지 물어보세요.
-원문은 1983년에 23명이라고 한 번에 말하지만, 위키백과 기준으로는 두 기수를 합친 숫자입니다. 큰 흐름에는 영향이 없습니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>3장 설명 노트</summary><div>핵심은 데니스가 재능이 아니라 규칙을 전수하려 했다는 점입니다.
+인용문을 읽어 주고, 여러분의 업무에서 “판단” 때문에 결과가 흔들린 경험이 있는지 물어보세요.
+원문은 1983년에 23명이라고 한 번에 말하지만, 위키백과 기준으로는 두 기수를 합친 숫자입니다. 큰 흐름에는 영향이 없습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="chatbot" lang="ko">
 <p class="tag src">원문</p>
 <h2>대부분은 챗봇에게 묻고, 데니스는 규칙을 적었다</h2>
@@ -157,11 +161,11 @@ table { font-size: 28px; line-height: 1.4; width: 100%; }
 </div>
 <div class="spacer"></div>
 <p class="lead"><b style="color:#16203A">개발자 언어로 바꾸면</b> 트레이딩 결정을 프롬프트가 아니라 테스트 가능한 순수 함수로 옮기는 일이다.</p>
-<aside>같은 종목을 같은 챗봇에 세 번 물어보면 답이 달라질 수 있습니다. 재현되지 않으니 검증도 할 수 없습니다.
-반면 “종가가 직전 20일 최고가보다 높은가”는 누가 계산해도 같은 답이 나옵니다.
-마지막 줄은 제가 덧붙인 해석입니다. 규칙은 코드로, LLM은 감사와 요약에 쓴다는 설계 원칙으로 기억하세요.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>4장 설명 노트</summary><div>같은 종목을 같은 챗봇에 세 번 물어보면 답이 달라질 수 있습니다. 재현되지 않으니 검증도 할 수 없습니다.
+반면 “종가가 직전 20일 최고가보다 높은가”는 누가 계산해도 같은 답이 나옵니다.
+마지막 줄은 제가 덧붙인 해석입니다. 규칙은 코드로, LLM은 감사와 요약에 쓴다는 설계 원칙으로 기억하세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="desk" class="mist" lang="ko">
 <p class="tag src">원문</p>
 <h2>규칙마다 자리를 하나씩 둔 트레이딩 데스크</h2>
@@ -193,11 +197,11 @@ table { font-size: 28px; line-height: 1.4; width: 100%; }
 <div><h3>계산은 코드가 한다</h3><p class="small">N, 수량, 한도에는 AI가 손대지 않는다.</p></div>
 <div><h3>주문은 사람만 낸다</h3><p class="small">봇은 하루 종일 돌지만 승인 권한은 없다.</p></div>
 </div>
-<aside>왼쪽에서 오른쪽으로 읽습니다. SCOUT가 돌파를 찾고, CHART가 그림을 보고, SKEPTIC이 백테스트를 공격하고, RISK가 한도를 검사합니다. 그다음 사람이 승인하고 JOURNAL이 기록합니다.
-SIZER와 RISK는 AI가 아니라 파이썬 코드입니다. 이 구분이 이 설계에서 가장 중요합니다.
-모델 이름은 원문이 고른 조합입니다. 역할만 지키면 다른 모델로 바꿔도 구조는 그대로입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>5장 설명 노트</summary><div>왼쪽에서 오른쪽으로 읽습니다. SCOUT가 돌파를 찾고, CHART가 그림을 보고, SKEPTIC이 백테스트를 공격하고, RISK가 한도를 검사합니다. 그다음 사람이 승인하고 JOURNAL이 기록합니다.
+SIZER와 RISK는 AI가 아니라 파이썬 코드입니다. 이 구분이 이 설계에서 가장 중요합니다.
+모델 이름은 원문이 고른 조합입니다. 역할만 지키면 다른 모델로 바꿔도 구조는 그대로입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="rules" lang="ko">
 <p class="tag src">원문</p>
 <h2>터틀 규칙 7가지와 담당 자리</h2>
@@ -213,11 +217,11 @@ SIZER와 RISK는 AI가 아니라 파이썬 코드입니다. 이 구분이 이 �
 </table>
 <div class="spacer"></div>
 <p class="note"><b class="add">보충</b>  원문의 그림 1은 담당을 다르게 적었다(4번 RISK, 5번 QUANT, 6번 CHART, 7번 SKEPTIC). 이 강의는 본문을 따른다. 스톱 위치를 실제로 검사하는 일은 RISK 코드에 넣었다.</p>
-<aside>이 표가 오늘 강의의 지도입니다. 뒤에 나오는 슬라이드는 이 표를 한 줄씩 풀어 갑니다.
-진입은 1번, 크기는 2번과 3번, 유지와 청산은 4번부터 6번, 규율은 7번입니다.
-원문 본문과 그림이 서로 다르게 배정한 부분이 있습니다. 역할이 겹치면 사고가 나기 쉬우니, 실제로 만들 때는 한 규칙의 최종 책임자를 하나로 정하세요.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>6장 설명 노트</summary><div>이 표가 오늘 강의의 지도입니다. 뒤에 나오는 슬라이드는 이 표를 한 줄씩 풀어 갑니다.
+진입은 1번, 크기는 2번과 3번, 유지와 청산은 4번부터 6번, 규율은 7번입니다.
+원문 본문과 그림이 서로 다르게 배정한 부분이 있습니다. 역할이 겹치면 사고가 나기 쉬우니, 실제로 만들 때는 한 규칙의 최종 책임자를 하나로 정하세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="breakout" lang="ko">
 <p class="tag src">원문 규칙 1</p>
 <h2>돌파: 종가가 직전 채널의 고가를 넘으면 산다</h2>
@@ -241,11 +245,11 @@ SIZER와 RISK는 AI가 아니라 파이썬 코드입니다. 이 구분이 이 �
 <h3 style="margin-top:28px" class="add">보충: 오늘 봉은 빼고 계산</h3>
 <p>기준선에 오늘 고가를 넣으면 종가가 기준선을 넘을 수 없다. 코드의 shift()가 이 일을 한다.</p>
 </div>
-<aside>그림에서 파란 점이 S1, 주황 점이 S2 신호입니다. 같은 상승에서 S1이 21거래일 먼저 들어갔습니다. 대신 S1은 가짜 돌파에도 더 자주 걸립니다.
-기준선은 어제까지의 고가로 계산합니다. 오늘 고가를 포함하면 종가는 항상 오늘 고가 이하이므로 신호가 영원히 나오지 않습니다.
-차트의 가격은 실제 종목이 아니라 실습 키트가 만든 합성 데이터입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>7장 설명 노트</summary><div>그림에서 파란 점이 S1, 주황 점이 S2 신호입니다. 같은 상승에서 S1이 21거래일 먼저 들어갔습니다. 대신 S1은 가짜 돌파에도 더 자주 걸립니다.
+기준선은 어제까지의 고가로 계산합니다. 오늘 고가를 포함하면 종가는 항상 오늘 고가 이하이므로 신호가 영원히 나오지 않습니다.
+차트의 가격은 실제 종목이 아니라 실습 키트가 만든 합성 데이터입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="noise" class="mist" lang="ko">
 <p class="tag src">원문 규칙 2</p>
 <h2>N: 이 종목이 하루에 보통 얼마나 흔들리는가</h2>
@@ -271,11 +275,11 @@ N  = 최근 20일 TR의 평균</pre></div>
 </div>
 <div class="spacer"></div>
 <p class="note"><b class="add">보충</b>  원전은 단순 평균 대신 N = (19 × 전일 N + 오늘 TR) ÷ 20 으로 다듬는다. 원문은 차이가 작다고 한다. 합성 데이터로 재 보니 차이의 중앙값은 3.6%, 상위 5%에서는 10%를 넘었다.</p>
-<aside>N은 흔히 ATR이라고 부르는 값과 같은 개념입니다.
-표의 갭 상승 예를 직접 계산하게 해 보세요. 56−54.5는 1.5, 56−51은 5, 54.5−51은 3.5이므로 가장 큰 5가 TR입니다.
-단순 평균과 원전 방식의 차이는 보통 작지만 변동성이 급변한 직후에는 벌어집니다. 한 방식을 골라 끝까지 쓰는 것이 중요합니다. 중간에 바꾸면 백테스트와 운영이 달라집니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>8장 설명 노트</summary><div>N은 흔히 ATR이라고 부르는 값과 같은 개념입니다.
+표의 갭 상승 예를 직접 계산하게 해 보세요. 56−54.5는 1.5, 56−51은 5, 54.5−51은 3.5이므로 가장 큰 5가 TR입니다.
+단순 평균과 원전 방식의 차이는 보통 작지만 변동성이 급변한 직후에는 벌어집니다. 한 방식을 골라 끝까지 쓰는 것이 중요합니다. 중간에 바꾸면 백테스트와 운영이 달라집니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="unit" lang="ko">
 <p class="tag src">원문 규칙 3</p>
 <h2>1유닛: 1N 움직일 때 계좌의 1%가 변하는 수량</h2>
@@ -290,11 +294,11 @@ N  = 최근 20일 TR의 평균</pre></div>
 <div><h3>왜 이렇게 하나</h3><p>종목마다 변동성이 달라도 하루 흔들림이 계좌에 주는 충격은 같아진다.</p></div>
 <div><h3>담당: RISK</h3><p>봇이 고칠 수 없는 한도 파일을 읽어 이 크기를 넘는 주문을 막는다.</p></div>
 </div>
-<aside>같은 주가 50달러라도 N이 다르면 수량이 네 배까지 차이 납니다. 하지만 마지막 열, 1N 움직일 때의 손익은 모두 1,000달러로 같습니다.
-수강생에게 문제를 내 보세요. 계좌 5만 달러, N이 1.25면 몇 주일까요? 500 나누기 1.25, 400주입니다.
-“봇이 고칠 수 없는 파일”이라는 조건은 뒤의 공유 컴퓨터 슬라이드에서 다시 따져 봅니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>9장 설명 노트</summary><div>같은 주가 50달러라도 N이 다르면 수량이 네 배까지 차이 납니다. 하지만 마지막 열, 1N 움직일 때의 손익은 모두 1,000달러로 같습니다.
+수강생에게 문제를 내 보세요. 계좌 5만 달러, N이 1.25면 몇 주일까요? 500 나누기 1.25, 400주입니다.
+“봇이 고칠 수 없는 파일”이라는 조건은 뒤의 공유 컴퓨터 슬라이드에서 다시 따져 봅니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="manage" class="mist" lang="ko">
 <p class="tag src">원문 규칙 4~6</p>
 <h2>포지션 관리: 스톱, 추가, 청산</h2>
@@ -313,11 +317,11 @@ N  = 최근 20일 TR의 평균</pre></div>
 </table>
 <div class="spacer"></div>
 <p class="note">담당은 QUANT. 이 규칙들을 코드로 옮기고, 모의 거래를 시작하기 전에 과거 데이터로 검증한다.</p>
-<aside>세 규칙의 공통점은 진입 전에 전부 숫자로 정해진다는 것입니다. 장이 열린 다음에 고민할 것이 없습니다.
-표를 한 줄씩 따라가 주세요. 추가 매수 기준은 직전 유닛의 실제 체결가입니다.
-“이전 유닛의 스톱도 같이 올리는가?”라는 질문이 나오면 좋은 질문입니다. 원문에는 없고, 세 장 뒤 보충 슬라이드에서 다룹니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>10장 설명 노트</summary><div>세 규칙의 공통점은 진입 전에 전부 숫자로 정해진다는 것입니다. 장이 열린 다음에 고민할 것이 없습니다.
+표를 한 줄씩 따라가 주세요. 추가 매수 기준은 직전 유닛의 실제 체결가입니다.
+“이전 유닛의 스톱도 같이 올리는가?”라는 질문이 나오면 좋은 질문입니다. 원문에는 없고, 세 장 뒤 보충 슬라이드에서 다룹니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="lifecycle" lang="ko">
 <p class="tag src">원문 규칙 4~6 · 그림은 새로 제작</p>
 <h2>거래 한 건의 일생: 돌파, 추가, 스톱 상향, 청산</h2>
@@ -336,12 +340,12 @@ N  = 최근 20일 TR의 평균</pre></div>
 <p class="note">N은 2.70. 4유닛 합계로 계좌의 약 +23.5%를 벌었다(편도 비용 0.1% 반영).</p>
 <p class="note">잘된 거래를 골라 보여준 합성 데이터다. 대부분의 거래는 이렇게 끝나지 않는다.</p>
 </div>
-<aside>왼쪽의 큰 파란 점이 첫 진입입니다. 가격이 ½N씩 오를 때마다 작은 파란 점에서 한 유닛씩 더 샀습니다.
+
+</section>
+</div></div><details class="v-note"><summary>11장 설명 노트</summary><div>왼쪽의 큰 파란 점이 첫 진입입니다. 가격이 ½N씩 오를 때마다 작은 파란 점에서 한 유닛씩 더 샀습니다.
 주황 실선이 스톱입니다. 추가할 때마다 한 칸씩 올라갑니다. 내려간 적은 없습니다.
 마지막에는 스톱이 아니라 10일 저가 이탈로 나왔습니다. 목표가는 없습니다. 추세가 끝났다는 신호가 나올 때까지 들고 갑니다.
-이 거래는 설명을 위해 고른 성공 사례라는 점을 꼭 말해 주세요. 실제 분포는 검증 파트에서 봅니다.</aside>
-</section>
-</div></div>
+이 거래는 설명을 위해 고른 성공 사례라는 점을 꼭 말해 주세요. 실제 분포는 검증 파트에서 봅니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="every" class="blue" lang="ko">
 <p style="font-size:30px;font-weight:600;color:#DCE8FA;margin-bottom:28px">원문 규칙 7</p>
 <h2 style="font-size:88px;line-height:1.2">모든 신호를 받는다</h2>
@@ -352,11 +356,11 @@ N  = 최근 20일 TR의 평균</pre></div>
 <div><h3>CHART</h3><p style="color:#EAF1FC">Gemini 4 Neon이 차트 그림으로 돌파를 확인한다</p></div>
 <div><h3>JOURNAL</h3><p style="color:#EAF1FC">Grok Bot이 받은 신호와 건너뛴 신호를 모두 적는다</p></div>
 </div>
-<aside>일곱 규칙 가운데 지키기 가장 어려운 규칙입니다. 다른 규칙은 계산이지만 이것은 규율입니다.
-어떤 신호가 큰 추세가 될지 미리 알 수 없기 때문에 전부 받아야 합니다.
-원문이 이 규칙에 자리를 세 개나 배정한 이유이기도 합니다. 특히 JOURNAL은 사람이 건너뛴 순간을 드러내는 역할입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>12장 설명 노트</summary><div>일곱 규칙 가운데 지키기 가장 어려운 규칙입니다. 다른 규칙은 계산이지만 이것은 규율입니다.
+어떤 신호가 큰 추세가 될지 미리 알 수 없기 때문에 전부 받아야 합니다.
+원문이 이 규칙에 자리를 세 개나 배정한 이유이기도 합니다. 특히 JOURNAL은 사람이 건너뛴 순간을 드러내는 역할입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="original" lang="ko">
 <p class="tag add">보충</p>
 <h2>원문의 규칙과 1983년 원전은 여덟 군데가 다르다</h2>
@@ -373,11 +377,11 @@ N  = 최근 20일 TR의 평균</pre></div>
 </table>
 <div class="spacer"></div>
 <p class="note">다르다고 틀린 것은 아니다. 다만 “1983년 규칙 그대로”의 성과를 이 데스크에 기대할 수는 없다. 자기 버전으로 다시 백테스트해야 한다.</p>
-<aside>원문은 규칙을 단순하게 다듬었습니다. 특히 첫 줄이 중요합니다. 원전에도 “규칙이 정한” 건너뛰기가 있었습니다. 사람이 느낌으로 건너뛰는 것과는 다릅니다.
-상관 한도도 실전에서 중요합니다. 반도체 주식 여덟 종목에 1유닛씩 들어가면 사실상 한 종목에 8유닛을 산 것과 비슷합니다.
-실습 키트의 백테스트에는 S1 필터 옵션이 있으니 켜고 꺼서 비교해 볼 수 있습니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>13장 설명 노트</summary><div>원문은 규칙을 단순하게 다듬었습니다. 특히 첫 줄이 중요합니다. 원전에도 “규칙이 정한” 건너뛰기가 있었습니다. 사람이 느낌으로 건너뛰는 것과는 다릅니다.
+상관 한도도 실전에서 중요합니다. 반도체 주식 여덟 종목에 1유닛씩 들어가면 사실상 한 종목에 8유닛을 산 것과 비슷합니다.
+실습 키트의 백테스트에는 S1 필터 옵션이 있으니 켜고 꺼서 비교해 볼 수 있습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="maxloss" lang="ko">
 <p class="tag add">보충</p>
 <h2>“유닛당 1% 위험”의 실제 최대 손실은 2%부터다</h2>
@@ -404,11 +408,11 @@ N  = 최근 20일 TR의 평균</pre></div>
 <p>한꺼번에 걸릴 때 10%에서 16%까지 잃는다.</p>
 </div>
 <p class="note" style="position:absolute;left:128px;top:830px;width:1664px">진입 간격 ½N, 스톱에서 정확히 체결된다는 가정으로 계산한 계좌 대비 손실. 밤사이 갭으로 스톱 아래에서 체결되면 더 커진다. 8유닛은 두 종목에 4유닛씩 든 경우(5% × 2)와 모든 유닛이 자기 스톱까지 가는 경우(2% × 8).</p>
-<aside>용어 때문에 가장 많이 오해하는 부분입니다. “1% 위험”은 1N 변동 기준이고, 스톱까지 거리는 2N이라 실제 손실은 두 배입니다.
-4유닛 계산을 같이 해 보세요. 매수가 50, 51, 52, 53이고 스톱이 모두 49면 손실은 1+2+3+4로 10, N이 2이므로 5N, 계좌의 5%입니다.
-스톱을 올리지 않으면 유닛마다 2N씩 잃어 8%입니다. 자기 데스크의 규칙 파일에 어느 쪽인지 반드시 적으세요.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>14장 설명 노트</summary><div>용어 때문에 가장 많이 오해하는 부분입니다. “1% 위험”은 1N 변동 기준이고, 스톱까지 거리는 2N이라 실제 손실은 두 배입니다.
+4유닛 계산을 같이 해 보세요. 매수가 50, 51, 52, 53이고 스톱이 모두 49면 손실은 1+2+3+4로 10, N이 2이므로 5N, 계좌의 5%입니다.
+스톱을 올리지 않으면 유닛마다 2N씩 잃어 8%입니다. 자기 데스크의 규칙 파일에 어느 쪽인지 반드시 적으세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="kit" lang="ko">
 <p class="tag src">원문 1단계</p>
 <h2>준비물 네 가지와 저장소 구조</h2>
@@ -440,11 +444,11 @@ mkdir -p data signals tests tickets \
 </table>
 </div>
 </div>
-<aside>Grok Bot 그룹 채팅에는 봇이 2개에서 6개까지 들어갑니다. 원문의 자리 중 봇이 필요한 것은 다섯 개라 한도 안에 들어옵니다.
-폴더 구조가 곧 업무 분장입니다. 누가 어느 폴더에 쓰는지 정하면 사고가 났을 때 범인을 찾기 쉽습니다.
-data와 scripts의 담당은 원문에 명시돼 있지 않아 제가 사람으로 정했습니다. 원문은 시세 데이터를 어디서 받을지도 설명하지 않습니다. 실습 키트에는 합성 데이터를 넣어 두었습니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>15장 설명 노트</summary><div>Grok Bot 그룹 채팅에는 봇이 2개에서 6개까지 들어갑니다. 원문의 자리 중 봇이 필요한 것은 다섯 개라 한도 안에 들어옵니다.
+폴더 구조가 곧 업무 분장입니다. 누가 어느 폴더에 쓰는지 정하면 사고가 났을 때 범인을 찾기 쉽습니다.
+data와 scripts의 담당은 원문에 명시돼 있지 않아 제가 사람으로 정했습니다. 원문은 시세 데이터를 어디서 받을지도 설명하지 않습니다. 실습 키트에는 합성 데이터를 넣어 두었습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="rulesmd" class="mist" lang="ko">
 <p class="tag src">원문 1단계</p>
 <h2>모든 자리가 가장 먼저 읽는 파일, RULES.md</h2>
@@ -460,11 +464,11 @@ data와 scripts의 담당은 원문에 명시돼 있지 않아 제가 사람으�
 <h3>마지막 줄이 가장 쓸모 있다</h3>
 <p>아무것도 하지 않는 것도 정상 출력이라고 적어 두면, 모델이 답을 채우려고 억지 결과를 낼 이유가 줄어든다.</p>
 </div>
-<aside>왼쪽은 원문의 규칙이고, 오른쪽 “막으려는 사고”는 제가 붙인 해설입니다.
-에이전트를 설계할 때 “아무것도 안 해도 된다”를 명시적인 출력으로 정의하는 습관은 트레이딩이 아니어도 유용합니다. 예를 들어 코드 리뷰 봇에게 “지적할 것 없음”을 정상 답으로 정해 주는 식입니다.
-다만 문서에 적힌 규칙은 부탁일 뿐 강제가 아닙니다. 강제는 코드와 권한으로 해야 하고, 그 이야기가 다음에 이어집니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>16장 설명 노트</summary><div>왼쪽은 원문의 규칙이고, 오른쪽 “막으려는 사고”는 제가 붙인 해설입니다.
+에이전트를 설계할 때 “아무것도 안 해도 된다”를 명시적인 출력으로 정의하는 습관은 트레이딩이 아니어도 유용합니다. 예를 들어 코드 리뷰 봇에게 “지적할 것 없음”을 정상 답으로 정해 주는 식입니다.
+다만 문서에 적힌 규칙은 부탁일 뿐 강제가 아닙니다. 강제는 코드와 권한으로 해야 하고, 그 이야기가 다음에 이어집니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="turtlepy" lang="ko">
 <p class="tag src">원문 2단계 · 코드는 새로 작성</p>
 <h2>계산은 프롬프트가 아니라 turtle.py에 둔다</h2>
@@ -501,11 +505,11 @@ def unit_size(equity, n, risk_pct=1.0):
 </div>
 <div class="spacer"></div>
 <p class="note">Python 3.10 이상, pandas. 원문의 계산을 실습 키트용으로 새로 쓴 코드이며 핵심만 옮겼다. 원문 코드는 X 아티클에서 볼 수 있다.</p>
-<aside>코드에서 볼 곳은 두 군데입니다. 첫째, TR의 세 후보 중 최댓값을 고르는 부분. 둘째, 채널 끝에 붙은 shift입니다. 이 shift가 빠지면 미래를 훔쳐보거나 신호가 아예 안 나옵니다.
-원문의 함수는 N, 네 가지 채널, 진입 여부, 유닛, 스톱, 추가 가격을 한 표에 붙여 돌려줍니다. 실습 키트는 같은 계산을 역할별 함수로 나눴습니다.
-키트에는 미래 데이터를 잘라내도 과거 지표가 변하지 않는지 확인하는 테스트가 들어 있습니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>17장 설명 노트</summary><div>코드에서 볼 곳은 두 군데입니다. 첫째, TR의 세 후보 중 최댓값을 고르는 부분. 둘째, 채널 끝에 붙은 shift입니다. 이 shift가 빠지면 미래를 훔쳐보거나 신호가 아예 안 나옵니다.
+원문의 함수는 N, 네 가지 채널, 진입 여부, 유닛, 스톱, 추가 가격을 한 표에 붙여 돌려줍니다. 실습 키트는 같은 계산을 역할별 함수로 나눴습니다.
+키트에는 미래 데이터를 잘라내도 과거 지표가 변하지 않는지 확인하는 테스트가 들어 있습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="fourfix" lang="ko">
 <p class="tag add">보충</p>
 <h2>원문 코드를 실제로 돌리려면 채워야 할 여섯 가지</h2>
@@ -520,11 +524,11 @@ def unit_size(equity, n, risk_pct=1.0):
 </table>
 <div class="spacer"></div>
 <p class="note">32%는 합성 8종목에서 20일 고가를 넘어 마감한 2,511일 가운데 전날도 넘어 있던 803일. approve.py의 실제 전송은 Alpaca 계정으로 시험하지 않았다.</p>
-<aside>원문을 깎아내리려는 것이 아닙니다. 글 하나로 배우는 구조와 돌아가는 프로그램 사이에 무엇이 남아 있는지 보는 연습입니다.
-두 번째 줄이 특히 중요합니다. SCOUT는 “새 돌파”를 적으라고 했는데 코드 조건은 “고가를 넘어 있음”이라, 추세가 이어지면 매일 신호가 나옵니다.
-approve.py는 기본이 dry-run이고 페이퍼 주소만 들어 있습니다. 실제 전송은 제가 시험하지 못했으니 1주로 직접 확인한 뒤 쓰라고 안내해 주세요.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>18장 설명 노트</summary><div>원문을 깎아내리려는 것이 아닙니다. 글 하나로 배우는 구조와 돌아가는 프로그램 사이에 무엇이 남아 있는지 보는 연습입니다.
+두 번째 줄이 특히 중요합니다. SCOUT는 “새 돌파”를 적으라고 했는데 코드 조건은 “고가를 넘어 있음”이라, 추세가 이어지면 매일 신호가 나옵니다.
+approve.py는 기본이 dry-run이고 페이퍼 주소만 들어 있습니다. 실제 전송은 제가 시험하지 못했으니 1주로 직접 확인한 뒤 쓰라고 안내해 주세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="riskgate" class="mist" lang="ko">
 <p class="tag src">원문 3단계</p>
 <h2>RISK: 한도 파일을 읽고 OK나 BLOCKED만 답한다</h2>
@@ -557,11 +561,11 @@ BLOCKED EEE  S1 qty=5583 stop=8.02
 </div>
 <div class="spacer"></div>
 <p class="note">실패하면 막히는 쪽으로 설계하는 것을 fail closed라고 한다. 키트는 한도 키가 하나라도 빠지면 티켓을 아예 만들지 않는다. 출력은 합성 종목이며 보기 좋게 줄을 맞췄다.</p>
-<aside>한도 파일은 사람이 한 번 쓰고, 검사기는 읽기만 합니다.
-여기서 배울 설계 원칙은 fail closed입니다. 검사기가 오류로 멈췄을 때 “검사 없이 통과”가 되면 검사기가 없는 것보다 위험합니다.
-오른쪽 결과에서 세 번째 종목이 막힌 이유를 보세요. 앞의 두 유닛을 사고 나면 현금이 모자랍니다. 다음 슬라이드에서 이 문제를 자세히 봅니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>19장 설명 노트</summary><div>한도 파일은 사람이 한 번 쓰고, 검사기는 읽기만 합니다.
+여기서 배울 설계 원칙은 fail closed입니다. 검사기가 오류로 멈췄을 때 “검사 없이 통과”가 되면 검사기가 없는 것보다 위험합니다.
+오른쪽 결과에서 세 번째 종목이 막힌 이유를 보세요. 앞의 두 유닛을 사고 나면 현금이 모자랍니다. 다음 슬라이드에서 이 문제를 자세히 봅니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="margin" lang="ko">
 <p class="tag add">보충</p>
 <h2>한도끼리 부딪친다: 4유닛이면 흔히 계좌보다 큰돈이 든다</h2>
@@ -583,12 +587,12 @@ BLOCKED EEE  S1 qty=5583 stop=8.02
 <h3 style="margin-top:28px">고르는 법</h3>
 <p>유닛당 위험을 낮춘다. N이 2%인 종목을 8유닛까지 담으려면 1%가 아니라 <b>0.25%</b>다.</p>
 </div>
-<aside>막대가 가로선 위로 올라가면 빚을 내야 살 수 있다는 뜻입니다. N이 주가의 4%보다 작은 종목은 4유닛을 다 채울 수 없습니다.
+
+</section>
+</div></div><details class="v-note"><summary>20장 설명 노트</summary><div>막대가 가로선 위로 올라가면 빚을 내야 살 수 있다는 뜻입니다. N이 주가의 4%보다 작은 종목은 4유닛을 다 채울 수 없습니다.
 원래 터틀은 선물을 거래했습니다. 선물은 계약 금액 전체가 아니라 증거금만 내므로 이 문제가 덜했습니다. 규칙을 주식으로 옮기면서 생긴 충돌입니다.
 공식은 간단합니다. 유닛당 위험은 (N ÷ 주가) ÷ 원하는 최대 유닛 수 이하여야 합니다. 2% 나누기 8은 0.25%입니다.
-대안은 세 가지입니다. 위험 비율을 낮추거나, 최대 유닛을 줄이거나, 자금이 모자라면 BLOCKED로 남기는 것입니다. 실습 키트는 세 번째 방식입니다. 이 경우 “모든 신호를 받는다”는 규칙은 지켜지지 않으니 기록에서 구분해야 합니다.</aside>
-</section>
-</div></div>
+대안은 세 가지입니다. 위험 비율을 낮추거나, 최대 유닛을 줄이거나, 자금이 모자라면 BLOCKED로 남기는 것입니다. 실습 키트는 세 번째 방식입니다. 이 경우 “모든 신호를 받는다”는 규칙은 지켜지지 않으니 기록에서 구분해야 합니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="seats" lang="ko">
 <p class="tag src">원문 4단계</p>
 <h2>AI 자리 다섯 개의 업무 분장표</h2>
@@ -605,11 +609,11 @@ BLOCKED EEE  S1 qty=5583 stop=8.02
 <div><h3>만든 쪽과 의심하는 쪽 분리</h3><p class="small">QUANT와 SKEPTIC은 회사도 모델도 다르다. 같은 실수를 함께 할 가능성을 줄이려는 배치로 볼 수 있다.</p></div>
 <div><h3>출력은 정해진 단어로</h3><p class="small">PASS, KILL, CLEAN처럼 고정된 답을 요구하면 다음 단계가 코드로 읽을 수 있다.</p></div>
 </div>
-<aside>표를 볼 때 마지막 열에 주목하세요. 좋은 에이전트 지시문은 할 일만큼이나 하지 말 일을 분명히 적습니다.
-아래 세 가지는 이 분장표에서 뽑은 설계 원칙이고 해석은 제가 덧붙였습니다.
-다음 세 장에서 자리별 지시문을 하나씩 봅니다. 한국어 전문은 실습 키트의 prompts 폴더에 있습니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>21장 설명 노트</summary><div>표를 볼 때 마지막 열에 주목하세요. 좋은 에이전트 지시문은 할 일만큼이나 하지 말 일을 분명히 적습니다.
+아래 세 가지는 이 분장표에서 뽑은 설계 원칙이고 해석은 제가 덧붙였습니다.
+다음 세 장에서 자리별 지시문을 하나씩 봅니다. 한국어 전문은 실습 키트의 prompts 폴더에 있습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="scoutjournal" class="mist" lang="ko">
 <p class="tag src">원문 4단계</p>
 <h2>기록하는 자리: SCOUT와 JOURNAL</h2>
@@ -639,11 +643,11 @@ BLOCKED EEE  S1 qty=5583 stop=8.02
 </div>
 <div class="spacer"></div>
 <p class="note">전문: 실습 키트 prompts/scout.md, prompts/journal.md</p>
-<aside>두 자리 모두 창의성이 전혀 필요 없는 일입니다. 지시문은 대부분 “덧붙이지 말라”는 내용입니다.
-JOURNAL의 주간 비교가 이 데스크의 거울입니다. 내가 건너뛴 신호가 받은 신호보다 좋았다면, 내 판단이 돈을 잃게 한 것입니다.
-규칙 준수율이라는 숫자를 하나 만들어 매주 보는 것도 좋습니다. 받은 신호 나누기, 받은 신호와 건너뛴 신호의 합입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>22장 설명 노트</summary><div>두 자리 모두 창의성이 전혀 필요 없는 일입니다. 지시문은 대부분 “덧붙이지 말라”는 내용입니다.
+JOURNAL의 주간 비교가 이 데스크의 거울입니다. 내가 건너뛴 신호가 받은 신호보다 좋았다면, 내 판단이 돈을 잃게 한 것입니다.
+규칙 준수율이라는 숫자를 하나 만들어 매주 보는 것도 좋습니다. 받은 신호 나누기, 받은 신호와 건너뛴 신호의 합입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="quantskeptic" lang="ko">
 <p class="tag src">원문 4단계</p>
 <h2>검증하는 자리: QUANT가 만들고 SKEPTIC이 부순다</h2>
@@ -673,11 +677,11 @@ JOURNAL의 주간 비교가 이 데스크의 거울입니다. 내가 건너뛴 �
 </div>
 <div class="spacer"></div>
 <p class="note"><b class="add">보충</b>  SKEPTIC에게는 근거가 되는 파일과 줄 번호를 요구한다. 근거 없는 PASS도, 근거 없는 KILL도 쓸모가 없다. 지금의 S&amp;P 500 종목으로 2008년을 시험하면 그 자체가 생존 편향이다.</p>
-<aside>홀드아웃을 한 번만 연다는 규칙이 핵심입니다. 보고 고치고 다시 보면, 그 순간 홀드아웃은 개발 데이터가 됩니다.
-생존 편향은 주식 백테스트에서 가장 흔한 실수입니다. 상장폐지된 회사가 빠진 목록은 과거를 실제보다 좋게 보이게 합니다.
-역할을 “검토해 줘”가 아니라 “탈락시켜라”로 주는 이유를 물어보세요. 모델은 요청받은 방향으로 기울기 쉬워서, 반대 방향을 명시적으로 시켜야 합니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>23장 설명 노트</summary><div>홀드아웃을 한 번만 연다는 규칙이 핵심입니다. 보고 고치고 다시 보면, 그 순간 홀드아웃은 개발 데이터가 됩니다.
+생존 편향은 주식 백테스트에서 가장 흔한 실수입니다. 상장폐지된 회사가 빠진 목록은 과거를 실제보다 좋게 보이게 합니다.
+역할을 “검토해 줘”가 아니라 “탈락시켜라”로 주는 이유를 물어보세요. 모델은 요청받은 방향으로 기울기 쉬워서, 반대 방향을 명시적으로 시켜야 합니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="chartseat" class="mist" lang="ko">
 <p class="tag src">원문 4단계 + 보충</p>
 <h2>CHART의 의심 표시는 신호를 취소하지 못한다</h2>
@@ -705,11 +709,11 @@ JOURNAL의 주간 비교가 이 데스크의 거울입니다. 내가 건너뛴 �
 </div>
 <div class="spacer"></div>
 <p class="note">같은 원리로 SKEPTIC의 KILL은 개별 신호가 아니라 전략 버전 전체에 내린다. 진행 중에 신호를 하나씩 KILL하면 그것도 선별이다.</p>
-<aside>이 강의에서 가장 토론하기 좋은 슬라이드입니다. 원문은 판단을 없애자고 하면서 CHART에게 판단을 맡깁니다. SUSPECT가 나오면 무엇을 하는지는 원문에 없습니다.
-제 제안은 라벨을 데이터로만 쓰는 것입니다. 쓸모가 증명되면 그때 규칙으로 승격시킵니다.
-이미지 속 글자를 지시로 받아들이지 않도록 하는 문장도 실습 키트의 지시문에 넣었습니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>24장 설명 노트</summary><div>이 강의에서 가장 토론하기 좋은 슬라이드입니다. 원문은 판단을 없애자고 하면서 CHART에게 판단을 맡깁니다. SUSPECT가 나오면 무엇을 하는지는 원문에 없습니다.
+제 제안은 라벨을 데이터로만 쓰는 것입니다. 쓸모가 증명되면 그때 규칙으로 승격시킵니다.
+이미지 속 글자를 지시로 받아들이지 않도록 하는 문장도 실습 키트의 지시문에 넣었습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="alpaca" lang="ko">
 <p class="tag src">원문 5단계 + 보충</p>
 <h2>Alpaca 페이퍼 계좌: 가짜 돈, 진짜 시세</h2>
@@ -741,11 +745,11 @@ JOURNAL의 주간 비교가 이 데스크의 거울입니다. 내가 건너뛴 �
 </div>
 <div class="spacer"></div>
 <p class="note">보충 자료 출처: Alpaca 공식 문서 Paper Trading (docs.alpaca.markets), 2026년 12월 확인</p>
-<aside>페이퍼 계좌는 규칙을 그대로 지키는지 연습하는 곳이지, 수익성을 증명하는 곳이 아닙니다. 오른쪽 표가 그 이유입니다.
-돌파 전략은 모두가 같은 가격에서 사려고 하는 순간에 주문하므로 슬리피지의 영향을 특히 크게 받습니다.
-키 발급은 수강생이 각자 본인 계정으로 하게 하고, 키를 화면이나 채팅에 올리지 않도록 안내하세요.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>25장 설명 노트</summary><div>페이퍼 계좌는 규칙을 그대로 지키는지 연습하는 곳이지, 수익성을 증명하는 곳이 아닙니다. 오른쪽 표가 그 이유입니다.
+돌파 전략은 모두가 같은 가격에서 사려고 하는 순간에 주문하므로 슬리피지의 영향을 특히 크게 받습니다.
+키 발급은 수강생이 각자 본인 계정으로 하게 하고, 키를 화면이나 채팅에 올리지 않도록 안내하세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="routine" class="mist" lang="ko">
 <p class="tag src">원문 6단계 · 그림 3</p>
 <h2>저녁 루틴: 20분 안에 신호부터 요약까지</h2>
@@ -763,12 +767,12 @@ JOURNAL의 주간 비교가 이 데스크의 거울입니다. 내가 건너뛴 �
 <div class="card warn"><h3>실패하면 첫 줄에 CHAIN BROKEN</h3><p class="small">어느 단계든 실패하면 단계 이름과 함께 맨 앞에 쓴다. 조용한 실패가 가장 위험하다.</p></div>
 <div class="card"><h3 class="add">보충: 한국에서 운영한다면</h3><p class="small">미국 서머타임에는 한 시간 빨라져 06:30에 시작한다. 봇의 일정은 한국 시각이 아니라 뉴욕 시각으로 걸어 둔다.</p></div>
 </div>
-<aside>분 단위 시각은 원문 그림의 예시 일정입니다. 한국 시각은 제가 환산했습니다. 뉴욕 17시 30분은 겨울에는 한국 시각으로 다음 날 아침 7시 30분입니다.
+
+</section>
+</div></div><details class="v-note"><summary>26장 설명 노트</summary><div>분 단위 시각은 원문 그림의 예시 일정입니다. 한국 시각은 제가 환산했습니다. 뉴욕 17시 30분은 겨울에는 한국 시각으로 다음 날 아침 7시 30분입니다.
 한국에서는 출근길에 요약을 읽고, 밤 11시 30분 개장 전까지 승인하면 되니 오히려 편한 일정입니다.
 CHAIN BROKEN 규칙은 어떤 자동화에도 쓸 수 있습니다. “신호 없음”과 “스크립트가 죽음”은 겉보기에 똑같이 조용하기 때문에 반드시 구분해야 합니다.
-미국 휴장일에는 새 봉이 없으니, 마지막 데이터 날짜를 확인하는 검사도 있으면 좋습니다.</aside>
-</section>
-</div></div>
+미국 휴장일에는 새 봉이 없으니, 마지막 데이터 날짜를 확인하는 검사도 있으면 좋습니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="shared" lang="ko">
 <p class="tag add">보충</p>
 <h2>봇끼리는 벽이 없다: 키와 승인은 내 컴퓨터에 둔다</h2>
@@ -795,11 +799,11 @@ CHAIN BROKEN 규칙은 어떤 자동화에도 쓸 수 있습니다. “신호 �
 </div>
 <div class="spacer"></div>
 <p class="note">페이퍼 계좌에서는 피해가 작지만, 이 구조 그대로 실제 돈으로 옮기면 바로 사고로 이어진다. 출처: docs.grok.com/grok-bot/faq, computer-and-apps (2026년 12월 확인)</p>
-<aside>보안에 관심 있는 수강생이 가장 좋아할 슬라이드입니다. 역할을 나누면 권한도 나뉜 것처럼 느껴지지만 실제로는 아닙니다.
-원문은 RISK가 “봇이 고칠 수 없는 파일”을 읽는다고 하지만, 같은 컴퓨터에 있는 이상 기술적으로 막혀 있지 않습니다.
-원칙은 하나입니다. 돈을 움직이는 권한은 LLM이 접근할 수 없는 곳에 둡니다. 실습 키트의 approve.py는 그래서 티켓을 믿지 않고 신호부터 다시 검사합니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>27장 설명 노트</summary><div>보안에 관심 있는 수강생이 가장 좋아할 슬라이드입니다. 역할을 나누면 권한도 나뉜 것처럼 느껴지지만 실제로는 아닙니다.
+원문은 RISK가 “봇이 고칠 수 없는 파일”을 읽는다고 하지만, 같은 컴퓨터에 있는 이상 기술적으로 막혀 있지 않습니다.
+원칙은 하나입니다. 돈을 움직이는 권한은 LLM이 접근할 수 없는 곳에 둡니다. 실습 키트의 approve.py는 그래서 티켓을 믿지 않고 신호부터 다시 검사합니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="judge" lang="ko">
 <p class="tag src">원문 + 보충 실험</p>
 <h2>이 데스크의 채점 기준: 신호를 전부 받았는가</h2>
@@ -821,11 +825,11 @@ CHAIN BROKEN 규칙은 어떤 자동화에도 쓸 수 있습니다. “신호 �
 <p class="small" style="margin-top:12px">단위는 거래별 계좌 대비 %의 단순 합이다.</p>
 </div>
 <p class="note" style="position:absolute;left:128px;top:880px;width:1664px">추세가 섞인 합성 시장 120개, S1, 10,296건, 편도 비용 0.1%. 규칙의 성질을 보려는 실험이며 실제 수익률 예측이 아니다. experiments.py로 재현할 수 있다.</p>
-<aside>왼쪽 두 막대가 손실입니다. 압도적으로 많습니다. 오른쪽 끝의 작은 막대 두세 개가 전체를 먹여 살립니다.
-상위 5%를 빼면 큰 적자로 뒤집힌다는 점이 “모든 신호를 받아라”의 수학적 근거입니다. 그 515건 중 몇 건만 건너뛰어도 성과가 크게 달라집니다.
-합성 데이터이므로 83%라는 숫자를 실제 시장에 적용하면 안 됩니다. 가져갈 것은 손익 분포의 모양입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>28장 설명 노트</summary><div>왼쪽 두 막대가 손실입니다. 압도적으로 많습니다. 오른쪽 끝의 작은 막대 두세 개가 전체를 먹여 살립니다.
+상위 5%를 빼면 큰 적자로 뒤집힌다는 점이 “모든 신호를 받아라”의 수학적 근거입니다. 그 515건 중 몇 건만 건너뛰어도 성과가 크게 달라집니다.
+합성 데이터이므로 83%라는 숫자를 실제 시장에 적용하면 안 됩니다. 가져갈 것은 손익 분포의 모양입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="streak" class="mist" lang="ko">
 <p class="tag add">보충</p>
 <h2>5연패 뒤에 쉬면 덜 잃을까? 수익도 같이 버린다</h2>
@@ -852,12 +856,12 @@ CHAIN BROKEN 규칙은 어떤 자동화에도 쓸 수 있습니다. “신호 �
 </div>
 <div class="spacer"></div>
 <p class="note">앞 슬라이드와 같은 합성 데이터. 시장마다 19년 동안 겪은 가장 긴 연패의 중앙값은 약 15번이었다. 실제 시장에서는 연패와 다음 결과가 완전히 독립이 아닐 수 있다.</p>
-<aside>수강생에게 먼저 물어보세요. 다섯 번 연속 손실이 난 다음 신호, 받으시겠습니까?
+
+</section>
+</div></div><details class="v-note"><summary>29장 설명 노트</summary><div>수강생에게 먼저 물어보세요. 다섯 번 연속 손실이 난 다음 신호, 받으시겠습니까?
 결과는 승률도 평균 손익도 사실상 같습니다. “이제 오를 때가 됐다”도, “지금은 안 되는 장이다”도 이 데이터에서는 근거가 없습니다.
 원문은 여섯 번째 돌파가 보통 크게 가는 거래라고 말하는데, 이것은 도박사의 오류에 가까운 표현입니다. 결론은 맞지만 이유는 달라야 합니다.
-15연패를 견딜 수 있는 크기로 거래하고 있는지도 함께 물어보세요.</aside>
-</section>
-</div></div>
+15연패를 견딜 수 있는 크기로 거래하고 있는지도 함께 물어보세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="lookahead" lang="ko">
 <p class="tag add">보충</p>
 <h2>룩어헤드 한 줄이 무작위 시장에서 수익을 만든다</h2>
@@ -874,12 +878,12 @@ CHAIN BROKEN 규칙은 어떤 자동화에도 쓸 수 있습니다. “신호 �
 </div>
 <div class="spacer"></div>
 <p class="note">각 조건 합성 시장 120개, S1, 약 1만 건. 괄호는 표준오차. experiments.py로 재현할 수 있다.</p>
-<aside>백테스트 검증에서 가장 값싼 방법입니다. 예측할 수 없도록 만든 데이터에서 돈을 벌면, 전략이 뛰어난 것이 아니라 코드가 미래를 본 것입니다.
+
+</section>
+</div></div><details class="v-note"><summary>30장 설명 노트</summary><div>백테스트 검증에서 가장 값싼 방법입니다. 예측할 수 없도록 만든 데이터에서 돈을 벌면, 전략이 뛰어난 것이 아니라 코드가 미래를 본 것입니다.
 세 번째 줄은 코드 한 군데만 바꾼 결과입니다. 비용을 빼도 남을 만큼 그럴듯한 수익이 나옵니다.
 마지막 줄도 중요합니다. 터틀 규칙은 추세를 만들어 내지 않습니다. 시장에 추세가 있을 때 올라탈 뿐입니다.
-SKEPTIC에게 이 무작위 시험을 필수 항목으로 넣어 달라고 하는 것을 추천합니다.</aside>
-</section>
-</div></div>
+SKEPTIC에게 이 무작위 시험을 필수 항목으로 넣어 달라고 하는 것을 추천합니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="sample" class="mist" lang="ko">
 <p class="tag add">보충</p>
 <h2>25~50건으로 확인되는 것과 확인되지 않는 것</h2>
@@ -910,11 +914,11 @@ SKEPTIC에게 이 무작위 시험을 필수 항목으로 넣어 달라고 하�
 </div>
 <div class="spacer"></div>
 <p class="lead">원문의 “최소 25~50건”은 수익성 증명이 아니라 <b style="color:#16203A">운영 점검의 최소선</b>으로 읽는 것이 안전하다.</p>
-<aside>원문은 한 달 성과가 좋다고 실거래로 넘어가지 말고, 최소 25건에서 50건은 페이퍼로 하라고 권합니다. 좋은 조언이지만 숫자의 의미를 정확히 해 둘 필요가 있습니다.
-50건을 해서 승률 35%가 나왔다면, 진짜 승률은 22%일 수도 48%일 수도 있습니다.
-따라서 페이퍼 기간의 목표는 “벌었는가”가 아니라 “규칙대로 했는가”여야 합니다. 앞에서 본 채점 기준과 같은 이야기입니다.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>31장 설명 노트</summary><div>원문은 한 달 성과가 좋다고 실거래로 넘어가지 말고, 최소 25건에서 50건은 페이퍼로 하라고 권합니다. 좋은 조언이지만 숫자의 의미를 정확히 해 둘 필요가 있습니다.
+50건을 해서 승률 35%가 나왔다면, 진짜 승률은 22%일 수도 48%일 수도 있습니다.
+따라서 페이퍼 기간의 목표는 “벌었는가”가 아니라 “규칙대로 했는가”여야 합니다. 앞에서 본 채점 기준과 같은 이야기입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="cost" lang="ko">
 <p class="tag src">원문 · 그림 4 + 보충</p>
 <h2>운영비: 한 달 약 41달러, 거래일 하루 약 2달러</h2>
@@ -947,12 +951,12 @@ SKEPTIC에게 이 무작위 시험을 필수 항목으로 넣어 달라고 하�
 </div>
 <div class="spacer"></div>
 <p class="note">봇의 답변은 봇끼리 나눈 메시지까지 모두 Grok 주간 사용량에서 빠진다. 그래서 파일로 일한다. 2026년 12월에 확인한 가격: Grok Premium 월 $30, Fable 5.2 백만 토큰당 입력 $8·출력 $40. 구독료는 세금 별도.</p>
-<aside>비용 공식은 간단합니다. 구독료 더하기, 하루 신호 수 곱하기 신호당 토큰 비용 곱하기 거래일 수입니다.
+
+</section>
+</div></div><details class="v-note"><summary>32장 설명 노트</summary><div>비용 공식은 간단합니다. 구독료 더하기, 하루 신호 수 곱하기 신호당 토큰 비용 곱하기 거래일 수입니다.
 가격은 제가 2026년 12월 자료로 다시 확인했고 원문과 일치합니다. 하지만 자주 바뀌므로 강의 전에 한 번 더 확인하세요.
 신호가 늘면 SKEPTIC 비용이 비례해서 늡니다. 그런데 SKEPTIC은 신호가 아니라 전략 버전을 심사하는 자리이므로, 한 번 PASS한 전략에는 다시 부르지 않으면 이 비용은 거의 사라집니다.
-API로 직접 쓴다면 Astra 6.3은 백만 토큰당 입력 8달러와 출력 40달러, Gemini 4 Neon은 3달러와 15달러입니다.</aside>
-</section>
-</div></div>
+API로 직접 쓴다면 Astra 6.3은 백만 토큰당 입력 8달러와 출력 40달러, Gemini 4 Neon은 3달러와 15달러입니다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="mistakes" class="mist" lang="ko">
 <p class="tag src">원문</p>
 <h2>자주 하는 실수 다섯 가지</h2>
@@ -966,11 +970,11 @@ API로 직접 쓴다면 Astra 6.3은 백만 토큰당 입력 8달러와 출력 4
 </table>
 <div class="spacer"></div>
 <p class="note"><b class="add">보충</b>  2020년과 2022년은 홀드아웃 구간(2020~현재)에 들어 있다. 한 번만 열 수 있으니, 개발 구간의 위기 사례는 2008년과 2011년, 2018년 말에서 찾아야 한다.</p>
-<aside>실수와 이유는 원문 내용이고, 오른쪽 방어 장치는 앞에서 배운 자리와 연결해 정리한 것입니다.
-하나씩 읽으면서 “이 실수를 막는 장치가 우리 데스크 어디에 있었죠?”라고 물어보면 복습이 됩니다.
-네 번째 항목과 홀드아웃 규칙이 살짝 부딪힙니다. 2020년과 2022년은 홀드아웃에 있으므로 개발 중에는 볼 수 없습니다. 이것이 정상입니다. 처음 보는 위기에서 버티는지가 진짜 시험이니까요.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>33장 설명 노트</summary><div>실수와 이유는 원문 내용이고, 오른쪽 방어 장치는 앞에서 배운 자리와 연결해 정리한 것입니다.
+하나씩 읽으면서 “이 실수를 막는 장치가 우리 데스크 어디에 있었죠?”라고 물어보면 복습이 됩니다.
+네 번째 항목과 홀드아웃 규칙이 살짝 부딪힙니다. 2020년과 2022년은 홀드아웃에 있으므로 개발 중에는 볼 수 없습니다. 이것이 정상입니다. 처음 보는 위기에서 버티는지가 진짜 시험이니까요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="thirty" lang="ko">
 <p class="tag src">원문 + 보충</p>
 <h2>30분 셋업 순서</h2>
@@ -985,11 +989,11 @@ API로 직접 쓴다면 Astra 6.3은 백만 토큰당 입력 8달러와 출력 4
 <div class="card warn" style="position:absolute;left:128px;top:830px;width:1664px;padding:24px 32px">
 <p style="font-size:28px"><b class="add">보충</b>  30분은 붙여 넣기에 걸리는 시간이다. 시세 수집, check.py 작성, 백테스트 검증은 들어 있지 않다. 실습 키트를 쓰면 계산과 검사 부분은 바로 시작할 수 있다.</p>
 </div>
-<aside>원문이 제시한 30분 계획입니다. 다섯 단계의 합이 정확히 30분입니다.
-마지막 단계의 “손으로 한 번 실행”을 절대 생략하지 마세요. 예약만 걸어 두고 확인하지 않으면 며칠 뒤에야 실패를 알게 됩니다.
-실제로는 시세 데이터를 연결하는 데 가장 많은 시간이 듭니다. 수강생의 기대치를 미리 맞춰 주세요.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>34장 설명 노트</summary><div>원문이 제시한 30분 계획입니다. 다섯 단계의 합이 정확히 30분입니다.
+마지막 단계의 “손으로 한 번 실행”을 절대 생략하지 마세요. 예약만 걸어 두고 확인하지 않으면 며칠 뒤에야 실패를 알게 됩니다.
+실제로는 시세 데이터를 연결하는 데 가장 많은 시간이 듭니다. 수강생의 기대치를 미리 맞춰 주세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="lab" lang="ko">
 <p class="tag add">보충</p>
 <h2>실습: 합성 데이터로 데스크를 한 바퀴 돌린다</h2>
@@ -1022,15 +1026,15 @@ python scripts/experiments.py</pre></div>
 </div>
 <div class="spacer"></div>
 <p class="note">함께 드린 turtle-lab.zip 사용. Python 3.13, pandas 3.0에서 실행을 확인했다. 인터넷이나 API 키 없이 돌아간다(패키지 설치 제외).</p>
-<aside>압축을 풀고 그 폴더에서 순서대로 실행하면 됩니다. 전부 합성 데이터라 네트워크도 계좌도 필요 없습니다.
+
+</section>
+</div></div><details class="v-note"><summary>35장 설명 노트</summary><div>압축을 풀고 그 폴더에서 순서대로 실행하면 됩니다. 전부 합성 데이터라 네트워크도 계좌도 필요 없습니다.
 과제 답: 
 1번. 풀립니다. 유닛이 4분의 1로 줄어 세 종목을 다 사도 현금 안에 들어옵니다. limits.json만 고치면 turtle.py부터 다시 실행해야 합니다.
 2번. CHAIN BROKEN: RISK와 빠진 키 이름이 나오고 티켓 파일이 만들어지지 않습니다.
 3번. 데이터에 따라 달라집니다. 차이가 작다면 필터의 효과를 이 데이터로는 말할 수 없다고 답하는 것이 맞습니다.
 4번. test_trade_ends_flat_and_max_units가 실패합니다. 오늘 고가가 기준선에 들어가면 종가가 넘을 수 없어 거래가 0건이 되기 때문입니다. 미래 데이터 검사(test_no_lookahead)는 통과하는데, 오늘 봉은 미래가 아니라서 그렇습니다. 테스트 하나로 모든 오류를 잡을 수 없다는 점을 짚어 주세요.
-5번. 근거로 파일과 줄 번호를 대는지 확인하게 하세요.</aside>
-</section>
-</div></div>
+5번. 근거로 파일과 줄 번호를 대는지 확인하게 하세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="quiz" class="mist" lang="ko">
 <p class="tag add">보충</p>
 <h2>확인 질문 여섯 가지</h2>
@@ -1044,14 +1048,14 @@ python scripts/experiments.py</pre></div>
 </div>
 <div class="spacer"></div>
 <p class="note">답은 발표자 노트에 있다.</p>
-<aside>1. 500 ÷ 1.25 = 400주. 스톱까지 2N = 2.50이므로 손실은 1,000달러, 계좌의 2%다.
+
+</section>
+</div></div><details class="v-note"><summary>36장 설명 노트</summary><div>1. 500 ÷ 1.25 = 400주. 스톱까지 2N = 2.50이므로 손실은 1,000달러, 계좌의 2%다.
 2. 앞의 것은 미리 정한 규칙이라 백테스트할 수 있다. 뒤의 것은 그때그때의 판단이라 검증할 수 없다.
 3. 같은 입력에 항상 같은 답이 나와야 하고, 테스트할 수 있어야 한다. 대화로 설득되거나 우회되지 않아야 한다는 답도 좋다.
 4. 홀드아웃이 개발 데이터로 바뀌었다. 더는 처음 보는 구간의 성적이 아니다.
 5. 모든 봇이 컴퓨터 한 대를 공유하므로 파일 권한이 나뉘지 않는다. 지시문은 잠금장치가 아니다.
-6. 라벨을 충분히 모으고, 조건을 코드로 옮기고, 새 전략 버전으로 백테스트하고, 아직 쓰지 않은 데이터로 한 번 확인한 뒤 도입한다.</aside>
-</section>
-</div></div>
+6. 라벨을 충분히 모으고, 조건을 코드로 옮기고, 새 전략 버전으로 백테스트하고, 아직 쓰지 않은 데이터로 한 번 확인한 뒤 도입한다.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="coverage" lang="ko">
 <h2>부록: 원문 내용이 이 강의 어디에 있는가</h2>
 <div class="cols" style="gap:48px">
@@ -1081,10 +1085,10 @@ python scripts/experiments.py</pre></div>
 </div>
 <div class="spacer"></div>
 <p class="note">원문에는 이 밖에 표지 그림과 장식용 사진 두 장이 있다. 원문의 그림과 코드는 옮겨 싣지 않고 새로 만들었다.</p>
-<aside>강의 준비용 대조표입니다. 발표할 때는 건너뛰어도 됩니다.
-원문을 옆에 띄워 두고 빠진 항목이 없는지 확인할 때 쓰세요.</aside>
+
 </section>
-</div></div>
+</div></div><details class="v-note"><summary>37장 설명 노트</summary><div>강의 준비용 대조표입니다. 발표할 때는 건너뛰어도 됩니다.
+원문을 옆에 띄워 두고 빠진 항목이 없는지 확인할 때 쓰세요.</div></details>
 <div class="v-wrap"><div class="v-in"><section id="sources" class="dark" lang="ko">
 <h2>정리와 출처</h2>
 <div class="grid3">
@@ -1103,9 +1107,9 @@ python scripts/experiments.py</pre></div>
 <li>가격(2026년 12월 확인): rerun.build/blog/grok-bot-pricing · sessionwatcher.com/guides/claude-fable-pricing · aipricing.guru · llm-stats.com</li>
 </ul>
 <p style="font-size:24px;color:#D5DDEC;margin-top:20px">연구와 교육을 위한 자료이며 투자 조언이 아니다.</p>
-<aside>세 문장으로 마무리합니다. 규칙은 코드로, AI는 의심하는 데, 권한은 사람에게.
-원문은 이 구성이 연구용이며 투자 조언이 아니라고 끝맺습니다. 이 강의도 같습니다.
-다음 단계로는 실습 키트에 실제 시세 CSV를 넣고 백테스트를 다시 돌려 보는 것을 권합니다. 그 결과를 SKEPTIC에게 반박시켜 보세요.</aside>
+
 </section>
-</div></div>
-<script>function f(){document.querySelectorAll('.v-wrap').forEach(w=>w.firstElementChild.style.transform='scale('+w.clientWidth/1920+')')}addEventListener('resize',f);f()</script></body></html>
+</div></div><details class="v-note"><summary>38장 설명 노트</summary><div>세 문장으로 마무리합니다. 규칙은 코드로, AI는 의심하는 데, 권한은 사람에게.
+원문은 이 구성이 연구용이며 투자 조언이 아니라고 끝맺습니다. 이 강의도 같습니다.
+다음 단계로는 실습 키트에 실제 시세 CSV를 넣고 백테스트를 다시 돌려 보는 것을 권합니다. 그 결과를 SKEPTIC에게 반박시켜 보세요.</div></details>
+<script>function f(){document.querySelectorAll('.v-wrap').forEach(function(w){w.firstElementChild.style.transform='scale('+w.clientWidth/1920+')'})}addEventListener('resize',f);f()</script></body></html>

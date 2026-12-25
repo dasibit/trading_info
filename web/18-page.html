@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>트레이딩 리스크 강의</title>
+<meta name="claude:search" content="Korean study dashboard for a trading risk management course: eight lectures on position sizing, ATR stops, drawdown, expectancy, correlation, execution cost, exits and journaling. Readers browse lectures from a sidebar, switch risk per trade, tick a pre-trade checklist and open practice questions. Rounded white cards on warm grey with lime accents, like a SaaS dashboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--out:light-dark(#cecece,#0d0d0c);--shell:light-dark(#e6e3de,#191816);--card:light-dark(#fff,#252421);--tint:light-dark(#f2f1ed,#312f2b);--pill:light-dark(#e6e3de,#44413b);--ink:light-dark(#111,#f4f2ed);--mute:light-dark(#67645d,#b3aea4);--line:light-dark(#e3e0da,#45423c);--dark:light-dark(#111,#f4f2ed);--ondark:light-dark(#fff,#111);--lime:#f4f45e;--hat:light-dark(#aaa69d,#77736a);--red:light-dark(#a33a1c,#ff9d7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--out);color:var(--ink);font:15px/1.6 "Pretendard Variable",Pretendard,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}:focus-visible{outline:3px solid #4b6bfb;outline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,2.6vw,34px);line-height:1.15;font-weight:500;letter-spacing:-.02em}h2{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em}h3{font-size:16px;font-weight:600;margin-bottom:10px}.sub{color:var(--mute);font-size:14px}small{font-size:13px;color:var(--mute);font-weight:400}
+.pill,.tag{display:inline-block;background:var(--pill);border-radius:99px;padding:3px 11px;font-size:13px;font-weight:500;white-space:nowrap;font-style:normal}.tag{font-size:13px;padding:0 9px;color:var(--mute)}.limep{background:var(--lime);color:#111}
+.panel{background:var(--card);border-radius:26px;padding:20px}.tint{background:var(--tint);border-radius:20px;padding:18px}.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;border-radius:99px;background:var(--card);font-weight:500;text-align:center}.btn.dark{background:var(--dark);color:var(--ondark)}
+svg path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><div style="padding:10px 16px;font:400 15px/1.5 system-ui,sans-serif;background:#fff"><a style="color:#1f5fbf" href="../index.html">← 목록으로</a></div>
+<style>
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);gap:16px;max-width:1480px;margin:clamp(0px,2vw,28px) auto;background:var(--shell);border-radius:28px;padding:16px;width:min(100%,calc(100% - 2*clamp(0px,2vw,28px)))}
+.side{background:var(--card);border-radius:26px;padding:12px;display:flex;flex-direction:column;gap:3px;position:sticky;top:16px;height:calc(100vh - 32px);max-height:868px;overflow-y:auto;scrollbar-width:none}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;padding:0 2px 6px;flex:none}.brand svg{width:38px;height:38px;flex:none}.brand button{margin-left:auto;width:44px;height:44px;border-radius:50%;background:var(--tint);display:grid;place-items:center;flex:none}.brand button svg{width:18px;height:18px}
+.acct{background:var(--tint);border-radius:18px;padding:8px 14px;line-height:1.35;margin-bottom:8px;font-weight:600;font-size:14px}.acct small{display:block}
+.side nav{display:flex;flex-direction:column;gap:2px}.side nav a{display:flex;align-items:center;gap:11px;min-height:35px;padding:3px 12px;border-radius:99px;font-weight:500;font-size:14.5px}.side nav a:hover{background:var(--tint)}.side nav a[aria-current]{background:var(--dark);color:var(--ondark)}.side nav a[aria-current] small{color:inherit}.side nav svg{width:19px;height:19px;flex:none}.side nav small{margin-left:auto}.side h6{margin:6px 12px 1px;font-size:13px;font-weight:400;color:var(--mute)}
+.study{margin-top:auto;flex:none;background:var(--lime);color:#111;border-radius:20px;padding:12px;font-weight:600;font-size:14px}.study small{color:#3b3a10;display:block}.study .trk{height:6px;border-radius:9px;background:#d2d23d;margin:6px 0 8px;overflow:hidden}.study .trk i{display:block;height:100%;background:#111;width:0}.study a{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:99px;min-height:40px;padding:4px 14px}
+.fold .app{grid-template-columns:66px minmax(0,1fr)}.fold .brand span,.fold .brand>svg,.fold .acct,.fold .side nav span,.fold .side nav small,.fold .side h6,.fold .study{display:none}.fold .side{padding:10px}.fold .side nav a{justify-content:center;padding:5px;min-height:42px}.fold .brand{padding:0 0 6px;justify-content:center}.fold .brand button{margin:0}
+@media(max-width:1040px){.app{grid-template-columns:66px minmax(0,1fr);gap:12px;padding:12px}.brand span,.brand button,.acct,.side nav span,.side nav small,.side h6,.study{display:none}.side{padding:10px;top:12px}.side nav a{justify-content:center;padding:5px;min-height:42px}.brand{padding:0 0 6px;justify-content:center}}
+@media(max-width:640px){.app,.fold .app{display:block;border-radius:0;padding:10px}.side,.fold .side{position:static;height:auto;flex-direction:row;overflow-x:auto;margin-bottom:14px;border-radius:22px;padding:8px}.brand{display:none}.side nav{flex-direction:row}.side nav a,.fold .side nav a{flex:none;padding:6px 14px;min-height:44px}.side nav span,.fold .side nav span{display:inline;white-space:nowrap}}
+</style>
+<div class="app"><aside class="side"><div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="19" fill="#111"/><g fill="#f4f45e"><rect x="11" y="15" width="6" height="11" rx="1.500"/><rect x="13.200" y="11" width="1.600" height="18"/><rect x="21" y="11" width="6" height="10" rx="1.500"/><rect x="23.200" y="8" width="1.600" height="17"/></g></svg><span>트레이딩 노트</span><button id="fold" aria-label="메뉴 접기 또는 펼치기"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button></div>
+<div class="acct">예제 계좌 $25,000<small>거래당 위험 0.8%</small></div>
+<nav aria-label="강의 메뉴"><a href="#home" title="대시보드"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z"/></svg><span>대시보드</span><small></small></a><h6>강의</h6><a href="#lecture-1" title="포지션 사이징"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V9h4v8M8 17V3h4v14M13 17v-5h4v5M2 17h16"/></svg><span>포지션 사이징</span><small data-st="1">1강</small></a><a href="#lecture-2" title="변동성과 손절"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 2v3M6 13v4M4 5h4v8H4zM14 4v3M14 14v4M12 7h4v7h-4z"/></svg><span>변동성과 손절</span><small data-st="2">2강</small></a><a href="#lecture-3" title="드로다운"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5l5 5 3-3 7 8M17 10v5h-5"/></svg><span>드로다운</span><small data-st="3">3강</small></a><a href="#lecture-4" title="기대값"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5a1.8 1.8 0 1 0 .1 0M15 13a1.8 1.8 0 1 0 .1 0M16 4L4 16"/></svg><span>기대값</span><small data-st="4">4강</small></a><a href="#lecture-5" title="포트폴리오"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.500 5a5 5 0 1 0 .1 0M12.500 5a5 5 0 1 0 .1 0"/></svg><span>포트폴리오</span><small data-st="5">5강</small></a><a href="#lecture-6" title="체결 비용"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14M3 8h10M3 12h6M3 16h3"/></svg><span>체결 비용</span><small data-st="6">6강</small></a><a href="#lecture-7" title="청산 계획"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h5l4-5h5M8 10l4 5h5M15 3l2 2-2 2M15 13l2 2-2 2"/></svg><span>청산 계획</span><small data-st="7">7강</small></a><a href="#lecture-8" title="매매일지"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h11v16H5zM5 6H3M5 10H3M5 14H3M8 7h5M8 11h5"/></svg><span>매매일지</span><small data-st="8">8강</small></a><h6>도구</h6><a href="#glossary" title="용어 풀이"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4c3-1 5-1 7 1 2-2 4-2 7-1v12c-3-1-5-1-7 1-2-2-4-2-7-1zM10 5v12"/></svg><span>용어 풀이</span><small>13</small></a><a href="#formulas" title="공식 모음"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 4H5l5 6-5 6h10"/></svg><span>공식 모음</span><small>13</small></a><a href="#checklist" title="체크리스트"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3zM6 10l3 3 5-6"/></svg><span>체크리스트</span><small>10</small></a><a href="#quiz" title="연습 문제"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 .1 0M8 8c0-3 4-3 4-.5 0 1.500-2 1.500-2 3.500M10 14v.5"/></svg><span>연습 문제</span><small>7</small></a><a href="#corrections" title="원본 정정표"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17l1-4L14 3l3 3L7 16zM12 5l3 3"/></svg><span>원본 정정표</span><small>6</small></a></nav>
+<div class="study"><span id="stxt">학습 진도 0 / 8</span><div class="trk"><i id="sbar"></i></div><a id="snext" href="#lecture-1"><span>1강부터 시작</span><span aria-hidden="true">›</span></a></div></aside>
+<style>
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 16px;flex-wrap:wrap}.top>div:first-child{flex:1 1 230px;padding-left:4px}.find{position:relative;flex:0 1 200px}.find input{width:100%;height:46px;border:0;border-radius:99px;background:var(--card);color:var(--ink);font:16px/1 inherit;font-family:inherit;padding:0 18px}.find input::placeholder{color:var(--mute)}
+#hits{position:absolute;z-index:5;top:52px;right:0;width:min(340px,86vw);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px;max-height:360px;overflow:auto;box-shadow:0 14px 40px #0003}#hits:empty{display:none}#hits a,#hits p{display:block;padding:9px 12px;border-radius:12px}#hits a:hover,#hits a:focus{background:var(--tint)}#hits small{display:block}
+.kpis{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}.k7{grid-template-columns:repeat(7,minmax(0,1fr))}.kpi{background:var(--card);border-radius:20px;padding:13px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:96px}.kpi>span{font-size:13px;color:var(--mute)}.kpi p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px}.k7 p{flex-direction:column;gap:3px}.kpi b{font-size:26px;line-height:1.1;font-weight:500;letter-spacing:-.03em}.kpi.lime{background:var(--lime);color:#111}.lime>span,.lime small{color:#3b3a10!important}
+@media(max-width:1240px){.k7{grid-template-columns:repeat(4,minmax(0,1fr))}.k7 .lime{order:-1}.k7 .kpi:first-child{grid-column:auto}.k7 .lime{grid-column:span 2}}@media(max-width:560px){.top>div:first-child{flex-basis:100%}.find{flex:1}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cols{display:grid;gap:8px}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c6{grid-template-columns:repeat(6,minmax(0,1fr))}.col{background:var(--tint);border-radius:20px;padding:12px}.ct{display:grid;justify-items:start;gap:5px;font-size:13px;color:var(--mute)}.ct .pill{color:var(--ink)}.well{height:104px;display:flex;flex-direction:column;justify-content:flex-end;margin:12px 0 10px}.well i,.hat{border:1px solid var(--hat);background:repeating-linear-gradient(135deg,transparent 0 5px,var(--hat) 5px 6px)}.well i{display:block;border-radius:12px;min-height:10px;transition:height .3s}.big{font-size:30px;line-height:1;font-weight:500;letter-spacing:-.03em}.big small{letter-spacing:0;margin-left:5px}.on .well i,.up{background:var(--lime);border:1px solid light-dark(#cfcf35,#f4f45e)}.on .ct .pill{background:var(--dark);color:var(--ondark)}
+.c6 .col:first-child .pill{background:var(--lime);color:#111}.c6 .big{font-size:clamp(22px,2vw,28px)}
+.seg{display:flex;background:var(--tint);border-radius:99px;padding:3px;flex:none}.seg button{min-height:40px;padding:0 17px;border-radius:99px;font-weight:500}.seg [aria-pressed=true]{background:var(--dark);color:var(--ondark)}
+.pipe{margin-bottom:14px}@media(max-width:1100px){.c6{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:480px){.c6{grid-template-columns:repeat(2,minmax(0,1fr))}.ph{flex-wrap:wrap}.c3 .big{font-size:24px}.c3 .col{padding:10px 8px}}
+.three{display:grid;gap:14px;grid-template-columns:1.050fr 1.100fr 1fr}@media(max-width:1240px){.three{grid-template-columns:1fr 1fr}.three>:first-child{grid-column:1/-1}}@media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}
+.rows a{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.rows a:first-child{border:0;padding-top:0}.rows b{font-size:16px;font-weight:600;flex:none;width:32px}.rows span{flex:1;line-height:1.4}.rows strong,.asks strong{display:block;font-weight:600}.rows small{display:block}.rows .st.ok::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#4f9a4b;margin-right:6px;vertical-align:1px}
+.asks{display:grid;gap:8px}.asks a{display:flex;gap:11px;padding:14px 12px;align-items:flex-start}.asks i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--pill);display:grid;place-items:center;font-size:13px;font-weight:600;font-style:normal}.asks span{flex:1;line-height:1.45}.asks small{display:block;margin-bottom:7px}.go{font-style:normal;background:var(--card);border-radius:99px;padding:5px 14px;font-weight:500;font-size:14px}.asks a:hover .go{background:var(--dark);color:var(--ondark)}
+.mini{padding:8px;display:grid;gap:8px}.mini h3{display:flex;align-items:center;gap:9px;margin-bottom:12px}.mini h3 svg{width:18px}.mini h3 small{margin-left:auto}.mini p{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-weight:500;font-size:14.5px}.mini em{font-style:normal;font-weight:400;color:var(--mute);font-size:13px;white-space:nowrap}.mini em.red{color:var(--red)}
+.foot{font-size:13px;color:var(--mute);padding:16px 6px 4px;max-width:95ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.100fr);gap:14px;margin-bottom:14px}.easy,.vis{display:flex;flex-direction:column}.easy>p,.easy>ul{margin:0 0 12px}.easy ul{padding-left:20px}.mem{margin:auto 0 0!important;background:var(--lime);color:#111;border-radius:16px;padding:12px 16px;font-weight:500}.mem b{display:block;font-size:13px}.vis .sub{margin-bottom:16px}.vis .cols{flex:1}.vis .col{display:flex;flex-direction:column}.vis .well{flex:1;min-height:150px}.chart{width:100%;height:270px;margin:auto 0;overflow:visible}.chart text{font-size:13px;fill:var(--mute)}.chart .v{fill:var(--ink);font-size:14px}.chart .hi{font-weight:700;font-size:16px}
+.fill{display:flex;gap:3px;align-items:flex-end;margin-top:auto;min-height:220px}.fill div{display:flex;flex-direction:column;text-align:center}.fill i{display:block}.fill i.up{border-radius:12px 12px 0 0}.fill i.up[style*="height:0px"]{display:none}.fill .hat{border-radius:0 0 12px 12px}.fill div:first-child .hat{border-radius:12px}.fill span{font-size:13px;margin-bottom:6px}.fill b{font-size:24px;font-weight:500;margin-top:8px}.fill small{margin-left:3px}.key{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;margin-top:14px}.key i{width:14px;height:14px;border-radius:4px}.key i+i,.key .up{margin-left:10px}
+.paths{display:grid;gap:10px;flex:1}.paths>div{background:var(--tint);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center}.paths p{font-weight:600;font-size:14px;margin-bottom:4px}.bar{display:flex;align-items:center;gap:10px;font-size:13px;height:22px}.bar b{width:12px}.bar span{flex:1;height:14px;position:relative;background:linear-gradient(var(--hat),var(--hat)) 25% 0/1px 100% no-repeat}.bar i{position:absolute;height:14px;border-radius:5px}.bar em{font-style:normal;width:46px;text-align:right}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px;margin-bottom:14px}.one{grid-template-columns:minmax(0,1fr)}.stk{display:flex;flex-direction:column;gap:10px}.stk>.tint{flex:1 0 auto}.tint>p,.tint>ol,.tint>ul,details p{margin:0 0 12px;max-width:72ch}.tint>:last-child{margin-bottom:0}.tint ol,.tint ul{padding-left:20px}.tint li{margin-bottom:5px}.tint li p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:0 0 14px;line-height:1.45}th{font-weight:400;color:var(--mute);font-size:13px;text-align:left}th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}td:last-child,th:last-child{padding-right:0}td:first-child{font-weight:500}
+.math{overflow-x:auto;background:var(--card);border-radius:14px;padding:12px 14px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;font-size:17px}.math math{margin:0;width:auto;display:inline-block math}
+.pager{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}.done.ok{background:var(--lime);color:#111}
+.chk{display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 0;border-top:1px solid var(--line);cursor:pointer}h3+.chk{border:0}.chk input{appearance:none;width:24px;height:24px;border:1.500px solid var(--hat);border-radius:8px;background:var(--card);flex:none;margin:0;cursor:pointer}.chk input:checked{background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l4 4 7-8' fill='none' stroke='%23111' stroke-width='2.500'/%3E%3C/svg%3E")}.chk input:checked+span{color:var(--mute)}
+.quiz{padding:10px;display:grid;gap:8px}details{background:var(--tint);border-radius:18px;padding:0 18px}summary{padding:15px 0;font-weight:600;cursor:pointer;min-height:44px}details p{padding-bottom:4px}
+.sumr{margin-top:14px}.sumr ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.sumr a{display:flex;gap:14px;background:var(--tint);border-radius:16px;padding:12px 16px;height:100%}.sumr b{flex:none;font-weight:600}.view{scroll-margin-top:400px}@media(max-width:820px){.sumr ol{grid-template-columns:minmax(0,1fr)}}
+.js .view{display:none}.js .view.now{display:block}
+@media(max-width:1100px){.body{display:flex;flex-direction:column}.body>.stk{display:contents}.stk>.tint{flex:none}}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.panel{padding:16px;border-radius:22px}.body,.quiz,.mini{padding:8px}.tint{padding:14px}table{font-size:14px}.pager .btn{flex:1 1 100%}.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8.500em}.stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.500em;color:var(--mute);font-weight:400}.stack td:empty{display:none}}
+</style>
+<main><div class="top"><div><h1 id="ttl">트레이딩 리스크 관리</h1><p class="sub" id="sbt"></p></div><div class="find"><input id="q" type="search" placeholder="용어나 주제 검색" aria-label="강의 내용 검색" autocomplete="off"><div id="hits"></div></div><a class="btn dark" id="cta" href="#lecture-1">1강부터 시작</a></div>
+<section class="view" id="home" data-title="트레이딩 리스크 관리" data-sub="잃을 수 있는 금액을 먼저 정하고, 나머지는 거기서 계산합니다"><div class="kpis k7"><a href="#lecture-1" class="kpi"><span>위험 예산</span><p><b>$200</b><small>0.8%</small></p></a><a href="#lecture-1" class="kpi"><span>살 수량</span><p><b>125</b><small>단위</small></p></a><a href="#lecture-2" class="kpi"><span>손절가</span><p><b>$99.30</b><small>ATR 버퍼</small></p></a><a href="#lecture-4" class="kpi"><span>거래당 기대값</span><p><b>+0.4R</b><small>승률 40%</small></p></a><a href="#lecture-5" class="kpi"><span>열린 위험</span><p><b>1.35%</b><small>2건</small></p></a><a href="#lecture-6" class="kpi"><span>진입 비용</span><p><b>$38.52</b><small>150단위</small></p></a><a href="#lecture-3" class="kpi lime"><span>20% 잃으면</span><p><b>25%</b><small>벌어야 본전</small></p></a></div>
+<div class="panel pipe"><div class="ph"><div><h2>연속으로 잃으면 얼마가 남는가</h2><p class="sub">$25,000 계좌에서 매번 남은 자산의 일정 비율을 잃을 때</p></div><div class="seg" role="group" aria-label="거래당 위험 비율"><button data-f="1">1%</button><button data-f="2" aria-pressed="true">2%</button><button data-f="5">5%</button></div></div><div class="cols c6" id="streak"></div></div>
+<div class="three"><article class="panel"><div class="ph"><h2>강의 8개</h2><b class="pill" id="prog">0 / 8 완료</b></div><div class="rows"><a href="#lecture-1"><b>1강</b><span><strong>포지션 사이징</strong><small>몇 단위를 살 것인가</small></span><em class="pill st" data-st="1">시작 전</em></a><a href="#lecture-2"><b>2강</b><span><strong>변동성과 손절</strong><small>손절을 어디에 둘 것인가</small></span><em class="pill st" data-st="2">시작 전</em></a><a href="#lecture-3"><b>3강</b><span><strong>드로다운</strong><small>연속으로 잃으면 어떻게 되는가</small></span><em class="pill st" data-st="3">시작 전</em></a><a href="#lecture-4"><b>4강</b><span><strong>기대값</strong><small>이 전략은 평균적으로 버는가</small></span><em class="pill st" data-st="4">시작 전</em></a><a href="#lecture-5"><b>5강</b><span><strong>포트폴리오</strong><small>여러 거래를 합치면 얼마나 위험한가</small></span><em class="pill st" data-st="5">시작 전</em></a><a href="#lecture-6"><b>6강</b><span><strong>체결 비용</strong><small>실제 체결에는 얼마가 드는가</small></span><em class="pill st" data-st="6">시작 전</em></a><a href="#lecture-7"><b>7강</b><span><strong>청산 계획</strong><small>어떻게 팔 것인가</small></span><em class="pill st" data-st="7">시작 전</em></a><a href="#lecture-8"><b>8강</b><span><strong>매매일지</strong><small>결과를 어떻게 검증하는가</small></span><em class="pill st" data-st="8">시작 전</em></a></div></article>
+<article class="panel"><div class="ph"><div><h2>헷갈리기 쉬운 질문</h2><p class="sub">강의 예제의 숫자로 답합니다</p></div><b class="pill limep">3개</b></div><div class="asks"><a class="tint" href="#lecture-4"><i>4강</i><span><strong>승률 80%인데 왜 손해인가요?</strong><small>이길 때 0.2R, 질 때 1R이면 자주 이겨도 잃습니다</small><b class="pill limep">−0.04R</b></span><em class="go">보기</em></a><a class="tint" href="#lecture-1"><i>1강</i><span><strong>손절만 넓히고 수량은 그대로면?</strong><small>125단위를 유지하면 계획 손실이 커집니다</small><b class="pill limep">$200 → $312.50</b></span><em class="go">보기</em></a><a class="tint" href="#lecture-5"><i>5강</i><span><strong>두 종목으로 나누면 안전한가요?</strong><small>상관이 0.8이면 변동성이 거의 줄지 않습니다</small><b class="pill limep">2.00% → 1.90%</b></span><em class="go">보기</em></a></div></article>
+<article class="panel mini"><a class="tint" href="#checklist"><h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3zM6 10l3 3 5-6"/></svg>주문 전 체크리스트<small><span id="cc">0 / 7</span></small></h3><p><span>무효화 가격과 손절가</span><em class="">1강</em></p><p><span>현재 잔고로 위험 예산 재계산</span><em class="">3강</em></p><p><span>호가 잔량과 주문 수량 비교</span><em class="">6강</em></p></a><a class="tint" href="#corrections"><h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17l1-4L14 3l3 3L7 16zM12 5l3 3"/></svg>원본에서 고친 곳<small>6</small></h3><p><span>순이익 식의 $4.50</span><em class="red">$54.50</em></p><p><span>회복 곡선의 100% 위치</span><em class="red">하락률 50%</em></p><p><span>누적 R 그래프 라벨</span><em class="red">한 칸 밀림</em></p></a><a class="tint" href="#quiz"><h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 .1 0M8 8c0-3 4-3 4-.5 0 1.500-2 1.500-2 3.500M10 14v.5"/></svg>연습 문제<small>7</small></h3><p><span>$40,000 계좌의 수량</span><em class="">1강</em></p><p><span>35% 하락 후 필요 수익률</span><em class="">3강</em></p><p><span>150단위 시장가 매도 비용</span><em class="">6강</em></p></a></article></div>
+<article class="panel sumr"><div class="ph"><div><h2>핵심 요약</h2><p class="sub">강의마다 한 가지씩만 기억한다면</p></div></div><ol><li><a href="#lecture-1"><b>1강</b><span>수량 = 위험 예산 ÷ 1단위당 손실. $25,000 계좌에서 0.8%를 걸면 $200입니다.</span></a></li><li><a href="#lecture-2"><b>2강</b><span>스윙 저점 아래에 ATR 기준 버퍼를 둡니다. 손절이 멀어지면 수량을 줄입니다.</span></a></li><li><a href="#lecture-3"><b>3강</b><span>20% 손실은 25%, 50% 손실은 100% 수익이 있어야 회복됩니다.</span></a></li><li><a href="#lecture-4"><b>4강</b><span>승률 40%에 평균 이익 2.5R, 손실 1R이면 거래당 +0.4R입니다.</span></a></li><li><a href="#lecture-5"><b>5강</b><span>상관이 0.8이면 두 종목으로 나눠도 변동성은 2.00%에서 1.90%로만 줄어듭니다.</span></a></li><li><a href="#lecture-6"><b>6강</b><span>호가 잔량을 넘는 시장가 주문은 스프레드보다 더 많은 비용을 냅니다.</span></a></li><li><a href="#lecture-7"><b>7강</b><span>분할 청산은 중간 실패의 손실을 줄이는 대신 최대 이익을 포기합니다.</span></a></li><li><a href="#lecture-8"><b>8강</b><span>6건의 +0.25R은 우위의 증거가 아닙니다. 가장 좋은 거래 하나를 빼면 손실입니다.</span></a></li></ol></article>
+<p class="foot">원본의 오기와 그래프 오류는 본문에 바르게 고쳐 넣었고, 목록은 원본 정정표 메뉴에 있습니다. "쉬운 용어 풀이", "쉽게 말하면", "보충"으로 표시한 부분은 원본에 없는 설명과 계산입니다. 학습용 자료이며 특정 종목이나 매매를 권하는 투자 자문이 아닙니다.</p></section>
+<section class="view" id="lecture-1" data-title="1강. 포지션 사이징" data-sub="몇 단위를 살 것인가"><div class="kpis k4"><div  class="kpi"><span>위험 예산</span><p><b>$200</b><small>계좌의 0.8%</small></p></div><div  class="kpi"><span>1단위당 손실</span><p><b>$1.60</b><small>비용 포함</small></p></div><div  class="kpi"><span>목표 도달</span><p><b>+2.75R</b><small>$550</small></p></div><div  class="kpi lime"><span>살 수량</span><p><b>125</b><small>단위</small></p></div></div>
+<div class="two"><article class="panel easy"><div class="ph"><h2>쉽게 말하면</h2><b class="pill">비유로 이해하기</b></div><p>얼마를 벌지보다 최대 얼마까지 잃을지를 먼저 정하고, 그에 맞춰 개수를 고르는 방법입니다.</p>
+<p>물건을 떼어다 파는데 이번에는 2만 원까지만 손해 보기로 했다고 합시다. 잘못됐을 때 한 개당 1,000원을 손해 본다면 20개까지 살 수 있습니다. 한 개당 2,000원을 손해 본다면 10개만 사야 합니다.</p>
+<p>아래 예제도 같은 계산입니다. $200까지 잃기로 했고 1단위당 $1.60을 잃을 수 있으니, 200 ÷ 1.60 = 125단위를 삽니다.</p>
+<p class="mem"><b>기억할 것</b>손절가가 멀수록 적게 삽니다.</p></article><article class="panel vis"><h2>손절이 멀수록 적게 삽니다</h2><p class="sub">세 경우 모두 손실 한도는 $200</p><div class="cols c3"><div class="col on"><div class="ct"><b class="pill">$48.50</b><span>위험 $1.60</span></div><div class="well"><i style="height:100%"></i></div><p class="big">125<small>단위</small></p></div><div class="col "><div class="ct"><b class="pill">$47.60</b><span>위험 $2.50</span></div><div class="well"><i style="height:64%"></i></div><p class="big">80<small>단위</small></p></div><div class="col "><div class="ct"><b class="pill">$46.10</b><span>위험 $4.00</span></div><div class="well"><i style="height:40%"></i></div><p class="big">50<small>단위</small></p></div></div></article></div>
+<div class="panel body"><div class="stk"><article class="tint" style="order:0"><h3>핵심 개념</h3><p>수량은 &quot;얼마나 사고 싶은가&quot;가 아니라 &quot;틀렸을 때 얼마를 잃을 것인가&quot;로 정합니다. 순서는 다음과 같습니다.</p>
+<ol>
+<li>매매 근거가 무너지는 가격을 찾고, 롱이라면 그 아래에 손절가 S를 둡니다.</li>
+<li>계좌에서 이번 거래에 허용할 손실액 B를 정합니다.</li>
+<li>1단위당 손실을 구합니다. 가격 거리에 왕복 비용을 더한 값입니다.</li>
+<li>B를 1단위당 손실로 나누고, 소수점은 버립니다.</li>
+</ol>
+<div class="math scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mo>=</mo><mi>E</mi><mo>×</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">B = E \times r</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mo>=</mo><mi>P</mi><mo>−</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">d = P - S</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo>=</mo><mrow><mo fence="true">⌊</mo><mfrac><mi>B</mi><mrow><mi>d</mi><mo>+</mo><mi>c</mi></mrow></mfrac><mo fence="true">⌋</mo></mrow></mrow><annotation encoding="application/x-tex">Q = \left\lfloor \frac{B}{d + c} \right\rfloor</annotation></semantics></math></span></div>
+</article><article class="tint" style="order:2"><h3>손절을 넓히면 수량을 줄인다</h3><table class="stack">
+<thead>
+<tr>
+<th>손절가</th>
+<th>1단위당 위험 (비용 포함)</th>
+<th>수량</th>
+<th>포지션 금액</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>$48.50</td>
+<td>$1.60</td>
+<td>125</td>
+<td>$6,250</td>
+</tr>
+<tr>
+<td>$47.60</td>
+<td>$2.50</td>
+<td>80</td>
+<td>$4,000</td>
+</tr>
+<tr>
+<td>$46.10</td>
+<td>$4.00</td>
+<td>50</td>
+<td>$2,500</td>
+</tr>
+</tbody></table>
+<p>세 경우 모두 손실 한도는 $200로 같습니다. 반면 손절만 $47.60으로 넓히고 125단위를 유지하면 계획 손실이 125 × 2.50 = $312.50, 계좌의 1.25%로 커집니다. 손절 조정은 진입 전에, 수량 조정과 함께 해야 합니다.</p>
+</article></div><div class="stk"><article class="tint" style="order:1"><h3>예제: 현금 계좌 $25,000</h3><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>계산</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>계좌 자산 E</td>
+<td>주어진 값</td>
+<td>$25,000</td>
+</tr>
+<tr>
+<td>거래당 위험 비율 r</td>
+<td>주어진 값</td>
+<td>0.8%</td>
+</tr>
+<tr>
+<td>위험 예산 B</td>
+<td>25,000 × 0.008</td>
+<td>$200</td>
+</tr>
+<tr>
+<td>진입가 P / 손절가 S / 목표가 T</td>
+<td>주어진 값</td>
+<td>$50.00 / $48.50 / $54.50</td>
+</tr>
+<tr>
+<td>가격 거리 d</td>
+<td>50.00 − 48.50</td>
+<td>$1.50</td>
+</tr>
+<tr>
+<td>왕복 비용 c (수수료 + 예상 슬리피지)</td>
+<td>주어진 값</td>
+<td>$0.10</td>
+</tr>
+<tr>
+<td>1단위당 손실</td>
+<td>1.50 + 0.10</td>
+<td>$1.60</td>
+</tr>
+<tr>
+<td>수량 Q</td>
+<td>200 ÷ 1.60</td>
+<td>125단위</td>
+</tr>
+<tr>
+<td>포지션 금액</td>
+<td>125 × 50</td>
+<td>$6,250 (계좌의 25%)</td>
+</tr>
+<tr>
+<td>손절 시 손실</td>
+<td>125 × 1.60</td>
+<td>$200 = −1R</td>
+</tr>
+<tr>
+<td>목표 도달 시 순이익</td>
+<td>125 × (54.50 − 50.00 − 0.10)</td>
+<td>$550 = +2.75R</td>
+</tr>
+</tbody></table>
+<p>포지션 금액 25%와 위험 0.8%는 서로 다른 숫자입니다. 앞은 묶이는 자본이고, 뒤는 계획대로 손절됐을 때 잃는 자본입니다.</p>
+</article><article class="tint" style="order:3"><h3>주의할 점</h3><ul>
+<li><strong>갭 위험:</strong> 가격이 손절가를 건너뛰면 체결가는 손절가보다 낮습니다. $200는 계획 손실이지 최대 손실이 아닙니다.</li>
+<li><strong>비용 누락 <span class="tag">보충</span>:</strong> c를 빼고 200 ÷ 1.50 = 133단위를 사면 손절 시 실제 손실은 133 × 1.60 = $212.80, 즉 −1.06R입니다.</li>
+<li><strong>너무 가까운 손절 <span class="tag">보충</span>:</strong> d가 $0.20이면 200 ÷ 0.30 = 666단위, 포지션 금액은 $33,300으로 계좌를 넘습니다. 현금 계좌에서는 Q × P가 가용 현금 이하인지도 확인해야 합니다.</li>
+</ul>
+</article></div></div>
+<nav class="pager" aria-label="강의 이동"><a class="btn" href="#home">대시보드로</a><button class="btn done" data-n="1">학습 완료로 표시</button><a class="btn dark" href="#lecture-2">다음: 변동성과 손절</a></nav></section>
+<section class="view" id="lecture-2" data-title="2강. 변동성과 손절" data-sub="손절을 어디에 둘 것인가"><div class="kpis k4"><div  class="kpi"><span>실제 범위 TR</span><p><b>6</b><small>포인트</small></p></div><div  class="kpi"><span>새 ATR</span><p><b>3.40</b><small>직전 3.20</small></p></div><div  class="kpi"><span>손절가</span><p><b>$99.30</b><small>저점 $101</small></p></div><div  class="kpi lime"><span>살 수량</span><p><b>34</b><small>단위</small></p></div></div>
+<div class="two"><article class="panel easy"><div class="ph"><h2>쉽게 말하면</h2><b class="pill">비유로 이해하기</b></div><p>가격이 평소 흔들리는 폭을 재고, 그 흔들림에 걸리지 않을 만큼 여유를 두고 손절가를 놓는 방법입니다.</p>
+<p>산책할 때 좌우로 1m씩 오가는 강아지에게 30cm짜리 줄을 매면 계속 줄이 당겨집니다. 손절가도 너무 가까우면 평소의 흔들림만으로 팔리게 됩니다. ATR은 &quot;이 강아지가 평소 얼마나 오가는가&quot;를 재는 자입니다.</p>
+<p>아래 예제에서는 가격이 평소 $3.40쯤 움직입니다. 그 절반인 $1.70을 여유로 잡아, 최근 바닥 $101보다 $1.70 낮은 $99.30에 손절가를 둡니다.</p>
+<p class="mem"><b>기억할 것</b>ATR은 얼마나 움직이는지만 알려 줍니다. 오를지 내릴지는 알려 주지 않습니다.</p></article><article class="panel vis"><h2>TR은 셋 중 가장 큰 6입니다</h2><p class="sub">직전 종가 100, 고가 106, 저가 102</p><div class="cols c3"><div class="col "><div class="ct"><b class="pill">고가 − 저가</b><span>106 − 102</span></div><div class="well"><i style="height:66.7%"></i></div><p class="big">4<small>포인트</small></p></div><div class="col on"><div class="ct"><b class="pill">고가 − 종가</b><span>106 − 100</span></div><div class="well"><i style="height:100%"></i></div><p class="big">6<small>포인트</small></p></div><div class="col "><div class="ct"><b class="pill">종가 − 저가</b><span>100 − 102</span></div><div class="well"><i style="height:33.3%"></i></div><p class="big">2<small>포인트</small></p></div></div></article></div>
+<div class="panel body"><div class="stk"><article class="tint" style="order:0"><h3>핵심 개념</h3><p>손절 거리는 그 종목이 평소 움직이는 폭을 기준으로 정합니다. 평소 변동폭은 ATR(평균 실제 범위)로 재고, 실제 범위(TR)에는 전일 종가와의 갭도 포함됩니다.</p>
+</article><article class="tint" style="order:1"><h3>실제 범위 TR</h3><div class="math scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mi>R</mi><mo>=</mo><mi>max</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mi>H</mi><mo>−</mo><mi>L</mi><mo separator="true">,</mo><mtext>  </mtext><mi mathvariant="normal">∣</mi><mi>H</mi><mo>−</mo><mi>C</mi><mi mathvariant="normal">∣</mi><mo separator="true">,</mo><mtext>  </mtext><mi mathvariant="normal">∣</mi><mi>L</mi><mo>−</mo><mi>C</mi><mi mathvariant="normal">∣</mi><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">TR = \max\left(H - L,\; |H - C|,\; |L - C|\right)</annotation></semantics></math></span></div>
+<p>H는 고가, L은 저가, C는 직전 봉의 종가입니다. 직전 종가 100, 고가 106, 저가 102라면 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>후보</th>
+<th>계산</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>H − L</td>
+<td>106 − 102</td>
+<td>4</td>
+</tr>
+<tr>
+<td>|H − C|</td>
+<td>|106 − 100|</td>
+<td>6</td>
+</tr>
+<tr>
+<td>|L − C|</td>
+<td>|102 − 100|</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>TR</strong></td>
+<td>셋 중 최댓값</td>
+<td><strong>6</strong></td>
+</tr>
+</tbody></table>
+<p>봉의 고가와 저가만 보면 4포인트지만, 갭 2포인트를 더해 실제로는 6포인트를 움직였습니다.</p>
+</article><article class="tint" style="order:2"><h3>와일더 평활로 ATR 구하기</h3><p>첫 ATR은 처음 14개 TR의 단순 평균입니다. 그다음부터는 아래 식으로 갱신합니다.</p>
+<div class="math scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi>T</mi><msub><mi>R</mi><mrow><mi>n</mi><mi>e</mi><mi>w</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>13</mn><mo>×</mo><mi>A</mi><mi>T</mi><msub><mi>R</mi><mrow><mi>p</mi><mi>r</mi><mi>e</mi><mi>v</mi></mrow></msub><mo>+</mo><mi>T</mi><mi>R</mi></mrow><mn>14</mn></mfrac></mrow><annotation encoding="application/x-tex">ATR_{new} = \frac{13 \times ATR_{prev} + TR}{14}</annotation></semantics></math></span></div>
+<p>직전 ATR이 3.20이고 이번 TR이 6이면 (41.60 + 6) ÷ 14 = 3.40입니다. 새 TR의 비중은 1/14(약 7%)이므로, TR이 평소의 두 배 가까이 나와도 ATR은 0.20만 오릅니다.</p>
+<p>ATR은 가격 단위라서 가격대가 다른 종목끼리 바로 비교할 수 없습니다. 비교할 때는 현재가로 나눈 ATR%를 씁니다. 현재가가 $105라면 100 × 3.40 ÷ 105 = 약 3.24%입니다.</p>
+</article></div><div class="stk"><article class="tint" style="order:3"><h3>예제: 눌림목 이후 롱 진입</h3><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>계산</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>진입가</td>
+<td>주어진 값</td>
+<td>$105</td>
+</tr>
+<tr>
+<td>직전 스윙 저점</td>
+<td>주어진 값</td>
+<td>$101</td>
+</tr>
+<tr>
+<td>버퍼</td>
+<td>0.5 × 3.40</td>
+<td>$1.70</td>
+</tr>
+<tr>
+<td>손절가</td>
+<td>101 − 1.70</td>
+<td>$99.30</td>
+</tr>
+<tr>
+<td>가격 위험</td>
+<td>105 − 99.30</td>
+<td>$5.70</td>
+</tr>
+<tr>
+<td>예상 비용</td>
+<td>주어진 값</td>
+<td>$0.10</td>
+</tr>
+<tr>
+<td>수량</td>
+<td>200 ÷ 5.80 = 34.48 → 내림</td>
+<td>34단위</td>
+</tr>
+<tr>
+<td>계획 손실</td>
+<td>34 × 5.80</td>
+<td>$197.20</td>
+</tr>
+</tbody></table>
+<p>반올림해서 35단위를 사면 계획 손실이 $203이 되어, 추가 슬리피지가 없어도 예산을 넘습니다. 그래서 항상 내림합니다.</p>
+</article><article class="tint" style="order:4"><h3>버퍼 배수에 따른 차이 <span class="tag">보충</span></h3><p>같은 예제에서 버퍼만 바꾸면 손실 한도는 그대로이고 수량이 달라집니다.</p>
+<table class="stack">
+<thead>
+<tr>
+<th>버퍼</th>
+<th>손절가</th>
+<th>1단위당 위험 (비용 포함)</th>
+<th>수량</th>
+<th>계획 손실</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0 × ATR</td>
+<td>$101.00</td>
+<td>$4.10</td>
+<td>48</td>
+<td>$196.80</td>
+</tr>
+<tr>
+<td>0.5 × ATR</td>
+<td>$99.30</td>
+<td>$5.80</td>
+<td>34</td>
+<td>$197.20</td>
+</tr>
+<tr>
+<td>1.0 × ATR</td>
+<td>$97.60</td>
+<td>$7.50</td>
+<td>26</td>
+<td>$195.00</td>
+</tr>
+</tbody></table>
+</article><article class="tint" style="order:5"><h3>주의할 점</h3><ul>
+<li>버퍼 0.5 × ATR은 정답이 아니라 <strong>검증해야 할 가정</strong>입니다.</li>
+<li>ATR을 비교할 때는 봉 주기를 고정합니다. 일봉 ATR과 1시간봉 ATR은 비교 대상이 아닙니다.</li>
+<li>ATR 상승은 변동폭이 커졌다는 뜻일 뿐, 방향은 알려주지 않습니다.</li>
+</ul>
+</article></div></div>
+<nav class="pager" aria-label="강의 이동"><a class="btn" href="#lecture-1">이전: 포지션 사이징</a><button class="btn done" data-n="2">학습 완료로 표시</button><a class="btn dark" href="#lecture-3">다음: 드로다운</a></nav></section>
+<section class="view" id="lecture-3" data-title="3강. 드로다운" data-sub="연속으로 잃으면 어떻게 되는가"><div class="kpis k4"><div  class="kpi"><span>드로다운</span><p><b>20%</b><small>$5,000</small></p></div><div  class="kpi"><span>본전까지</span><p><b>25%</b><small>수익 필요</small></p></div><div  class="kpi"><span>2%씩 10연패 후</span><p><b>$20,427</b><small>$25,000에서</small></p></div><div  class="kpi lime"><span>절반을 잃으면</span><p><b>100%</b><small>벌어야 본전</small></p></div></div>
+<div class="two"><article class="panel easy"><div class="ph"><h2>쉽게 말하면</h2><b class="pill">비유로 이해하기</b></div><p>돈을 잃으면 남은 돈이 적어져서, 잃은 비율보다 더 큰 비율로 벌어야 원래대로 돌아갑니다.</p>
+<p>10,000원에서 50%를 잃으면 5,000원이 남습니다. 여기서 50%를 벌면 7,500원밖에 되지 않습니다. 다시 10,000원이 되려면 남은 5,000원으로 5,000원을 더, 즉 100%를 벌어야 합니다.</p>
+<p>그래서 매번 같은 금액보다 &quot;남은 돈의 2%&quot;처럼 비율로 거는 편이 연패할 때 돈을 더 천천히 잃습니다. 남은 돈이 줄면 거는 돈도 함께 줄기 때문입니다.</p>
+<p class="mem"><b>기억할 것</b>크게 잃지 않는 것이 크게 버는 것만큼 중요합니다.</p></article><article class="panel vis"><h2>50% 하락하면 100% 수익이 나야 본전입니다</h2><p class="sub">세로: 필요한 수익률 · 가로: 고점 대비 하락률</p><svg class="chart" id="ch-rec" role="img" aria-label="하락률 20%, 50%, 60%, 70%, 80%에 필요한 수익률은 25%, 100%, 150%, 233%, 400%"></svg></article></div>
+<div class="panel body"><div class="stk"><article class="tint" style="order:0"><h3>핵심 개념</h3><p>손실은 회복할 때 더 큰 수익률을 요구합니다. 20%를 잃으면 25%를, 50%를 잃으면 100%를 벌어야 원금으로 돌아옵니다.</p>
+</article><article class="tint" style="order:1"><h3>드로다운 계산</h3><p>드로다운 D는 지금까지의 최고 자산 H에서 현재 자산 E까지 떨어진 비율입니다.</p>
+<div class="math scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><mfrac><mrow><mi>H</mi><mo>−</mo><mi>E</mi></mrow><mi>H</mi></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mi>E</mi><mi>H</mi></mfrac></mrow><annotation encoding="application/x-tex">D = \frac{H - E}{H} = 1 - \frac{E}{H}</annotation></semantics></math></span></div>
+<p>고점 $25,000, 저점 $20,000이면 손실은 $5,000이고 D = 5,000 ÷ 25,000 = 20%입니다.</p>
+</article><article class="tint" style="order:2"><h3>본전까지 필요한 수익률</h3><p>E × (1 + g) = H를 g에 대해 풀면 다음 식이 나옵니다. 줄어든 자산에서 다시 출발하므로 필요한 수익률은 항상 하락률보다 큽니다.</p>
+<div class="math scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo>=</mo><mfrac><mi>H</mi><mi>E</mi></mfrac><mo>−</mo><mn>1</mn><mo>=</mo><mfrac><mi>D</mi><mrow><mn>1</mn><mo>−</mo><mi>D</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">g = \frac{H}{E} - 1 = \frac{D}{1 - D}</annotation></semantics></math></span></div>
+<table>
+<thead>
+<tr>
+<th>하락률</th>
+<th>남은 자산 ($25,000 기준)</th>
+<th>필요 수익률</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10%</td>
+<td>$22,500</td>
+<td>11.1%</td>
+</tr>
+<tr>
+<td>20%</td>
+<td>$20,000</td>
+<td>25.0%</td>
+</tr>
+<tr>
+<td>30%</td>
+<td>$17,500</td>
+<td>42.9%</td>
+</tr>
+<tr>
+<td>40%</td>
+<td>$15,000</td>
+<td>66.7%</td>
+</tr>
+<tr>
+<td>50%</td>
+<td>$12,500</td>
+<td>100.0%</td>
+</tr>
+</tbody></table>
+<p>곡선은 하락률이 커질수록 가팔라집니다. 하락률이 100%에 가까워지면 필요 수익률은 무한대로 커지므로, 자산을 전부 잃으면 회복할 방법이 없습니다.</p>
+</article></div><div class="stk"><article class="tint" style="order:3"><h3>고정 비율과 고정 금액</h3><p>매번 계획한 위험만큼 잃는다고 가정합니다. f는 현재 자산 중 위험에 두는 비율, n은 연속 손실 횟수, B는 고정 위험 금액입니다.</p>
+<div class="math scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>fixed fraction: </mtext><msub><mi>E</mi><mi>n</mi></msub><mo>=</mo><msub><mi>E</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>f</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">\text{fixed fraction: } E_n = E_0 (1 - f)^n</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>fixed cash: </mtext><msub><mi>E</mi><mi>n</mi></msub><mo>=</mo><msub><mi>E</mi><mn>0</mn></msub><mo>−</mo><mi>n</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">\text{fixed cash: } E_n = E_0 - nB</annotation></semantics></math></span></div>
+<table>
+<thead>
+<tr>
+<th>거래당 위험</th>
+<th>5연속 손실 후 남은 자산</th>
+<th>10연속 손실 후 남은 자산</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>자산의 1%</td>
+<td>95.10%</td>
+<td>90.44%</td>
+</tr>
+<tr>
+<td>자산의 2%</td>
+<td>90.39%</td>
+<td>81.71%</td>
+</tr>
+<tr>
+<td>자산의 5%</td>
+<td>77.38%</td>
+<td>59.87%</td>
+</tr>
+</tbody></table>
+<p>$25,000에서 2%씩 10번 잃으면 25,000 × 0.98¹⁰ = 약 $20,427가 남습니다. 매번 $500씩 10번 잃으면 $20,000가 남습니다. 고정 비율은 자산이 줄 때 다음 위험 금액도 줄어서 $427을 더 지킵니다. 그러려면 매 거래마다 <strong>새 잔고로 위험 금액을 다시 계산</strong>해야 합니다.</p>
+</article><article class="tint" style="order:4"><h3>연속 손실은 얼마나 흔한가 <span class="tag">보충</span></h3><p>각 거래가 서로 독립이라고 가정하고, 정해진 길이 이상의 연속 손실이 한 번이라도 나올 확률을 계산했습니다.</p>
+<table class="stack">
+<thead>
+<tr>
+<th>연속 손실</th>
+<th>승률 50%, 50회</th>
+<th>승률 40%, 50회</th>
+<th>승률 40%, 100회</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5회 이상</td>
+<td>55%</td>
+<td>84%</td>
+<td>98%</td>
+</tr>
+<tr>
+<td>7회 이상</td>
+<td>17%</td>
+<td>43%</td>
+<td>69%</td>
+</tr>
+<tr>
+<td>10회 이상</td>
+<td>2%</td>
+<td>10%</td>
+<td>20%</td>
+</tr>
+</tbody></table>
+<p>승률 40% 전략으로 100회쯤 거래하면 5연패는 거의 확실히 겪습니다. 드로다운이 20%에 이르는 연속 손실 횟수는 거래당 위험 1%에서 23회, 2%에서 12회, 5%에서 5회입니다.</p>
+</article></div></div>
+<nav class="pager" aria-label="강의 이동"><a class="btn" href="#lecture-2">이전: 변동성과 손절</a><button class="btn done" data-n="3">학습 완료로 표시</button><a class="btn dark" href="#lecture-4">다음: 기대값</a></nav></section>
+<section class="view" id="lecture-4" data-title="4강. 기대값" data-sub="이 전략은 평균적으로 버는가"><div class="kpis k4"><div  class="kpi"><span>승률</span><p><b>40%</b><small>20승 30패</small></p></div><div  class="kpi"><span>손익분기 승률</span><p><b>28.6%</b><small>이보다 높아야</small></p></div><div  class="kpi"><span>수익 팩터</span><p><b>1.67</b><small>50 ÷ 30</small></p></div><div  class="kpi lime"><span>거래당 기대값</span><p><b>+0.4R</b><small>50회 표본</small></p></div></div>
+<div class="two"><article class="panel easy"><div class="ph"><h2>쉽게 말하면</h2><b class="pill">비유로 이해하기</b></div><p>몇 번 이겼는지만 세지 말고, 이길 때 얼마를 벌고 질 때 얼마를 잃는지도 함께 봐야 합니다.</p>
+<table class="stack">
+<thead>
+<tr>
+<th>10번 거래하면</th>
+<th>이긴 돈</th>
+<th>잃은 돈</th>
+<th>남는 돈</th>
+<th>한 번 평균</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>4번 이겨 2,500원씩, 6번 져 1,000원씩</td>
+<td>10,000원</td>
+<td>6,000원</td>
+<td>+4,000원</td>
+<td>+400원</td>
+</tr>
+<tr>
+<td>8번 이겨 200원씩, 2번 져 1,000원씩</td>
+<td>1,600원</td>
+<td>2,000원</td>
+<td>−400원</td>
+<td>−40원</td>
+</tr>
+</tbody></table>
+<p>더 자주 이긴 아래쪽이 오히려 손해입니다. 이 &quot;한 번 평균&quot;이 기대값입니다. 1,000원을 1R로 바꾸면 +0.4R과 −0.04R이 되어 아래 예제와 같은 숫자가 나옵니다.</p>
+<p class="mem"><b>기억할 것</b>승률이 높다고 꼭 버는 것은 아닙니다.</p></article><article class="panel vis"><h2>40%만 이겨도 50회에 +20R</h2><p class="sub">20승 × 2.5R, 30패 × 1R</p><div class="cols c3 fall"><div class="col "><div class="ct"><b class="pill">이익</b><span>20 × 2.5R</span></div><div class="well"><i style="height:100%"></i></div><p class="big">+50<small>R</small></p></div><div class="col"><div class="ct"><b class="pill">손실</b><span>30 × 1R</span></div><div class="well"><i style="height:60%;margin-bottom:auto"></i></div><p class="big">−30<small>R</small></p></div><div class="col on"><div class="ct"><b class="pill">남는 것</b><span>÷ 50회 = 0.4R</span></div><div class="well"><i style="height:40%"></i></div><p class="big">+20<small>R</small></p></div></div></article></div>
+<div class="panel body"><div class="stk"><article class="tint" style="order:0"><h3>핵심 개념</h3><p>승률만으로는 전략을 판단할 수 없고, 평균 이익과 평균 손실의 크기를 함께 봐야 합니다. 승률 40%로도 거래당 +0.4R이 나올 수 있고, 승률 80%로도 손해를 볼 수 있습니다.</p>
+</article><article class="tint" style="order:1"><h3>결과를 R로 재기</h3><p>R은 진입 시점에 계획한 손실 금액입니다. 거래 결과를 R로 나누면 규모가 다른 거래를 같은 자로 비교할 수 있습니다. 1강의 목표 도달 거래는 550 ÷ 200 = +2.75R입니다.</p>
+</article><article class="tint" style="order:2"><h3>거래당 기대값</h3><p>p는 이긴 거래의 비율, W는 평균 이익(R), L은 평균 손실의 크기(R, 양수)입니다. 결과는 이익과 손실 두 가지뿐이라고 가정하고, 비용을 뺀 순손익을 씁니다.</p>
+<div class="math scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mi>V</mi><mo>=</mo><mi>p</mi><mo>×</mo><mi>W</mi><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo><mo>×</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">EV = p \times W - (1 - p) \times L</annotation></semantics></math></span></div>
+<p>50회 거래에서 20승 30패, W = 2.5R, L = 1R이라면 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>계산</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>이익 합계</td>
+<td>20 × 2.5R</td>
+<td>+50R</td>
+</tr>
+<tr>
+<td>손실 합계</td>
+<td>30 × 1R</td>
+<td>−30R</td>
+</tr>
+<tr>
+<td>순이익</td>
+<td>50R − 30R</td>
+<td>+20R</td>
+</tr>
+<tr>
+<td>거래당 기대값</td>
+<td>0.40 × 2.5R − 0.60 × 1R (= 20R ÷ 50)</td>
+<td>+0.4R</td>
+</tr>
+<tr>
+<td>수익 팩터</td>
+<td>50 ÷ 30</td>
+<td>약 1.67</td>
+</tr>
+</tbody></table>
+</article></div><div class="stk"><article class="tint" style="order:3"><h3>손익분기 승률</h3><p>EV = 0으로 놓고 p에 대해 풀면 됩니다.</p>
+<div class="math scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mi>W</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo><mi>L</mi><mtext>  </mtext><mo>⇒</mo><mtext>  </mtext><mi>p</mi><mo>=</mo><mfrac><mi>L</mi><mrow><mi>W</mi><mo>+</mo><mi>L</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">pW = (1 - p)L \;\Rightarrow\; p = \frac{L}{W + L}</annotation></semantics></math></span></div>
+<p>위 표본의 손익분기 승률은 1 ÷ 3.5 = 약 28.6%입니다. 실제 승률 40%는 이보다 높으므로 기대값이 양수입니다.</p>
+<table class="stack">
+<thead>
+<tr>
+<th>평균 이익</th>
+<th>평균 손실</th>
+<th>손익분기 승률</th>
+<th>승률 40%일 때 EV</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1R</td>
+<td>1R</td>
+<td>50.0%</td>
+<td>−0.2R</td>
+</tr>
+<tr>
+<td>1.5R</td>
+<td>1R</td>
+<td>40.0%</td>
+<td>0R</td>
+</tr>
+<tr>
+<td>2R</td>
+<td>1R</td>
+<td>33.3%</td>
+<td>+0.2R</td>
+</tr>
+<tr>
+<td>3R</td>
+<td>1R</td>
+<td>25.0%</td>
+<td>+0.6R</td>
+</tr>
+</tbody></table>
+</article><article class="tint" style="order:4"><h3>반례: 승률 80%인데 손해</h3><p>평균 이익이 0.2R, 평균 손실이 1R이면 EV = 0.8 × 0.2R − 0.2 × 1R = −0.04R입니다. 이 구조의 손익분기 승률은 1 ÷ 1.2 = 83.3%라서 80%로는 부족합니다.</p>
+</article><article class="tint" style="order:5"><h3>표본을 믿어도 되는가</h3><ul>
+<li><strong>한 건이 전체를 끌고 가는지 확인합니다.</strong> 가장 큰 이익 거래를 빼고 다시 계산합니다. 위 표본의 +50R 중 한 건이 25R이었다면, 그 거래를 뺀 순이익은 −5R입니다.</li>
+<li><strong>50회도 많지 않습니다 <span class="tag">보충</span>.</strong> 모든 이익이 정확히 2.5R, 모든 손실이 정확히 1R이라고 가정하면 거래당 표준편차는 약 1.71R, 평균의 표준오차는 약 0.24R입니다. 기대값의 근사 95% 구간은 −0.08R에서 +0.88R로, 0을 포함합니다.</li>
+</ul>
+</article></div></div>
+<nav class="pager" aria-label="강의 이동"><a class="btn" href="#lecture-3">이전: 드로다운</a><button class="btn done" data-n="4">학습 완료로 표시</button><a class="btn dark" href="#lecture-5">다음: 포트폴리오</a></nav></section>
+<section class="view" id="lecture-5" data-title="5강. 포트폴리오" data-sub="여러 거래를 합치면 얼마나 위험한가"><div class="kpis k4"><div  class="kpi"><span>계획 손실 합계</span><p><b>$337.50</b><small>A + B</small></p></div><div  class="kpi"><span>계좌 대비</span><p><b>1.35%</b><small>$25,000</small></p></div><div  class="kpi"><span>상관 0.8일 때</span><p><b>1.90%</b><small>일 변동성</small></p></div><div  class="kpi lime"><span>동시 8% 하락 시</span><p><b>$820</b><small>보충 계산</small></p></div></div>
+<div class="two"><article class="panel easy"><div class="ph"><h2>쉽게 말하면</h2><b class="pill">비유로 이해하기</b></div><p>두 군데에 나눠 넣어도 둘이 똑같이 움직이면 나눈 효과가 거의 없습니다.</p>
+<p>아이스크림 가게를 두 곳 열면 비 오는 날 두 곳 모두 장사가 안됩니다. 아이스크림 가게와 우산 가게를 하나씩 열면 한쪽이 안될 때 다른 쪽이 메워 줄 수 있습니다. 상관은 이 &quot;함께 움직이는 정도&quot;를 숫자로 나타낸 것입니다.</p>
+<ul>
+<li><strong>+1에 가까움:</strong> 거의 항상 같이 움직입니다. 아이스크림 가게 두 곳과 같습니다.</li>
+<li><strong>0에 가까움:</strong> 서로 뚜렷한 관계가 없습니다.</li>
+<li><strong>−1에 가까움:</strong> 거의 항상 반대로 움직입니다.</li>
+</ul>
+<p class="mem"><b>기억할 것</b>평소 따로 움직이던 종목도 시장이 급락하면 함께 떨어질 수 있습니다. 그래서 "둘 다 8% 떨어지면 얼마를 잃는가"를 따로 계산해 둡니다.</p></article><article class="panel vis"><h2>상관이 0.8이면 분산 효과는 거의 없습니다</h2><p class="sub">세로: 포트폴리오 일 변동성 · 가로: 상관계수 ρ</p><svg class="chart" id="ch-cor" role="img" aria-label="상관 −1, −0.5, 0, 0.8, 1에서 변동성은 0, 1.00, 1.41, 1.90, 2.00%"></svg></article></div>
+<div class="panel body"><div class="stk"><article class="tint" style="order:0"><h3>핵심 개념</h3><p>거래를 추가하기 전에 두 가지를 따로 묻습니다. 두 손절이 모두 계획대로 체결되면 얼마를 잃는가, 그리고 두 수익률은 얼마나 함께 움직이는가입니다.</p>
+</article><article class="tint" style="order:1"><h3>열려 있는 위험: $25,000 계좌</h3><table class="stack">
+<thead>
+<tr>
+<th>거래</th>
+<th>수량</th>
+<th>진입가</th>
+<th>손절가</th>
+<th>계획 손실</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>125</td>
+<td>$50</td>
+<td>$48.50</td>
+<td>$187.50</td>
+</tr>
+<tr>
+<td>B</td>
+<td>50</td>
+<td>$80</td>
+<td>$77.00</td>
+<td>$150.00</td>
+</tr>
+<tr>
+<td>합계</td>
+<td></td>
+<td></td>
+<td></td>
+<td>$337.50 (계좌의 1.35%)</td>
+</tr>
+</tbody></table>
+<p>계획 손실 = 수량 × (진입가 − 손절가)이며 비용과 갭은 빠져 있습니다. 손절 주문은 발동 가격보다 낮은 가격에 체결될 수 있습니다.</p>
+</article><article class="tint" style="order:4"><h3>스트레스 테스트</h3><p>두 자산이 동시에 8% 하락하면 동일 비중 포트폴리오도 그대로 8% 하락합니다. 과거 상관은 바뀔 수 있고, 일 변동성은 손실의 상한이 아닙니다.</p>
+<p><strong>A, B 거래에 적용해 보면 <span class="tag">보충</span>:</strong> 포지션 금액은 $6,250 + $4,000 = $10,250입니다. 두 종목이 8% 갭 하락해 그 가격에 체결되면 손실은 $820, 계좌의 3.28%입니다. 계획 손실 $337.50의 약 2.4배입니다.</p>
+</article></div><div class="stk"><article class="tint" style="order:2"><h3>수익률의 상관</h3><p>상관계수 ρ는 두 수익률의 공분산을 각각의 표준편차로 나눈 값입니다. −1에서 +1 사이이고, +1에 가까울수록 같은 방향으로 움직입니다. 두 자산에 <strong>같은 날짜와 같은 수익률 주기</strong>를 써야 합니다.</p>
+<div class="math scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ρ</mi><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi></mrow><mo stretchy="false">(</mo><msub><mi>r</mi><mi>A</mi></msub><mo separator="true">,</mo><msub><mi>r</mi><mi>B</mi></msub><mo stretchy="false">)</mo></mrow><mrow><msub><mi>σ</mi><mi>A</mi></msub><mtext> </mtext><msub><mi>σ</mi><mi>B</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\rho = \frac{\mathrm{cov}(r_A, r_B)}{\sigma_A \, \sigma_B}</annotation></semantics></math></span></div>
+<p>가격 추세가 아니라 <strong>수익률</strong>로 계산하는 점에 주의합니다. 한쪽은 오르고 다른 쪽은 내리는 그림처럼 보여도, 매일의 등락 방향이 같다면 상관은 양수일 수 있습니다 <span class="tag">보충</span>.</p>
+</article><article class="tint" style="order:3"><h3>두 자산 포트폴리오의 변동성</h3><p>앞의 A, B 거래와는 별개의 예제입니다. 두 자산의 비중은 50%씩, 각각의 일 변동성은 2%입니다.</p>
+<div class="math scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>σ</mi><mi>p</mi><mn>2</mn></msubsup><mo>=</mo><msubsup><mi>w</mi><mi>A</mi><mn>2</mn></msubsup><msubsup><mi>σ</mi><mi>A</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>w</mi><mi>B</mi><mn>2</mn></msubsup><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><msub><mi>w</mi><mi>A</mi></msub><msub><mi>w</mi><mi>B</mi></msub><mi>ρ</mi><mtext> </mtext><msub><mi>σ</mi><mi>A</mi></msub><msub><mi>σ</mi><mi>B</mi></msub><mo>=</mo><mn>0.0002</mn><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>ρ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sigma_p^2 = w_A^2 \sigma_A^2 + w_B^2 \sigma_B^2 + 2 w_A w_B \rho \, \sigma_A \sigma_B = 0.0002 \times (1 + \rho)</annotation></semantics></math></span></div>
+<p>종목 수를 늘려도 상관이 높으면 분산 효과가 거의 없습니다. 변동성이 절반인 1.00%가 되려면 상관이 −0.5여야 합니다.</p>
+</article></div></div>
+<nav class="pager" aria-label="강의 이동"><a class="btn" href="#lecture-4">이전: 기대값</a><button class="btn done" data-n="5">학습 완료로 표시</button><a class="btn dark" href="#lecture-6">다음: 체결 비용</a></nav></section>
+<section class="view" id="lecture-6" data-title="6강. 체결 비용" data-sub="실제 체결에는 얼마가 드는가"><div class="kpis k4"><div  class="kpi"><span>스프레드</span><p><b>20bp</b><small>$0.20</small></p></div><div  class="kpi"><span>평균 체결가</span><p><b>$100.207</b><small>150단위</small></p></div><div  class="kpi"><span>중간가 대비</span><p><b>$31</b><small>더 냄</small></p></div><div  class="kpi lime"><span>수수료 포함</span><p><b>$38.52</b><small>진입 비용</small></p></div></div>
+<div class="two"><article class="panel easy"><div class="ph"><h2>쉽게 말하면</h2><b class="pill">비유로 이해하기</b></div><p>많이 사려고 하면 싼 물건이 먼저 동나고, 나머지는 더 비싸게 사게 됩니다.</p>
+<p>시장에서 사과 150개를 지금 당장 사야 한다고 합시다. 가장 싼 가게에는 40개뿐입니다. 다음 가게에서 조금 더 비싸게 60개를, 그다음 가게에서 더 비싸게 50개를 사야 합니다. 그래서 평균 가격은 처음 본 가격보다 높아집니다.</p>
+<p>스프레드는 환전소에서 달러를 살 때와 팔 때의 가격이 다른 것과 비슷합니다. 사자마자 되팔면 그 차이만큼 손해를 봅니다.</p>
+<ul>
+<li><strong>시장가 주문:</strong> &quot;얼마든 지금 다 살게요.&quot; 빨리 사지만 비싸질 수 있습니다.</li>
+<li><strong>지정가 주문:</strong> &quot;이 가격 이하로만 살게요.&quot; 가격은 지키지만 다 못 살 수 있습니다.</li>
+</ul>
+<p class="mem"><b>기억할 것</b>화면에 보이는 가격으로 원하는 수량을 모두 살 수 있는 것은 아닙니다.</p></article><article class="panel vis"><h2>더 낸 $31 중 $16은 윗 호가까지 올라간 비용입니다</h2><p class="sub">너비: 체결 수량 · 높이: 중간가 $100보다 비싸게 산 정도</p><div class="fill"><div style="flex:40"><span>$100.10</span><i class="up" style="height:0px"></i><i class="hat" style="height:50px"></i><b>40<small>단위</small></b></div><div style="flex:60"><span>$100.20</span><i class="up" style="height:50px"></i><i class="hat" style="height:50px"></i><b>60<small>단위</small></b></div><div style="flex:50"><span>$100.30</span><i class="up" style="height:99.99999999999999px"></i><i class="hat" style="height:50px"></i><b>50<small>단위</small></b></div></div><p class="key"><i class="hat"></i>스프레드 절반 $15<i class="up"></i>최우선 매도호가보다 더 낸 금액 $16</p></article></div>
+<div class="panel body"><div class="stk"><article class="tint" style="order:0"><h3>핵심 개념</h3><p>화면에 보이는 호가는 정해진 수량까지만 유효합니다. 그 수량을 넘는 시장가 주문은 더 나쁜 가격까지 올라가며 체결됩니다.</p>
+</article><article class="tint" style="order:2"><h3>예제 호가창</h3><table class="stack">
+<thead>
+<tr>
+<th>매수 잔량</th>
+<th>매수호가</th>
+<th>매도호가</th>
+<th>매도 잔량</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>80</td>
+<td>99.90</td>
+<td>100.10</td>
+<td>40</td>
+</tr>
+<tr>
+<td>120</td>
+<td>99.80</td>
+<td>100.20</td>
+<td>60</td>
+</tr>
+<tr>
+<td>200</td>
+<td>99.70</td>
+<td>100.30</td>
+<td>100</td>
+</tr>
+</tbody></table>
+<p>중간가는 $100, 스프레드는 $0.20입니다. 베이시스포인트로는 0.20 ÷ 100 × 10,000 = 20bp입니다.</p>
+</article><article class="tint" style="order:3"><h3>150단위를 즉시 매수하면</h3><p>체결되는 동안 호가창이 변하지 않는다고 가정합니다.</p>
+<table>
+<thead>
+<tr>
+<th>체결 수량</th>
+<th>가격</th>
+<th>금액</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>40</td>
+<td>$100.10</td>
+<td>$4,004</td>
+</tr>
+<tr>
+<td>60</td>
+<td>$100.20</td>
+<td>$6,012</td>
+</tr>
+<tr>
+<td>50</td>
+<td>$100.30</td>
+<td>$5,015</td>
+</tr>
+<tr>
+<td><strong>150</strong></td>
+<td><strong>평균 약 $100.207</strong></td>
+<td><strong>$15,031</strong></td>
+</tr>
+</tbody></table>
+<p>중간가 기준 금액 $15,000보다 $31을 더 냈습니다. 이 중 150 × $0.10 = $15는 스프레드의 절반입니다. 나머지 $16은 최우선 매도호가보다 비싼 호가에서 체결된 비용입니다. $31에 스프레드가 이미 들어 있으므로 따로 더하면 이중 계산입니다.</p>
+</article></div><div class="stk"><article class="tint" style="order:1"><h3>용어</h3><table>
+<thead>
+<tr>
+<th>용어</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>매수호가 bid</td>
+<td>매수자가 제시한 가장 높은 가격</td>
+</tr>
+<tr>
+<td>매도호가 ask</td>
+<td>매도자가 제시한 가장 낮은 가격</td>
+</tr>
+<tr>
+<td>중간가 mid</td>
+<td>(bid + ask) ÷ 2</td>
+</tr>
+<tr>
+<td>스프레드</td>
+<td>ask − bid</td>
+</tr>
+</tbody></table>
+</article><article class="tint" style="order:4"><h3>수수료까지 더한 진입 비용</h3><p>수수료를 거래대금의 0.05%로 가정합니다.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>계산</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>수수료</td>
+<td>15,031 × 0.0005</td>
+<td>약 $7.52</td>
+</tr>
+<tr>
+<td>중간가 대비 총 진입 비용</td>
+<td>31 + 7.52</td>
+<td>$38.52</td>
+</tr>
+<tr>
+<td>1단위당</td>
+<td>38.52 ÷ 150</td>
+<td>약 $0.257</td>
+</tr>
+</tbody></table>
+<p>여기에 청산 비용이 더 붙습니다. 1강의 왕복 비용 c를 어림잡지 말고, 이렇게 주문 수량과 호가 잔량을 비교해 추정해야 합니다.</p>
+</article><article class="tint" style="order:5"><h3>대안: $100.20 지정가 매수</h3><table>
+<thead>
+<tr>
+<th></th>
+<th>시장가 주문</th>
+<th>지정가 $100.20</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>즉시 체결 수량</td>
+<td>150</td>
+<td>100</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>평균 약 $100.207, 상한 없음</td>
+<td>$100.20 이하 보장</td>
+</tr>
+<tr>
+<td>남는 위험</td>
+<td>비용 증가</td>
+<td>나머지 50단위가 체결되지 않을 수 있음</td>
+</tr>
+</tbody></table>
+<p>어느 쪽이든 실제 체결 수량, 평균 체결가, 시각, 수수료, 주문 당시의 호가를 기록합니다.</p>
+</article></div></div>
+<nav class="pager" aria-label="강의 이동"><a class="btn" href="#lecture-5">이전: 포트폴리오</a><button class="btn done" data-n="6">학습 완료로 표시</button><a class="btn dark" href="#lecture-7">다음: 청산 계획</a></nav></section>
+<section class="view" id="lecture-7" data-title="7강. 청산 계획" data-sub="어떻게 팔 것인가"><div class="kpis k4"><div  class="kpi"><span>A, 끝까지 도달</span><p><b>+3R</b><small>$600</small></p></div><div  class="kpi"><span>B, 끝까지 도달</span><p><b>+1.8R</b><small>$360</small></p></div><div  class="kpi"><span>B, $52 후 손절</span><p><b>−0.2R</b><small>−$40</small></p></div><div  class="kpi lime"><span>그때 A보다</span><p><b>$160</b><small>덜 잃음</small></p></div></div>
+<div class="two"><article class="panel easy"><div class="ph"><h2>쉽게 말하면</h2><b class="pill">비유로 이해하기</b></div><p>가장 비싼 값까지 기다렸다가 한 번에 팔지, 오를 때마다 조금씩 팔지를 고르는 문제입니다.</p>
+<ul>
+<li><strong>끝까지 오르면:</strong> 기다린 쪽은 $600, 나눠 판 쪽은 $360을 법니다. 기다린 쪽이 유리합니다.</li>
+<li><strong>조금 오르다 떨어지면:</strong> 기다린 쪽은 $200을 잃고, $52에 일부를 팔아 둔 쪽은 $40만 잃습니다. 나눠 판 쪽이 유리합니다.</li>
+<li><strong>처음부터 떨어지면:</strong> 둘 다 $200을 잃습니다. 나눠 팔기로 했어도 이 경우는 막지 못합니다.</li>
+</ul>
+<p class="mem"><b>기억할 것</b>나눠 팔기는 큰 이익을 일부 포기하고 중간에 꺾일 때의 손실을 줄이는 선택입니다. 어느 쪽이 나은지는 각 경우가 얼마나 자주 나오는지 세어 봐야 압니다.</p></article><article class="panel vis"><h2>끝까지 오르면 A, 중간에 꺾이면 B</h2><p class="sub">A는 한 번에 팔기, B는 세 번에 나눠 팔기</p><div class="paths"><div><p>목표에 못 닿고 손절</p><div class="bar"><b>A</b><span><i class="hat" style="left:0%;width:25%"></i></span><em>−$200</em></div><div class="bar"><b>B</b><span><i class="up" style="left:0%;width:25%"></i></span><em>−$200</em></div></div><div><p>$52 도달 후 손절</p><div class="bar"><b>A</b><span><i class="hat" style="left:0%;width:25%"></i></span><em>−$200</em></div><div class="bar"><b>B</b><span><i class="up" style="left:20%;width:5%"></i></span><em>−$40</em></div></div><div><p>$54 도달 후 손절</p><div class="bar"><b>A</b><span><i class="hat" style="left:0%;width:25%"></i></span><em>−$200</em></div><div class="bar"><b>B</b><span><i class="up" style="left:25%;width:25%"></i></span><em>+$200</em></div></div><div><p>$56까지 도달</p><div class="bar"><b>A</b><span><i class="hat" style="left:25%;width:75%"></i></span><em>+$600</em></div><div class="bar"><b>B</b><span><i class="up" style="left:25%;width:45%"></i></span><em>+$360</em></div></div></div></article></div>
+<div class="panel body"><div class="stk"><article class="tint" style="order:0"><h3>핵심 개념</h3><p>전부 목표가까지 들고 가면 성공했을 때 더 벌고, 나눠 팔면 중간에 꺾였을 때 덜 잃습니다. 어느 쪽이 나은지는 각 경로가 얼마나 자주 나오는지에 달려 있습니다.</p>
+</article><article class="tint" style="order:1"><h3>공통 조건</h3><p>$50에 100단위를 매수하고 손절은 $48입니다. 초기 위험은 100 × $2 = $200 = 1R이고, 가격이 $2 움직일 때마다 전량 기준 1R입니다. 비교를 위해 비용은 우선 무시합니다.</p>
+</article><article class="tint" style="order:2"><h3>Plan A: 100단위 모두 $56까지 보유</h3><p>목표에 도달하면 100 × $6 = $600 = 3R입니다. $48에서 손절되면 −$200 = −1R입니다.</p>
+</article><article class="tint" style="order:3"><h3>Plan B: 세 번에 나눠 매도</h3><p>남은 수량의 손절은 처음 그대로 $48에 둡니다.</p>
+<table class="stack">
+<thead>
+<tr>
+<th>매도가</th>
+<th>수량</th>
+<th>1단위당 이익</th>
+<th>이익</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>$52</td>
+<td>40</td>
+<td>$2</td>
+<td>$80</td>
+</tr>
+<tr>
+<td>$54</td>
+<td>40</td>
+<td>$4</td>
+<td>$160</td>
+</tr>
+<tr>
+<td>$56</td>
+<td>20</td>
+<td>$6</td>
+<td>$120</td>
+</tr>
+<tr>
+<td><strong>합계</strong></td>
+<td><strong>100</strong></td>
+<td></td>
+<td><strong>$360 = 1.8R</strong></td>
+</tr>
+</tbody></table>
+<p>가중평균 매도가로 검산하면 0.4 × 52 + 0.4 × 54 + 0.2 × 56 = $53.60이고, (53.60 − 50) × 100 = $360으로 일치합니다.</p>
+</article></div><div class="stk"><article class="tint" style="order:4"><h3>경로별 결과</h3><table class="stack">
+<thead>
+<tr>
+<th>가격 경로</th>
+<th>Plan A</th>
+<th>Plan B</th>
+<th>B의 계산</th>
+<th>B − A</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>목표에 못 닿고 손절</td>
+<td>−$200</td>
+<td>−$200</td>
+<td>100 × −$2</td>
+<td>$0</td>
+</tr>
+<tr>
+<td>$52 도달 후 손절</td>
+<td>−$200</td>
+<td>−$40 (−0.2R)</td>
+<td>80 − 60 × 2</td>
+<td>+$160</td>
+</tr>
+<tr>
+<td>$54 도달 후 손절</td>
+<td>−$200</td>
+<td>+$200 (+1R)</td>
+<td>80 + 160 − 20 × 2</td>
+<td>+$400</td>
+</tr>
+<tr>
+<td>$56까지 도달</td>
+<td>+$600</td>
+<td>+$360 (+1.8R)</td>
+<td>80 + 160 + 120</td>
+<td>−$240</td>
+</tr>
+</tbody></table>
+<p>이 표는 남은 수량이 정확히 $48에 체결된다고 가정합니다. 실제 비교에서는 각 결과에서 수수료와 슬리피지를 뺍니다. 건당 최소 수수료가 있다면 세 번 파는 Plan B가 더 불리합니다.</p>
+</article><article class="tint" style="order:5"><h3>어느 계획이 나은가 <span class="tag">보충</span></h3><p>p₁을 $52만 도달할 확률, p₂를 $54까지만 도달할 확률, p₃을 $56까지 도달할 확률이라고 하면, Plan A의 기대값이 더 큰 조건은 다음과 같습니다.</p>
+<div class="math scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>240</mn><mtext> </mtext><msub><mi>p</mi><mn>3</mn></msub><mo>&gt;</mo><mn>160</mn><mtext> </mtext><msub><mi>p</mi><mn>1</mn></msub><mo>+</mo><mn>400</mn><mtext> </mtext><msub><mi>p</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">240\,p_3 &gt; 160\,p_1 + 400\,p_2</annotation></semantics></math></span></div>
+<p>가격에 방향성이 전혀 없다고 가정하면(공정한 무작위 보행, 비용 0) p₁ = 1/6, p₂ = 1/12, p₃ = 1/4이고 나머지 1/2은 곧바로 손절입니다. 이때 두 계획의 기대값은 모두 정확히 $0이고, 결과의 표준편차만 Plan A 약 $346, Plan B 약 $237로 다릅니다. 분할 청산 자체가 우위를 만들지는 않으며, 결과의 폭을 줄일 뿐이라는 뜻입니다. 실제 우열은 매매일지에서 경로별 빈도를 집계해야 알 수 있습니다.</p>
+</article></div></div>
+<nav class="pager" aria-label="강의 이동"><a class="btn" href="#lecture-6">이전: 체결 비용</a><button class="btn done" data-n="7">학습 완료로 표시</button><a class="btn dark" href="#lecture-8">다음: 매매일지</a></nav></section>
+<section class="view" id="lecture-8" data-title="8강. 매매일지" data-sub="결과를 어떻게 검증하는가"><div class="kpis k4"><div  class="kpi"><span>승률</span><p><b>50%</b><small>3승 3패</small></p></div><div  class="kpi"><span>수익 팩터</span><p><b>1.6</b><small>800 ÷ 500</small></p></div><div  class="kpi"><span>최대 드로다운</span><p><b>1.5R</b><small>$300</small></p></div><div  class="kpi lime"><span>거래당 평균</span><p><b>+0.25R</b><small>6건뿐</small></p></div></div>
+<div class="two"><article class="panel easy"><div class="ph"><h2>쉽게 말하면</h2><b class="pill">비유로 이해하기</b></div><p>매매일지는 시험을 본 뒤 쓰는 오답 노트입니다. 점수뿐 아니라 어떻게 풀었는지도 적습니다.</p>
+<p>찍어서 맞힌 문제는 실력이 아닙니다. 규칙을 어기고 번 거래도 마찬가지입니다. 반대로 규칙을 지켰는데 잃은 거래는 잘못한 거래가 아닙니다.</p>
+<p>여섯 문제만 풀고 실력을 판단할 수도 없습니다. 아래 예제는 6번 거래해 $300을 벌었지만, 가장 잘된 거래 하나를 빼면 $100 손실입니다. 운이 좋았던 것인지 아직 알 수 없습니다.</p>
+<p class="mem"><b>기억할 것</b>잃은 거래와 건너뛴 기회까지 빠짐없이 적어야 진짜 성적이 보입니다.</p></article><article class="panel vis"><h2>거래 A 이후 C까지 1.5R 하락이 최대 드로다운</h2><p class="sub">세로: 누적 R · 가로: 각 거래를 청산한 직후</p><svg class="chart" id="ch-cum" role="img" aria-label="누적 R: 시작 0, A 2, B 1, C 0.5, D 2, E 1, F 1.5"></svg></article></div>
+<div class="panel body"><div class="stk"><article class="tint" style="order:0"><h3>핵심 개념</h3><p>일지의 목적은 결과를 기록하는 데 그치지 않고, 규칙을 지켰는지와 전략에 우위가 있는지를 나중에 검증하는 것입니다. 그래서 주문 전 계획과 청산 후 사실을 따로 남깁니다.</p>
+</article><article class="tint" style="order:1"><h3>무엇을 기록하는가</h3><table>
+<thead>
+<tr>
+<th>시점</th>
+<th>기록할 항목</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>주문 전</td>
+<td>종목, 시간 단위, 방향, 셋업, 차트</td>
+</tr>
+<tr>
+<td>주문 전</td>
+<td>계획한 진입가, 손절가, 수량, 목표가, 비용</td>
+</tr>
+<tr>
+<td>주문 전</td>
+<td>무엇이 관찰되면 이 거래의 근거가 무너지는가</td>
+</tr>
+<tr>
+<td>청산 후</td>
+<td>체결 가격과 수량, 시각, 수수료</td>
+</tr>
+<tr>
+<td>청산 후</td>
+<td>순손익과 실현 R</td>
+</tr>
+</tbody></table>
+<div class="math scroll"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Net P&amp;L</mtext><mo>=</mo><mtext>Gross P&amp;L</mtext><mo>−</mo><mtext>fees</mtext><mo>−</mo><mtext>financing</mtext></mrow><annotation encoding="application/x-tex">\text{Net P\&amp;L} = \text{Gross P\&amp;L} - \text{fees} - \text{financing}</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi>r</mi><mi>e</mi><mi>a</mi><mi>l</mi><mi>i</mi><mi>z</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>=</mo><mfrac><mtext>Net P&amp;L</mtext><mtext>original dollar risk</mtext></mfrac></mrow><annotation encoding="application/x-tex">R_{realized} = \frac{\text{Net P\&amp;L}}{\text{original dollar risk}}</annotation></semantics></math></span></div>
+<p>실제 체결가로 손익을 계산했다면 슬리피지는 이미 가격에 들어 있으니 다시 빼지 않습니다. 분모는 항상 <strong>진입 당시의 위험 금액</strong>입니다. 거래 중에 손절을 옮겼다고 분모를 바꾸면 R끼리 비교할 수 없게 됩니다.</p>
+</article><article class="tint" style="order:5"><h3>점검 원칙</h3><ul>
+<li>새 데이터로 시험하기 전에 규칙을 먼저 글로 적습니다. 결과를 본 뒤 규칙을 고치면 검증이 되지 않습니다.</li>
+<li>건너뛴 신호와 손실 거래도 일지에 남깁니다. 빠지면 승률과 기대값이 부풀려집니다.</li>
+<li>규칙 위반은 손익과 분리해서 검토합니다. 규칙을 어겨 번 거래도 위반이고, 규칙을 지키고 잃은 거래는 정상입니다.</li>
+</ul>
+</article></div><div class="stk"><article class="tint" style="order:2"><h3>예제 표본 6건</h3><table class="stack">
+<thead>
+<tr>
+<th>거래</th>
+<th>초기 위험</th>
+<th>순손익</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>$200</td>
+<td>+$400</td>
+<td>+2R</td>
+</tr>
+<tr>
+<td>B</td>
+<td>$200</td>
+<td>−$200</td>
+<td>−1R</td>
+</tr>
+<tr>
+<td>C</td>
+<td>$200</td>
+<td>−$100</td>
+<td>−0.5R</td>
+</tr>
+<tr>
+<td>D</td>
+<td>$200</td>
+<td>+$300</td>
+<td>+1.5R</td>
+</tr>
+<tr>
+<td>E</td>
+<td>$200</td>
+<td>−$200</td>
+<td>−1R</td>
+</tr>
+<tr>
+<td>F</td>
+<td>$200</td>
+<td>+$100</td>
+<td>+0.5R</td>
+</tr>
+</tbody></table>
+<p>고점 2R에서 저점 0.5R까지 1.5R, 금액으로 1.5 × $200 = $300이 최대 드로다운입니다.</p>
+</article><article class="tint" style="order:3"><h3>숫자 맞춰 보기</h3><table>
+<thead>
+<tr>
+<th>지표</th>
+<th>계산</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>이익 합계</td>
+<td>400 + 300 + 100</td>
+<td>$800</td>
+</tr>
+<tr>
+<td>손실 합계</td>
+<td>200 + 100 + 200</td>
+<td>$500</td>
+</tr>
+<tr>
+<td>순이익</td>
+<td>800 − 500</td>
+<td>$300 (= 1.5R × $200)</td>
+</tr>
+<tr>
+<td>수익 팩터</td>
+<td>800 ÷ 500</td>
+<td>1.6</td>
+</tr>
+<tr>
+<td>승률</td>
+<td>3 ÷ 6</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>거래당 평균</td>
+<td>1.5R ÷ 6</td>
+<td>+0.25R</td>
+</tr>
+</tbody></table>
+</article><article class="tint" style="order:4"><h3>민감도 점검</h3><p>가장 좋은 거래 A를 빼면 300 − 400 = −$100으로 손실이 됩니다. 수익 전체가 한 건에 기대고 있다는 뜻입니다.</p>
+<p><strong>6건으로는 우위를 입증할 수 없습니다.</strong> 이 표본의 표준편차는 약 1.29R, 평균의 표준오차는 약 0.53R입니다. t분포로 구한 평균의 95% 구간은 약 −1.1R에서 +1.6R로, 손실 전략일 가능성을 배제하지 못합니다 <span class="tag">보충</span>.</p>
+</article></div></div>
+<nav class="pager" aria-label="강의 이동"><a class="btn" href="#lecture-7">이전: 청산 계획</a><button class="btn done" data-n="8">학습 완료로 표시</button><a class="btn dark" href="#quiz">연습 문제 풀기</a></nav></section>
+<section class="view" id="glossary" data-title="쉬운 용어 풀이" data-sub="처음이라면 이 표부터 보세요"><div class="panel body one"><article class="tint"><p>처음 읽는다면 이 표를 먼저 보고, 각 강의 맨 앞의 &quot;쉽게 말하면&quot;만 이어서 읽어도 전체 흐름을 알 수 있습니다. 표와 공식은 그다음에 봐도 됩니다.</p>
+<table>
+<thead>
+<tr>
+<th>용어</th>
+<th>쉬운 뜻</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>롱</td>
+<td>오를 것으로 보고 먼저 사는 것</td>
+<td>$50에 사서 $54.50에 팔기</td>
+</tr>
+<tr>
+<td>단위</td>
+<td>사고파는 수량 1개</td>
+<td>주식이라면 1주</td>
+</tr>
+<tr>
+<td>진입가 / 청산</td>
+<td>산 가격 / 정리해서 끝내는 것</td>
+<td>$50에 진입, $56에 청산</td>
+</tr>
+<tr>
+<td>손절가</td>
+<td>틀렸다고 인정하고 팔기로 미리 정한 가격</td>
+<td>$48.50까지 내려가면 판다</td>
+</tr>
+<tr>
+<td>목표가</td>
+<td>이익을 챙기고 팔기로 정한 가격</td>
+<td>$54.50까지 오르면 판다</td>
+</tr>
+<tr>
+<td>위험 예산</td>
+<td>이번 거래에서 잃어도 된다고 정한 돈</td>
+<td>$200</td>
+</tr>
+<tr>
+<td>R</td>
+<td>위험 예산을 1로 놓고 결과를 재는 자</td>
+<td>$200을 걸고 $400을 벌면 +2R</td>
+</tr>
+<tr>
+<td>슬리피지</td>
+<td>예상한 가격과 실제 체결된 가격의 차이</td>
+<td>$48.50에 팔려 했는데 $48.45에 팔림</td>
+</tr>
+<tr>
+<td>갭</td>
+<td>가격이 중간을 건너뛰고 움직인 빈칸</td>
+<td>어제 100에 끝났는데 오늘 102에서 시작</td>
+</tr>
+<tr>
+<td>변동성</td>
+<td>가격이 평소 출렁이는 정도</td>
+<td>하루에 보통 $3쯤 움직임</td>
+</tr>
+<tr>
+<td>스윙 저점</td>
+<td>내려가다가 다시 오르기 시작한 바닥</td>
+<td>$101까지 내렸다가 반등</td>
+</tr>
+<tr>
+<td>드로다운</td>
+<td>가장 많았을 때보다 줄어든 비율</td>
+<td>$25,000에서 $20,000이 되면 20%</td>
+</tr>
+<tr>
+<td>우위</td>
+<td>여러 번 반복하면 평균적으로 버는 성질</td>
+<td>한 번 이긴 것과는 다름</td>
+</tr>
+</tbody></table>
+</article></div><div class="panel body"><div class="stk"><article class="tint"><h3>기호</h3><p><strong>R</strong>은 모든 강의에 나오는 단위로, 진입할 때 계획한 손실 금액 1회분입니다. 1R = $200이면 +$400은 +2R입니다.</p>
+<p>같은 글자가 강의마다 다른 뜻으로 쓰이므로 주의합니다.</p>
+<table>
+<thead>
+<tr>
+<th>기호</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>E</td>
+<td>계좌 자산 (1강, 3강)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>위험 예산(1강), 고정 위험 금액(3강), 거래 또는 자산 이름(5강)</td>
+</tr>
+<tr>
+<td>H</td>
+<td>봉의 고가(2강), 자산의 최고점(3강)</td>
+</tr>
+<tr>
+<td>L</td>
+<td>봉의 저가(2강), 평균 손실의 크기(4강)</td>
+</tr>
+<tr>
+<td>C / c</td>
+<td>직전 종가(2강) / 1단위당 왕복 비용(1강)</td>
+</tr>
+<tr>
+<td>P / p</td>
+<td>진입가(1강) / 승률(4강)</td>
+</tr>
+</tbody></table>
+</article></div><div class="stk"><article class="tint"><h3>강의 구성</h3><p>원본 손글씨 노트 8장을 파일 번호 순서로 배열했습니다.</p>
+<table>
+<thead>
+<tr>
+<th>강의</th>
+<th>답하는 질문</th>
+<th>원본</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1강</td>
+<td>몇 단위를 살 것인가</td>
+<td>_1</td>
+</tr>
+<tr>
+<td>2강</td>
+<td>손절을 어디에 둘 것인가</td>
+<td>_2</td>
+</tr>
+<tr>
+<td>3강</td>
+<td>연속으로 잃으면 어떻게 되는가</td>
+<td>_3</td>
+</tr>
+<tr>
+<td>4강</td>
+<td>이 전략은 평균적으로 버는가</td>
+<td>_4</td>
+</tr>
+<tr>
+<td>5강</td>
+<td>여러 거래를 합치면 얼마나 위험한가</td>
+<td>_5</td>
+</tr>
+<tr>
+<td>6강</td>
+<td>실제 체결에는 얼마가 드는가</td>
+<td>_6</td>
+</tr>
+<tr>
+<td>7강</td>
+<td>어떻게 팔 것인가</td>
+<td>_7</td>
+</tr>
+<tr>
+<td>8강</td>
+<td>결과를 어떻게 검증하는가</td>
+<td>_8 (파일명은 _9)</td>
+</tr>
+</tbody></table>
+</article></div></div></section>
+<section class="view" id="formulas" data-title="공식 모음" data-sub="강의에 나온 공식 13개"><div class="panel body one"><article class="tint"><table>
+<thead>
+<tr>
+<th>주제</th>
+<th>공식</th>
+<th>강의</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>위험 예산</td>
+<td>B = E × r</td>
+<td>1</td>
+</tr>
+<tr>
+<td>수량</td>
+<td>Q = B ÷ (d + c), 소수점 버림</td>
+<td>1</td>
+</tr>
+<tr>
+<td>실제 범위</td>
+<td>TR = H − L, H − C, L − C의 절댓값 중 최댓값</td>
+<td>2</td>
+</tr>
+<tr>
+<td>ATR 갱신</td>
+<td>(13 × 직전 ATR + TR) ÷ 14</td>
+<td>2</td>
+</tr>
+<tr>
+<td>드로다운</td>
+<td>D = 1 − E ÷ H</td>
+<td>3</td>
+</tr>
+<tr>
+<td>본전까지 필요한 수익률</td>
+<td>D ÷ (1 − D)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>n연속 손실 후 자산</td>
+<td>E₀ × (1 − f)ⁿ</td>
+<td>3</td>
+</tr>
+<tr>
+<td>기대값</td>
+<td>p × W − (1 − p) × L</td>
+<td>4</td>
+</tr>
+<tr>
+<td>손익분기 승률</td>
+<td>L ÷ (W + L)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>수익 팩터</td>
+<td>이익 합계 ÷ 손실 합계</td>
+<td>4, 8</td>
+</tr>
+<tr>
+<td>두 자산 분산</td>
+<td>w_A²σ_A² + w_B²σ_B² + 2 w_A w_B ρ σ_A σ_B</td>
+<td>5</td>
+</tr>
+<tr>
+<td>스프레드(bp)</td>
+<td>(ask − bid) ÷ mid × 10,000</td>
+<td>6</td>
+</tr>
+<tr>
+<td>실현 R</td>
+<td>순손익 ÷ 진입 당시 위험 금액</td>
+<td>8</td>
+</tr>
+</tbody></table>
+</article></div></section>
+<section class="view" id="checklist" data-title="체크리스트" data-sub="거래마다 처음부터 다시 확인합니다"><div class="panel body"><div class="stk"><article class="tint"><h3>주문 전</h3><label class="chk"><input type="checkbox" id="chk-1"><span>매매 근거가 무너지는 가격을 정하고 그 아래에 손절가를 두었다</span></label><label class="chk"><input type="checkbox" id="chk-2"><span>현재 잔고로 위험 예산을 다시 계산했다</span></label><label class="chk"><input type="checkbox" id="chk-3"><span>1단위당 손실에 수수료와 예상 슬리피지를 넣었다</span></label><label class="chk"><input type="checkbox" id="chk-4"><span>수량을 내림했고, 포지션 금액이 가용 현금 이하이다</span></label><label class="chk"><input type="checkbox" id="chk-5"><span>주문 수량을 호가 잔량과 비교해 시장가와 지정가 중 선택했다</span></label><label class="chk"><input type="checkbox" id="chk-6"><span>이미 열린 거래까지 합친 위험과 동시 급락 손실을 확인했다</span></label><label class="chk"><input type="checkbox" id="chk-7"><span>청산 계획과 무효화 조건을 일지에 적었다</span></label></article></div><div class="stk"><article class="tint"><h3>청산 후</h3><label class="chk"><input type="checkbox" id="chk-8"><span>체결가, 수량, 시각, 수수료를 기록했다</span></label><label class="chk"><input type="checkbox" id="chk-9"><span>진입 당시 위험 금액으로 실현 R을 계산했다</span></label><label class="chk"><input type="checkbox" id="chk-10"><span>규칙을 지켰는지 손익과 별도로 표시했다</span></label></article><button class="btn" id="chk-reset">새 거래로 초기화</button></div></div></section>
+<section class="view" id="quiz" data-title="연습 문제" data-sub="문제를 누르면 풀이가 열립니다"><div class="panel quiz"><details><summary>1. 계좌 $40,000, 위험 0.5%, 진입 $80, 손절 $77.50, 왕복 비용 $0.15일 때 수량은? (1강)</summary><p>위험 예산은 $200, 1단위당 손실은 2.50 + 0.15 = $2.65입니다. 200 ÷ 2.65 = 75.47이므로 <strong>75단위</strong>입니다. 계획 손실은 $198.75, 포지션 금액은 $6,000(계좌의 15%)입니다.</p>
+</details><details><summary>2. 직전 종가 50, 고가 49, 저가 46.5, 직전 ATR 2.10일 때 새 ATR은? (2강)</summary><p>세 후보는 2.5, 1, 3.5이므로 TR = 3.5입니다. (13 × 2.10 + 3.5) ÷ 14 = <strong>2.20</strong>입니다. 하락 갭도 TR을 키웁니다.</p>
+</details><details><summary>3. 35% 하락 후 본전까지 필요한 수익률은? (3강)</summary><p>0.35 ÷ 0.65 = **약 53.8%**입니다.</p>
+</details><details><summary>4. 승률 35%, 평균 이익 2R, 평균 손실 1R인 전략에 거래당 0.1R의 비용이 더 든다면? (4강)</summary><p>비용 전 EV는 0.35 × 2 − 0.65 × 1 = +0.05R입니다. 비용 후에는 <strong>−0.05R</strong>로 손실 전략이 됩니다. 우위가 작을수록 비용이 결과를 뒤집기 쉽습니다.</p>
+</details><details><summary>5. 두 자산의 비중이 50%씩, 일 변동성이 각각 3%, 상관이 0.5일 때 포트폴리오 변동성은? (5강)</summary><p>분산은 0.00045 × (1 + 0.5) = 0.000675이고, 제곱근은 **약 2.60%**입니다.</p>
+</details><details><summary>6. 6강의 처음 호가창에서 150단위를 시장가로 매도하고 수수료가 0.05%라면 비용은? (6강)</summary><p>80 × 99.90 + 70 × 99.80 = $14,978이고 평균 체결가는 약 $99.853입니다. 중간가 대비 비용은 $22, 수수료는 약 $7.49로 합계 <strong>약 $29.49</strong>입니다. 진입 비용 $38.52와 더하면 왕복 약 $68.00, 1단위당 약 $0.45입니다. 호가창이 진입 때와 같다고 가정한 값입니다.</p>
+</details><details><summary>7. Plan B에서 $52에 40단위를 판 뒤 손절을 $50로 올렸고, 바로 $50에 청산됐다면? (7강)</summary><p>80 + 60 × 0 = <strong>+$80 = +0.4R</strong>입니다. 손절을 $48에 두었을 때의 −0.2R보다 낫습니다. 다만 손절이 가까워져 $54나 $56에 가기 전에 청산되는 경우가 늘어나므로, 이 경로만 보고 우열을 정할 수는 없습니다.</p>
+</details></div></section>
+<section class="view" id="corrections" data-title="원본 노트 정정표" data-sub="다시 계산하며 확인한 오류와 불일치"><div class="panel body one"><article class="tint"><p>본문의 계산은 모두 다시 해 봤고, 틀린 숫자는 1강의 오기 한 곳뿐이었습니다. 나머지는 그래프의 축 표시가 본문과 맞지 않는 경우입니다.</p>
+<table>
+<thead>
+<tr>
+<th>원본</th>
+<th>원본 표기</th>
+<th>바른 내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>_1 (1강) 순이익 식</td>
+<td>T − P − c = $4.50 − $50.00 − $0.10</td>
+<td>$54.50 − $50.00 − $0.10. 결과 $4.40은 맞음</td>
+</tr>
+<tr>
+<td>_3 (3강) 회복 곡선</td>
+<td>하락률 100% 위치에 필요 수익률 100% 표시</td>
+<td>하락률 50%일 때 100%. 같은 쪽의 표는 맞음</td>
+</tr>
+<tr>
+<td>_6 (6강) 체결 계단 그래프</td>
+<td>가격이 약 70, 약 125단위에서 바뀌고 150을 넘어 끝남</td>
+<td>0–40은 $100.10, 40–100은 $100.20, 100–150은 $100.30</td>
+</tr>
+<tr>
+<td>_8 (8강) 누적 R 그래프</td>
+<td>시작점 0에 A 라벨이 붙어 전체가 한 칸씩 밀림</td>
+<td>0은 시작점, A 청산 후가 2.0R, F 청산 후가 1.5R</td>
+</tr>
+<tr>
+<td>_2 (2강) 캔들 그림</td>
+<td>갭 상승 봉의 고가가 106보다 높고 저가는 약 103</td>
+<td>본문 수치는 고가 106, 저가 102. 그림은 개념도로만 참고</td>
+</tr>
+<tr>
+<td>_5 (5강) 변동성 곡선</td>
+<td>축에 숫자가 없음</td>
+<td>ρ = −1에서 0%, ρ = +1에서 2%인 곡선으로 다시 그림</td>
+</tr>
+</tbody></table>
+</article></div><div class="panel body"><div class="stk"><article class="tint"><h3>1R의 기준이 쪽마다 다르다</h3><p>1강은 왕복 비용을 포함해 1R = $200로 잡습니다. 5강은 같은 거래 A(125단위, $50, $48.50)를 비용 없이 $187.50로 적습니다. 실제 일지에서는 한 가지로 통일해야 하며, 비용을 포함하는 쪽이 보수적입니다. 거래 B에도 1단위당 $0.10의 비용을 가정하면 두 거래의 합계는 $355, 계좌의 1.42%입니다.</p>
+</article></div><div class="stk"><article class="tint"><h3>원본에서 확인되지 않는 점</h3><ul>
+<li>_1에 “Harvard Business School”과 “Ethan Cole”이 적혀 있지만, 공식 강의 자료인지는 확인되지 않았습니다.</li>
+</ul>
+</article></div></div></section>
+</main></div>
+<script>
+{
+const $=i=>document.getElementById(i),A=(s,r=document)=>[...r.querySelectorAll(s)],K='trading-notes-v1';
+document.documentElement.classList.add('js');
+A('.stack').forEach(t=>A('tbody tr',t).forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=t.rows[0].cells[i].textContent)));
+let S={done:[],chk:[],f:2,fold:0};try{S={...S,...JSON.parse(localStorage.getItem(K)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const names=A('[id^=lecture-]').map(v=>v.dataset.title);
+function prog(){const n=S.done.length,x=[1,2,3,4,5,6,7,8].find(i=>!S.done.includes(i));
+ $('prog').textContent=`${n} / 8 완료`;$('stxt').textContent=`학습 진도 ${n} / 8`;$('sbar').style.width=n/8*100+'%';
+ const lab=!x?'연습 문제 풀기':n?`${x}강 이어서 보기`:'1강부터 시작',to=x?'#lecture-'+x:'#quiz';$('snext').href=$('cta').href=to;$('snext').firstChild.textContent=$('cta').textContent=lab;
+ A('.st').forEach(e=>{const ok=S.done.includes(+e.dataset.st);e.textContent=ok?'완료':'시작 전';e.classList.toggle('ok',ok)});
+ A('nav small[data-st]').forEach(e=>e.textContent=S.done.includes(+e.dataset.st)?'완료':e.dataset.st+'강');
+ A('.done').forEach(b=>{const ok=S.done.includes(+b.dataset.n);b.textContent=ok?'학습 완료 (다시 누르면 취소)':'학습 완료로 표시';b.classList.toggle('ok',ok);b.setAttribute('aria-pressed',ok)})}
+A('.done').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;S.done=S.done.includes(n)?S.done.filter(x=>x!==n):[...S.done,n];save();prog()});
+const boxes=A('.chk input');const cnt=()=>$('cc').textContent=`${boxes.slice(0,7).filter(b=>b.checked).length} / 7`;
+boxes.forEach(b=>{b.checked=S.chk.includes(b.id);b.onchange=()=>{S.chk=boxes.filter(x=>x.checked).map(x=>x.id);save();cnt()}});cnt();
+$('chk-reset').onclick=()=>{boxes.forEach(b=>b.checked=false);S.chk=[];save();cnt()};
+const money=v=>'$'+Math.round(v).toLocaleString('en-US');
+function streak(){const f=S.f/100;A('.seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===S.f));
+ $('streak').innerHTML=[0,2,4,6,8,10].map(n=>{const k=(1-f)**n;return `<div class="col${n===10?' on':''}"><div class="ct"><b class="pill">${n?n+'연패':'시작'}</b><span>${n?`본전 +${((1/k-1)*100).toFixed(1)}%`:'거래당 '+S.f+'%'}</span></div><div class="well"><i style="height:${k*100}%"></i></div><p class="big">${money(25000*k)}</p><small>${n?(k*100).toFixed(1)+'% 남음':'계좌 자산'}</small></div>`}).join('')}
+A('.seg button').forEach(b=>b.onclick=()=>{S.f=+b.dataset.f;save();streak()});
+$('fold').onclick=()=>{S.fold=S.fold?0:1;save();document.body.classList.toggle('fold',!!S.fold)};document.body.classList.toggle('fold',!!S.fold);
+// charts
+const C={
+ 'ch-rec':{p:Array.from({length:81},(_,i)=>[i,i/(100-i)*100]),x:[0,80],y:[0,400],m:[[20,25,'25%'],[50,100,'100%',1],[60,150,'150%'],[70,700/3,'233%'],[80,400,'400%']],t:[0,20,40,60,80].map(v=>[v,v+'%']),e:1},
+ 'ch-cor':{p:Array.from({length:201},(_,i)=>[i/100-1,Math.sqrt(2*i/100)]),x:[-1,1],y:[0,2],m:[[-.5,1,'1.00%'],[0,Math.SQRT2,'1.41%'],[.8,Math.sqrt(3.6),'1.90%',1,1],[1,2,'2.00%']],t:[[-1,'−1'],[-.5,'−0.5'],[0,'0'],[.8,'0.8'],[1,'1']],e:1},
+ 'ch-cum':{p:[[0,0],[1,2],[2,1],[3,.5],[4,2],[5,1],[6,1.5]],x:[0,6],y:[0,2],m:[[1,2,'2.0'],[2,1,'1.0'],[3,.5,'0.5'],[4,2,'2.0'],[5,1,'1.0'],[6,1.5,'1.5']],t:['시작','A','B','C','D','E','F'].map((v,i)=>[i,v]),dd:1}};
+function draw(s){const c=C[s.id],W=s.clientWidth;if(!W)return;const h=270,l=22,r=26,u=34,b=30,X=v=>l+(v-c.x[0])/(c.x[1]-c.x[0])*(W-l-r),Y=v=>h-b-v/c.y[1]*(h-b-u);
+ const d=c.p.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
+ s.innerHTML=`<path d="${d}L${X(c.x[1])} ${Y(0)}L${X(c.x[0])} ${Y(0)}Z" style="fill:var(--tint);stroke:none"/><path d="M${l} ${Y(0)}H${W-r}" style="stroke:var(--hat);stroke-width:1"/>${c.t.map(t=>`<text x="${X(t[0])}" y="${h-8}" text-anchor="middle">${t[1]}</text>`).join('')}<path d="${d}" style="stroke-width:2.5"/>${c.dd?`<path d="M${X(1)} ${Y(2)}H${X(3)}" style="stroke-dasharray:4 5;stroke:var(--mute)"/><path d="M${X(3)} ${Y(2)}V${Y(.5)-9}" style="stroke-width:9;stroke:var(--lime);stroke-linecap:butt"/><text class="v hi" x="${X(3)-10}" y="${Y(1.6)}" text-anchor="end">−1.5R</text>`:''}${c.m.map(([x,y,t,hi,un])=>{const low=un||c.dd&&(x===2||x===3||x===5);return `<circle cx="${X(x)}" cy="${Y(y)}" r="${hi?8:4.5}" style="fill:${hi?'var(--lime)':'var(--ink)'};stroke:var(--ink);stroke-width:${hi?2:0}"/><text class="v${hi?' hi':''}" x="${X(x)-(c.e&&!un?11:0)}" y="${Y(y)+(un?30:low?22:c.e?-9:-12)}" text-anchor="${c.e&&!un?'end':'middle'}">${t}</text>`}).join('')}`}
+const ro=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));A('.chart').forEach(s=>ro.observe(s));
+// views
+const views=A('.view');
+function show(){const id=location.hash.slice(1),v=views.find(x=>x.id===id)||views[0];views.forEach(x=>x.classList.toggle('now',x===v));$('ttl').textContent=v.dataset.title;$('sbt').textContent=v.dataset.sub;
+ A('.side nav a').forEach(a=>{if(a.hash==='#'+v.id){a.setAttribute('aria-current','page');const n=a.closest('.side');if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-60}else a.removeAttribute('aria-current')});
+ $('q').value='';$('hits').textContent='';scrollTo(0,0)}
+addEventListener('hashchange',show);
+// search
+const idx=[];views.forEach(v=>{idx.push([v.dataset.title,v.dataset.sub,v.id,v.dataset.title+v.dataset.sub]);if(v.id!=='home')A('.tint',v).forEach(t=>{const h=t.querySelector('h3');if(h)idx.push([h.textContent.replace(/보충$/,'').trim(),v.dataset.title,v.id,t.textContent])})});
+A('#glossary table')[0].querySelectorAll('tbody tr').forEach(r=>idx.unshift([r.cells[0].textContent,r.cells[1].textContent,'glossary',r.textContent]));
+$('q').oninput=()=>{const q=$('q').value.trim().toLowerCase(),o=$('hits');o.textContent='';if(!q)return;
+ const r=idx.filter(x=>x[3].toLowerCase().includes(q)).sort((a,b)=>b[0].toLowerCase().includes(q)-a[0].toLowerCase().includes(q)).slice(0,8);
+ if(!r.length){const p=document.createElement('p');p.textContent='결과가 없습니다. 다른 단어로 찾아보세요.';o.append(p)}
+ r.forEach(x=>{const a=document.createElement('a'),s=document.createElement('small');a.href='#'+x[2];a.textContent=x[0];s.textContent=x[1];a.append(s);a.onclick=()=>{if(a.hash===location.hash)show()};o.append(a)})};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('hits').textContent=''});addEventListener('click',e=>{if(!e.target.closest('.find'))$('hits').textContent=''});
+prog();streak();show();
+}
+</script></body></html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>차트 20장 공부 노트</title>
+<meta name="claude:search" content="스윙 트레이딩 돌파 차트 20장을 한 장씩 쉽게 읽는 한국어 학습 대시보드. 유형별로 거르고, 차트마다 직접 그린 가격 선과 쉬운 설명, 이유, 주의할 점을 보고, 읽은 차트를 표시한다. 손절 폭으로 투자 금액을 구하는 계산기와 매수 전 체크리스트가 있다. 따뜻한 회색 바탕에 흰 카드와 노란 강조색을 쓴다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e2ded7,#151412);--card:light-dark(#fff,#211f1c);--soft:light-dark(#f2f0eb,#2d2a26);--ink:light-dark(#141414,#f5f2eb);--mute:light-dark(#66625b,#b0aa9e);--line:light-dark(#dedad2,#3d3933);--pill:light-dark(#141414,#f5f2eb);--on:light-dark(#fff,#141414);--y:#f3f65a;--warn:light-dark(#9c3a1a,#ff9f7d);--hatch:light-dark(#b9b4aa,#5a554c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol{margin:0}h1{font-size:clamp(26px,3.4vw,38px);line-height:1.15;font-weight:600;letter-spacing:-.02em}h2{font-size:20px;line-height:1.3;font-weight:650}h3{font-size:17px;line-height:1.4;font-weight:650}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.app{display:grid;grid-template-columns:216px minmax(0,1fr);gap:14px;max-width:1400px;margin:auto;padding:16px}
+.card{background:var(--card);border-radius:24px;padding:20px}.soft{background:var(--soft);border-radius:18px;padding:16px}.yel{background:var(--y);color:#141414}
+.m{color:var(--mute)}.s{font-size:14px}.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:var(--card);text-decoration:none;font-weight:550}.b.k{background:var(--pill);color:var(--on)}
+.tag{display:inline-block;padding:2px 11px;border-radius:99px;background:var(--soft);font-size:13.5px;font-weight:550;white-space:nowrap}.tag.y{background:var(--y);color:#141414}.tag.k{background:var(--pill);color:var(--on)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sp{justify-content:space-between}main,section{display:grid;gap:14px;align-content:start;grid-template-columns:minmax(0,1fr)}
+svg{display:block;width:100%}svg text{font-size:13px;fill:var(--ink)}
+@media(max-width:999px){.app{grid-template-columns:minmax(0,1fr);padding:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div style="padding:10px 16px;font:400 15px/1.5 system-ui,sans-serif;background:#fff"><a style="color:#1f5fbf" href="../index.html">← 목록으로</a></div><div class="app">
+<style>
+aside{position:sticky;top:16px;height:calc(100vh - 32px);min-height:520px;display:flex;flex-direction:column;gap:4px;padding:14px!important}
+.logo{display:flex;align-items:center;gap:10px;font-weight:650;padding:4px 6px 12px}.logo i{width:34px;height:34px;border-radius:50%;background:var(--y);display:grid;place-items:center}.logo svg{width:20px}
+aside nav{display:grid;gap:2px}aside nav a{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;text-decoration:none;font-size:15.5px;white-space:nowrap}aside nav a:hover{background:var(--soft)}aside nav a[aria-current]{background:var(--pill);color:var(--on)}aside nav span{font-size:14px;opacity:.65;margin-left:10px}
+.prog{margin-top:auto;border-radius:20px;padding:14px}.prog b{font-size:26px;font-weight:600;line-height:1.1;display:block}.bar{height:8px;border-radius:9px;background:#14141426;margin:10px 0 12px}.bar i{display:block;height:100%;border-radius:9px;background:#141414}.prog a{background:#fff;color:#141414;width:100%;min-height:44px}
+@media(max-width:999px){aside{position:static;height:auto;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;align-items:center}.logo{order:0}.prog{order:1}aside nav{order:2;grid-column:1/-1}aside nav{display:flex;overflow-x:auto;scrollbar-width:none}aside nav a{flex:none}.prog{margin:0;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:6px 6px 6px 18px;border-radius:99px}.prog p{display:none}.prog b{font-size:20px}.bar{margin:0}.prog a{width:auto}.logo{padding:2px 6px}}
+@media(max-width:560px){aside{gap:10px}.logo{font-size:0;gap:0;padding:0}.prog{grid-template-columns:auto 1fr;gap:8px}.bar{display:none}}
+</style>
+<aside class="card">
+<div class="logo"><i><svg viewBox="0 0 20 20" fill="none" stroke="#141414" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M2 14l4-5 3 3 3-4 2 2 4-7"/></svg></i>차트 20장 노트</div>
+<nav id="nav" aria-label="주 메뉴"><a href="#home">한눈에 보기</a><a href="#charts">차트 읽기 <span>20</span></a><a href="#limits">자료의 한계 <span>8</span></a><a href="#practice">계산기와 점검표</a><a href="#sources">출처</a></nav>
+<div class="prog yel"><p class="s">읽은 차트</p><b id="pn">0 / 20</b><div class="bar"><i id="pb" style="width:0"></i></div><a class="b" id="pc" href="#c19">읽기 시작</a></div>
+</aside>
+<main>
+
+<section id="v-home">
+<style>
+.top>.b{justify-self:start}.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end;padding:8px 4px 4px}.top p{max-width:60ch;margin-top:8px}
+.kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.kpi a{text-decoration:none;border-radius:20px;padding:14px 16px;display:grid;align-content:space-between;gap:14px;background:var(--card);font-size:14px;line-height:1.4}.kpi a.yel{background:var(--y)}.kpi b{font-size:32px;font-weight:550;letter-spacing:-.03em;line-height:1}.kpi small{font-size:15px;letter-spacing:0;font-weight:500;margin-left:3px}
+.stage{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}.stage div{display:grid;gap:8px;align-content:start}.stage p{font-size:15px;line-height:1.5}.stage svg{height:84px}.stage h3{margin-top:2px}
+.tri{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:14px}.tri>.card{display:grid;gap:12px;align-content:start}
+.li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:18px;background:var(--soft);text-decoration:none;line-height:1.45}.li i{width:44px;height:44px;border-radius:50%;background:var(--pill);color:var(--on);display:grid;place-items:center;font-style:normal;font-weight:600}.li:hover,.gal a:hover{outline:2px solid var(--ink)}
+.hb a{display:grid;grid-template-columns:154px 1fr 32px;gap:10px;align-items:center;text-decoration:none;min-height:36px;font-size:15px}.hb i{display:block;height:16px;border-radius:5px;background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 6px),var(--soft);border:1px solid var(--hatch)}.hb a:first-child i{background:var(--y);border-color:var(--y)}.hb b{text-align:right;font-weight:600}
+@media(max-width:1180px){.kpi{grid-template-columns:repeat(3,minmax(0,1fr))}.tri{grid-template-columns:1fr 1fr}.tri>:last-child{grid-column:1/-1}}
+@media(max-width:820px){.stage{grid-template-columns:repeat(6,minmax(0,1fr))}.stage div{grid-column:span 2}.stage div:nth-child(n+4){grid-column:span 3}.tri,.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:minmax(0,1fr)}.stage div,.stage div:nth-child(n+4){grid-column:auto}}
+</style>
+<div class="top"><div><h1>20장은 사실 한 가지 모양입니다</h1><p class="m">한동안 쉬던 주식이 천장을 넘은 뒤 크게 오른 사례입니다. 모두 인도 주식이고, 2025년 12월 말부터 2026년 5월 사이에 돌파했습니다.</p></div><a class="b k" href="#c19">가장 쉬운 차트부터 읽기</a></div>
+<div class="kpi">
+<a href="#charts">카드에 적힌 상승률<b>83~211<small>%</small></b></a>
+<a href="#home" data-f="dip">먼저 9~27% 밀린 뒤 오름<b>9<small>/ 20</small></b></a>
+<a href="#home" data-f="go">거의 안 밀리고 오름<b>11<small>/ 20</small></b></a>
+<a href="#limits">4월 반등장 전후에 돌파<b>8<small>/ 20</small></b></a>
+<a href="#limits">최근 하락이 화면에 없음<b>8<small>/ 20</small></b></a>
+<a class="yel" href="#limits">자료에 실린 실패 사례<b>0<small>장</small></b></a>
+</div>
+<div class="card"><h2>이 다섯 단계만 알면 20장을 모두 읽을 수 있습니다</h2><div class="stage" id="stage"></div></div>
+<div class="tri">
+<div class="card"><h2>처음이라면 이 순서로</h2>
+<a class="li" href="#c19"><i>19</i><span><b>깔끔한 상자</b><br><span class="s m">가장 기본이 되는 모양</span></span>→</a>
+<a class="li" href="#c18"><i>18</i><span><b>두 박자</b><br><span class="s m">거래량을 읽는 법</span></span>→</a>
+<a class="li" href="#c14"><i>14</i><span><b>조용한 상자</b><br><span class="s m">돌파 실패와 재진입</span></span>→</a>
+<a class="li" href="#c8"><i>8</i><span><b>조여드는 용수철</b><br><span class="s m">손절을 가까이 두는 법</span></span>→</a>
+<a class="li" href="#c7"><i>7</i><span><b>소형주의 외침</b><br><span class="s m">수량을 줄여야 할 때</span></span>→</a></div>
+<div class="card"><h2>샀다면 먼저 이만큼 빠졌습니다</h2><p class="s m">돌파한 주의 종가에 산 뒤, 오르기 전까지의 하락(%). 원본 이미지에서 읽은 값이라 ±2% 오차가 있을 수 있습니다.</p><div class="hb" id="hb"></div></div>
+<div class="card"><h2>꼭 알아 둘 네 가지</h2>
+<div class="soft"><h3>성공 사례만 모았습니다</h3><p class="s">실패한 돌파가 없어서 승률을 알 수 없습니다.</p></div>
+<div class="soft"><h3>8% 손절이면 9개는 놓칩니다</h3><p class="s">손절한 뒤 다시 돌파할 때 사는 계획이 필요합니다.</p></div>
+<div class="soft"><h3>"쉰 기간"은 실제와 다릅니다</h3><p class="s">18장의 시작일이 모두 같은 날입니다.</p></div>
+<div class="soft"><h3>시장이 함께 오르던 때였습니다</h3><p class="s">8장은 인도 소형주가 급반등하던 무렵 돌파했습니다.</p></div></div>
+</div>
+</section>
+
+<section id="v-charts" hidden>
+<style>
+.fil{display:flex;gap:8px;flex-wrap:wrap}.fil button{min-height:44px;padding:0 16px;border-radius:99px;background:var(--card);font-size:15px}.fil button[aria-pressed=true]{background:var(--pill);color:var(--on)}
+.find{min-height:44px;border:0;border-radius:99px;background:var(--card);padding:0 20px;width:min(100%,280px)}.find::placeholder{color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:12px}.gal a{text-decoration:none;display:grid;gap:10px;padding:16px;align-content:start}.gal svg{height:96px}.gal .n{font-size:26px;font-weight:550;letter-spacing:-.03em;line-height:1}
+</style>
+<div class="row sp" style="padding:8px 4px 0"><h1>차트 읽기</h1><input class="find" id="q" type="search" placeholder="이름이나 종목 찾기" aria-label="차트 찾기"></div>
+<div class="fil" id="fil"></div><p class="s m" id="cnt" style="padding-left:4px" aria-live="polite"></p><div class="gal" id="gal"></div>
+</section>
+
+<section id="v-one" hidden>
+<style>
+#big{height:clamp(300px,42vw,430px)}.st{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.st div{background:var(--card);border-radius:18px;padding:12px 16px;font-size:14px;line-height:1.4}.st b{display:block;font-size:23px;font-weight:550;letter-spacing:-.02em;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two .card,.pad{padding:22px 24px}.two h2,.pad h2{margin-bottom:10px}.two p,.two li,.pad p{font-size:17px;line-height:1.75}.two ul{padding-left:20px;display:grid;gap:10px}.pad p.rem{font-size:clamp(20px,2.4vw,26px);line-height:1.4;font-weight:600;letter-spacing:-.01em}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.st div{padding:12px;font-size:13.5px}.st b{font-size:19px}}@media(max-width:600px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}.st div:last-child{grid-column:1/-1}}
+</style>
+<div class="row sp"><a class="b" href="#charts">← 목록</a><div class="row"><a class="b" id="prev">이전</a><a class="b" id="next">다음</a><button class="b k" id="rd" type="button"></button></div></div>
+<div id="one"></div>
+</section>
+
+<section id="v-limits" hidden>
+<style>
+.lim{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lim .card{display:grid;gap:10px;align-content:start}.lim .b{justify-self:start}.big{font-size:40px;font-weight:550;letter-spacing:-.03em;line-height:1}.wide{grid-column:1/-1}
+.gan{display:grid;gap:5px}.gan div{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:center;font-size:14px;line-height:1.3}.gan span{position:relative;height:14px;background:var(--soft);border-radius:4px}.gan i{position:absolute;inset-block:0;border-radius:4px;background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 6px);border:1px solid var(--hatch)}.gan i.o{background:var(--y);border-color:#b9bb2a}
+.dep{display:grid;grid-template-columns:1fr auto auto;gap:8px 18px;font-size:15px}.dep b{text-align:right}
+@media(max-width:760px){.lim{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div style="padding:8px 4px 0"><h1>그대로 믿으면 안 되는 점 여덟 가지</h1><p class="m" style="margin-top:8px;max-width:62ch">저자는 교육용이며 매매 권유가 아니라고 밝혔습니다. 모양을 익히는 데는 좋지만, 규칙으로 쓰기 전에 알아야 할 한계입니다.</p></div>
+<div class="lim">
+<div class="card yel"><p class="big">0장</p><h2>실패 사례가 없습니다</h2><p>같은 모양에서 실패한 종목이 한 장도 없습니다. 이 자료만으로는 이 방법이 얼마나 자주 맞는지 알 수 없습니다.</p></div>
+<div class="card"><p class="big">83~211%</p><h2>상승률은 지나고 나서 본 최댓값입니다</h2><p>돌파한 주의 종가부터 이후 최고 수준의 주간 종가까지 잰 값으로 보입니다. 실제로 그 꼭대기에서 판 수익이 아닙니다.</p></div>
+<div class="card wide"><h2>18장의 "쉰 기간"이 모두 같은 날 시작합니다</h2><p>돌파한 주에서 카드의 기간을 거꾸로 빼면 18장이 2025년 10월 6일 주가 됩니다. 종목 18개가 같은 주에 쉬기 시작했을 리는 없습니다. 데이터를 불러온 날부터 센 값으로 추정됩니다. 노란 막대 두 개만 시작일이 다릅니다.</p><div class="gan"><div><span style="background:none"></span><p class="row sp s m" style="padding-left:3%"><span style="all:unset">↓ 2025년 10월 6일</span><span style="all:unset">2026년 5월</span></p></div></div><div class="gan" id="gan"></div></div>
+<div class="card"><h2>하락 깊이도 부풀었습니다</h2><p>오르기 전 가격이 바닥으로 잡히면, 오른 폭이 빠진 폭처럼 적힙니다.</p><div class="dep"><span class="m">차트</span><span class="m">카드</span><span class="m">실제로 본 값</span>
+<a href="#c1">1. 두 번째 상승</a><b>28%</b><b>약 15%</b><a href="#c4">4. 계단</a><b>20%</b><b>횡보 없음</b><a href="#c9">9. 깊은 하락</a><b>32%</b><b>하락 안 보임</b><a href="#c11">11. 등반가</a><b>19%</b><b>계속 상승</b><a href="#c16">16. 거래량 홍수</a><b>39%</b><b>약 25%</b><a href="#c19">19. 깔끔한 상자</a><b>20%</b><b>약 13%</b></div></div>
+<div class="card"><h2>더 높은 이전 고점이 빠져 있습니다</h2><p>10월 이전의 고점은 계산에 들어가지 않았습니다. 14번은 9월 고점이 카드의 천장보다 12% 위에 있었고, 돌파 후 그 근처에서 막혀 27% 빠졌습니다.</p><p>천장을 정할 때는 최소 1~2년 차트를 함께 봐야 합니다.</p><a class="b k" href="#c14">14번 보기</a></div>
+<div class="card"><p class="big">0.5~102.8배</p><h2>거래량 규칙이 서로 어긋납니다</h2><p>거래량이 1.1배 이하인데도 오른 차트가 5장입니다(3·4·6·11·13번). 성공한 것만 모으면 어떤 거래량도 정답처럼 보입니다.</p></div>
+<div class="card"><p class="big">+18.4%</p><h2>시장 전체가 오르던 때였습니다</h2><p>인도 소형주 지수(Nifty Smallcap 100)는 3월에 약 10% 내린 뒤 <a href="https://www.angelone.in/news/market-updates/nifty-smallcap-100-jumps-18-in-april-can-the-rally-sustain-over-the-next-12-months">4월에 18.4% 올랐습니다</a>. 8장은 3월 30일~5월 4일 주에 돌파했습니다(2·6·8·10·13·15·16·20번).</p></div>
+<div class="card wide"><h2>8장은 최근 가격까지 보여 주지 않습니다</h2><p>1·2·5·6·8·12·17·20번은 화면이 7~11월에서 끝납니다. 오른쪽 가격표의 최근 가격을 보면 2번은 화면 끝보다 16%, 12번은 13%, 17번은 22% 더 낮습니다. 의도는 알 수 없지만, 고점 이후의 하락은 직접 확인해야 보입니다.</p></div>
+<div class="card wide soft"><h2>더 큰 표본과 비교하면</h2><p>Bulkowski가 900개 넘는 <a href="https://www.thepatternsite.com/rectbots.html">바닥권 박스 패턴</a>을 집계했습니다. 상승장에서 위로 돌파했을 때 5%도 못 오른 실패가 15%, 돌파 가격으로 되돌아온 경우가 64%, 평균 상승은 48%였습니다. 그것도 최고점에 정확히 판 "완벽한 거래" 기준입니다. 카드의 상승률은 평균이 아니라 예외로 봐야 합니다.</p></div>
+</div>
+</section>
+
+<section id="v-practice" hidden>
+<style>
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.fs label{font-size:14px;color:var(--mute);display:grid;gap:4px}.fs input{min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:0 14px;font-size:18px;color:var(--ink);width:100%}
+.out{border-radius:18px;padding:16px 18px}.out b{display:block;font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.2}.pre{display:flex;gap:8px;flex-wrap:wrap}.pre button{min-height:44px;padding:0 14px;border-radius:99px;background:var(--soft);font-size:14.5px}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.chk label{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px;min-height:52px;line-height:1.45}.chk input{width:22px;height:22px;accent-color:var(--ink);margin:0}
+@media(max-width:760px){.calc,.chk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div style="padding:8px 4px 0"><h1>사기 전에 계산하고 점검하기</h1><p class="m" style="margin-top:8px;max-width:62ch">20장에서 가져갈 것은 상승률이 아니라 순서입니다. 시장, 위치, 손절, 수량, 파는 규칙의 순서로 정합니다.</p></div>
+<div class="calc">
+<div class="card"><h2>얼마나 살까</h2><p class="s m">손절이 멀수록 금액을 줄여, 틀렸을 때 잃는 돈을 같게 맞춥니다.</p>
+<div class="fs"><label>계좌 금액(만 원)<input id="ca" type="number" inputmode="decimal" min="0" value="1000"></label><label>한 번에 잃어도 되는 비율(%)<input id="cr" type="number" inputmode="decimal" min="0" step="0.1" value="1"></label><label>사는 가격<input id="ce" type="number" inputmode="decimal" min="0" step="any" value="847"></label><label>손절 가격<input id="cs" type="number" inputmode="decimal" min="0" step="any" value="800"></label></div>
+<div class="out yel" aria-live="polite"><span id="o1"></span><b id="o2"></b><span class="s" id="o3"></span></div>
+<p class="s m" style="margin:14px 0 8px">차트의 예를 넣어 보기</p><div class="pre"><button type="button" data-p="847,800">8번 좁은 구간에서 매수</button><button type="button" data-p="966,800">8번 피벗에서 매수</button><button type="button" data-p="54.7,42">7번 급등 주에 매수</button></div>
+<p class="s m" style="margin-top:12px">갭 하락이나 하한가에서는 계산보다 더 잃을 수 있습니다.</p></div>
+<div class="card"><h2>이 습관이면 남을까</h2><p class="s m">자주 맞는 것보다, 맞을 때 크게 벌고 틀릴 때 작게 잃는 것이 중요합니다.</p>
+<div class="fs"><label>맞는 비율(%)<input id="xw" type="number" inputmode="decimal" min="0" max="100" value="40"></label><label>맞을 때 버는 폭(%)<input id="xg" type="number" inputmode="decimal" min="0" value="20"></label><label>틀릴 때 잃는 폭(%)<input id="xl" type="number" inputmode="decimal" min="0" value="7"></label></div>
+<div class="out soft" aria-live="polite"><span>한 번 살 때마다 평균</span><b id="x1"></b><span class="s m" id="x2"></span></div>
+<p class="s m" style="margin:14px 0 8px">잃는 폭만 바꿔 비교</p><div class="pre"><button type="button" data-x="7">7%에서 손절</button><button type="button" data-x="27">14번처럼 27%까지 버티기</button></div></div>
+</div>
+<div class="card"><div class="row sp"><h2>매수 전 점검표</h2><button class="tag" id="clr" type="button" style="min-height:44px;padding:0 16px">모두 지우기</button></div><div class="chk" id="chk"></div></div>
+<p class="s m" style="padding:0 4px">차트를 이해하기 위한 자료이며, 특정 종목이나 매매를 권하지 않습니다.</p>
+</section>
+
+<section id="v-sources" hidden>
+<div style="padding:8px 4px 0"><h1>출처와 읽은 방법</h1></div>
+<div class="card pad" style="display:grid;gap:14px">
+<p><b>원본</b><br><a href="https://x.com/hb_stocks/status/2136046820627501188">HaseebBadar_Stocks의 X 게시물</a>, 2026년 12월 24일. 피벗, 기간, 깊이, 거래량 배수, 상승률은 카드에 적힌 값입니다. 거래소 원자료와는 대조하지 못했습니다.</p>
+<p><b>이 노트의 차트 선</b><br>원본 이미지에서 봉의 위치를 읽어 다시 그린 근사값입니다. 봉의 꼬리는 빠져 있고, 세로축은 같은 비율이 같은 높이가 되도록 그렸습니다. 매매 판단에는 실제 시세를 확인하세요.</p>
+<p><b>되돌림 통계</b><br><a href="https://thepatternsite.com/throwbacks.html">Bulkowski, Throwbacks</a>, <a href="https://www.thepatternsite.com/rectbots.html">Rectangle Bottoms</a>. 미국 주식 중심으로 알고 있어, 인도나 한국 시장에 그대로 맞는다고 볼 수는 없습니다.</p>
+<p><b>변동성 수축 패턴의 조건</b><br><a href="https://therighttrader.com/learn/trading-strategies/volatility-contraction-pattern">The Right Trader</a></p>
+<p><b>인도 소형주 지수</b><br><a href="https://www.angelone.in/news/market-updates/nifty-smallcap-100-jumps-18-in-april-can-the-rally-sustain-over-the-next-12-months">Angel One</a>, 2026년 5월</p>
+<p><b>인도 주식의 하루 가격 제한</b><br><a href="https://upstox.com/help-center/t-41535/">Upstox 도움말</a>. 2, 5, 10, 20% 중 하나이며, 파생상품이 있는 종목은 고정 제한이 없습니다.</p>
+</div></section>
+</main></div>
+<script>
+{
+const T={rest:'상승 후 휴식',long:'긴 횡보',ipo:'신규 상장',step:'계단식 상승',gap:'거래량 급증',vcp:'변동성 수축',deep:'깊은 하락 회복',box:'교과서형 박스'};
+const D=[
+{n:1,k:'두 번째 상승',e:'The Second Leg',c:'MTAR Technologies',y:'rest',w:'1월 5일 주',pv:2627,wk:13,dp:28,vol:3.6,up:211,dd:10,
+r:'이미 강했던 주식이 쉬는 것은 끝이 아니라 준비일 수 있다.',
+s:'40% 오른 주식이 석 달쯤 쉬었다가 한 번 더 크게 올랐습니다. 많은 사람이 "이미 너무 올랐다"며 포기한 자리가 두 번째 상승의 출발점이었습니다.',
+d:['첫 상승은 진짜 사려는 사람이 있다는 증거입니다.','쉬는 동안 싸게 산 사람은 이익을 챙겨 나가고, 더 높은 가격을 받아들인 새 주주가 들어옵니다.','새 주주는 산 가격이 높아서 조금 흔들려도 급하게 팔지 않습니다. 그래서 다음 상승이 가벼워집니다.'],
+f:['돌파하고 바로 오르지 않았습니다. 1월 하순 약 ₹2,400까지 10%쯤 밀린 뒤, 실적 발표 무렵 거래량과 함께 출발했습니다.','카드의 깊이 28%는 오르기 전 가격까지 넣은 값입니다. 실제로 쉰 구간의 하락은 약 15%였습니다.'],
+a:'원본 화면 끝에서는 이틀 연속 약 5%씩 내렸습니다. 하한가로 추정됩니다. 이런 날은 사려는 사람이 없어 손절 주문이 체결되지 않을 수 있습니다.'},
+{n:2,k:'6개월의 낮잠',e:'The 6-Month Nap',c:'HFCL',y:'long',w:'4월 6일 주',pv:77.74,wk:26,dp:21,vol:2.1,up:209,dd:0,
+r:'지루함도 매물을 털어 낸다.',
+s:'반년 동안 아무 일도 없자 대부분 지쳐서 떠났습니다. 팔 사람이 이미 다 팔았기 때문에, 사는 힘이 조금만 들어와도 가격이 움직였습니다.',
+d:['조정에는 두 가지가 있습니다. 급락으로 겁을 주는 가격 조정과, 지루함으로 지치게 하는 기간 조정입니다. 이 차트는 기간 조정입니다.','저자는 깊이 25% 이내를 요구합니다. 회사가 크게 망가지지 않았다는 증거입니다.','후반에 거래량이 줄어드는 것도 봅니다. 더 팔 사람이 없다는 증거입니다.'],
+f:['돌파 뒤 거의 눌리지 않고 두 달 만에 ₹200 부근까지 갔습니다.','인도 소형주 지수가 4월에 18.4% 반등하던 때였습니다. 이 종목만의 힘으로 보기는 어렵습니다.'],
+a:'원본 화면은 11월 초 ₹206에서 끝나지만 최근 가격은 ₹172.65입니다. 고점 약 ₹282에서 39% 내렸습니다. 언제 살지만큼 언제 팔지도 중요합니다.'},
+{n:3,k:'조용한 신규 상장주',e:'The Quiet Listing',c:'Ather Energy',y:'ipo',w:'12월 29일 주',pv:718,wk:12,dp:17,vol:.5,up:197,dd:19,
+r:'거래량 없는 돌파는 "사도 된다"가 아니라 "아직 확인이 덜 됐다"이다.',
+s:'상장한 지 1년이 안 된 주식은 비싸게 사서 물린 사람이 적습니다. 그래서 거래량이 터지지 않아도 조용히 오를 수 있습니다.',
+d:['오래된 주식의 위쪽 가격대에는 "본전만 오면 팔겠다"는 사람이 쌓여 있습니다. 이것을 매물대라고 합니다.','신규 상장주는 매물대가 얇습니다.','대신 다른 매물이 있습니다. 상장 전 투자자의 매도 제한(락업)이 풀리는 날입니다. 이 일정은 꼭 확인해야 합니다.'],
+f:['10월에 약 ₹767까지 간 적이 있어, "위에 물린 사람이 없다"는 설명과 완전히 맞지는 않습니다.','돌파 직후 막혀서 1월 말 약 ₹603까지 19% 밀렸습니다.'],
+a:'더 분명한 신호는 4월 중순에 나왔습니다. 이전 고점을 모두 넘었고 거래량도 급증했습니다.'},
+{n:4,k:'계단',e:'The Staircase',c:'SBC Exports',y:'step',w:'12월 29일 주',pv:28.29,wk:12,dp:20,vol:1.1,up:191,dd:0,
+r:'이런 종목의 수익은 잘 산 시점이 아니라 오래 버틴 기간에서 나온다.',
+s:'급등도 뉴스도 없었습니다. 지난주보다 조금 높은 종가를 계속 만들며 ₹28에서 ₹83까지 갔습니다.',
+d:['문제는 사람입니다. 첫 번째 하락한 주에 팔고 싶어집니다.','그래서 저자는 추적선 하나만 쓰라고 합니다. 예를 들어 주간 종가가 10주 평균선을 깰 때까지 보유하는 식입니다.','지표가 여러 개면 그중 하나는 늘 팔라고 말하기 때문에 일찍 팔게 됩니다.'],
+f:['뚜렷한 횡보가 없었습니다. 카드의 "깊이 20%"는 10월 초부터 오른 폭과 같습니다.','즉 횡보를 돌파한 사례가 아니라, 이미 오르던 흐름에 올라탄 사례입니다.'],
+a:'2월 초와 8월에 장중 15~20% 급락했다가 그날 되돌아왔습니다. 장중 손절이라면 털렸고, 종가 손절이라면 버텼습니다. 다만 종가 손절은 진짜 급락에서 손실이 더 커집니다.'},
+{n:5,k:'깨우는 전화',e:'The Wake-Up Call',c:'Sky Gold and Diamonds',y:'gap',w:'2월 9일 주',pv:365.6,wk:18,dp:18,vol:10.6,up:185,dd:13,
+r:'거래량이 크다고 바로 오르지는 않는다.',
+s:'넉 달 동안 조용하던 주식이 한 주 만에 평소의 10배 넘게 거래되며 16% 올랐습니다. 누군가 크게 사기 시작했다는 신호로 읽습니다.',
+d:['거래량이 터지기 며칠 전에 실적 발표가 있었습니다.','좋은 실적 뒤 주가가 몇 주에서 몇 달 동안 같은 방향으로 더 움직이는 경향은 오래 연구된 주제입니다. 실적 발표 후 표류(PEAD)라고 부릅니다.','큰 자금은 하루에 다 살 수 없어서 반응이 나뉘어 나타난다는 것이 흔한 설명입니다.'],
+f:['카드는 다음 주에 3%만 내줬다고 적었지만, 그 뒤가 빠져 있습니다.','3월에 약 ₹324까지 내려가 돌파 가격보다 13% 낮아졌고, 본격 상승은 4월부터였습니다.'],
+a:'Bulkowski의 통계에서 거래량이 평균보다 많은 상향 돌파는 약 70%가 돌파 가격으로 되돌아왔습니다. 한 번에 다 사기보다 나눠 사는 방법을 고려할 만합니다.'},
+{n:6,k:'먼저 울린 경보',e:'The Early Warning',c:'Shilpa Medicare',y:'long',w:'3월 30일 주',pv:379.6,wk:25,dp:30,vol:.6,up:174,dd:0,
+r:'가격보다 거래량이 먼저 움직일 때가 있다.',
+s:'가격이 돌파하기 한 주 전에 거래량이 먼저 터졌습니다. 정작 돌파한 주는 평소의 0.6배로 조용했습니다. 돌파 주만 봤다면 놓쳤을 신호입니다.',
+d:['큰 자금은 가격을 덜 올리려고 나눠서 삽니다. 그 흔적이 횡보 구간 안의 유난히 바쁜 한 주로 남기도 합니다.','다만 거래량에는 산 사람과 판 사람이 항상 같은 수량으로 있습니다.','그래서 그 주의 종가 위치를 함께 봅니다. 위쪽에서 끝났으면 사는 쪽이, 아래쪽에서 끝났으면 파는 쪽이 이긴 것입니다.'],
+f:['돌파한 뒤 돌파 가격 아래로 내려온 적이 없습니다. 20개 중 깔끔한 편입니다.','4월에는 ₹400~430에서 한 달 가까이 쉬었습니다. 지난해 고점이 있던 자리입니다.'],
+a:'대량 거래의 원인은 매집만이 아닙니다. 대주주 간 거래, 지수 편입, 펀드 교체도 같은 모양을 만듭니다. 공시를 보기 전에는 단정할 수 없습니다.'},
+{n:7,k:'소형주의 외침',e:'The Small-Cap Shout',c:'Kapston Services',y:'gap',w:'1월 19일 주',pv:44.8,wk:15,dp:26,vol:5.2,up:167,dd:5,
+r:'들어가기 쉬운 문보다 나올 문이 있는지 먼저 본다.',
+s:'아무도 안 보던 작은 회사가 한 주에 28% 뛰었습니다. 작은 연못에 큰 물고기가 들어오면 물결을 숨길 수 없는 것과 같습니다.',
+d:['유통 주식이 적으면 같은 금액으로도 가격이 크게 움직입니다.','살 때 유리해 보이는 이 성질은 팔 때 그대로 불리해집니다.','그래서 저자의 첫 확인 항목이 차트가 아니라 유동성입니다. 내 주문을 하루 거래대금의 1% 안팎으로 제한하는 것이 흔한 기준입니다.'],
+f:['급등한 주의 저가(약 ₹42) 아래에 손절을 두면, ₹54.7에 샀을 때 손실 폭이 약 23%입니다.','평소 손절 폭이 7%였다면 수량을 3분의 1 이하로 줄여야 같은 위험이 됩니다.'],
+a:'9월 말에는 가장 큰 거래량이 하락한 날에 나왔고 11월 초 ₹95 부근까지 밀렸습니다. 높은 자리에서 대량 거래와 하락이 함께 나오면 큰손이 파는 신호일 수 있습니다.'},
+{n:8,k:'조여드는 용수철',e:'The Tightening Coil',c:'Welspun Corp',y:'vcp',w:'4월 13일 주',pv:965.8,wk:27,dp:24,vol:2,up:163,dd:0,
+r:'흔들림이 작아질수록 손절을 가까이 둘 수 있다.',
+s:'흔들리는 폭이 점점 작아지다가 위로 튀어 나간 모양입니다. 마크 미너비니가 VCP(변동성 수축 패턴)라는 이름으로 널리 알렸습니다.',
+d:['눌림이 20%, 10%, 5%로 줄어든다는 것은 떨어질 때마다 받아 주는 사람이 더 빨리 나타난다는 뜻입니다.','거래량까지 줄면 던질 사람이 거의 남지 않은 상태로 봅니다.','어디서 사느냐가 위험을 바꿉니다. 좁은 구간 위(₹847)에서 사면 손실 폭이 5.5%, 피벗(₹966)에서 사면 17%입니다. 둘 다 손절은 ₹800입니다.'],
+f:['교과서의 VCP는 이미 오르던 종목이 쉬는 모양입니다. 이 종목은 약 ₹990에서 ₹730 부근까지 내려온 뒤의 바닥 다지기에 가깝습니다.','저자는 차분한 시장에 맞는다고 했지만, 실제 돌파는 소형주가 급반등하던 4월이었습니다.'],
+a:'수축은 방향을 알려 주지 않습니다. 좁아진 뒤 아래로 깨지기도 하므로, 위쪽 돌파를 확인하기 전에는 신호가 아닙니다.'},
+{n:9,k:'깊은 하락에서 복귀',e:'The Deep-Dip Comeback',c:'Shreeji Shipping Global',y:'deep',w:'12월 29일 주',pv:345.8,wk:12,dp:32,vol:2.2,up:159,dd:17,
+r:'크게 빠진 뒤에는 저점이 높아지는지부터 확인한다.',
+s:'저자의 설명은 이렇습니다. 32% 빠지며 겁먹은 사람을 털어 냈고, 다시 전고점까지 올라와 돌파했다는 것입니다.',
+d:['32% 빠진 주식이 제자리로 오려면 47% 올라야 합니다.','올라오는 길 곳곳에서 본전 매도를 이겨 내야 하므로, 전고점 회복 자체가 강한 수요의 증거가 됩니다.','며칠 만에 튄 반등보다 몇 주에 걸친 회복이 낫습니다. 매물을 소화할 시간이 있었기 때문입니다.'],
+f:['그런데 이 차트에는 그런 하락이 보이지 않습니다. 10월 초 ₹230 안팎에서 12월 ₹346까지 꾸준히 올랐습니다. 오른 폭을 거꾸로 잰 값으로 보입니다.','진짜 털어내기는 돌파 뒤에 있었습니다. ₹370에서 1월 말 약 ₹308까지 17% 밀렸습니다.'],
+a:'4월 초 두 번째 저점(약 ₹325)이 첫 번째보다 높았고, 본격 상승은 5월부터였습니다. 배울 부분은 이쪽입니다.'},
+{n:10,k:'잊힌 박스',e:'The Forgotten Range',c:'Diamond Power Infrastructure',y:'long',w:'4월 20일 주',pv:152.6,wk:28,dp:22,vol:2.1,up:158,dd:2,
+r:'먼저 마르고, 그다음 살아나야 한다.',
+s:'2번과 같은 원리입니다. 반년 넘게 같은 가격대에 갇혀 모두가 잊은 주식이 천장을 넘었습니다.',
+d:['2번은 거래가 마르는 모습을, 이 카드는 끝에서 거래가 살아나는 모습을 강조합니다.','둘은 모순이 아니라 순서입니다. 먼저 말라서 팔 사람이 없어지고, 그다음 살아나면서 살 사람이 나타납니다.','마르기만 하고 살아나지 않으면 그냥 관심 없는 주식입니다.'],
+f:['돌파 뒤 눌림은 2% 정도였습니다. 9월 고점 ₹165 부근에서 5월 초까지 머물렀습니다.','큰 거래량은 돌파 주가 아니라 5월에 나왔습니다. 확인이 몇 주 늦게 오기도 합니다.'],
+a:'8월부터 12월까지는 ₹300~400의 새 박스에 갇혔습니다. 한 번의 상승이 끝나면 다시 쉬는 구간이 만들어집니다.'},
+{n:11,k:'꾸준한 등반가',e:'The Steady Climber',c:'Laurus Labs',y:'step',w:'12월 29일 주',pv:1085,wk:12,dp:19,vol:.9,up:154,dd:17,
+r:'큰 종목은 속도가 아니라 저점이 높아지는지로 평가한다.',
+s:'돌파한 주에 겨우 2% 올랐고 거래량도 평소보다 적었습니다. 그런데 1년 내내 조금씩 올라 ₹1,107에서 ₹2,810이 됐습니다.',
+d:['규모가 크고 거래가 많은 종목은 매수가 여러 달에 나뉘어 흡수됩니다. 그래서 한 주에 20%씩 튀지 않습니다.','51주로 나누면 한 주 평균 약 1.8%입니다. 눈에 띄지 않지만 복리로 쌓이면 2.5배가 됩니다.'],
+f:['돌파 직후에는 실패처럼 보였습니다. 2월 초 약 ₹923까지 17% 밀렸습니다.','5월이 돼서야 1월 고점을 확실히 넘었습니다. 넉 달 넘게 기다린 셈입니다.'],
+a:'지나고 보면 완만한 상승이지만, 산 사람은 첫 달에 두 자릿수 손실을 봤습니다. 5월의 재돌파를 기다린 쪽이 더 낮은 위험으로 같은 흐름을 탔습니다.'},
+{n:12,k:'세 번째 노크',e:'The Third Knock',c:'Aeroflex Industries',y:'gap',w:'2월 16일 주',pv:201.1,wk:19,dp:21,vol:3.8,up:153,dd:2,
+r:'두드린 횟수보다 문이 열렸는지가 중요하다.',
+s:'12월과 1월에 거래량을 실어 문을 두드렸지만 열리지 않았습니다. 2월의 세 번째 시도에서 3,800만 주가 거래되며 열렸습니다.',
+d:['같은 가격대를 반복해서 두드리면 그 자리에서 팔려던 물량이 조금씩 줄어듭니다.','큰 거래량이 여러 번 나온다는 것은 관심이 한 번으로 끝나지 않았다는 뜻이기도 합니다.'],
+f:['앞의 두 번은 실패한 시도이기도 합니다. 12월 말 ₹205 안팎에서 1월 말 약 ₹160까지 20% 넘게 빠졌습니다.','세 번째 돌파 뒤의 눌림은 약 2%로 매우 깔끔했습니다.'],
+a:'"세 번째라서" 열린 것인지는 알 수 없습니다. 네 번, 다섯 번 두드리고도 무너지는 종목이 있습니다. 매번 천장 위 종가가 나올 때까지 기다려야 합니다.'},
+{n:13,k:'새 얼굴',e:'The Fresh Face',c:'Shadowfax Technologies',y:'ipo',w:'4월 6일 주',pv:124.73,wk:10,dp:14,vol:.9,up:152,dd:0,
+r:'신규 상장주는 첫 번째 휴식의 천장을 표시해 둔다.',
+s:'2026년 1월 말에 상장한 뒤 10주 동안 좁은 범위에서 쉬었다가 올랐습니다. 3번과 같은 원리인데 모양이 더 깨끗합니다.',
+d:['상장 직후에는 적정 가격을 아무도 모릅니다. 첫 횡보는 시장이 처음으로 가격에 합의하는 기간입니다.','깊이가 14%로 얕다는 것은 초기 주주가 급하게 팔지 않았다는 뜻입니다.','공모가 아래에 있는 종목은 뺍니다. 공모 투자자 전원이 손실이라 본전 매물이 위에 쌓여 있기 때문입니다.'],
+f:['돌파 주에 13% 올랐고, 이후 돌파 가격 아래로 내려오지 않았습니다.','거래량 0.9배는 상장 직후의 많은 거래가 평균을 부풀린 결과로 추측합니다.'],
+a:'7월 하순에 압도적으로 큰 거래량이 나왔습니다. 상장 6개월 시점과 겹쳐 락업 해제 물량으로 추측되지만, 공시로 확인하지는 못했습니다.'},
+{n:14,k:'조용한 상자',e:'The Quiet Box',c:'Shivalik Bimetal Controls',y:'long',w:'2월 9일 주',pv:503.8,wk:18,dp:18,vol:1.7,up:146,dd:27,
+r:'틀렸을 때의 답은 버티기가 아니라 손절 후 재진입이다.',
+s:'천장과 바닥이 뚜렷한 상자를 그리고, 천장 위에서 주간 마감할 때까지 기다린다는 가장 단순한 규칙입니다.',
+d:['20장 중 배울 것이 가장 많습니다. 규칙대로 샀다면 실패했을 사례이기 때문입니다.','₹513에 산 뒤 4월 초 약 ₹376까지 27% 빠졌습니다. 상자의 바닥까지 깨졌습니다.','카드는 이것을 "잠깐 되돌아왔다"는 정도로만 적었습니다.'],
+f:['막힌 이유가 있습니다. 바로 앞 9월에 ₹563 부근의 더 높은 고점이 있었는데, 카드의 피벗에는 빠져 있습니다. 진짜 천장은 넘지 못한 채 산 셈입니다.','4월 하순에 대량 거래와 함께 ₹530대에서 ₹620대로 뛰며 9월 고점까지 넘었습니다. 이쪽이 훨씬 분명한 신호였습니다.'],
+a:'먼저 정한 선에서 손절하고, 다시 돌파할 때 새로 삽니다. 결국 올랐다는 이유로 27%를 버틴 것을 옳았다고 할 수는 없습니다.'},
+{n:15,k:'깨어난 소형주',e:'The Sleepy Small Cap Wakes',c:'Manaksia Steels',y:'deep',w:'4월 20일 주',pv:74.07,wk:28,dp:35,vol:9.4,up:144,dd:18,
+r:'팔 사람이 없던 주식에는 살 사람도 없다.',
+s:'한 주에 4만 6천 주밖에 거래되지 않던 주식이 갑자기 230만 주 거래됐습니다. 완전히 잊힌 주식에 사람이 몰린 것입니다.',
+d:['거래가 거의 없다는 것은 좋게 보면 팔 사람이 없다는 뜻이고, 나쁘게 보면 내가 팔 때 살 사람도 없다는 뜻입니다.','주가를 ₹60으로 잡으면 가장 조용한 주의 거래대금은 한 주 전체가 약 ₹280만이었습니다.','손절 가격을 정해 두어도 그 가격에 팔린다는 보장이 없습니다. 그래서 저자는 작은 수량을 권합니다.'],
+f:['깨어난 뒤에도 바로 가지 못하고 5월 약 ₹62까지 18% 밀렸습니다.','₹77~87에 고점이 몰려 있었고, 8월 말에야 완전히 넘었습니다. 거래량 폭발부터 진짜 상승까지 넉 달이 걸렸습니다.'],
+a:'12월에 거의 수직으로 올랐다가 ₹198 부근에서 ₹170대로 꺾였습니다. 거래가 얇은 종목은 내려오는 속도도 빠를 수 있습니다.'},
+{n:16,k:'거래량 홍수',e:'The Volume Flood',c:'Gretex Corporate Services',y:'deep',w:'5월 4일 주',pv:371.7,wk:28,dp:39,vol:7.6,up:142,dd:1,
+r:'거래량이 느는 동안 가격이 버티는지 본다.',
+s:'한 주에 수천 주 거래되던 주식이 몇 주 만에 200만 주 넘게 거래되기 시작했습니다. 누군가 자리를 잡는 중이라는 해석입니다.',
+d:['15번은 거래량이 한 번에 터졌고, 이 종목은 계단처럼 늘었습니다. 몇 주 연속 늘어난 거래량은 참여자가 바뀌었다는 뜻에 가깝습니다.','거래량이 느는 동안 가격이 내려가지 않아야 합니다. 거래량이 늘면서 빠지면 누군가 대량으로 파는 중입니다.'],
+f:['2~3월에는 거래가 거의 없어 그 구간의 모양에 큰 의미를 두기 어렵습니다.','카드의 깊이 39%는 11월 급등 전 가격까지 넣은 값입니다. 횡보 구간만 보면 25% 안팎입니다.'],
+a:'거래량이 수백 배로 늘었다면 이유가 있습니다. 시장 이전, 주식 분할, 거래 단위 변경일 수도 있습니다. 이 종목의 원인은 확인하지 못했습니다.'},
+{n:17,k:'100배의 한 주',e:'The 100x Week',c:'DEE Development Engineers',y:'gap',w:'2월 23일 주',pv:271.3,wk:20,dp:30,vol:102.8,up:139,dd:15,
+r:'흥분하기 전에 손절부터 정한다.',
+s:'한 주 거래량이 평소의 약 103배였고 주가는 28% 올랐습니다. 누구나 알아차릴 만한 사건입니다.',
+d:['평소 거래가 아주 적으면 조금만 늘어도 100배가 됩니다. 배수와 함께 실제 거래대금을 확인해야 합니다.','이런 주에는 거의 반드시 뉴스가 있습니다. 회사의 이익을 바꾸는 소식인지, 하루짜리 관심인지에 따라 이후가 달라집니다.'],
+f:['₹294.3에 산 사람은 3월 하순 약 ₹251까지 15% 하락을 겪었습니다. 가격은 피벗 아래로 내려갔습니다.','급등 직전이 ₹205 안팎이라, 급등 주 저가에 손절을 두면 손실 폭이 30%나 됩니다.'],
+a:'원본 화면은 8월 초 ₹692에서 끝나지만 최근 가격은 ₹541.55입니다. 고점 약 ₹760보다 29% 낮습니다.'},
+{n:18,k:'두 박자',e:'The Two-Step',c:'Sportking India',y:'long',w:'2월 9일 주',pv:102.24,wk:18,dp:20,vol:4.3,up:138,dd:3,
+r:'거래량은 한 주가 아니라 2~4주를 합쳐서 본다.',
+s:'거래량이 두 주에 걸쳐 늘었습니다. 160만 주, 다음 주 220만 주였습니다. 큰 매수자는 한 주 만에 다 사지 못할 때가 많습니다.',
+d:['첫 주는 바닥에서 벗어나는 단계였고, 둘째 주는 천장을 넘는 단계였습니다. 한 주만 보면 둘 다 평범해 보일 수 있습니다.','오른 날의 거래량 합을 내린 날의 거래량 합으로 나눠 보는 방법도 있습니다. 1보다 뚜렷하게 크면 사는 힘이 이어지는 중입니다.'],
+f:['14번과 같은 주에 돌파했지만 결과가 달랐습니다. 이 종목은 9월 고점(₹110 부근)까지 거의 함께 넘어 위에 남은 매물이 적었습니다.','이후 눌림은 약 3%였습니다.'],
+a:'돌파 시점에 이미 1월 저점(약 ₹80)보다 36% 오른 상태였습니다. 바닥에서 산 사람의 이익 실현이 나올 수 있는 자리입니다.'},
+{n:19,k:'깔끔한 상자',e:'The Clean Box',c:'Acutaas Chemicals',y:'box',w:'2월 2일 주',pv:1838,wk:17,dp:20,vol:1.4,up:123,dd:0,
+r:'한 문장으로 설명할 수 있는 모양만 산다.',
+s:'특별한 것이 하나도 없는 평범한 상자입니다. 저자는 지루한 모양도 수익을 낸다며, 처음 배우는 사람에게 이 모양을 권합니다.',
+d:['이렇게 한 문장으로 써 봅니다. "₹1,600~1,840 사이에서 석 달 쉬었고, ₹1,840 위에서 주간 마감하면 산다."','한 문장으로 안 써지면 천장이 분명하지 않다는 뜻이고, 그러면 손절선도 분명하지 않습니다.','단순한 모양의 장점은 예측력이 아니라, 틀렸을 때 바로 알 수 있다는 것입니다.'],
+f:['돌파한 뒤 돌파 가격 아래로 내려온 적이 없습니다.','상자 구간만 보면 깊이는 13% 안팎으로 카드의 20%보다 얕았습니다. 이전 고점도 모두 넘었습니다.'],
+a:'이런 종목도 4월 초에 며칠 만에 20% 가까이 빠졌고, 7월부터 10월까지 넉 달을 쉬었습니다. 좋은 흐름에도 이 정도 흔들림은 있습니다.'},
+{n:20,k:'10배 거래량의 복귀',e:'The 10x Comeback',c:'Avalon Technologies',y:'deep',w:'5월 4일 주',pv:1230,wk:30,dp:35,vol:10.7,up:83,dd:9,
+r:'깊이 빠졌던 주식은 큰 거래량으로 증명해야 한다.',
+s:'35%나 빠졌던 주식이 한 주에 31% 오르며 전고점을 넘었습니다. 회복이 끝났다는 것을 큰 소리로 증명한 셈입니다.',
+d:['35% 빠진 주식에는 본전만 기다리는 사람이 많습니다. 이 물량을 한꺼번에 받아 내려면 평범한 거래량으로는 부족합니다.','그래서 저자는 깊게 빠졌던 종목에 최소 2배의 거래량을 요구하고, 수량은 절반으로 줄이라고 합니다.','조용한 돌파(3·6·11·13번)와 규칙이 다른 이유는 이 깊이에 있습니다.'],
+f:['돌파 주 종가 ₹1,387은 피벗보다 이미 13% 높았습니다. 쫓아가서 사기 쉬운 자리였습니다.','5월 중 약 ₹1,265까지 9% 눌리며 피벗 근처에서 두 번째 기회를 줬습니다.'],
+a:'상승 폭이 20개 중 가장 작습니다. 그래도 성공 사례 안에서의 비교라, 깊게 빠진 종목이 원래 덜 오른다는 근거는 되지 못합니다.'}
+];
+
+const PX={"1":{"p":[1831,1875,1878,1880,1883,1878,1894,1911,1914,1917,1921,1924,1904,1871,1838,2188,2206,2223,2213,2198,2259,2239,2325,2411,2478,2482,2495,2498,2500,2502,2524,2523,2578,2626,2612,2588,2636,2645,2588,2547,2498,2502,2525,2532,2528,2519,2438,2389,2330,2290,2294,2310,2327,2344,2333,2299,2403,2399,2409,2418,2407,2370,2388,2406,2373,2454,2508,2530,2619,2660,2651,2643,2654,2650,2566,2475,2456,2394,2533,2628,2623,2618,2504,3116,3309,3297,3266,3325,3522,3577,3533,3580,3644,3665,3686,3672,3686,3726,3716,3686,3742,3688,3600,3636,3663,3693,3686,3570,3449,3395,3547,3607,3563,3519,3435,3509,3600,3498,3553,3571,3576,3748,3943,4138,4333,4379,4651,4923,4867,4953,5125,5277,5256,5220,5294,5491,5932,6373,6216,6380,6525,6550,6395,6586,6776,6967,7158,6968,6878,6789,6797,7000,7202,7404,7607,7474,7341,7571,7656,7070,7309,7169,7043,6917,7448,7809,8109,8410,8368,8235,7974,7906,7530,7408,7689,7371,7025,7052,6944,6884,7026,6873,6397,6522,6415],"v":[9,16,16,5,5,2,3,4,3,2,3,1,1,5,59,45,30,4,16,17,6,6,15,16,20,19,0,28,25,28,30,18,7,8,8,6,10,4,4,4,5,5,8,8,3,2,6,7,7,0,0,1,3,3,6,7,4,3,0,4,4,3,3,0,0,12,12,9,95,96,18,7,21,21,10,9,6,5,8,9,72,72,42,26,21,20,13,14,14,6,14,6,9,10,4,7,8,4,13,10,7,6,13,17,17,13,8,5,4,7,8,10,7,3,2,6,6,4,4,3,4,16,18,31,17,46,46,24,12,10,10,10,10,10,8,19,71,30,10,24,25,15,15,93,96,39,51,47,97,99,96,56,24,30,41,41,40,25,25,25,31,94,95,87,66,85,85,69,56,28,24,21,0,6,4,4,4,0,4,4,3,1,1,2,2],"t":[[6.3,10],[25.7,11],[43.2,12],[63.5,1],[81.8,2],[101.3,3],[118.8,4],[137.2,5],[154.8,6],[174.2,7]],"b":68.8,"lo":77},"2":{"p":[74.7,76.3,76.2,76.0,76.2,76.0,74.5,73.8,74.2,75.5,74.5,74.5,75.8,76.1,76.7,76.9,75.9,76.8,77.7,76.8,76.0,75.3,76.6,76.4,75.0,76.3,77.7,76.6,75.5,74.8,73.7,72.1,71.2,71.8,71.3,71.2,70.0,69.6,68.7,67.0,66.9,66.8,65.8,65.2,64.8,65.2,64.8,65.9,66.9,68.0,68.5,68.5,69.3,67.4,64.4,64.0,65.7,66.2,63.3,62.5,61.9,64.2,66.6,66.9,69.1,69.7,70.8,72.2,72.3,70.5,70.3,72.0,73.1,71.3,70.2,70.0,69.6,69.3,69.1,69.5,69.0,71.8,74.0,72.0,72.4,71.3,68.4,68.7,71.9,69.9,71.5,72.4,72.7,79.9,83.7,89.9,92.3,95.9,98.2,98.8,102.8,106.2,110.2,114.1,118.1,122.1,126.1,130.0,133.9,137.7,141.5,139.8,143.9,146.3,148.6,175.0,174.0,172.9,171.8,173.0,174.2,172.5,170.8,186.5,195.5,207.5,211.3,205.1,212.3,212.1,211.2,210.6,220.4,220.2,216.8,216.2,214.6,223.1,214.3,212.7,218.1,204.8,194.9,190.4,189.6,199.9,205.3,208.1,208.2,211.7,221.1,225.9,223.2,226.8,226.8,231.9,237.8,240.5,248.7,248.1,230.4,235.7,241.0,239.7,238.5,227.7,217.1,211.9,215.3,219.1,213.8,208.8,210.4,237.4,244.2,254.8,265.5,258.6,262.9,252.4,249.4,246.5,243.5,240.6,244.2,245.9,238.0,215.3,217.9,223.6,210.1],"v":[9,7,9,3,2,5,9,8,4,4,5,4,4,3,2,0,0,1,3,3,4,4,5,4,2,9,8,2,2,2,2,2,1,2,3,3,7,8,9,4,4,3,3,2,2,7,19,61,59,58,17,8,9,5,8,9,12,7,4,4,4,9,9,8,0,2,6,4,4,4,3,9,9,3,3,2,3,6,6,7,8,20,26,24,7,3,4,6,9,8,7,5,9,26,25,24,20,10,18,17,18,18,99,99,60,60,40,34,32,32,17,16,17,37,27,38,38,23,26,15,23,18,16,13,11,9,14,13,14,14,9,9,9,9,5,3,9,9,4,18,18,10,13,13,4,11,12,12,5,6,9,8,9,3,3,9,4,5,5,4,4,3,4,4,2,1,2,5,8,9,9,0,0,6,6,3,3,1,0,0,0,0,0,3,2,0,0,3,3,3,1],"t":[[8.2,10],[22.2,11],[35.0,12],[49.8,1],[63.2,2],[77.3,3],[90.0,4],[103.3,5],[116.2,6],[130.3,7],[145.7,8],[159.7,9],[173.8,10],[187.2,11]],"b":94.2,"lo":null},"3":{"p":[576,581,587,592,609,629,626,610,624,662,702,751,731,744,719,704,689,669,640,643,644,659,673,689,689,686,703,710,694,681,669,658,653,665,676,675,688,708,717,724,738,741,708,692,665,642,647,626,615,603,628,611,618,622,665,694,723,724,725,709,720,724,718,707,707,698,693,684,669,699,697,721,745,759,766,774,778,775,777,774,809,868,893,867,887,902,900,928,941,938,929,915,930,946,949,929,911,902,905,943,962,955,992,1010,1015,1029,1035,1027,996,977,974,996,1031,999,1138,1137,1168,1196,1205,1234,1291,1283,1287,1260,1213,1206,1247,1261,1360,1458,1477,1501,1544,1514,1479,1452,1456,1452,1480,1544,1608,1672,1612,1596,1617,1628,1587,1569,1584,1544,1503,1463,1426,1412,1427,1430,1435,1477,1475,1471,1459,1419,1475,1431,1708,1761,1803,1796,1821,1855,1903,1928,1922,1922,1945,1914,1930,1960,1946,1951,1966,2015,2020,2036,2088,2162,2175],"v":[5,6,0,6,5,23,4,4,4,40,24,18,19,4,6,6,54,95,18,20,4,16,17,15,10,7,10,10,6,6,10,10,4,1,5,16,19,9,0,9,9,9,10,4,6,4,7,6,3,4,0,1,0,10,21,7,0,0,0,0,3,9,2,4,4,6,5,3,3,3,0,1,18,19,14,12,10,10,5,7,30,99,30,13,50,21,21,9,9,10,14,13,10,13,13,13,7,9,20,30,24,11,44,18,20,13,8,8,8,8,15,0,38,38,16,7,21,23,10,51,51,16,10,9,10,0,10,11,80,25,10,15,15,10,8,5,4,5,15,60,65,18,18,10,25,24,12,14,14,20,20,14,14,13,14,13,10,10,4,5,6,6,40,41,21,23,16,19,7,6,6,10,9,4,5,0,0,2,2,0,0,0,5,3,3,10,10],"t":[[3.3,10],[16.0,11],[27.7,12],[41.0,1],[53.2,2],[65.8,3],[77.5,4],[89.5,5],[101.2,6],[114.0,7],[127.8,8],[140.5,9],[153.3,10],[165.5,11],[177.7,12]],"b":41.5,"lo":49},"4":{"p":[21.6,21.3,20.9,22.4,22.6,22.7,22.8,22.9,23.0,23.5,23.2,23.3,23.5,23.6,23.7,23.7,23.7,23.6,23.5,25.1,25.2,25.4,25.9,26.3,26.3,26.2,26.4,26.8,27.0,25.8,27.5,27.6,27.9,28.5,28.5,28.4,28.4,28.4,28.5,28.5,28.6,28.7,28.8,29.0,28.5,28.8,28.9,29.0,29.1,29.3,29.0,28.8,28.6,29.3,30.1,30.7,30.7,30.7,30.7,30.9,31.8,32.1,32.3,32.3,31.9,31.7,32.5,32.2,32.3,32.1,31.8,31.9,31.7,31.1,31.3,30.9,30.6,30.5,31.8,32.5,33.1,33.3,33.2,33.6,33.8,33.5,33.4,33.6,33.7,33.8,33.9,34.2,34.5,34.0,33.8,35.2,36.7,38.4,39.0,39.5,38.4,37.3,37.4,36.9,37.1,37.2,37.4,39.1,40.9,43.1,42.0,41.8,41.8,42.1,42.4,42.3,42.3,42.2,42.2,42.2,42.1,42.1,42.1,42.1,42.2,42.2,42.1,41.8,41.4,41.4,41.0,40.0,39.0,38.9,39.5,39.9,40.0,40.9,41.8,42.4,43.1,44.9,46.8,48.1,48.3,47.9,48.8,49.3,49.2,50.0,52.8,55.6,55.2,54.8,54.7,54.7,57.3,64.5,64.0,63.6,62.3,62.9,66.0,66.3,66.0,66.8,67.8,68.4,69.1,69.6,70.4,69.1,68.6,68.5,68.4,69.5,70.6,71.9,71.9,72.7,74.5,75.5,79.9,83.3,83.4,81.3],"v":[20,11,38,5,7,1,4,5,5,2,1,3,7,5,5,25,26,36,35,14,21,21,19,22,19,20,32,14,28,28,11,16,31,18,18,21,21,20,19,0,14,16,16,24,24,16,15,11,34,21,21,13,13,21,18,18,18,24,16,18,20,18,20,20,20,20,17,19,16,16,24,22,18,20,19,16,15,13,11,19,19,17,18,20,18,16,16,16,20,19,26,25,20,20,16,21,49,31,5,36,38,30,22,18,18,16,16,53,99,52,20,15,3,15,15,14,11,10,8,13,13,13,15,15,11,18,18,12,10,7,0,74,19,16,18,16,8,11,10,10,14,20,16,13,15,16,21,14,14,38,37,32,32,42,26,27,29,28,18,22,22,21,22,15,26,21,21,21,22,26,24,22,21,18,16,10,36,34,16,15,18,21,21,26,16,33],"t":[[2.3,10],[15.0,11],[26.7,12],[40.0,1],[52.2,2],[64.8,3],[76.5,4],[88.5,5],[100.2,6],[113.0,7],[126.8,8],[139.5,9],[152.3,10],[164.5,11],[176.7,12]],"b":40.5,"lo":null},"5":{"p":[289,291,290,288,287,279,272,269,271,288,302,327,334,330,326,335,354,363,365,352,351,356,355,353,351,349,350,354,357,356,351,345,340,334,338,338,338,331,330,322,323,326,323,321,330,332,333,333,334,337,341,344,345,328,324,320,316,321,316,307,314,308,313,317,320,317,336,341,359,366,374,373,365,366,363,338,338,334,332,335,343,338,334,346,343,333,331,324,327,339,359,380,384,393,410,425,418,416,415,423,441,457,455,477,464,452,462,441,441,454,469,474,484,480,530,551,544,538,509,506,509,529,528,518,511,504,505,515,535,557,563,572,608,624,626,628,626,649,660,656,668,666,648,667,680,686,730,786,820,810,789,786,788,802,832,841,823,794,759,761,794,820,816,813,802,789,791,802,790,795,812,816,834,869,894,950,978,996,1036,1043,1044,984,910,885,875,887,924,950,955,984],"v":[5,5,5,3,3,3,4,3,3,3,25,25,5,5,3,3,3,3,5,4,5,5,3,1,0,7,27,25,16,4,5,4,3,3,3,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,14,3,2,1,0,0,5,3,3,2,3,0,3,0,21,21,8,99,27,7,7,5,0,2,1,1,1,1,0,1,0,2,1,0,7,8,3,4,5,4,5,5,10,7,4,5,3,5,7,20,20,4,10,27,33,36,36,10,7,2,5,16,35,35,14,14,17,16,2,3,5,3,3,21,21,21,5,4,4,7,17,17,10,4,0,10,8,0,5,6,5,5,5,9,10,42,42,3,10,0,0,3,0,9,7,6,7,7,6,6,7,3,2,2,2,3,7,6,3,10,8,25,25,16,20,10,21,18,10,3,35,46,45,7,5,9,8,0,15],"t":[[8.0,10],[21.8,11],[34.5,12],[49.0,1],[62.3,2],[76.2,3],[88.8,4],[102.0,5],[114.5,6],[128.3,7],[143.7,8],[157.5,9],[171.3,10],[184.7,11]],"b":68.7,"lo":87},"6":{"p":[409,412,412,412,412,403,391,382,389,386,370,364,371,357,358,355,361,365,366,367,363,358,356,365,366,377,392,399,382,373,360,355,353,352,349,346,343,338,331,328,330,330,329,327,326,325,327,323,321,319,318,318,317,317,309,303,296,292,289,279,272,269,274,279,284,295,308,312,334,336,331,326,330,331,329,323,324,332,322,317,330,331,340,336,325,318,318,318,318,334,345,354,376,389,405,411,422,416,414,412,407,416,423,411,407,413,424,435,442,447,445,456,474,477,477,497,508,498,502,514,519,533,545,560,549,544,557,560,552,571,579,580,584,586,604,600,601,617,626,628,631,627,630,624,608,615,611,607,617,641,642,642,796,811,812,815,813,818,823,842,885,892,921,919,939,957,954,955,952,936,934,989,1039,1034,1023,1026,1047,1056,1049,1065,1043,1028,993,953,922,866,845,874,902,924,947],"v":[9,9,6,3,0,0,2,5,5,6,5,0,0,3,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,25,22,10,10,10,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,49,67,4,1,1,1,0,2,0,0,0,0,0,4,2,0,0,3,4,3,0,0,0,10,1,6,24,24,21,5,0,0,10,7,7,3,3,3,6,6,5,18,18,6,14,5,4,3,3,4,2,2,0,0,0,0,0,0,0,0,4,21,99,99,30,10,6,4,1,3,10,10,5,7,9,8,10,10,9,5,0,3,6,6,6,1,2,3,3,9,3,0,1,1,4,2,6,7,5,4,3,0,3],"t":[[8.3,10],[22.7,11],[35.7,12],[50.8,1],[64.5,2],[78.8,3],[92.0,4],[105.7,5],[118.7,6],[133.0,7],[148.8,8],[163.2,9],[177.5,10]],"b":92.7,"lo":null},"7":{"p":[32.8,33.2,33.9,34.5,35.2,33.5,33.2,34.0,34.8,34.3,33.9,33.8,33.7,33.8,33.7,35.6,37.9,38.9,38.5,39.0,39.5,39.1,41.1,41.3,41.9,43.1,44.1,45.1,44.0,42.7,41.5,41.0,40.9,40.7,40.5,40.1,40.0,39.8,39.9,40.1,40.0,40.2,39.6,40.1,40.5,41.0,40.5,40.2,41.8,43.4,43.9,44.4,44.8,48.5,54.7,55.2,53.5,53.2,54.4,54.5,54.5,52.8,53.0,53.0,54.3,53.2,53.0,52.8,54.2,53.9,53.5,55.7,56.2,56.7,55.1,55.2,56.0,56.1,56.1,57.1,56.5,56.2,56.1,56.8,56.9,58.0,59.1,60.3,67.3,67.5,67.9,70.1,69.6,68.7,69.3,68.9,68.7,67.4,66.7,65.3,65.3,66.7,68.1,68.9,70.0,68.1,67.4,67.7,67.6,67.9,69.6,69.5,69.1,69.7,70.0,73.3,73.2,73.9,76.3,76.0,74.0,76.0,81.1,83.4,83.8,86.9,90.0,92.8,92.6,90.8,94.5,99.2,107.0,105.4,114.0,115.3,117.2,113.9,107.2,105.4,104.1,102.5,102.4,110.7,116.6,115.9,115.6,114.4,114.7,116.0,114.9,115.4,115.9,115.8,112.7,109.6,111.6,110.0,110.1,109.4,107.8,106.5,106.0,107.7,107.7,101.5,102.8,102.1,98.9,98.0,100.3,105.1,107.0,109.3,109.5,108.8,108.2,107.2,107.3,107.2,107.7,112.2,117.0,124.9,136.5,138.9,141.3,143.7,135.2,126.7,123.6],"v":[0,0,0,0,4,4,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,6,15,14,4,0,0,0,0,0,0,0,0,0,0,0,0,0,9,10,10,10,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,0,0,0,0,0,11,19,0,0,1,0,0,0,0,5,9,2,3,0,0,4,10,10,0,1,1,0,10,0,1,2,1,2,2,0,0,3,3,99,95,30,24,2,0,0,0,0,0,0,0,2,6,6,2,0,0,0,0,0,0,0,0,0,0,0,2,11,17,60,10,12,2,2,2,1],"t":[[7.3,10],[20.0,11],[31.7,12],[45.0,1],[57.2,2],[69.8,3],[81.5,4],[93.5,5],[105.2,6],[118.0,7],[131.8,8],[144.5,9],[157.3,10],[169.5,11],[181.7,12]],"b":54.0,"lo":61},"8":{"p":[897,904,899,894,889,878,867,862,858,860,862,861,858,840,838,838,837,844,850,858,889,909,930,950,907,915,917,919,921,918,907,892,871,863,867,871,862,847,834,817,813,799,798,798,799,791,799,806,813,822,809,809,809,806,795,776,754,747,756,765,764,753,743,732,745,740,742,811,822,833,830,827,823,815,809,800,789,787,804,814,800,796,791,789,834,831,811,821,803,802,790,820,823,823,845,864,929,943,983,1045,1071,1097,1123,1162,1216,1239,1259,1264,1258,1282,1298,1314,1348,1347,1313,1298,1315,1313,1311,1350,1361,1388,1402,1402,1364,1388,1389,1402,1391,1401,1404,1418,1420,1451,1492,1507,1475,1485,1537,1564,1604,1645,1681,1662,1622,1631,1619,1635,1635,1665,1671,1694,1738,1795,1829,1827,1867,1881,1883,1926,1952,2061,2348,2363,2381,2394,2508,2595,2616,2598,2673,2698,2525,2531,2538,2746,2763,2749,2794,2791,2705,2597,2626,2664,2680,2746,2659,2548,2569,2545],"v":[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,6,5,5,35,16,4,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,0,0,0,0,0,0,3,3,0,0,1,1,1,2,1,0,3,6,1,0,7,8,8,8,6,0,0,0,0,0,0,0,0,0,0,4,3,0,0,0,1,5,5,0,0,0,0,2,2,2,2,1,2,5,3,6,6,3,3,20,20,4,4,7,6,3,3,0,0,2,1,3,10,10,10,9,6,9,8,8,0,0,4,3,0,0,0,1,4,3,9,10,10,9,31,21,3,2,17,16,5,3,3,7,5,6,5,0,0,4,5,3,0,0,0,1,3,7,99,31,25,22,12,20,20,0,0,18,18,14,10,21,20,0,0,4,3,10,10,7,6,5,3,5,7,7,5],"t":[[8.5,10],[23.2,11],[36.3,12],[51.8,1],[65.7,2],[80.3,3],[93.7,4],[107.5,5],[120.8,6],[135.5,7],[151.5,8],[166.2,9],[180.8,10]],"b":100.5,"lo":null},"9":{"p":[251,255,254,252,251,249,244,242,240,231,237,247,243,240,237,239,241,243,248,259,272,271,275,278,282,306,314,303,302,308,318,329,343,340,332,329,336,336,335,335,329,330,344,357,365,372,370,387,382,371,366,360,341,328,323,308,313,328,331,350,386,387,399,404,414,414,407,403,404,394,385,380,378,377,364,355,359,364,351,359,342,331,338,350,352,347,360,365,374,370,381,389,405,420,427,423,422,419,424,436,436,442,450,462,470,468,463,466,465,458,467,480,484,496,497,490,485,491,505,525,520,519,551,573,591,603,611,623,623,625,635,654,664,664,672,650,646,645,626,639,629,639,644,645,644,650,678,691,710,700,691,693,698,723,730,736,767,774,792,803,811,818,830,834,807,787,805,828,838,859,862,868,884,887,894,909,913,908,918,915,920,925,930,932,932,928,922,907,901,929,944],"v":[83,25,4,8,8,7,2,2,0,0,8,6,0,0,0,0,0,3,10,0,5,9,4,67,33,33,7,18,28,57,46,50,23,30,25,20,21,21,4,0,10,49,17,99,99,55,33,41,34,58,41,40,30,30,26,5,7,50,73,50,50,46,34,34,16,16,4,9,16,17,17,3,11,10,16,16,13,4,6,18,33,4,5,1,6,11,16,17,4,0,33,33,7,27,9,11,17,10,42,40,16,32,33,4,0,9,18,25,8,41,40,22,23,26,13,17,17,32,33,21,17,42,34,6,32,26,4,0,7,0,10,9,6,10,17,67,13,50,50,25,26,23,13,15,25,43,45,31,22,33,56,22,0,5,20,0,7,18,25,17,14,11,16,25,56,42,29,32,24,24,22,17,11,5,0,0,15,16,11,10,15,16,17,17,9,23,17,44,25,50,40],"t":[[7.3,10],[20.0,11],[31.7,12],[45.0,1],[57.2,2],[69.8,3],[81.5,4],[93.5,5],[105.2,6],[118.0,7],[131.8,8],[144.5,9],[157.3,10],[169.5,11],[181.7,12]],"b":45.5,"lo":55},"10":{"p":[150,154,158,163,159,154,152,151,150,146,144,142,143,143,143,145,145,152,153,153,156,152,150,149,148,151,151,150,144,142,143,149,147,145,144,141,141,141,141,141,142,144,141,140,139,138,139,142,139,135,133,130,129,127,126,125,125,125,126,127,126,130,133,137,140,138,135,136,137,136,134,137,132,132,132,129,127,125,121,122,124,124,125,129,133,137,146,150,158,161,162,162,162,162,166,170,174,173,169,182,193,196,196,202,198,189,191,197,200,200,201,212,206,206,208,206,208,210,208,212,216,220,224,228,227,241,256,271,285,300,314,329,320,337,355,359,370,366,365,362,358,349,340,346,345,333,332,337,341,358,385,381,373,374,364,348,351,350,360,371,377,379,375,363,345,327,323,329,337,348,369,385,376,374,374,373,367,367,363,356,359,353,354,370,380,395,409,418,417,421,412],"v":[12,12,5,0,5,5,3,3,3,4,3,3,2,3,2,0,1,0,3,3,2,1,0,0,0,0,0,3,4,7,10,9,1,6,7,1,2,3,0,0,2,2,3,2,2,2,0,1,3,3,3,0,0,2,5,2,2,0,3,0,0,6,2,26,26,5,9,9,10,18,1,0,3,5,5,5,2,5,5,6,5,9,5,2,4,6,13,19,22,7,13,10,7,18,18,64,17,18,99,73,13,15,17,64,25,23,14,19,28,9,37,45,28,17,14,17,21,21,18,28,36,52,39,12,20,55,77,64,60,37,52,23,9,9,6,0,0,0,1,1,2,5,5,3,3,5,5,0,0,4,5,2,1,3,3,1,1,0,3,2,0,0,2,3,3,4,1,0,9,0,0,4,4,2,2,7,2,6,12,12,21,22,11,13,9,9,9,4,6,5,10],"t":[[7.3,10],[20.0,11],[31.7,12],[45.0,1],[57.2,2],[69.8,3],[81.5,4],[93.5,5],[105.2,6],[118.0,7],[131.8,8],[144.5,9],[157.3,10],[169.5,11],[181.7,12]],"b":90.8,"lo":null},"11":{"p":[911,912,913,908,865,840,851,865,862,861,871,881,891,901,915,929,948,955,961,970,988,989,991,1002,1013,1006,987,985,994,1003,1022,1022,1018,1014,1016,1019,1018,1017,1017,1032,1048,1064,1080,1097,1107,1113,1119,1097,1059,1071,1072,1031,1011,1015,998,970,923,989,972,953,982,1012,1017,1021,1027,1021,1039,1063,1067,1046,1038,1028,1019,1009,980,973,959,966,998,1006,1023,1035,1060,1085,1089,1100,1111,1122,1111,1122,1115,1100,1118,1173,1205,1233,1266,1298,1318,1338,1359,1352,1363,1374,1386,1398,1414,1417,1401,1398,1391,1375,1396,1434,1462,1479,1504,1518,1529,1495,1501,1536,1553,1557,1545,1570,1576,1630,1730,1778,1804,1825,1841,1845,1845,1852,1817,1809,1808,1808,1836,1890,1888,1886,1858,1849,1892,1924,1947,1928,1942,1986,2018,2019,2006,1993,1981,2013,2030,2030,2054,2038,2053,2034,1982,2039,2138,2247,2358,2325,2327,2354,2423,2416,2336,2320,2315,2334,2451,2535,2557,2550,2610,2719,2726,2759,2764,2730,2733,2772],"v":[7,7,0,4,7,5,5,5,5,5,3,0,0,5,5,25,4,5,5,5,3,0,4,3,5,7,4,1,7,7,7,4,1,0,0,2,2,1,5,5,0,3,5,5,3,1,2,5,5,5,10,10,8,16,3,5,5,1,0,0,6,0,0,0,0,1,5,6,3,0,0,4,0,8,8,3,3,3,3,18,7,7,0,4,4,0,0,3,3,3,6,8,10,8,10,9,8,7,4,6,5,3,4,0,5,5,5,2,2,1,6,5,4,10,5,37,37,7,7,6,5,5,5,0,0,7,10,20,20,10,0,5,5,3,3,0,1,3,0,6,10,10,99,99,4,3,0,0,0,7,7,5,1,3,3,4,3,5,3,3,3,3,1,1,0,8,9,11,6,10,10,10,9,10,20,3,3,7,9,0,5,3,7,10,8,0,6,6,7,14],"t":[[6.3,10],[19.0,11],[30.7,12],[44.0,1],[56.2,2],[68.8,3],[80.5,4],[92.5,5],[104.2,6],[117.0,7],[130.8,8],[143.5,9],[156.3,10],[168.5,11],[180.7,12]],"b":44.5,"lo":56},"12":{"p":[180,181,184,187,190,189,182,178,175,177,178,176,175,172,171,171,170,169,172,176,179,182,183,187,188,183,185,185,185,186,186,183,181,180,178,183,184,186,183,181,173,173,174,175,178,181,179,187,196,201,204,200,196,194,198,200,196,191,185,181,179,173,169,165,163,166,173,180,185,190,188,191,193,194,191,188,198,216,223,223,221,225,222,219,218,221,225,230,234,240,250,241,234,235,249,246,249,249,249,256,269,285,293,301,306,296,298,290,290,298,304,308,326,348,335,351,366,366,379,381,388,398,408,407,402,404,430,432,415,417,420,444,473,492,498,505,502,486,473,475,482,472,449,416,405,414,415,415,415,410,411,414,419,433,442,439,436,447,456,432,425,436,452,457,468,480,485,499,508,526,531,539,543,543,546,565,565,563,521,519,517,515,520,522,524,527,534,537,555,557,534],"v":[9,3,0,4,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,0,0,0,0,0,0,0,0,1,0,5,2,2,2,0,0,0,0,0,0,0,0,0,99,94,21,1,1,1,1,3,3,0,0,0,0,0,0,0,0,0,0,99,10,4,10,1,3,7,0,1,2,87,88,17,4,20,20,16,10,1,0,7,10,10,26,21,8,5,25,24,10,5,4,3,9,15,15,3,15,16,5,10,5,3,3,0,0,38,66,65,14,9,6,1,9,1,10,7,0,14,14,10,9,7,1,7,16,16,15,6,4,5,4,2,5,5,5,9,9,7,9,10,10,7,0,0,0,1,16,16,3,3,7,3,7,3,3,0,0,0,2,8,2,3,0,7,7,7,3,5,5,0,3,15,14,4,0,1,3,1,1,3,7,7,3,3],"t":[[8.8,10],[24.0,11],[37.7,12],[53.5,1],[67.8,2],[83.0,3],[96.7,4],[111.2,5],[124.8,6],[140.2,7],[156.7,8],[171.8,9],[187.0,10]],"b":78.3,"lo":null},"13":{"p":[111,109,107,106,110,111,114,115,115,118,121,121,121,121,121,119,118,118,119,121,118,123,121,118,115,113,110,108,110,110,110,110,114,115,115,116,117,117,122,126,132,136,140,141,145,153,156,153,155,162,164,169,171,170,168,166,165,167,178,186,189,198,203,202,200,196,193,193,195,200,199,208,215,215,216,220,214,220,223,222,225,225,224,232,232,228,230,223,222,225,218,210,209,216,220,218,216,213,210,213,221,239,245,246,243,243,244,249,251,255,258,262,260,257,258,250,243,247,256,256,259,258,256,251,252,248,246,248,263,270,283,285,283,279,281,275,283,290,290,293,297,296,291,287,284,278,274,281,290,292,287,273,279,284,288,294,289,287,289,288,293,301,308,308,309,310,313,311,315,318,318,315,310,315,323,326,329,328,329,321],"v":[4,5,5,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,14,0,1,3,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,99,99,6,7,42,46,17,6,4,0,3,0,1,1,0,4,10,10,0,1,2,3,0,1,0,0,0,0,0,0,0,0,5,6,5,3,1,0,2,3,0,3,0,3,5,1,0,0,0,0,3,1,10,10,10,9,0,0,0,0,0,0,0,1,1,1,1,0,0,0,10,10,0,0,0,0,0,0,0,0,0,0,6,9],"t":[[3.5,2],[20.3,3],[35.5,4],[51.5,5],[66.7,6],[83.5,7],[101.8,8],[118.7,9],[135.5,10],[151.3,11],[167.3,12]],"b":40.3,"lo":null},"14":{"p":[520,542,549,556,562,544,515,514,516,510,504,497,493,487,482,483,483,483,488,485,478,479,489,499,491,477,467,456,442,440,436,436,437,438,438,440,443,451,453,448,444,442,438,430,428,426,426,427,428,425,427,429,430,424,415,414,418,420,471,474,491,510,530,513,497,496,499,486,468,452,426,423,420,430,422,417,417,404,396,376,378,380,416,435,466,484,499,520,521,535,537,540,612,604,616,621,618,593,595,600,639,668,689,736,745,736,732,725,720,714,696,721,740,735,757,768,760,757,769,777,731,717,739,731,727,735,747,749,748,738,737,758,772,776,942,1036,1032,1036,1035,1030,1015,1017,1041,1052,1064,1069,1134,1108,1129,1093,1049,1084,1123,1136,1151,1133,1112,1085,1085,1083,1061,1082,1083,1034,976,983,989,996,1033,1032,1056,1038,1007,1019,1040,1015,979,960,948,968,1005,1058,1127,1166,1221,1264,1252,1218,1182,1212,1158],"v":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,7,8,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,13,13,13,13,13,12,0,0,0,0,0,0,0,0,0,0,0,0,0,3,4,1,5,2,2,2,1,0,0,0,21,68,65,4,4,3,4,4,2,0,0,0,0,14,33,4,5,0,0,1,4,3,5,0,7,3,4,5,3,13,21,14,3,0,0,1,1,0,0,0,0,0,0,5,27,99,72,6,2,1,1,12,14,13,0,0,0,6,2,4,0,0,0,0,0,0,0,0,0,0,0,4,4,0,2,2,2,1,5,0,6,11,11,0,11,13,13,11,0,0,0,0,0,0,2,8,0,0,0,0,0,0],"t":[[7.3,10],[20.0,11],[31.7,12],[45.0,1],[57.2,2],[69.8,3],[81.5,4],[93.5,5],[105.2,6],[118.0,7],[131.8,8],[144.5,9],[157.3,10],[169.5,11],[181.7,12]],"b":63.2,"lo":79},"15":{"p":[60.0,59.8,60.3,59.9,60.3,60.2,59.4,59.4,59.1,58.5,58.6,59.6,58.6,57.5,57.5,57.5,57.7,60.3,59.9,61.7,63.5,64.9,64.1,62.4,61.0,60.9,62.2,63.5,61.8,60.3,58.9,58.3,58.9,59.2,60.0,66.3,74.2,72.6,71.1,69.2,70.7,70.6,69.4,65.5,62.5,63.6,62.6,58.5,58.8,60.0,60.7,59.4,63.0,63.6,64.4,65.3,66.0,64.8,61.7,61.5,61.9,60.1,59.5,59.5,58.9,56.4,56.7,56.1,55.3,54.0,53.5,53.6,53.2,49.6,49.2,48.5,48.5,50.7,53.3,57.8,56.7,59.0,67.6,67.2,69.2,69.3,75.6,69.5,68.5,65.9,63.7,65.1,63.9,64.0,61.8,62.7,64.3,67.4,70.5,69.3,67.7,66.7,67.5,66.0,68.0,67.0,68.0,68.6,71.4,72.5,72.6,72.7,73.4,74.7,78.4,80.9,79.3,77.7,77.1,77.3,77.5,74.4,72.4,71.5,68.8,68.3,70.5,77.3,82.5,84.8,84.2,85.1,85.9,86.8,86.7,86.3,87.7,88.5,89.1,95.5,101.9,108.4,106.1,107.0,109.0,111.0,106.9,105.8,108.1,104.2,108.1,110.8,107.7,106.6,108.0,109.8,111.1,111.1,111.7,113.0,106.2,102.1,105.0,109.7,111.1,121.6,121.2,119.9,122.3,119.9,121.3,123.7,120.7,124.1,122.5,123.3,129.1,137.4,141.3,147.5,158.5,157.6,158.6,167.8,176.6],"v":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,33,26,0,0,0,0,0,0,5,29,30,3,3,0,3,2,1,2,2,0,0,0,0,0,0,0,0,0,0,2,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,8,0,0,0,0,0,0,35,35,63,99,9,6,3,0,0,0,0,0,0,0,0,0,0,2,2,1,0,0,0,0,0,0,0,0,0,0,3,3,0,4,4,1,0,0,0,0,0,0,1,0,2,3,4,29,0,31,34,4,2,2,2,2,5,12,81,39,39,4,2,2,3,2,0,0,0,2,2,0,2,0,0,0,1,1,1,2,1,0,0,0,2,1,2,2,0,0,0,0,6,9,9,9,9,6,12,18,16,27,51,27],"t":[[2.3,10],[15.0,11],[26.7,12],[40.0,1],[52.2,2],[64.8,3],[76.5,4],[88.5,5],[100.2,6],[113.0,7],[126.8,8],[139.5,9],[152.3,10],[164.5,11],[176.7,12]],"b":85.8,"lo":94},"16":{"p":[252,251,248,241,241,238,242,227,224,225,226,235,243,232,237,245,253,289,303,351,369,371,379,367,366,365,364,356,342,339,337,330,341,361,359,352,350,353,338,343,350,334,333,337,341,333,324,315,298,294,295,297,292,292,306,329,339,337,335,333,344,353,351,350,353,357,360,362,361,361,361,357,346,332,338,344,348,352,345,347,346,341,343,340,347,354,354,355,355,355,379,383,387,378,387,394,387,380,390,399,405,410,416,416,418,417,401,386,388,391,412,433,425,419,425,447,470,492,482,489,505,508,514,522,521,522,529,524,522,521,516,510,504,498,504,510,506,509,501,512,527,542,556,569,582,593,605,604,604,606,607,624,641,643,659,675,681,689,697,709,725,738,738,725,720,732,738,763,766,773,789,789,790,787,806,832,836,854,854,853,855,857,865,879,879,887,889,901,900,905,876],"v":[0,0,0,0,0,36,24,0,0,0,2,0,0,6,5,0,1,0,0,0,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,6,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,3,5,4,37,35,33,12,0,33,19,11,30,27,28,99,99,28,29,18,23,11,11,36,23,25,58,67,19,28,32,25,16,84,27,30,15,24,23,69,37,22,36,35,22,22,32,30,41,36,40,54,49,37,35,27,32,23,54,47,31,43,58,23,41,56,55,50,34,33,22,20,16,15,16,13,13,37,14,23,26,26,26,15,13,16,14,0,0,8,17,33,25,16,11,15,16,14,11,15,14,22,22,19,21,22,23,21],"t":[[1.3,10],[14.5,11],[26.5,12],[40.3,1],[53.0,2],[66.2,3],[77.5,4],[90.0,5],[102.0,6],[115.2,7],[129.7,8],[142.8,9],[156.0,10],[168.7,11],[181.2,12]],"b":92.8,"lo":null},"17":{"p":[294,299,295,292,287,282,281,283,275,271,270,272,272,275,274,273,273,275,273,272,269,268,267,267,265,258,251,255,256,257,249,238,232,228,230,230,234,235,237,234,227,222,220,219,218,215,210,206,204,206,210,213,215,216,224,223,219,217,220,221,220,219,213,205,207,212,212,212,211,217,222,219,215,211,207,200,196,196,194,189,188,189,191,198,204,212,212,215,217,214,213,210,204,209,213,216,224,277,273,270,266,294,268,277,288,286,299,312,304,303,302,284,271,261,251,274,275,275,289,295,307,324,320,337,358,383,382,379,395,406,421,435,426,412,413,428,443,444,452,467,485,496,493,491,489,453,450,464,503,541,552,579,615,658,657,652,676,694,675,660,646,686,725,731,721,697,689,683,674,658,653,657,673,689,669,656,672,686,684,696,706,701,686,686,669,646,656,672,666,655,667],"v":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,88,96,99,79,44,30,5,1,10,10,6,6,3,3,5,5,0,1,0,0,0,0,0,0,0,0,0,4,4,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t":[[10.7,10],[29.2,11],[46.0,12],[65.3,1],[82.8,2],[101.3,3],[118.2,4],[135.7,5],[152.5,6],[171.0,7]],"b":100.8,"lo":114},"18":{"p":[109.4,109.4,108.8,108.2,107.6,104.2,103.0,101.7,104.1,103.0,100.2,98.8,96.6,96.6,96.0,102.8,102.8,101.5,100.4,99.1,98.3,98.5,99.9,100.8,101.8,102.1,100.2,98.8,95.3,94.4,96.5,94.1,91.8,91.0,89.0,87.5,88.3,89.1,88.4,89.2,90.0,90.9,90.1,88.4,87.9,87.4,87.0,86.9,85.0,84.1,85.6,83.8,81.0,80.8,81.8,86.1,88.1,90.9,103.6,105.3,104.8,112.1,107.9,109.0,113.9,117.3,118.2,116.1,117.0,112.9,108.0,108.1,108.2,112.5,112.0,110.6,113.8,115.7,114.2,117.0,115.3,120.4,126.8,133.5,139.2,137.9,141.0,141.8,145.6,140.4,137.5,138.9,144.4,148.3,151.7,153.2,151.6,148.4,148.9,146.1,144.8,157.2,165.0,175.1,177.0,184.9,185.0,180.5,177.1,173.9,177.0,184.0,180.3,183.3,180.2,181.1,179.2,175.3,177.0,181.5,183.5,181.2,187.0,194.7,198.1,198.5,198.8,203.8,209.5,215.2,206.7,208.3,209.9,211.6,210.9,209.6,203.9,202.6,209.3,212.7,212.5,218.3,226.5,226.1,228.4,228.7,229.0,221.1,216.8,212.5,204.5,202.1,206.0,211.2,212.1,210.4,211.6,204.3,199.3,200.7,199.2,204.8,216.3,220.4,215.1,207.4,204.7,208.7,205.4,195.7,189.2,195.8,199.5,201.9,206.4,207.8,217.4,220.9,229.7,235.8,244.4,259.6,265.3,263.0,251.7,246.3,243.7,249.4,242.0,244.3,245.3],"v":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,10,1,0,0,0,9,3,0,1,5,5,0,0,0,0,0,0,5,8,7,10,33,34,3,2,1,0,0,0,0,1,7,0,0,0,0,1,0,0,25,25,0,0,1,4,5,1,0,99,98,6,2,1,0,1,2,0,1,10,0,0,6,10,10,9,0,1,1,1,0,0,0,0,0,3,3,0,0,0,21,0,1,3,0,0,52,52,16,0,0,0,0,5,5,0,0,5,22,31,0,3,3,2,56,56,2,1,10],"t":[[7.3,10],[20.0,11],[31.7,12],[45.0,1],[57.2,2],[69.8,3],[81.5,4],[93.5,5],[105.2,6],[118.0,7],[131.8,8],[144.5,9],[157.3,10],[169.5,11],[181.7,12]],"b":63.2,"lo":null},"19":{"p":[1470,1467,1457,1437,1391,1339,1342,1393,1400,1419,1463,1514,1512,1651,1758,1721,1715,1710,1738,1779,1785,1766,1739,1701,1703,1710,1716,1759,1823,1815,1806,1752,1725,1689,1672,1672,1649,1670,1650,1653,1673,1661,1662,1707,1744,1740,1737,1726,1688,1708,1693,1639,1619,1707,1810,1903,1879,1981,1990,2000,2024,2056,2059,2067,2102,2135,2135,2109,2084,2139,2220,2159,2205,2139,2160,2248,2283,2279,2276,2245,2215,2184,2208,2279,2349,2355,2344,2390,2396,2414,2465,2524,2601,2675,2711,2733,2777,2778,2766,2857,2923,2969,2985,3060,3078,3114,3230,3257,3210,3158,3115,3037,3142,3251,3290,3406,3551,3634,3635,3470,3437,3432,3497,3561,3617,3658,3550,3293,3330,3265,3137,3128,3262,3279,3260,3170,3187,3307,3278,3201,3249,3295,3288,3190,3154,3191,3204,3257,3372,3325,3348,3384,3287,3258,3245,3301,3213,3158,3136,3112,3151,3158,3189,3219,3182,3361,3657,3909,3950,3854,3810,3855,3943,3977,4017,3919,3907,3880,3971,4076,4097,4133,4198,4309,4315,4291,4245,4210,4246,4344],"v":[17,12,7,9,10,9,2,0,4,10,9,3,71,71,0,6,4,6,9,9,7,8,8,6,2,3,0,70,27,0,1,3,3,3,11,10,4,18,0,4,6,10,10,8,9,3,4,9,9,2,9,10,9,13,42,37,17,18,1,10,34,3,0,17,3,9,8,0,8,14,18,0,11,12,26,23,23,53,55,26,58,49,27,11,11,8,11,0,0,13,12,90,90,34,12,13,17,18,13,22,24,10,16,0,10,12,31,30,10,13,13,17,10,0,0,78,78,10,18,18,16,2,4,8,8,13,34,40,28,26,34,14,8,2,4,6,1,2,8,7,7,0,11,8,0,0,7,34,34,17,17,18,13,13,2,18,11,7,6,3,6,7,7,11,10,71,72,99,43,12,13,11,18,27,23,9,11,12,19,26,27,13,21,24,8,9,7,6,11,27],"t":[[6.3,10],[19.0,11],[30.7,12],[44.0,1],[56.2,2],[68.8,3],[80.5,4],[92.5,5],[104.2,6],[117.0,7],[130.8,8],[143.5,9],[156.3,10],[168.5,11],[180.7,12]],"b":59.0,"lo":null},"20":{"p":[959,963,968,972,994,1004,998,993,1011,1052,1129,1220,1222,1223,1172,1153,1166,1199,1183,1163,1144,1192,1195,1187,1144,1071,1037,1035,1041,1048,1015,998,991,971,977,983,973,954,925,892,878,878,870,860,859,856,864,865,878,878,862,857,876,893,908,928,929,923,897,896,878,860,843,812,811,809,828,886,1015,1022,1041,1054,1058,1061,1056,1057,1040,1020,990,987,992,985,947,934,915,939,925,893,891,921,926,913,950,957,941,935,948,981,1023,1050,1036,1100,1098,1092,1090,1064,1064,1059,1056,1127,1162,1200,1387,1312,1264,1300,1324,1301,1397,1493,1484,1496,1499,1481,1563,1613,1609,1583,1608,1690,1747,1750,1745,1742,1751,1754,1776,1803,1797,1766,1684,1675,1741,1730,1716,1723,1736,1730,1745,1730,1719,1675,1726,1782,1790,1814,1855,1943,1953,1951,2004,2102,2204,2206,2153,2150,2232,2258,2332,2244,2251,2316,2313,2261,2231,2210,2243,2475,2489,2433,2362,2326,2251,2270,2304,2376,2351,2334,2321,2226],"v":[0,0,4,4,4,4,5,4,3,5,99,89,0,3,3,2,3,4,3,2,2,1,1,2,6,6,0,0,0,0,0,0,0,0,0,0,0,0,3,4,5,5,2,0,0,0,1,0,3,3,1,0,3,4,5,5,8,0,2,1,1,2,1,1,0,11,11,4,16,19,20,4,0,0,0,0,1,1,0,1,0,0,0,0,0,0,1,0,1,1,1,0,2,2,0,2,1,0,2,5,6,7,4,2,0,0,0,2,5,8,8,61,61,5,5,6,6,75,8,8,12,6,5,4,11,5,5,5,7,7,0,1,2,7,7,8,8,4,5,5,5,4,10,0,0,0,2,4,4,4,4,5,11,10,8,6,2,25,5,5,13,16,15,11,5,8,8,7,8,8,9,21,17,3,1,2,3,9,12,4,7,5,29,27,6,7,4,3,3,8],"t":[[8.7,10],[23.5,11],[37.0,12],[52.5,1],[66.7,2],[81.5,3],[95.0,4],[109.2,5],[122.7,6],[137.5,7],[153.7,8],[168.7,9],[183.5,10]],"b":112.3,"lo":114}};
+const $=i=>document.getElementById(i),N=v=>v.toLocaleString('ko-KR',{maximumFractionDigits:2});
+const mem={get(k,d){try{return JSON.parse(localStorage.getItem('n20-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('n20-'+k,JSON.stringify(v))}catch{}}};
+let read=new Set(mem.get('read',[])),filt='all',cur=null;
+const dipTag=d=>d.dd>8?`<span class="tag">먼저 −${d.dd}%</span>`:`<span class="tag y">바로 상승</span>`;
+
+// 가격 선 그리기: 로그 축이라 같은 비율이 같은 높이
+function draw(el,d,big){
+  const o=PX[d.n],W=el.clientWidth,H=el.clientHeight;if(!W)return;
+  const L=2,R=big?52:2,Tp=big?14:6,vh=big?46:0,B=big?26:4,n=o.p.length;
+  const lo=Math.min(...o.p,d.pv)*(big?.86:.95),hi=Math.max(...o.p)*1.05,yb=H-B-vh-(big?10:0);
+  const X=i=>L+i/(n-1)*(W-L-R),Y=v=>Tp+(Math.log(hi)-Math.log(v))/(Math.log(hi)-Math.log(lo))*(yb-Tp);
+  const pts=(a,b)=>o.p.slice(a,b).map((v,i)=>X(a+i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
+  const oct=o.t.find(t=>t[1]===10&&t[0]<20),nov=o.t.find(t=>t[1]===11);
+  const st=d.n===13?0:oct?oct[0]+(nov[0]-oct[0])*(d.n===16?.6:.16):0,bi=Math.round(o.b),py=Y(d.pv),id='h'+d.n+(big?'b':'s');
+  const bv=Math.exp(Math.log(o.p[bi])*(1-0)+0);
+  let s=`<defs><pattern id="${id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="var(--hatch)" stroke-width="1"/></pattern></defs>`;
+  if(big){const span=hi/lo,steps=[1,2,2.5,5,10];let g=[];for(let e=-1;e<5;e++)for(const m of span>4?[1,2,5]:[1,1.5,2,3,4,5,7]){const v=m*10**e;if(v>lo*1.02&&v<hi*.98)g.push(v)}
+    s+=g.map(v=>`<path d="M${L} ${Y(v)}H${W-R}" stroke="var(--line)"/><text x="${W-R+8}" y="${Y(v)+4}" style="fill:var(--mute)">${N(v)}</text>`).join('')}
+  s+=`<rect x="${X(st)}" y="${Tp}" width="${X(o.b)-X(st)}" height="${yb-Tp}" fill="url(#${id})" opacity="${big?.45:.4}" rx="6"/>`;
+  s+=`<path d="M${L} ${py}H${W-R}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".6"/>`;
+  s+=`<polyline points="${pts(bi,n)}" fill="none" stroke="var(--y)" stroke-width="${big?11:7}" stroke-linejoin="round" stroke-linecap="round" opacity=".95"/>`;
+  s+=`<polyline points="${pts(0,n)}" fill="none" stroke="var(--ink)" stroke-width="${big?2.2:1.7}" stroke-linejoin="round"/>`;
+  s+=`<polyline points="${pts(bi,n)}" fill="none" stroke="light-dark(#141414,#141414)" stroke-width="${big?2.2:1.7}" stroke-linejoin="round"/>`;
+  s+=`<circle cx="${X(bi)}" cy="${Y(bv)}" r="${big?7:4.5}" fill="var(--y)" stroke="var(--ink)" stroke-width="2"/>`;
+  if(big){
+    const halo='paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;';
+    s+=`<text x="${W-R-4}" y="${py-8}" text-anchor="end" style="${halo}font-weight:600">천장(피벗) ₹${N(d.pv)}</text>`;
+    s+=`<text x="${Math.max(X(bi)-10,112)}" y="${Math.min(Y(bv),py)-16}" text-anchor="end" style="${halo}font-weight:650">돌파, ${d.w}</text>`;
+    s+=`<text x="${X(st)+4}" y="${Tp+16}" style="${halo}fill:var(--mute)">카드가 쉰 기간으로 센 ${d.wk}주</text>`;
+    if(o.lo!=null&&d.dd>8){const x=X(o.lo),y=Y(o.p[o.lo]);s+=`<circle cx="${x}" cy="${y}" r="6" fill="var(--card)" stroke="var(--warn)" stroke-width="3"/><text x="${o.lo-o.b<9?x+8:x}" y="${y+24}" text-anchor="${o.lo-o.b<9?'start':'middle'}" style="${halo}fill:var(--warn);font-weight:650">산 뒤 −${d.dd}%</text>`}
+    const v0=H-B,bw=Math.max(1,(W-L-R)/n-1);s+=o.v.map((v,i)=>v?`<rect x="${X(i)-bw/2}" y="${v0-v/99*vh}" width="${bw}" height="${v/99*vh}" fill="${Math.abs(i-o.b)<=3?'var(--ink)':'var(--hatch)'}"/>`:'').join('');
+    const sk=W<620?2:1;s+=o.t.filter((t,i)=>i%sk===0&&X(t[0])<W-R-10).map(t=>`<text x="${Math.max(X(t[0]),12)}" y="${H-6}" text-anchor="middle" style="fill:var(--mute)">${t[1]}월</text>`).join('')
+  }
+  el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=s
+}
+
+// 다섯 단계 그림
+const SP=[[0,78],[22,60],[44,34],[60,50],[78,62],[94,44],[108,37],[124,55],[138,48],[150,38],[164,18],[176,30],[186,33],[204,16],[218,19],[240,2]],SG=[[0,2,'오른다','선행 상승','사려는 사람이 있다는 첫 증거입니다.'],[2,9,'쉰다','베이스','팔고 싶은 사람이 빠져나가는 시간입니다.'],[9,10,'천장을 넘는다','돌파','주간 종가가 천장(피벗) 위에서 끝납니다.'],[10,12,'되돌아온다','되돌림','천장 근처로 다시 내려와 확인하는 일이 흔합니다.'],[12,15,'이어진다','추세','팔 때를 미리 정해 두고 따라갑니다.']];
+$('stage').innerHTML=SG.map(([a,b,h,t,p])=>{const P=(i,j)=>SP.slice(i,j+1).map(q=>q[0]*.96+5+','+(q[1]+6)).join(' ');return`<div class="soft"><svg viewBox="0 0 240 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40H240" stroke="var(--hatch)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><polyline points="${P(0,15)}" fill="none" stroke="var(--hatch)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><polyline points="${P(a,b)}" fill="none" stroke="var(--y)" stroke-width="12" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${P(a,b)}" fill="none" stroke="#141414" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>${h}</h3><p>${p}</p><span><span class="tag" style="background:var(--card)">${t}</span></span></div>`}).join('');
+$('hb').innerHTML=D.filter(d=>d.dd>8).sort((a,b)=>b.dd-a.dd).map(d=>`<a href="#c${d.n}"><span>${d.n}. ${d.k}</span><i style="width:${d.dd/27*100}%"></i><b>${d.dd}</b></a>`).join('');
+const day=s=>{const[m,x]=s.match(/\d+/g).map(Number);return Date.UTC(m>9?2025:2026,m-1,x)/864e5},g0=Date.UTC(2025,8,29)/864e5,g1=Date.UTC(2026,4,11)/864e5;
+$('gan').innerHTML=D.map(d=>{const e=day(d.w),a=e-d.wk*7;return`<div><a href="#c${d.n}">${d.n}. ${d.c.split(' ')[0]}</a><span title="${d.wk}주"><i class="${[13,16].includes(d.n)?'o':''}" style="left:${(a-g0)/(g1-g0)*100}%;width:${(e-a)/(g1-g0)*100}%"></i></span></div>`}).join('');
+
+// 목록
+const F=[['all','전체'],['dip','먼저 밀림'],['go','바로 상승'],['new','아직 안 읽음'],...Object.entries(T)];
+const has=(d,f)=>f==='all'||(f==='dip'?d.dd>8:f==='go'?d.dd<=8:f==='new'?!read.has(d.n):d.y===f);
+function list(){
+  const q=$('q').value.trim().toLowerCase(),a=D.filter(d=>has(d,filt)&&(!q||[d.n,d.k,d.e,d.c,T[d.y]].join(' ').toLowerCase().includes(q)));
+  $('fil').innerHTML=F.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===filt}">${l} ${D.filter(d=>has(d,k)).length}</button>`).join('');
+  $('cnt').textContent=a.length?`${a.length}장. 노란 선은 돌파한 뒤, 빗금은 카드가 쉰 기간으로 센 구간입니다.`:'맞는 차트가 없습니다. 다른 이름으로 찾거나 전체를 눌러 주세요.';
+  $('gal').innerHTML=a.map(d=>`<a class="card" href="#c${d.n}"><div class="row sp"><span class="n">${d.n}</span><span class="tag">${T[d.y]}</span></div><svg data-n="${d.n}" aria-hidden="true"></svg><div><h3>${d.k}</h3><span class="s m">${d.c}</span></div><div class="row">${dipTag(d)}${read.has(d.n)?'<span class="tag k">읽음</span>':''}</div></a>`).join('');
+  minis()
+}
+const minis=()=>document.querySelectorAll('#gal svg').forEach(e=>draw(e,D[e.dataset.n-1]));
+
+// 한 장
+function one(n){
+  const d=D[n-1];cur=n;
+  $('one').innerHTML=`<section><div style="padding:4px"><div class="row" style="margin-bottom:8px"><span class="tag k">${n} / 20</span><span class="tag" style="background:var(--card)">${T[d.y]}</span></div><h1>${d.k}</h1><p class="m">${d.c}, 원제 ${d.e}. <a href="https://x.com/hb_stocks/status/2136046820627501188/photo/${n}">원본 이미지</a></p></div>
+  <div class="card yel pad"><p class="s">이것만 기억하기</p><p class="rem">${d.r}</p></div>
+  <div class="card" style="padding:16px"><svg id="big" role="img" aria-label="${d.c} 가격 흐름. ${d.w}에 천장 ${d.pv}루피를 돌파"></svg><p class="s m" style="font-size:14px;margin-top:10px;line-height:1.5">노란 선은 돌파한 뒤의 흐름입니다. 아래 막대는 거래량이고, 검은 막대가 돌파 무렵입니다. 원본에서 읽어 다시 그린 근사값입니다.</p></div>
+  <div class="st"><div>카드의 상승률<b>+${d.up}%</b></div><div>산 뒤 먼저 빠진 폭<b>${d.dd?'약 '+d.dd+'%':'거의 없음'}</b></div><div>돌파 주 거래량<b>${d.vol}배</b></div><div>카드의 깊이<b>${d.dp}%</b></div><div>천장(피벗)<b>₹${N(d.pv)}</b></div></div>
+  <div class="two"><div class="card"><h2>쉽게 말하면</h2><p>${d.s}</p></div><div class="card"><h2>왜 그럴까</h2><ul>${d.d.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div class="card"><h2>차트에서 직접 확인한 것</h2><ul>${d.f.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="card"><h2 style="color:var(--warn)">주의할 점</h2><p>${d.a}</p></div></div></section>`;
+  const p=n>1?n-1:20,x=n<20?n+1:1;$('prev').href='#c'+p;$('next').href='#c'+x;$('prev').textContent=`← ${p}번`;$('next').textContent=`${x}번 →`;
+  mark();draw($('big'),d,1)
+}
+function mark(){
+  $('rd').textContent=read.has(cur)?'읽음 취소':'읽음으로 표시';$('pn').textContent=`${read.size} / 20`;$('pb').style.width=read.size*5+'%';
+  const nx=[19,18,14,...D.map(d=>d.n)].find(n=>!read.has(n));$('pc').href=nx?'#c'+nx:'#charts';$('pc').textContent=nx?(read.size?`이어서 ${nx}번`:'읽기 시작'):'다시 보기'
+}
+$('rd').onclick=()=>{read.has(cur)?read.delete(cur):read.add(cur);mem.set('read',[...read]);mark()};
+$('fil').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k){filt=k;list()}};$('q').oninput=list;
+document.querySelectorAll('[data-f]').forEach(a=>a.onclick=e=>{e.preventDefault();filt=a.dataset.f;$('q').value='';location.hash='charts'});
+
+// 화면 전환
+function go(first){
+  const h=location.hash.slice(1),m=h.match(/^c(\d+)$/),n=m&&+m[1]>0&&+m[1]<21?+m[1]:0,v=n?'one':['charts','limits','practice','sources'].includes(h)?h:'home';
+  for(const x of['home','charts','one','limits','practice','sources'])$('v-'+x).hidden=x!==v;
+  document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+(v==='one'?'charts':v);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  if(n)one(n);if(v==='charts')list();mark();if(first!==true)scrollTo(0,0)
+}
+addEventListener('hashchange',go);
+let lw=innerWidth;const onR=new ResizeObserver(()=>{if(innerWidth===lw)return;lw=innerWidth;if(!$('v-one').hidden)draw($('big'),D[cur-1],1);if(!$('v-charts').hidden)minis()});onR.observe(document.body);
+document.addEventListener('keydown',e=>{if($('v-one').hidden||/INPUT/.test(e.target.tagName))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()});
+
+// 계산기
+const ids=['ca','cr','ce','cs','xw','xg','xl'],sv=mem.get('calc',{});ids.forEach(i=>{if(sv[i]!=null)$(i).value=sv[i]});
+function calc(){
+  const g=i=>parseFloat($(i).value),[A,r,e,s]=['ca','cr','ce','cs'].map(g);
+  if(!(A>0&&r>0&&e>0&&s>=0)||s>=e){$('o1').textContent='값을 확인해 주세요';$('o2').textContent='–';$('o3').textContent='손절 가격은 사는 가격보다 낮아야 합니다.'}
+  else{const w=(e-s)/e,loss=A*r/100,raw=loss/w,amt=Math.min(raw,A);$('o1').textContent=`손절 폭 ${N(+(w*100).toFixed(1))}%`;$('o2').textContent=`약 ${N(Math.round(amt))}만 원`;$('o3').textContent=raw>A?`계산값이 계좌보다 커서 계좌 금액까지만 표시합니다. 손절되면 약 ${N(+(A*w).toFixed(1))}만 원을 잃습니다.`:`계좌의 ${Math.round(amt/A*100)}%입니다. 손절되면 약 ${N(+loss.toFixed(1))}만 원을 잃습니다.`}
+  const[w,u,l]=['xw','xg','xl'].map(g);if([w,u,l].some(isNaN)||w<0||w>100){$('x1').textContent='–';$('x2').textContent='세 칸을 모두 채워 주세요.'}else{const v=w/100*u-(1-w/100)*l;$('x1').textContent=(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+'%';$('x2').textContent=`본전이 되려면 ${u+l?Math.ceil(l/(u+l)*100):0}% 이상 맞아야 합니다. 수수료와 세금은 뺀 계산입니다.`}
+  mem.set('calc',Object.fromEntries(ids.map(i=>[i,$(i).value])))
+}
+ids.forEach(i=>$(i).oninput=calc);
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{[$('ce').value,$('cs').value]=b.dataset.p.split(',');calc()});document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{$('xl').value=b.dataset.x;calc()});
+
+// 점검표
+const Q=['시장 지수가 오르는 중이거나 회복 중이다','최근 1~2년 차트에서 천장 위에 더 높은 고점이 없다','쉰 모양을 한 문장으로 설명할 수 있다','주간 종가가 천장 위에서 끝났다','거래량이 늘었다면 이유를 공시나 뉴스로 확인했다','내 주문이 하루 거래대금의 1% 안팎이다','손절 가격과 투자 금액을 사기 전에 적었다','손절된 뒤 다시 살 조건을 정했다','언제 팔지 정했다'];
+let ck=new Set(mem.get('chk',[]));const cks=()=>{$('chk').innerHTML=Q.map((q,i)=>`<label><input type="checkbox" id="k${i}" ${ck.has(i)?'checked':''}>${q}</label>`).join('')};cks();
+$('chk').onchange=e=>{const i=+e.target.id.slice(1);e.target.checked?ck.add(i):ck.delete(i);mem.set('chk',[...ck])};$('clr').onclick=()=>{ck.clear();mem.set('chk',[]);cks()};
+calc();go(true)
+}
+</script></body></html>
