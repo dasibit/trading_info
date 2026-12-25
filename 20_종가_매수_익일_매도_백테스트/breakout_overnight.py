@@ -1,11 +1,16 @@
-"""전고점 돌파 + 거래량 급증 + 지수 필터 -> 종가 매수 -> 다음 거래일 시가 매도 백테스트
+"""지수 상황 + 종목 상황을 함께 보는 전고점 돌파 백테스트 (종가 매수, 다음 거래일 9시 시가 매도)
+
+검증 결과(499종목, 2020-03 ~ 2026-12)
+  유지: 코스피·코스닥 모두 20일선 위, 60일 고가 돌파, 거래량 5배 이상, 금요일·연휴 전날 매수
+  탈락: 강한 양봉(시가 대비 5% 이상 + 고저폭 상위 30% 마감) - 새 종목 시험에서 효과가 사라짐
 
 Python 3.10+, pandas, numpy
-시세 CSV 열: date,code,name,open,high,low,close,chg,volume
+시세 CSV 열: date,code,name,open,high,low,close,chg,volume[,sample]  (.csv.gz 가능)
 지수 CSV 열: index,date,close  (index 는 KOSPI / KOSDAQ)
   chg 는 전일 KRX 종가 대비 등락률(%). KRX 기준과 KRX+NXT 통합 기준 시세를 모두 받으며,
-  통합 기준이면 NXT 08:00 첫 체결가가 시가로 들어오므로 자동 감지해 이상치를 걸러낸다.
-사용법: python breakout_overnight.py prices.csv index.csv [거래량배수=2]
+  통합 기준이면 NXT 08:00 첫 체결가가 시가로 들어오므로 자동 감지해 제외한다.
+  sample 열이 있으면 A·B(규칙을 고른 종목)와 C(처음 보는 종목)의 성적을 나눠 보여준다.
+사용법: python breakout_overnight.py prices.csv.gz index.csv
 """
 from __future__ import annotations
 
@@ -31,6 +36,11 @@ class Rule:
     min_day: float = -1.0
     near_high: float = 0.0    # 종가/당일고가 하한
     krx_open_only: bool = False  # True면 9시 KRX 시가로 확인되는 매도만 사용(NXT 8시 가격 제외)
+
+
+VOL_BURST = 5.0     # 유지된 종목 조건: 직전 20일 평균 거래량 대비 배수
+STRONG_BODY = 0.05  # 탈락한 조건(재현용): 종가/시가 - 1
+STRONG_CLV = 0.7    # 탈락한 조건(재현용): 당일 고저폭에서 종가 위치(0=저가, 1=고가)
 
 
 def prepare(df: pd.DataFrame) -> pd.DataFrame:
@@ -63,6 +73,10 @@ def _prepare_one(g: pd.DataFrame) -> pd.DataFrame:
     # 프리마켓 이상 체결로 찍힌 고가 제거
     phantom = g["nxt"] & (g["high"] == g["open"]) & (g["open"] / prev > 1.12)
     g["hi"] = g["high"].where(~phantom, g[["close", "kc"]].max(axis=1))
+    lo = g["low"].where(~g["nxt"], g[["low", "close", "kc"]].min(axis=1))
+    rng = g["hi"] - lo
+    g["clv"] = ((g["kc"] - lo) / rng).where(rng > 0, 1.0)
+    g["body"] = g["kc"] / g["open"] - 1
     g["vr"] = g["volume"] / g["volume"].shift(1).rolling(20).mean()
     g["value"] = g["kc"] * g["volume"]
     g["ma20"] = g["kc"].rolling(20).mean()
@@ -132,37 +146,56 @@ def both_above_ma(index_csv: str, n: int = 20) -> pd.Series:
     return (ix[["KOSPI", "KOSDAQ"]] > ix[["KOSPI", "KOSDAQ"]].rolling(n).mean()).all(axis=1)
 
 
+def is_eve(dates: pd.Series, index_csv: str) -> pd.Series:
+    """금요일·연휴 전날 여부. 종목이 아니라 시장 달력으로 판정한다(거래정지로 인한 착시 방지)."""
+    cal = pd.DatetimeIndex(sorted(pd.read_csv(index_csv, parse_dates=["date"])["date"].unique()))
+    gap = pd.Series((cal[1:] - cal[:-1]).days, index=cal[:-1])
+    return dates.map(gap).ge(3)
+
+
 def report(label: str, s: pd.DataFrame, cal: pd.DatetimeIndex) -> None:
     if len(s) < 2:
-        print(f"{label}: 신호 부족({len(s)}건)")
+        print(f"\n[{label}] 신호 부족({len(s)}건)")
         return
     q = summary(s)
-    print(f"\n[{label}] 매매 {q['n']}회, 승률 {q['win%']}%, 1회 평균 {q['net%']:+.2f}% (비용 {COST:.2%} 차감)")
     net = (s["gross"] - COST) * 100
+    print(f"\n[{label}] 매매 {q['n']}회, 승률 {q['win%']}%, 1회 평균 {net.mean():+.2f}% (비용 {COST:.2%} 차감), 최악 {net.min():.1f}%")
+    if "sample" in s.columns:
+        new = s["sample"] == "C"
+        print(f"  규칙을 고른 종목 {net[~new].mean():+.2f}% ({(~new).sum()}회) / 처음 보는 종목 {net[new].mean():+.2f}% ({new.sum()}회)")
     print("  연도별 1회 평균%:", net.groupby(s["date"].dt.year).mean().round(2).to_dict())
-    for extra in (0.0, 0.001, 0.002):
+    for extra in (0.0, 0.002):
         eq = portfolio(s, cal, cost=COST + extra)
         print(f"  5칸 분할, 추가비용 {extra:.1%}: 누적 {eq.iloc[-1] - 1:+.0%}, 최대 낙폭 {mdd(eq):.0%}")
 
 
-def main(price_csv: str, index_csv: str, vol_mult: float = 2.0) -> None:
+def main(price_csv: str, index_csv: str) -> None:
     p = prepare(pd.read_csv(price_csv, dtype={"code": str}))
     p = p[~p["code"].isin(ETFS)]
-    s = signals(p, Rule(vol_mult=vol_mult, krx_open_only=True))
+    s = signals(p, Rule(krx_open_only=True))
     if s.empty:
         sys.exit("조건에 맞는 신호가 없습니다.")
     cal = pd.DatetimeIndex(sorted(p["date"].unique()))
     cal = cal[cal >= s["date"].min()]
     s["index_ok"] = s["date"].map(both_above_ma(index_csv)).fillna(False).astype(bool)
-    print(f"종목 {p['code'].nunique()}개, {s['date'].min().date()} ~ {s['date'].max().date()}, 거래량 {vol_mult:g}배 이상")
-    report("지수 필터 없음", s, cal)
-    report("코스피·코스닥 모두 20일선 위", s[s["index_ok"]], cal)
-    report("하나라도 20일선 아래", s[~s["index_ok"]], cal)
-    cols = ["date", "code", "name", "index_ok", "day", "vr", "value", "kc", "exit_date", "exit_open", "gross"]
-    s[cols].assign(net=s["gross"] - COST).sort_values("date").round({"day": 4, "vr": 1, "value": 0, "kc": 0, "gross": 4, "net": 4}).to_csv("trades.csv", index=False, encoding="utf-8-sig")
+    s["burst"] = s["vr"] >= VOL_BURST
+    s["eve"] = is_eve(s["date"], index_csv)
+    s["strong"] = (s["body"] >= STRONG_BODY) & (s["clv"] >= STRONG_CLV)
+    print(f"종목 {p['code'].nunique()}개, {s['date'].min().date()} ~ {s['date'].max().date()}, 60일 고가 돌파 + 거래량 2배 신호 {len(s)}건")
+    ok = s["index_ok"] & s["burst"]
+    report("지수 O + 거래량 5배", s[ok], cal)
+    report("  그중 금요일·연휴 전날 매수", s[ok & s["eve"]], cal)
+    report("  그중 나머지 평일 매수", s[ok & ~s["eve"]], cal)
+    report("지수 X + 거래량 5배", s[~s["index_ok"] & s["burst"]], cal)
+    report("탈락: 지수 O + 거래량 5배 + 강한 양봉", s[ok & s["strong"]], cal)
+    cols = ["date", "code", "name", "index_ok", "burst", "eve", "strong", "day", "vr", "value", "kc", "exit_date", "exit_open", "gross"]
+    cols += ["sample"] if "sample" in s.columns else []
+    s[cols].assign(net=s["gross"] - COST).sort_values("date").round(
+        {"day": 4, "vr": 1, "value": 0, "kc": 0, "gross": 4, "net": 4}
+    ).to_csv("trades.csv", index=False, encoding="utf-8-sig")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (3, 4):
+    if len(sys.argv) != 3:
         sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) == 4 else 2.0)
+    main(sys.argv[1], sys.argv[2])

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>워런 버핏 강의: 61년의 기록으로 배우는 투자</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap">
+<style>*{box-sizing:border-box}h1,h2,h3,h4,p,ul,ol,pre,figure,table{margin:0}x-shape{display:inline-block}x-shape[kind="arrow-right"]{clip-path:polygon(0 28%,58% 28%,58% 0,100% 50%,58% 100%,58% 72%,0 72%)}table{border-collapse:collapse}th,td{padding:.3em .5em;text-align:left;vertical-align:top}</style>
+<style>:root{--ink:#14251D;--paper:#F3F6F0;--pale:#E1EADB;--green:#17603F;--soft:#3F5046;--warn:#B4470F;--line:#B4C3AF;--gray:#8A988D;--mint:#BFE3C9}
+body{font-family:'IBM Plex Sans KR',Arial,sans-serif;font-size:30px;line-height:1.5;color:var(--soft)}
+section{background:var(--paper);padding:104px 128px 160px;display:flex;flex-direction:column}
+.dark{background:var(--ink);color:#D5E2D8}
+.tone{background:var(--pale)}
+h1,h2,.num{font-family:'Noto Serif KR',Georgia,serif;font-weight:700;color:var(--ink)}
+h1{font-size:112px;line-height:1.15}
+h2{font-size:56px;line-height:1.25;margin-bottom:40px}
+h3{font-size:32px;line-height:1.35;font-weight:600;color:var(--ink);margin-bottom:10px}
+.dark h1,.dark h2,.dark h3,.dark .num{color:#F3F6F0}
+.kick{font-size:26px;font-weight:600;color:var(--green);margin-bottom:12px;line-height:1.3}
+.dark .kick{color:var(--mint)}
+.lead{font-size:36px;line-height:1.5;color:var(--ink)}
+.dark .lead{color:#F3F6F0}
+.num{font-size:88px;line-height:1.1}
+.num.mid{font-size:56px}
+.warn{color:var(--warn)}
+.grn{color:var(--green)}
+.small{font-size:26px;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px}
+.four{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:28px}
+.card{background:var(--pale);padding:30px 34px;border-radius:6px;box-sizing:border-box}
+.tone .card{background:var(--paper)}
+.dark .card{background:#20382C}
+.card .tag{font-size:26px;font-weight:600;color:var(--green);line-height:1.3;margin-bottom:8px}
+.dark .card .tag{color:var(--mint)}
+.card p{font-size:28px;line-height:1.5}
+.card .num{font-size:64px;line-height:1.15;margin-bottom:8px}
+.easy{margin-top:auto;border-top:3px solid var(--green);padding-top:20px;display:flex;gap:28px;align-items:flex-start}
+.easy .lab{font-size:28px;font-weight:600;color:var(--green);white-space:nowrap;line-height:1.5}
+.easy .say{font-size:28px;line-height:1.5;color:var(--ink)}
+.dark .easy{border-top-color:var(--mint)}
+.dark .easy .lab{color:var(--mint)}
+.dark .easy .say{color:#F3F6F0}
+.src{position:absolute;left:128px;bottom:56px;width:1664px;font-size:24px;line-height:1.3;color:#5C6C61}
+.dark .src{color:#A9BDAF}
+table{font-size:28px;color:var(--soft);width:100%}
+th{color:var(--ink);font-weight:600}
+ul,ol{font-size:30px;line-height:1.5;padding-left:36px}
+li{margin-bottom:10px}
+.lab24{position:absolute;margin:0;white-space:nowrap;font-size:24px;line-height:1.3;color:var(--soft)}
+.lab24.b{font-weight:600;color:var(--ink)}
+.lab24.g{font-weight:600;color:var(--green)}
+.lab24.w{font-weight:600;color:var(--warn)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:15px 0;border-top:1px solid var(--line)}
+.row .yr{font-family:'Noto Serif KR',Georgia,serif;font-size:32px;font-weight:700;color:var(--green);line-height:1.4}
+.row p{font-size:28px;line-height:1.5}
+.big{font-size:34px}
+.big li{margin-bottom:22px}
+a{color:#17603F}
+.dark a{color:#BFE3C9}
+</style>
+<style>html,body{margin:0;background:#e4e8f8}body{counter-reset:page slide;padding:22px 22px 48px 132px}@media(max-width:900px){body{padding:14px 12px 96px}}[data-theme=dark],[data-theme=dark] body{background:#12162a}[data-theme=dark] .v-title{color:#e6e9f8}
+.v-wrap{width:100%;max-width:1200px;margin:22px auto 0;aspect-ratio:16/9;overflow:hidden;position:relative;background:#fff;box-shadow:0 1px 5px #0003}
+.v-in{width:1920px;height:1080px;transform-origin:0 0;position:absolute;left:0;top:0;transform:scale(.3)}
+.v-in>section{position:relative;width:1920px;height:1080px;overflow:hidden}
+.v-in .fragment{opacity:1!important;visibility:visible!important;transform:none!important}
+.v-back,.v-title,.v-note{max-width:1200px;margin:0 auto;font:400 16px/1.7 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#22272e}
+.v-title{font-size:22px;font-weight:700;line-height:1.4;padding-top:6px}.v-back a{color:#1f5fbf}
+.v-note{background:#fff;padding:8px 14px;border-top:1px solid #d9dde2}.v-note summary{cursor:pointer;color:#515a66;font-size:14px}.v-note div{white-space:pre-line;padding:8px 0;overflow-wrap:anywhere}.r-rail,.r-rail *{box-sizing:border-box;margin:0;padding:0}.r-rail{position:fixed;z-index:99;left:22px;top:22px;width:88px;height:calc(100vh - 44px);max-height:836px;background:#3d5fce;border-radius:18px;padding:20px 8px;display:flex;flex-direction:column;gap:6px;overflow:auto;font:400 12px/1.3 "IBM Plex Sans KR",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.r-rail a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 7px;border-radius:12px;color:#fff;text-decoration:none;font-size:12px;text-align:center}.r-rail a:hover{background:#ffffff1c}.r-rail a.on{background:#ffffff3a;font-weight:600}.r-rail a.lg{font-size:17px;font-weight:700;line-height:1.15;margin-bottom:18px;display:block}.r-rail svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.r-rail a:focus-visible{outline:3px solid #f0a53a}
+@media(max-width:900px){.r-rail{inset:auto 0 0 0;width:auto;height:auto;flex-direction:row;gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}.r-rail a{flex:1;font-size:11px;padding:6px 0 5px}.r-rail a.lg{display:none}}@media print{.r-rail{display:none}}</style><script>try{var t=localStorage.getItem('ti_theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script></head><body>
+<nav class="r-rail" aria-label="자료 분류"><a class="lg" href="../index.html">트레이딩<br>노트</a><a href="../index.html#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.500V20h-5.500v-5h-5v5H4Z"/></svg>홈</a><a href="../index.html#all"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>전체</a><a href="../index.html#stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 14l3.5-4 3 2.500L20 7"/></svg>종목</a><a href="../index.html#test"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v3M7 15v4M17 5v4M17 17v3"/><rect x="4.5" y="7" width="5" height="8" rx="1"/><rect x="14.5" y="9" width="5" height="8" rx="1"/></svg>백테스트</a><a href="../index.html#study" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500V5c-3-.5-6 0-8 1.500ZM12 6.500v13"/></svg>공부</a><a href="../index.html#desk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4.500M9.5 13v1M14.5 13v1M2.5 12.500v3M21.5 12.500v3"/></svg>AI 데스크</a><a href="../index.html#dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4.5 4L8 16M16 8l4.5 4L16 16M13.5 5.500l-3 13"/></svg>개발</a></nav><div class="v-title">워런 버핏 강의: 61년의 기록으로 배우는 투자</div>
+<div class="v-wrap"><div class="v-in"><section id="cover" class="dark" lang="ko" data-transition="fade">
+<p class="kick" style="font-size:32px;margin-bottom:28px">워런 버핏 1930–2026</p>
+<h1 style="width:1000px">61년의 기록으로<br>배우는 투자</h1>
+<p class="lead" style="width:880px;margin-top:40px">주주서한, 연도별 수익률, 연구 논문, 별세 이후 자료를 여덟 묶음으로 정리한 강의</p>
+<div style="position:absolute;left:1220px;top:128px;width:572px;background:#20382C;border-radius:6px;padding:44px 48px;box-sizing:border-box">
+<p style="font-size:28px;font-weight:600;color:#BFE3C9;margin-bottom:20px">1964년 말 버크셔에 넣은 100달러</p>
+<div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #47614F;padding:17px 0"><p style="font-size:30px;color:#D5E2D8">1974</p><p class="num" style="font-size:40px">$323</p></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #47614F;padding:17px 0"><p style="font-size:30px;color:#D5E2D8">1984</p><p class="num" style="font-size:40px">$1.0만</p></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #47614F;padding:17px 0"><p style="font-size:30px;color:#D5E2D8">1994</p><p class="num" style="font-size:40px">$16만</p></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #47614F;padding:17px 0"><p style="font-size:30px;color:#D5E2D8">2004</p><p class="num" style="font-size:40px">$71만</p></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #47614F;padding:17px 0"><p style="font-size:30px;color:#D5E2D8">2014</p><p class="num" style="font-size:40px">$182만</p></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;border-top:3px solid #BFE3C9;padding:20px 0 0"><p style="font-size:30px;font-weight:600;color:#F3F6F0">2025</p><p class="num" style="font-size:64px;color:#BFE3C9">$610만</p></div>
+</div>
+<p class="src">버크셔 주주서한의 연도별 수익률을 이어 계산. 2025년 값은 공식 누적 수익률 6,099,294% 기준</p>
+
+</section>
+</div></div><details class="v-note"><summary>1장 설명 노트</summary><div>강의 시간은 약 110분입니다. 쉬는 시간을 넣는다면 3부 원칙이 끝난 뒤(18번 슬라이드 다음)가 좋습니다.
+
+오른쪽 숫자는 버크셔 주주서한에 실린 연도별 주가 상승률을 이어 붙여 계산한 값입니다. 연도별 수치가 반올림되어 있어 2025년 합계는 공식 누적치와 약 0.2% 차이가 납니다. 그래서 2025년만 공식 수치를 썼습니다.
+
+시작 질문: "이 표에서 가장 많이 늘어난 구간은 어디일까요?" 금액으로는 마지막 10년이지만, 배수로는 1974~1984년입니다. 이 차이를 2부에서 다룹니다.
+
+버핏은 2026년 12월 1일 별세했습니다. 추모 분위기보다 기록을 차분히 읽는 강의로 진행하는 것이 좋습니다.
+
+투자 권유가 아닌 학습용 자료입니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="map" lang="ko" data-transition="fade">
+<p class="kick">강의 지도</p>
+<h2>자료를 묶은 여덟 갈래</h2>
+<div class="four"><div class="card" style="min-height:325px"><p class="tag">1 · 생애</p><p style="color:#14251D">1930년 오마하에서 태어나 2026년 별세하기까지</p><p style="font-size:24px;margin-top:14px">슬라이드 5–7</p></div><div class="card" style="min-height:325px"><p class="tag">2 · 실적</p><p style="color:#14251D">61년 연도별 수익률, 진 해와 반토막 난 때</p><p style="font-size:24px;margin-top:14px">슬라이드 8–10</p></div><div class="card" style="min-height:325px"><p class="tag">3 · 원칙</p><p style="color:#14251D">주주서한에 되풀이된 여덟 가지 생각</p><p style="font-size:24px;margin-top:14px">슬라이드 11–18</p></div><div class="card" style="min-height:325px"><p class="tag">4 · 투자 사례</p><p style="color:#14251D">애플과 일본 5대 상사</p><p style="font-size:24px;margin-top:14px">슬라이드 19–20</p></div><div class="card" style="min-height:325px"><p class="tag">5 · 실수</p><p style="color:#14251D">버핏이 서한에 직접 적은 실패 다섯 건</p><p style="font-size:24px;margin-top:14px">슬라이드 21</p></div><div class="card" style="min-height:325px"><p class="tag">6 · 검증</p><p style="color:#14251D">플로트, 연구 논문, 10년 내기, 따라 할 수 없는 것</p><p style="font-size:24px;margin-top:14px">슬라이드 22–25</p></div><div class="card" style="min-height:325px"><p class="tag">7 · 한국과 유산</p><p style="color:#14251D">포스코와 대구텍, 승계와 기부</p><p style="font-size:24px;margin-top:14px">슬라이드 26–27</p></div><div class="card" style="min-height:325px"><p class="tag">8 · 적용과 자료</p><p style="color:#14251D">트레이더용 점검표와 원문 찾는 법</p><p style="font-size:24px;margin-top:14px">슬라이드 28–34</p></div></div>
+<p class="src">묶음 순서: 사람 → 숫자 → 생각 → 사례와 실수 → 검증 → 유산 → 적용</p>
+
+</section>
+</div></div><details class="v-note"><summary>2장 설명 노트</summary><div>이 강의의 지도입니다. 1분 정도만 보여 주고 넘어갑니다.
+
+권장 시간 배분(합계 약 110분): 도입 8분, 1부 생애 12분, 2부 실적 14분, 3부 원칙 34분, 4부 사례와 실수 14분, 5부 검증 14분, 6부 한국과 유산 6분, 적용과 자료 8분.
+
+60분으로 줄여야 하면 5, 6, 14, 20, 26, 27번과 자료 목록을 건너뛰어도 흐름이 이어집니다.
+
+버핏에 관한 글과 영상은 끝이 없어서 전부를 모았다고 할 수는 없습니다. 버크셔가 직접 낸 자료를 먼저 놓고, 논문과 언론 보도로 채웠습니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="news" class="dark" lang="ko" data-transition="fade">
+<p class="kick">지금의 상황</p>
+<h2>2026년에 일어난 일</h2>
+<div style="display:grid;grid-template-columns:1080px 1fr;gap:56px"><div><div class="row" style="border-top-color:#47614F;padding:24px 0"><p class="yr" style="color:#BFE3C9">1월 1일</p><p>그레그 에이블이 CEO에 취임하고, 버핏은 회장으로 남았습니다</p></div><div class="row" style="border-top-color:#47614F;padding:24px 0"><p class="yr" style="color:#BFE3C9">9월 18일</p><p>버핏이 회장직에서도 물러나 명예회장이 되었습니다. 이사회 의장은 장남 하워드가 맡았습니다</p></div><div class="row" style="border-top-color:#47614F;padding:24px 0"><p class="yr" style="color:#BFE3C9">11월 16일</p><p>마지막 추수감사절 편지와 함께 약 55억 달러어치 주식을 기부했습니다</p></div><div class="row" style="border-top-color:#47614F;padding:24px 0"><p class="yr" style="color:#BFE3C9">12월 1일</p><p>96세로 별세했습니다</p></div></div><div class="card"><p class="tag">버크셔, 2026년 9월 말</p><p class="num">$3,774억</p><p>현금과 단기 국채. 아직 결제하지 않은 국채 대금을 빼면 3,523억 달러</p><p class="num" style="margin-top:26px">$96억</p><p>3분기 자사주 매입. 2분기의 두 배가 넘습니다</p></div></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">옛 자료에는 “버핏 회장”이 나오지만, 지금 버크셔의 투자 결정은 그레그 에이블이 이끕니다.</p></div>
+<p class="src">출처: 버크셔 보도자료 2026-12-01, CNBC 2026-11-07·11-16, WOWT 2026-11-16, Pomegra 2026-11-09</p>
+
+</section>
+</div></div><details class="v-note"><summary>3장 설명 노트</summary><div>버핏이 살아 있다고 알고 있는 수강생이 있을 수 있어 먼저 짚고 갑니다. 별세 사실은 버크셔의 12월 1일 보도자료로 확인했습니다.
+
+옛 자료를 읽을 때 주의할 점: 2025년 이전 글에는 "버핏 회장 겸 CEO"로 나옵니다. 지금 버크셔의 투자 결정은 에이블이 이끕니다. "버핏이 샀다"는 최근 기사도 실제로는 에이블 체제의 결정일 수 있습니다.
+
+현금 숫자가 기사마다 다른 이유: 3,774억 달러는 연결 기준 전체이고, 3,523억 달러는 이미 산 국채의 미결제 대금 등을 뺀 값입니다. 둘 다 맞는 숫자입니다.
+
+3분기 영업이익은 127억 달러로 1년 전보다 5.8% 줄었습니다. 보험 영업이익 감소가 큰 원인입니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="terms" lang="ko" data-transition="fade">
+<p class="kick">준비</p>
+<h2>먼저 알아둘 용어 여덟 개</h2>
+<table><tr><th style="width:16%">용어</th><th style="width:50%">쉬운 뜻</th><th style="width:34%">예</th></tr><tr><td>내재가치</td><td>그 사업이 앞으로 벌어들일 돈을 오늘 가치로 바꾼 값</td><td>월세가 나오는 상가의 적정 가격</td></tr><tr><td>안전마진</td><td>내재가치보다 얼마나 싸게 샀는가</td><td>100짜리를 70에 사면 30</td></tr><tr><td>경제적 해자</td><td>경쟁자가 쉽게 빼앗지 못하는 우위</td><td>값을 올려도 손님이 남는 가게</td></tr><tr><td>주주이익</td><td>장부 이익에서 유지에 꼭 드는 돈까지 뺀 금액</td><td>튀김기 교체비를 뺀 치킨집 이익</td></tr><tr><td>플로트</td><td>보험료를 먼저 받아 보험금을 줄 때까지 맡아 둔 돈</td><td>버크셔는 1,785억 달러</td></tr><tr><td>샤프 지수</td><td>가격이 출렁인 만큼에 견준 초과수익</td><td>높을수록 덜 출렁이며 번 것</td></tr><tr><td>복리</td><td>번 돈이 다시 돈을 버는 것</td><td>8번 슬라이드의 그래프</td></tr><tr><td>13F</td><td>미국 대형 투자회사가 분기마다 내는 보유 주식 신고</td><td>버크셔 보유 종목의 출처</td></tr></table>
+<p class="src">플로트 금액은 2026년 9월 말 기준. 나머지 예시는 설명용</p>
+
+</section>
+</div></div><details class="v-note"><summary>4장 설명 노트</summary><div>이 표는 외울 필요가 없습니다. 뒤에서 용어가 나올 때 다시 설명합니다. 투자를 처음 배우는 수강생이 많으면 2분, 아니면 30초만 씁니다.
+
+막히기 쉬운 부분은 플로트입니다. "자동차 보험료를 1월에 내고 사고는 11월에 났다면, 그 열 달 동안 보험사가 그 돈을 굴린다"고 설명하면 대부분 이해합니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="life1" lang="ko" data-transition="fade">
+<p class="kick">1부 · 사람</p>
+<h2>1930–1969, 투자자가 되기까지</h2>
+<div><div class="row"><p class="yr">1930</p><p>오마하에서 태어남. 두 살이 되기 전에 다우지수가 41까지 떨어짐</p></div><div class="row"><p class="yr">11세</p><p>첫 주식으로 시티즈서비스 우선주 3주를 38달러에 매수</p></div><div class="row"><p class="yr">14세</p><p>신문 배달 등으로 번 돈으로 첫 소득세 신고</p></div><div class="row"><p class="yr">1951</p><p>컬럼비아대에서 벤저민 그레이엄에게 배우고 석사 졸업. 게이코 주식을 처음 매수</p></div><div class="row"><p class="yr">1956</p><p>25세에 가족과 친구 등 7명의 돈 약 10만 5천 달러로 투자조합 시작</p></div><div class="row"><p class="yr">1965</p><p>기울던 섬유회사 버크셔 해서웨이의 경영권 확보</p></div><div class="row"><p class="yr">1969</p><p>살 만한 주식이 줄었다며 투자조합 정리</p></div></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">투자조합 13년 성적은 연 29.5%(보수 떼기 전), 같은 기간 다우지수는 연 7.4%였습니다.</p></div>
+<p class="src">출처: 버크셔 추모사 2026-12-01, 투자조합 서한 1970-02-18, FinMasters, Yahoo Finance</p>
+
+</section>
+</div></div><details class="v-note"><summary>5장 설명 노트</summary><div>5분 정도 이야기로 풀어 갑니다. 숫자보다 흐름이 중요합니다.
+
+강조할 점은 두 가지입니다. 첫째, 아주 일찍 시작했습니다. 복리에서 시간이 차지하는 몫을 2부에서 보게 됩니다. 둘째, 시장이 비싸다고 느꼈을 때 잘되던 투자조합을 스스로 닫았습니다.
+
+투자조합의 성과(1957–1969년)는 보수를 떼기 전 연 29.5%, 투자자가 실제로 받은 수익은 약 연 24%였고, 같은 기간 다우지수는 연 7.4%였습니다. 13년 동안 손실을 낸 해가 없었습니다.
+
+첫 세금 신고 나이는 자료마다 13세와 14세로 갈립니다. 여기서는 버크셔 추모사를 따라 14세로 적었습니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="life2" lang="ko" data-transition="fade">
+<p class="kick">1부 · 사람</p>
+<h2>1970–2026, 버크셔를 키우다</h2>
+<div><div class="row"><p class="yr">1972</p><p>시즈캔디를 2,500만 달러에 인수. 좋은 사업에 값을 치르는 법을 배움</p></div><div class="row"><p class="yr">1988</p><p>코카콜라 주식을 사기 시작해 1994년까지 4억 주를 모음</p></div><div class="row"><p class="yr">1996</p><p>첫 주식 인연이 있던 게이코를 100% 자회사로 편입</p></div><div class="row"><p class="yr">2006</p><p>재산 대부분을 기부하겠다고 약속</p></div><div class="row"><p class="yr">2016</p><p>오래 피하던 기술 분야에서 애플을 매수</p></div><div class="row"><p class="yr">2019</p><p>일본 5대 종합상사 지분을 모으기 시작</p></div><div class="row"><p class="yr">2023</p><p>60년 넘은 동업자 찰리 멍거 별세</p></div><div class="row"><p class="yr">2025</p><p>5월에 은퇴를 발표하고 연말에 CEO에서 물러남</p></div></div>
+<p class="src">출처: 버크셔 2007·2022년 서한, 버크셔 추모사, Forbes 2026-01-21, Fortune 2026-11-16</p>
+
+</section>
+</div></div><details class="v-note"><summary>6장 설명 노트</summary><div>연표를 모두 읽지 말고 시즈캔디, 코카콜라, 애플 세 줄만 짚습니다. 세 건 모두 뒤에서 다시 나옵니다.
+
+수강생에게 물어볼 질문: "버핏이 가장 유명한 투자를 한 나이는 몇 살일까요?" 코카콜라를 사기 시작한 때가 58세 무렵, 애플을 산 때가 85세 무렵입니다.
+
+시즈캔디는 정확히는 버크셔가 지배하던 블루칩스탬프가 샀습니다. 일본 상사 투자는 2019년 7월에 시작해 2020년 8월, 버핏의 90세 생일에 맞춰 공개했습니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="teachers" lang="ko" data-transition="fade">
+<p class="kick">1부 · 사람</p>
+<h2>버핏을 바꾼 세 사람</h2>
+<div class="three"><div class="card" style="min-height:400px"><p class="tag">벤저민 그레이엄</p><h3 style="font-size:36px;margin-bottom:16px">“싸게 사라”</h3><p>사업 가치보다 훨씬 싼 주식을 사고, 틀릴 때를 대비해 여유를 둡니다.</p><p style="margin-top:16px">안전마진과 미스터 마켓이 여기서 나왔습니다.</p></div><div class="card" style="min-height:400px"><p class="tag">필립 피셔</p><h3 style="font-size:36px;margin-bottom:16px">“좋은 회사를 오래”</h3><p>숫자뿐 아니라 경영진, 제품, 고객을 직접 조사합니다.</p><p style="margin-top:16px">회사의 질을 보는 눈을 더했습니다.</p></div><div class="card" style="min-height:400px"><p class="tag">찰리 멍거</p><h3 style="font-size:36px;margin-bottom:16px">“훌륭한 회사를 적당한 값에”</h3><p>싼 회사만 찾는 습관을 버리게 했습니다.</p><p style="margin-top:16px">시즈캔디와 코카콜라 같은 투자로 이어졌습니다.</p></div></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">싼 물건을 찾아다니던 사람이, 좋은 물건을 제값에 사서 오래 쓰는 사람으로 바뀌었습니다.</p></div>
+<p class="src">출처: 버크셔 1989년 서한, 2026년 추수감사절 편지(GuruFocus 해설). 따옴표는 생각을 요약한 표현</p>
+
+</section>
+</div></div><details class="v-note"><summary>7장 설명 노트</summary><div>따옴표 안의 말은 세 사람의 생각을 짧게 풀어 쓴 요약이며, 실제 발언을 옮긴 것이 아닙니다.
+
+핵심은 변화입니다. 초기의 버핏은 한 모금 남은 담배꽁초처럼 싸기만 한 회사를 샀습니다. 1989년 서한에서 그는 이 방식이 어리석었다고 인정하고, 적당한 값에 훌륭한 회사를 사는 편이 훨씬 낫다고 썼습니다.
+
+마지막 추수감사절 편지(2026년 11월)에서도 버핏은 성공의 많은 부분을 그레이엄, 조 로젠필드, 톰 머피 같은 스승 덕분이라고 했습니다.
+
+토론 질문: "여러분의 투자 방식은 누구에게서 왔나요? 그 사람과 자금, 시간, 성격이 비슷한가요?"</div></details>
+<div class="v-wrap"><div class="v-in"><section id="growth" lang="ko" data-transition="fade">
+<p class="kick">2부 · 숫자</p>
+<h2>100달러가 610만 달러가 된 61년</h2>
+<div style="display:grid;grid-template-columns:1120px 1fr;gap:56px"><div style="position:relative;width:1120px;height:560px"><svg width="1120" height="560" viewBox="0 0 1120 560" style="position:absolute;left:0;top:0" aria-label="1964년 말 100달러가 2025년 말 버크셔에서는 약 610만 달러, 배당을 재투자한 S&amp;P 500에서는 약 4만 6천 달러가 된 로그 눈금 선 그래프"><path d="M120 500.0H1110" stroke="#C6D3C1" stroke-width="1.5" fill="none"/><path d="M120 404.0H1110" stroke="#C6D3C1" stroke-width="1.5" fill="none"/><path d="M120 308.0H1110" stroke="#C6D3C1" stroke-width="1.5" fill="none"/><path d="M120 212.0H1110" stroke="#C6D3C1" stroke-width="1.5" fill="none"/><path d="M120 116.0H1110" stroke="#C6D3C1" stroke-width="1.5" fill="none"/><path d="M120 20.0H1110" stroke="#C6D3C1" stroke-width="1.5" fill="none"/><path d="M120.0 500.0L136.2 496.0L152.5 501.2L168.7 490.0L184.9 485.6L201.1 489.3L217.4 487.7L233.6 482.0L249.8 474.8L266.1 481.5L282.3 494.3L298.5 481.1L314.8 472.2L331.0 475.4L347.2 472.9L363.4 465.9L379.7 454.2L395.9 456.4L412.1 448.3L428.4 439.8L444.6 437.4L460.8 425.9L477.0 418.8L493.3 416.7L509.5 410.3L525.7 398.9L542.0 400.2L558.2 389.1L574.4 386.0L590.7 382.0L606.9 381.5L623.1 368.2L639.3 359.5L655.6 347.5L671.8 337.0L688.0 329.1L704.3 333.1L720.5 338.3L736.7 348.8L753.0 338.2L769.2 333.9L785.4 331.9L801.6 325.8L817.9 323.6L834.1 342.8L850.3 333.0L866.6 327.2L882.8 326.3L899.0 320.1L915.2 308.4L931.5 303.1L947.7 302.5L963.9 297.8L980.2 289.5L996.4 291.4L1012.6 280.0L1028.9 273.0L1045.1 262.4L1061.3 270.8L1077.5 261.0L1093.8 251.7L1110.0 244.9" fill="none" stroke="#8A988D" stroke-width="5" stroke-linejoin="round"/><path d="M120.0 500.0L136.2 483.2L152.5 484.7L168.7 479.5L184.9 455.5L201.1 448.1L217.4 450.0L233.6 425.4L249.8 422.2L266.1 423.2L282.3 451.1L298.5 450.0L314.8 415.4L331.0 399.4L347.2 393.8L363.4 364.4L379.7 352.5L395.9 341.0L412.1 327.5L428.4 305.6L444.6 306.7L460.8 279.2L477.0 273.6L493.3 271.8L509.5 252.4L525.7 226.8L542.0 237.7L558.2 225.1L574.4 214.2L590.7 200.5L606.9 191.2L623.1 172.3L639.3 169.8L655.6 157.3L671.8 139.8L688.0 149.0L704.3 139.2L720.5 136.6L736.7 138.2L753.0 132.1L769.2 130.3L785.4 130.0L801.6 121.0L817.9 110.4L834.1 126.4L850.3 125.3L866.6 117.2L882.8 119.2L899.0 112.7L915.2 100.9L931.5 91.0L947.7 96.5L963.9 87.8L980.2 79.5L996.4 78.4L1012.6 74.0L1028.9 73.0L1045.1 62.2L1061.3 60.6L1077.5 54.5L1093.8 45.0L1110.0 40.7" fill="none" stroke="#17603F" stroke-width="7" stroke-linejoin="round"/></svg><p class="lab24" style="left:0;top:484px;width:104px;text-align:right">$100</p><p class="lab24" style="left:0;top:388px;width:104px;text-align:right">$1천</p><p class="lab24" style="left:0;top:292px;width:104px;text-align:right">$1만</p><p class="lab24" style="left:0;top:196px;width:104px;text-align:right">$10만</p><p class="lab24" style="left:0;top:100px;width:104px;text-align:right">$100만</p><p class="lab24" style="left:0;top:4px;width:104px;text-align:right">$1천만</p><p class="lab24" style="left:92px;top:516px">1964</p><p class="lab24" style="left:271px;top:516px">1975</p><p class="lab24" style="left:433px;top:516px">1985</p><p class="lab24" style="left:595px;top:516px">1995</p><p class="lab24" style="left:757px;top:516px">2005</p><p class="lab24" style="left:920px;top:516px">2015</p><p class="lab24" style="left:1058px;top:516px">2025</p><p class="lab24 g" style="left:331px;top:262px">버크셔</p><p class="lab24 b" style="left:769px;top:413px">S&amp;P 500 (배당 포함)</p></div><div><p class="kick">버크셔 주가</p><p class="num grn">연 19.7%</p><p style="margin-bottom:34px">1965–2025년<br>100달러 → 610만 달러</p><p class="kick" style="color:#3F5046">S&amp;P 500, 배당 포함</p><p class="num">연 10.5%</p><p>100달러 → 약 4만 6천 달러</p></div></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">수익률은 두 배가 안 되지만 결과는 132배입니다. 작은 차이가 61번 곱해졌기 때문입니다.</p></div>
+<p class="src">출처: 버크셔 2024년 서한의 연도별 표, 2025년 수치는 2025년 서한(FourWeekMBA·Dhan 인용). 세로축은 로그 눈금</p>
+
+</section>
+</div></div><details class="v-note"><summary>8장 설명 노트</summary><div>세로축은 한 칸 올라갈 때마다 10배가 되는 로그 눈금입니다. 처음 보는 수강생에게는 "기울기가 곧 수익률"이라고만 설명하면 됩니다.
+
+질문: "연 19.7%는 10.5%의 두 배가 안 되는데, 결과는 왜 130배 넘게 차이 날까요?" 매년 9.2%p의 차이가 61번 곱해졌기 때문입니다.
+
+시간의 몫도 짚어 주세요. 최종 금액의 99%는 버핏이 60세가 된 1990년 이후에 불어났습니다. 1990년 말 5만 4천 달러였던 돈이 610만 달러가 되었습니다. 수익률은 1990년 이전이 훨씬 높았지만, 금액은 뒤로 갈수록 커집니다.
+
+공식 수치는 2025년 연차보고서(에이블의 첫 서한)에 실린 버크셔 6,099,294%, S&P 500 46,061%입니다. 그래프는 연도별 수익률을 이어 그린 것이라 끝값이 버크셔는 0.2%, S&P 500은 1.5%쯤 다릅니다. 세금과 거래비용은 빠져 있습니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="decades" lang="ko" data-transition="fade">
+<p class="kick">2부 · 숫자</p>
+<h2>10년 단위로 나눠 본 연평균 수익률</h2>
+<div style="position:relative;width:1664px;height:530px"><div style="position:absolute;left:1180px;top:0;width:484px;height:48px;display:flex;gap:16px;align-items:center"><div style="width:28px;height:28px;background:#17603F"></div><p style="font-size:24px;margin-right:20px">버크셔</p><div style="width:28px;height:28px;background:#A9B6A8"></div><p style="font-size:24px">S&amp;P 500 (배당 포함)</p></div><div style="position:absolute;left:30px;top:328px;width:96px;height:112px;background:#17603F"></div><div style="position:absolute;left:134px;top:427px;width:96px;height:13px;background:#A9B6A8"></div><p class="lab24 g" style="left:30px;top:290px;width:96px;text-align:center">12.5%</p><p class="lab24 b" style="left:134px;top:389px;width:96px;text-align:center">1.4%</p><p class="lab24 b" style="left:20px;top:452px;width:220px;text-align:center">1965–74</p><p class="lab24" style="left:20px;top:486px;width:220px;text-align:center">차이 +11.1%p</p><div style="position:absolute;left:302px;top:67px;width:96px;height:373px;background:#17603F"></div><div style="position:absolute;left:406px;top:309px;width:96px;height:131px;background:#A9B6A8"></div><p class="lab24 g" style="left:302px;top:29px;width:96px;text-align:center">41.4%</p><p class="lab24 b" style="left:406px;top:271px;width:96px;text-align:center">14.6%</p><p class="lab24 b" style="left:292px;top:452px;width:220px;text-align:center">1975–84</p><p class="lab24" style="left:292px;top:486px;width:220px;text-align:center">차이 +26.8%p</p><div style="position:absolute;left:574px;top:153px;width:96px;height:287px;background:#17603F"></div><div style="position:absolute;left:678px;top:310px;width:96px;height:130px;background:#A9B6A8"></div><p class="lab24 g" style="left:574px;top:115px;width:96px;text-align:center">31.9%</p><p class="lab24 b" style="left:678px;top:272px;width:96px;text-align:center">14.4%</p><p class="lab24 b" style="left:564px;top:452px;width:220px;text-align:center">1985–94</p><p class="lab24" style="left:564px;top:486px;width:220px;text-align:center">차이 +17.5%p</p><div style="position:absolute;left:846px;top:299px;width:96px;height:141px;background:#17603F"></div><div style="position:absolute;left:950px;top:331px;width:96px;height:109px;background:#A9B6A8"></div><p class="lab24 g" style="left:846px;top:261px;width:96px;text-align:center">15.7%</p><p class="lab24 b" style="left:950px;top:293px;width:96px;text-align:center">12.1%</p><p class="lab24 b" style="left:836px;top:452px;width:220px;text-align:center">1995–04</p><p class="lab24" style="left:836px;top:486px;width:220px;text-align:center">차이 +3.6%p</p><div style="position:absolute;left:1118px;top:351px;width:96px;height:89px;background:#17603F"></div><div style="position:absolute;left:1222px;top:371px;width:96px;height:69px;background:#A9B6A8"></div><p class="lab24 g" style="left:1118px;top:313px;width:96px;text-align:center">9.9%</p><p class="lab24 b" style="left:1222px;top:333px;width:96px;text-align:center">7.7%</p><p class="lab24 b" style="left:1108px;top:452px;width:220px;text-align:center">2005–14</p><p class="lab24" style="left:1108px;top:486px;width:220px;text-align:center">차이 +2.2%p</p><div style="position:absolute;left:1390px;top:336px;width:96px;height:104px;background:#17603F"></div><div style="position:absolute;left:1494px;top:318px;width:96px;height:122px;background:#A9B6A8"></div><p class="lab24 g" style="left:1390px;top:298px;width:96px;text-align:center">11.6%</p><p class="lab24 b" style="left:1494px;top:280px;width:96px;text-align:center">13.5%</p><p class="lab24 b" style="left:1380px;top:452px;width:220px;text-align:center">2015–25</p><p class="lab24 w" style="left:1380px;top:486px;width:220px;text-align:center">차이 −1.9%p</p><div style="position:absolute;left:0;top:440px;width:1664px;height:2px;background:#14251D"></div></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">전설은 앞의 30년에 만들어졌습니다. 2005년부터 21년은 연 10.8% 대 10.7%로 지수와 거의 같습니다.</p></div>
+<p class="src">버크셔 2024년 서한의 연도별 표와 2025년 수치로 직접 계산. 마지막 구간은 11년</p>
+
+</section>
+</div></div><details class="v-note"><summary>9장 설명 노트</summary><div>이 강의에서 가장 중요한 그래프입니다. 3분 이상 쓰세요.
+
+연 19.7%라는 평균 뒤에 큰 차이가 숨어 있습니다. 초과수익은 1975–84년에 연 26.8%p까지 벌어졌다가 점점 줄었고, 2015–25년(11년)에는 지수에 1.9%p 뒤졌습니다.
+
+2005년부터 2025년까지 21년을 묶으면 버크셔 연 10.8%, S&P 500 연 10.7%로 사실상 같습니다. 직접 계산한 값이며 연도별 반올림 때문에 0.1%p 정도 오차가 있을 수 있습니다.
+
+왜 줄었을까요? 버핏 스스로 든 이유는 규모입니다. 굴리는 돈이 커지면 결과를 바꿀 만큼 큰 투자처가 드뭅니다. 에이블도 첫 서한에서 복리의 산수가 이제 불리하게 작용한다고 썼습니다. 다만 버크셔는 큰 현금을 쌓아 두고 덜 출렁이는 편이라, 수익률만으로 비교하면 불공평한 면도 있습니다.
+
+토론 질문: "2005년에 버크셔를 샀다면 지금 만족했을까요? 비교 기준은 무엇인가요?"</div></details>
+<div class="v-wrap"><div class="v-in"><section id="drops" lang="ko" data-transition="fade">
+<p class="kick">2부 · 숫자</p>
+<h2>버핏도 피하지 못한 하락</h2>
+<div style="display:grid;grid-template-columns:1080px 1fr;gap:56px"><div><table><tr><th style="width:26%">기간</th><th style="width:31%">고점 → 저점</th><th style="width:17%">하락률</th><th style="width:26%">본전까지 필요한 수익률</th></tr><tr><td>1973.3 – 1975.1</td><td>$93 → $38</td><td>−59.1%</td><td>+145%</td></tr><tr><td>1987.10</td><td>$4,250 → $2,675</td><td>−37.1%</td><td>+59%</td></tr><tr><td>1998.6 – 2000.3</td><td>$80,900 → $41,300</td><td>−48.9%</td><td>+96%</td></tr><tr><td>2008.9 – 2009.3</td><td>$147,000 → $72,400</td><td>−50.7%</td><td>+103%</td></tr></table><p class="small" style="margin-top:24px">회사 사업이 무너져서가 아니라, 시장 전체나 유행이 바뀌어 주가가 떨어진 때였습니다.</p></div><div class="card"><p class="num warn">21번</p><p>61년 중 S&amp;P 500에 진 해</p><p class="num warn" style="margin-top:26px">11번</p><p>61년 중 주가가 내린 해</p></div></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">버핏도 세 해에 한 번꼴로 시장에 졌고, 주가가 37–59% 떨어지는 일을 네 번 겪었습니다.</p></div>
+<p class="src">출처: 버크셔 2017년 서한(하락 네 번), 2024년 서한의 연도별 표로 직접 집계. 필요 수익률은 계산</p>
+
+</section>
+</div></div><details class="v-note"><summary>10장 설명 노트</summary><div>표의 네 번은 버핏이 2017년 서한에 직접 실은 것입니다. 그는 이 표를 빚을 내서 주식을 사면 안 되는 가장 강한 근거로 들었습니다. 18번 슬라이드에서 이어집니다.
+
+마지막 열은 트레이딩 노트 3강의 공식 D ÷ (1 − D)로 계산했습니다. 59.1%를 잃으면 145%를 벌어야 본전입니다.
+
+1998–2000년 하락이 특히 교육적입니다. 기술주 열풍 속에 버핏은 시대에 뒤처졌다는 말을 들었고, 1999년에 버크셔는 19.9% 내리고 지수는 21.0% 올랐습니다. 그 뒤 3년 동안 버크셔는 26.6%, 6.5%, −3.8%였고 지수는 −9.1%, −11.9%, −22.1%였습니다.
+
+질문: "1999년 말에 여러분은 버크셔를 계속 들고 있었을까요?"</div></details>
+<div class="v-wrap"><div class="v-in"><section id="business" lang="ko" data-transition="fade">
+<p class="kick">3부 · 원칙 1</p>
+<h2>주식은 사업의 일부다</h2>
+<p class="lead" style="margin-bottom:32px">주가를 맞히려 하지 않고, 그 가게를 통째로 산다면 얼마를 낼지 계산합니다.</p><div class="two" style="grid-template-columns:900px 1fr"><div><table><tr><th style="width:70%">동네 치킨집을 산다면</th><th style="width:30%">한 해 금액</th></tr><tr><td>장부에 적힌 이익</td><td>1억 원</td></tr><tr><td>+ 실제로 나가지 않은 비용(감가상각)</td><td>2천만 원</td></tr><tr><td>− 튀김기 교체 등 유지에 꼭 드는 돈</td><td>3천만 원</td></tr><tr><td><b>= 주인이 가져가는 돈(주주이익)</b></td><td><b>9천만 원</b></td></tr></table></div><div class="card"><p class="tag">가격을 대입하면</p><p class="num mid grn">9억에 사면 연 10%</p><p class="num mid" style="margin-top:14px">18억에 사면 연 5%</p><p style="margin-top:18px">같은 가게라도 얼마에 사느냐가 수익률을 정합니다. 여기에 앞으로 이익이 늘지 줄지를 더해 판단합니다.</p></div></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">주식을 사는 것은 가게의 작은 지분을 사는 것입니다. 가게 값을 모르면 주가가 싼지도 알 수 없습니다.</p></div>
+<p class="src">개념: 버크셔 1986년 서한 부록. 치킨집 숫자는 설명용</p>
+
+</section>
+</div></div><details class="v-note"><summary>11장 설명 노트</summary><div>숫자는 모두 설명용으로 만든 것입니다.
+
+주주이익(owner earnings)은 1986년 주주서한 부록에서 버핏이 제안한 개념입니다. 순이익에 감가상각 같은 비현금 비용을 더하고, 경쟁력과 판매량을 지키는 데 필요한 설비투자를 뺍니다. 마지막 항목은 재무제표에 그대로 나오지 않아 추정해야 하고, 버핏도 이 점을 인정했습니다.
+
+막히기 쉬운 부분: "감가상각은 왜 더하나요?" 튀김기를 3년 전에 이미 현금으로 샀고, 장부에는 비용을 나눠 적고 있을 뿐이라 올해 통장에서 나간 돈이 아니기 때문입니다.
+
+실습: 아는 가게 하나를 골라 같은 표를 채워 보게 하세요. 3분이면 됩니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="market" lang="ko" data-transition="fade">
+<p class="kick">3부 · 원칙 2</p>
+<h2>미스터 마켓, 매일 값을 부르는 동업자</h2>
+<p class="lead" style="margin-bottom:32px">내 몫의 가치가 100이라고 계산해 두었습니다. 기분 변화가 심한 동업자가 매일 다른 값을 부릅니다.</p><table><tr><th style="width:20%">동업자의 기분</th><th style="width:14%">부르는 값</th><th style="width:34%">휘둘리는 사람</th><th style="width:32%">버핏의 방식</th></tr><tr><td>겁에 질렸다</td><td>60</td><td>“무슨 일이 났나 보다” 하고 판다</td><td>사업이 그대로면 더 산다</td></tr><tr><td>평온하다</td><td>100</td><td>심심해서 사고판다</td><td>아무것도 하지 않는다</td></tr><tr><td>들떠 있다</td><td>160</td><td>“더 오르겠지” 하고 따라 산다</td><td>사지 않는다. 필요하면 판다</td></tr></table><p style="margin-top:28px">값을 부르는 것은 동업자의 일이고, 받아들일지는 내가 정합니다. 내일도 다시 와서 새 값을 부릅니다.</p>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">시장은 값을 알려 줄 뿐, 가치를 알려 주지 않습니다.</p></div>
+<p class="src">비유: 벤저민 그레이엄, 버크셔 1987년 서한에서 소개. 숫자는 설명용</p>
+
+</section>
+</div></div><details class="v-note"><summary>12장 설명 노트</summary><div>미스터 마켓은 그레이엄이 만든 비유이고, 버핏은 1987년 주주서한에서 길게 소개했습니다. 그해 10월에 블랙먼데이가 있었습니다. 60, 100, 160은 설명용 숫자입니다.
+
+핵심 조건을 꼭 짚으세요. "내 몫의 가치가 100"이라고 스스로 계산할 수 있어야 이 방법이 성립합니다. 계산이 없으면 60이 싼 것인지, 회사가 정말 나빠진 것인지 구분할 수 없습니다.
+
+트레이더 수강생이 많다면 여기서 차이를 미리 말해 둡니다. 추세를 따르는 매매에서는 가격이 곧 정보입니다. 버핏식에서는 가격이 정보가 아니라 제안입니다. 28번 슬라이드에서 다시 비교합니다.
+
+질문: "최근에 주가 때문에 마음이 흔들린 적이 있나요? 그때 사업에는 무슨 변화가 있었나요?"</div></details>
+<div class="v-wrap"><div class="v-in"><section id="margin" lang="ko" data-transition="fade">
+<p class="kick">3부 · 원칙 3</p>
+<h2>안전마진, 틀릴 때를 위한 여유</h2>
+<div style="display:grid;grid-template-columns:940px 1fr;gap:64px"><div style="position:relative;width:940px;height:460px"><div style="position:absolute;left:60px;top:100px;width:150px;height:300px;background:#A9B6A8"></div><p class="lab24 b" style="left:20px;top:62px;width:230px;text-align:center">100</p><p class="lab24" style="left:10px;top:412px;width:250px;text-align:center">내가 계산한 가치</p><div style="position:absolute;left:280px;top:160px;width:150px;height:240px;background:#14251D"></div><p class="lab24 b" style="left:240px;top:122px;width:230px;text-align:center">80</p><p class="lab24" style="left:230px;top:412px;width:250px;text-align:center">실제 가치</p><div style="position:absolute;left:540px;top:190px;width:150px;height:210px;background:#17603F"></div><p class="lab24 g" style="left:500px;top:152px;width:230px;text-align:center">70</p><p class="lab24" style="left:490px;top:412px;width:250px;text-align:center">싸게 산 값</p><div style="position:absolute;left:760px;top:100px;width:150px;height:300px;background:#B4470F"></div><p class="lab24 w" style="left:720px;top:62px;width:230px;text-align:center">100</p><p class="lab24" style="left:710px;top:412px;width:250px;text-align:center">제값에 산 값</p><div style="position:absolute;left:0;top:400px;width:940px;height:2px;background:#14251D"></div></div><div><div class="card" style="margin-bottom:28px"><p class="tag">70에 샀다면</p><p class="num grn">+14%</p><p>계산이 20% 틀렸는데도 이익입니다</p></div><div class="card"><p class="tag" style="color:#B4470F">100에 샀다면</p><p class="num warn">−20%</p><p>계산이 틀린 만큼 그대로 손실입니다</p></div></div></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">계산은 늘 조금씩 틀립니다. 싸게 사 두면 틀려도 버틸 수 있습니다.</p></div>
+<p class="src">숫자는 설명용. 개념: 벤저민 그레이엄 『현명한 투자자』</p>
+
+</section>
+</div></div><details class="v-note"><summary>13장 설명 노트</summary><div>예시 계산: 가치를 100으로 추정했지만 실제로는 80이었다고 합시다. 70에 샀다면 80 ÷ 70 − 1 = 14.3% 이익이고, 100에 샀다면 80 ÷ 100 − 1 = 20% 손실입니다.
+
+그레이엄은 다리를 놓을 때의 여유에 비유했습니다. 3만 파운드를 견디는 다리를 만들어 1만 파운드 트럭만 지나가게 하는 것입니다.
+
+안전마진과 손절의 공통점은 "내가 틀릴 수 있다"는 전제입니다. 버핏식은 사기 전에 여유를 두고, 트레이딩에서는 산 뒤에 손실 한도를 둡니다. 트레이딩 노트 1강의 위험 예산과 연결해 설명하면 좋습니다.
+
+주의: 싼 가격이 곧 안전마진은 아닙니다. 가치가 계속 줄어드는 사업이라면 70도 비쌀 수 있습니다. 21번 슬라이드의 버크셔 섬유 사업이 그 예입니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="circle" lang="ko" data-transition="fade">
+<p class="kick">3부 · 원칙 4</p>
+<h2>능력 범위, 아는 것의 경계선</h2>
+<div class="three"><div class="card" style="min-height:330px"><p class="tag">안다</p><h3 style="font-size:36px;margin-bottom:14px">계산한다</h3><p>10년 뒤에도 무엇으로 돈을 벌지 두 문장으로 쓸 수 있는 회사입니다. 이제 값을 따집니다.</p></div><div class="card" style="min-height:330px"><p class="tag">애매하다</p><h3 style="font-size:36px;margin-bottom:14px">공부하거나 넘긴다</h3><p>사업은 알겠는데 경쟁이나 기술 변화가 짐작되지 않는 회사입니다.</p></div><div class="card" style="min-height:330px"><p class="tag" style="color:#B4470F">모른다</p><h3 style="font-size:36px;margin-bottom:14px">넘긴다</h3><p>남이 좋다고 해서 관심이 생긴 회사입니다. 좋은 회사여도 내 투자처는 아닙니다.</p></div></div><p style="margin-top:32px">버핏은 1996년 서한에서 범위가 얼마나 넓은지보다 <b>경계가 어디인지 아는 것</b>이 중요하다고 했습니다. 기술 기업을 오래 피하던 그가 애플을 산 것도, 소비자가 떠나지 않는 제품으로 이해한 뒤였습니다.</p>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">다 알 필요는 없습니다. 모르는 것을 모른다고 표시할 수 있으면 됩니다.</p></div>
+<p class="src">출처: 버크셔 1996·1989년 서한. 두 문장 기준은 강의용으로 만든 것</p>
+
+</section>
+</div></div><details class="v-note"><summary>14장 설명 노트</summary><div>세 칸 분류는 버핏이 책상에 두었다는 '너무 어려움' 상자 이야기를 강의용으로 바꾼 것입니다. 두 문장 시험은 제가 만든 실습용 기준입니다.
+
+실습(5분): 수강생이 가진 종목 세 개를 적고 세 칸에 나눠 넣게 합니다. '안다'에 넣은 종목은 옆 사람에게 두 문장으로 설명하게 하세요. 막히면 '애매하다'로 옮깁니다.
+
+자주 나오는 질문: "그러면 평생 새로운 분야에는 투자하지 말라는 건가요?" 아닙니다. 범위는 공부로 넓어집니다. 다만 넓히기 전에 먼저 사지는 않는다는 뜻입니다.
+
+1989년 서한의 표현도 함께 소개할 수 있습니다. 어려운 문제를 푸는 것보다 쉬운 문제를 고르는 쪽이 성과가 좋았다는 내용입니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="moat" lang="ko" data-transition="fade">
+<p class="kick">3부 · 원칙 5</p>
+<h2>경제적 해자와 세 종류의 사업</h2>
+<table><tr><th style="width:18%">버핏의 분류</th><th style="width:20%">예</th><th style="width:30%">더 넣은 돈</th><th style="width:32%">벌어들인 돈</th></tr><tr><td><b>훌륭한 사업</b></td><td>시즈캔디</td><td>35년 동안 3,200만 달러</td><td>세전이익 누계 13억 5천만 달러</td></tr><tr><td><b>괜찮은 사업</b></td><td>플라이트세이프티</td><td>1996년 이후 5억 900만 달러</td><td>2007년 한 해 세전이익 2억 7천만 달러</td></tr><tr><td><b>끔찍한 사업</b></td><td>항공사</td><td>성장할수록 계속 필요</td><td>투자자에게 남은 것이 거의 없음</td></tr></table><div class="two" style="margin-top:36px"><div class="card"><p class="tag">해자가 생기는 곳</p><p>남보다 싸게 만드는 능력, 세계적으로 통하는 브랜드</p></div><div class="card"><p class="tag">해자가 아닌 것</p><p>뛰어난 경영자 한 사람, 요즘 유행, 빠른 성장 자체</p></div></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">시즈캔디는 35년 동안 1달러를 더 넣어 약 42달러를 벌었습니다. 해자가 있으면 적은 돈으로도 자랍니다.</p></div>
+<p class="src">출처: 버크셔 2007년 서한</p>
+
+</section>
+</div></div><details class="v-note"><summary>15장 설명 노트</summary><div>2007년 서한의 Great, Good, Gruesome 분류입니다.
+
+시즈캔디: 1972년 2,500만 달러에 샀을 때 매출 3천만 달러, 세전이익은 500만 달러가 안 됐고 필요한 자본은 800만 달러였습니다. 2007년에는 매출 3억 8,300만 달러, 세전이익 8,200만 달러인데 필요한 자본은 4천만 달러였습니다. 35년 동안 1달러를 더 넣어 약 42달러를 번 셈입니다(13억 5천만 ÷ 3,200만).
+
+플라이트세이프티는 조종사 훈련 회사입니다. 많이 벌지만 비행 시뮬레이터에 계속 큰돈이 들어갑니다. 버핏은 좋은 사업이지만 시즈캔디와는 거리가 멀다고 했습니다.
+
+항공사는 성장 산업인데도 주주에게 남는 것이 적었다는 예입니다. 버핏 자신도 1989년 US에어 우선주를 샀다가 고생했습니다.
+
+"해자가 아닌 것" 중 경영자 부분은 2007년 서한에 나오는 생각입니다. 스타 한 명에게 기대는 사업은 그 사람이 떠나면 우위도 사라집니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="time" lang="ko" data-transition="fade">
+<p class="kick">3부 · 원칙 6</p>
+<h2>좋은 사업의 친구는 시간</h2>
+<div style="display:grid;grid-template-columns:960px 1fr;gap:56px"><div style="position:relative;width:960px;height:500px"><p class="lab24 b" style="left:0;top:0;font-size:28px">원금 13억 달러에 대한 한 해 배당 비율</p><p class="lab24 b" style="left:0;top:68px;width:300px">코카콜라 1994</p><div style="position:absolute;left:310px;top:60px;width:58px;height:48px;background:#A9B6A8"></div><p class="lab24 b" style="left:380px;top:68px">5.8%</p><p class="lab24 b" style="left:0;top:124px;width:300px">코카콜라 2022</p><div style="position:absolute;left:310px;top:116px;width:542px;height:48px;background:#17603F"></div><p class="lab24 b" style="left:864px;top:124px">54%</p><p class="lab24 b" style="left:0;top:212px;width:300px">아멕스 1995</p><div style="position:absolute;left:310px;top:204px;width:32px;height:48px;background:#A9B6A8"></div><p class="lab24 b" style="left:354px;top:212px">3.2%</p><p class="lab24 b" style="left:0;top:268px;width:300px">아멕스 2022</p><div style="position:absolute;left:310px;top:260px;width:232px;height:48px;background:#17603F"></div><p class="lab24 b" style="left:554px;top:268px">23%</p><p class="lab24 b" style="left:0;top:356px;width:300px">30년 채권이었다면</p><div style="position:absolute;left:310px;top:348px;width:62px;height:48px;background:#B4470F"></div><p class="lab24 b" style="left:384px;top:356px">6.2%에서 그대로</p><p class="lab24" style="left:0;top:430px">배당금: 코카콜라 7,500만 → 7억 400만 달러, 아멕스 4,100만 → 3억 200만 달러</p></div><div><div class="card" style="margin-bottom:24px"><p class="tag">코카콜라</p><p class="num mid">13억 → 250억</p><p>1994년까지 산 값과 2022년 말 가치(달러)</p></div><div class="card"><p class="tag">아메리칸익스프레스</p><p class="num mid">13억 → 220억</p><p>1995년까지 산 값과 2022년 말 가치(달러)</p></div></div></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">2022년 코카콜라 배당은 처음 투자한 원금의 절반이 넘었습니다. 28년 동안 한 일은 팔지 않은 것뿐입니다.</p></div>
+<p class="src">출처: 버크셔 2022년 서한. 비율은 배당금 ÷ 매수 원금 13억 달러로 계산</p>
+
+</section>
+</div></div><details class="v-note"><summary>16장 설명 노트</summary><div>2022년 서한의 "비결" 부분입니다. 두 회사 모두 1990년대 중반까지 각각 13억 달러에 샀고, 그 뒤 거의 손대지 않았습니다.
+
+비율은 직접 계산했습니다. 코카콜라 7,500만 ÷ 13억 = 5.8%, 7억 400만 ÷ 13억 = 54.2%. 아멕스 4,100만 ÷ 13억 = 3.2%, 3억 200만 ÷ 13억 = 23.2%. 채권은 해마다 약 8천만 달러로 6.2%입니다.
+
+주의할 점: 주가 상승률만 보면 코카콜라 13억 → 250억 달러는 28년 동안 연 11% 정도로, 엄청난 수익률은 아닙니다. 놀라운 것은 아무 일도 하지 않고 배당이 계속 늘었다는 점입니다. 그리고 이 두 회사는 성공한 사례라서 고른 것입니다. 오래 들고 있었지만 부진했던 회사도 있습니다.
+
+1989년 서한의 한 문장이 이 슬라이드의 제목입니다. 시간은 훌륭한 사업의 친구이고 평범한 사업의 적이라는 뜻입니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="focus" lang="ko" data-transition="fade">
+<p class="kick">3부 · 원칙 7</p>
+<h2>몇 번의 큰 결정에 집중하기</h2>
+<div style="display:grid;grid-template-columns:1000px 1fr;gap:64px"><div style="position:relative;width:1000px;height:510px"><p class="lab24 b" style="left:0;top:3px;width:260px">애플</p><div style="position:absolute;left:270px;top:0px;width:600px;height:38px;background:#17603F"></div><p class="lab24 b" style="left:882px;top:3px">25.0%</p><p class="lab24 b" style="left:0;top:54px;width:260px">아메리칸익스프레스</p><div style="position:absolute;left:270px;top:51px;width:365px;height:38px;background:#17603F"></div><p class="lab24 b" style="left:647px;top:54px">15.2%</p><p class="lab24 b" style="left:0;top:105px;width:260px">알파벳</p><div style="position:absolute;left:270px;top:102px;width:288px;height:38px;background:#17603F"></div><p class="lab24 b" style="left:570px;top:105px">12.0%</p><p class="lab24 b" style="left:0;top:156px;width:260px">코카콜라</p><div style="position:absolute;left:270px;top:153px;width:271px;height:38px;background:#17603F"></div><p class="lab24 b" style="left:553px;top:156px">11.3%</p><p class="lab24 b" style="left:0;top:207px;width:260px">뱅크오브아메리카</p><div style="position:absolute;left:270px;top:204px;width:197px;height:38px;background:#17603F"></div><p class="lab24 b" style="left:479px;top:207px">8.2%</p><p class="lab24 " style="left:0;top:258px;width:260px">셰브론</p><div style="position:absolute;left:270px;top:255px;width:137px;height:38px;background:#A9B6A8"></div><p class="lab24 " style="left:419px;top:258px">5.7%</p><p class="lab24 " style="left:0;top:309px;width:260px">옥시덴털</p><div style="position:absolute;left:270px;top:306px;width:115px;height:38px;background:#A9B6A8"></div><p class="lab24 " style="left:397px;top:309px">4.8%</p><p class="lab24 " style="left:0;top:360px;width:260px">무디스</p><div style="position:absolute;left:270px;top:357px;width:89px;height:38px;background:#A9B6A8"></div><p class="lab24 " style="left:371px;top:360px">3.7%</p><p class="lab24 " style="left:0;top:411px;width:260px">처브</p><div style="position:absolute;left:270px;top:408px;width:89px;height:38px;background:#A9B6A8"></div><p class="lab24 " style="left:371px;top:411px">3.7%</p><p class="lab24 " style="left:0;top:462px;width:260px">크래프트하인즈</p><div style="position:absolute;left:270px;top:459px;width:58px;height:38px;background:#A9B6A8"></div><p class="lab24 " style="left:340px;top:462px">2.4%</p></div><div><p class="num grn">72%</p><p style="margin-bottom:34px">버크셔가 신고한 미국 주식 30개 가운데 상위 5개의 비중</p><p class="num">약 12번</p><p>58년 성적을 만든 “정말 좋은 결정”의 수. 버핏은 5년에 한 번꼴이었다고 했습니다</p></div></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">모든 결정이 좋을 필요는 없습니다. 드문 기회에 크게, 나머지 시간에는 가만히 있었습니다.</p></div>
+<p class="src">출처: 2026년 9월 30일 기준 13F(The Acquirer’s Multiple 정리), 버크셔 2022년 서한</p>
+
+</section>
+</div></div><details class="v-note"><summary>17장 설명 노트</summary><div>막대는 2026년 9월 30일 기준 13F 보고서의 비중입니다. 합계 3,042억 달러, 30개 종목이고 상위 5개를 더하면 71.7%입니다. 일본 상사처럼 미국 밖에 상장된 주식과 통째로 소유한 자회사는 빠져 있습니다. 이 시점의 운용 책임자는 에이블이지만, 상위 종목은 대부분 버핏 때 산 것입니다.
+
+"약 12번"은 2022년 서한의 표현입니다. 버핏은 자본 배분 결정 대부분이 그저 그런 수준이었다고도 썼습니다. 대부분의 결정이 평범해도 몇 번의 큰 성공을 오래 들고 가면 된다는 뜻입니다.
+
+중요한 반론을 함께 말해 주세요. 집중은 분석이 맞을 때만 약이 됩니다. 버핏도 대부분의 사람에게는 종목 집중이 아니라 비용이 싼 지수펀드를 권했습니다. 24번 슬라이드의 내기가 그 이야기입니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="debt" class="dark" lang="ko" data-transition="fade">
+<p class="kick">3부 · 원칙 8</p>
+<h2>빚이 있으면 반토막은 끝이 된다</h2>
+<div style="display:grid;grid-template-columns:980px 1fr;gap:64px"><div style="position:relative;width:980px;height:470px"><div style="position:absolute;left:60px;top:40px;width:200px;height:320px;background:#47614F"></div><p class="lab24" style="left:10px;top:-2px;width:300px;text-align:center;color:#F3F6F0;font-weight:600;font-size:28px">100</p><p class="lab24" style="left:10px;top:374px;width:300px;text-align:center;color:#D5E2D8">시작</p><div style="position:absolute;left:380px;top:202px;width:200px;height:158px;background:#BFE3C9"></div><p class="lab24" style="left:330px;top:160px;width:300px;text-align:center;color:#F3F6F0;font-weight:600;font-size:28px">49.3</p><p class="lab24" style="left:330px;top:374px;width:300px;text-align:center;color:#D5E2D8">빚 없이 50.7% 하락</p><div style="position:absolute;left:700px;top:357px;width:200px;height:3px;background:#F2A65A"></div><p class="lab24" style="left:650px;top:315px;width:300px;text-align:center;color:#F3F6F0;font-weight:600;font-size:28px">0</p><p class="lab24" style="left:650px;top:374px;width:300px;text-align:center;color:#D5E2D8">내 돈만큼 빌려서 50.7% 하락</p><div style="position:absolute;left:0;top:360px;width:980px;height:2px;background:#D5E2D8"></div><p class="lab24" style="left:0;top:424px;color:#A9BDAF">버크셔가 2008–2009년에 실제로 겪은 하락률을 넣은 계산</p></div><div><p class="lead" style="margin-bottom:28px">버핏은 네 번의 급락 표를 보여 주며, 빌린 돈으로 주식을 사지 말아야 할 가장 강한 근거라고 했습니다.</p><p>빌린 돈이 있으면 회복할 때까지 기다릴 수 없습니다. 당장 강제로 팔리지 않더라도, 불안한 마음은 좋은 결정을 내리지 못합니다.</p></div></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">살아남아야 회복도 할 수 있습니다. 빚은 기다릴 권리를 빼앗습니다.</p></div>
+<p class="src">출처: 버크셔 2017년 서한. 막대는 이자를 뺀 단순 계산</p>
+
+</section>
+</div></div><details class="v-note"><summary>18장 설명 노트</summary><div>계산: 내 돈 100과 빌린 돈 100으로 200어치를 샀다고 합시다. 50.7% 떨어지면 98.6이 남고, 빚 100을 갚으면 −1.4입니다. 실제로는 그 전에 증권사가 강제로 팔기 때문에 회복할 기회도 없습니다. 이자는 뺐습니다.
+
+같은 주식, 같은 하락, 같은 회복인데 한 사람은 본전을 되찾고 한 사람은 퇴장합니다. 버크셔는 2009년 3월 저점 이후 다시 올랐습니다.
+
+1989년 서한의 문장도 좋습니다. 99%의 확률로 좋은 결과가 나와도 1%의 확률로 파산할 수 있다면 하지 않겠다는 내용입니다.
+
+예고: "그런데 버크셔도 남의 돈을 썼습니다." 22번 슬라이드에서 무엇이 달랐는지 봅니다.
+
+여기까지가 3부입니다. 쉬는 시간을 넣기 좋습니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="apple" lang="ko" data-transition="fade">
+<p class="kick">4부 · 사례</p>
+<h2>애플, 85세에 시작한 투자</h2>
+<div style="display:grid;grid-template-columns:760px 1fr;gap:72px"><div style="position:relative;width:760px;height:460px"><div style="position:absolute;left:130px;top:365px;width:170px;height:35px;background:#A9B6A8"></div><p class="lab24 b" style="left:70px;top:325px;width:290px;text-align:center;font-size:28px">63억 달러</p><p class="lab24" style="left:70px;top:412px;width:290px;text-align:center">남은 주식의 매수 원가</p><div style="position:absolute;left:460px;top:54px;width:170px;height:346px;background:#17603F"></div><p class="lab24 g" style="left:400px;top:14px;width:290px;text-align:center;font-size:28px">620억 달러</p><p class="lab24" style="left:400px;top:412px;width:290px;text-align:center">2025년 말 가치</p><div style="position:absolute;left:0;top:400px;width:760px;height:2px;background:#14251D"></div></div><div><div><div class="row"><p class="yr">2016</p><p>약 10억 달러어치로 시작. 기술이 아니라 사람들이 놓지 않는 소비재로 봄</p></div><div class="row"><p class="yr">이후</p><p>버크셔에서 가장 큰 보유 종목이 됨. 그 뒤 많은 양을 팔아 이익을 확정</p></div><div class="row"><p class="yr">2026</p><p>2억 2,792만 주를 그대로 보유. 9월 말 759억 달러로 신고 주식의 25%</p></div></div><p style="margin-top:26px">버핏은 2026년 3월, 애플을 <b>너무 일찍 팔았다</b>고 말했습니다.</p></div></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">사람들이 아이폰을 다른 전화기로 잘 바꾸지 않는다는 점을 봤습니다.</p></div>
+<p class="src">출처: 버크셔 2025년 서한(FourWeekMBA 인용), 13F 2026-09-30, Evolve Financial 2026-10</p>
+
+</section>
+</div></div><details class="v-note"><summary>19장 설명 노트</summary><div>남아 있는 애플 주식의 매수 원가는 62억 5,500만 달러, 2025년 말 가치는 619억 6,200만 달러로 9.9배입니다. 이미 판 주식에서 난 이익은 여기 들어 있지 않습니다.
+
+이 사례에서 배울 점 두 가지입니다.
+첫째, 능력 범위는 넓힐 수 있습니다. 버핏은 반도체나 운영체제를 분석한 것이 아니라 고객이 얼마나 떠나지 않는지를 봤습니다.
+둘째, 잘 산 사람도 파는 시점은 어렵습니다. 크게 성공한 투자에서도 스스로 일찍 팔았다고 했습니다.
+
+9.9배라는 숫자를 볼 때 주의할 점이 있습니다. 주식을 팔 때 어떤 원가의 주식부터 판 것으로 계산하느냐에 따라 남은 주식의 원가가 달라집니다. 전체 애플 투자의 수익률로 읽으면 안 됩니다.
+
+연도 확인: 버핏의 85세 생일은 2015년 8월이고, 첫 매수는 2016년 초로 알려져 있습니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="japan" lang="ko" data-transition="fade">
+<p class="kick">4부 · 사례</p>
+<h2>일본 5대 상사, 싸게 빌려 배당 받기</h2>
+<div class="three"><div class="card" style="min-height:220px"><p class="tag">1단계</p><h3>엔화로 돈을 빌린다</h3><p>일본에서 낮은 금리로 엔화 채권을 발행했습니다.</p></div><div class="card" style="min-height:220px"><p class="tag">2단계</p><h3>다섯 회사를 고루 산다</h3><p>미쓰비시상사, 이토추상사, 미쓰이물산, 마루베니, 스미토모상사</p></div><div class="card" style="min-height:220px"><p class="tag">3단계</p><h3>배당으로 이자를 낸다</h3><p>2025년 배당 8억 6,200만 달러. 매수 원가의 5.6%입니다.</p></div></div><div class="three" style="margin-top:36px"><div><p class="num mid">154억 달러</p><p>2025년 말까지 산 값</p></div><div><p class="num mid grn">354억 달러</p><p>2025년 말 가치</p></div><div><p class="num mid grn">+130%</p><p>배당을 빼고 본 평가이익</p></div></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">이자보다 배당이 많은 회사를, 그 나라 돈으로 싸게 빌려서 샀습니다.</p></div>
+<p class="src">출처: CNBC 2026-12-02(Pluang 인용), Forbes 2026-01-21, Gokhshtein 2026-09-02</p>
+
+</section>
+</div></div><details class="v-note"><summary>20장 설명 노트</summary><div>2019년 7월부터 사기 시작했고 2020년 8월에 공개했습니다. 2026년에는 다섯 회사 모두에서 지분이 10%를 넘었습니다.
+
+계산: 353억 7천만 ÷ 153억 8천만 − 1 = 130%, 8억 6,200만 ÷ 153억 8천만 = 5.6%.
+
+왜 엔화로 빌렸을까요? 자산과 빚이 같은 통화이면, 엔화 가치가 떨어져 주식의 달러 가치가 줄어도 갚을 빚의 달러 가치도 함께 줄어듭니다. 환율 걱정을 덜어 낸 구조입니다.
+
+앞의 "빚을 피하라"와 모순 아니냐는 질문이 꼭 나옵니다. 차이는 셋입니다. 만기가 길고 금리가 정해진 채권이라 갑자기 갚으라는 요구가 없고, 배당이 이자보다 많으며, 버크셔에는 갚을 현금이 충분합니다. 개인이 신용으로 주식을 사는 것과는 조건이 전혀 다릅니다. 다음 부의 플로트와 이어지는 이야기입니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="mistakes" lang="ko" data-transition="fade">
+<p class="kick">4부 · 실수</p>
+<h2>버핏이 직접 적은 실수 다섯 가지</h2>
+<table><tr><th style="width:12%">언제</th><th style="width:31%">결정</th><th style="width:29%">결과</th><th style="width:28%">배운 것</th></tr><tr><td>1960년대</td><td>값이 싸서 섬유회사 버크셔를 인수</td><td>사업은 끝내 살아나지 못함</td><td>싼 값이 나쁜 사업을 고치지 못한다</td></tr><tr><td>1960년대</td><td>호크실드콘 백화점을 장부가보다 싸게 매수</td><td>3년 뒤 산 값 정도에 매각</td><td>적당한 값의 훌륭한 회사가 낫다</td></tr><tr><td>1970년대 초</td><td>NBC 방송국을 3,500만 달러에 살 기회를 거절</td><td>2007년 가치 약 8억 달러</td><td>놓친 기회도 실수다</td></tr><tr><td>1989</td><td>US에어 우선주 매수</td><td>1998년에 이익을 내고 팔았지만 회사는 그 뒤 두 번 파산</td><td>성장해도 돈이 안 남는 업종이 있다</td></tr><tr><td>1993</td><td>덱스터슈즈를 버크셔 주식으로 인수</td><td>회사 가치는 0, 실제 비용은 35억 달러</td><td>좋은 주식을 내주고 나쁜 회사를 사지 않는다</td></tr></table>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">버핏도 크게 틀렸습니다. 그리고 틀린 일을 숨기지 않고 주주에게 적어 보냈습니다.</p></div>
+<p class="src">출처: 버크셔 1989년·2007년·2024년 서한</p>
+
+</section>
+</div></div><details class="v-note"><summary>21장 설명 노트</summary><div>1989년 서한의 "첫 25년의 실수"와 2007년 서한에서 뽑았습니다. 다섯 건만 고른 것이고 서한에는 더 많습니다.
+
+덱스터슈즈가 가장 비싼 교훈입니다. 1993년 4억 3,300만 달러를 현금이 아니라 버크셔 A주 25,203주로 냈습니다. 신발 회사의 우위는 몇 년 만에 사라졌고, 내준 주식의 가치는 2007년 기준 35억 달러였습니다. 버핏은 회사의 1.6%를 공짜로 준 셈이라고 했습니다. 지금 주가로 계산하면 훨씬 더 커집니다.
+
+2024년 서한에서 버핏은 2019–2023년 서한에 "실수"나 "잘못"이라는 단어를 16번 썼다고 세어 보였습니다. 그가 더 큰 잘못으로 꼽은 것은 실수를 고치지 않고 미루는 일이었습니다.
+
+실습: 자신의 투자 실수 하나를 골라 이 표의 네 칸으로 적어 보게 하세요. 트레이딩 노트 8강의 매매일지와 같은 형식입니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="float" lang="ko" data-transition="fade">
+<p class="kick">5부 · 검증</p>
+<h2>플로트, 버크셔의 숨은 엔진</h2>
+<div style="display:grid;grid-template-columns:1fr 80px 1fr 80px 1fr;gap:16px;align-items:center"><div class="card" style="min-height:200px"><h3>보험료를 먼저 받는다</h3><p>사고는 나중에 나거나 나지 않습니다</p></div><x-shape kind="arrow-right" style="width:80px;height:40px;background:#17603F"></x-shape><div class="card" style="min-height:200px"><h3>맡아 둔 돈이 쌓인다</h3><p>2026년 9월 말 1,785억 달러</p></div><x-shape kind="arrow-right" style="width:80px;height:40px;background:#17603F"></x-shape><div class="card" style="min-height:200px"><h3>그 돈으로 투자한다</h3><p>주식, 국채, 회사 인수</p></div></div><div style="margin-top:32px"><table><tr><th style="width:28%"></th><th style="width:34%">개인의 신용 거래</th><th style="width:38%">버크셔의 플로트</th></tr><tr><td>갑자기 갚으라고 할 수 있나</td><td>주가가 떨어지면 강제로 팔린다</td><td>한꺼번에 요구받는 일이 드물다</td></tr><tr><td>비용</td><td>이자를 낸다</td><td>보험 영업이 흑자면 비용이 0보다 작다</td></tr><tr><td>주가가 반토막 나면</td><td>18번 슬라이드처럼 끝날 수 있다</td><td>기다릴 수 있다</td></tr></table></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">버핏이 멀리한 것은 급하게 갚아야 하는 빚이었습니다. 급하지 않은 남의 돈은 적극적으로 썼습니다.</p></div>
+<p class="src">출처: SEC-API 2026년 3분기 분석(플로트), Frazzini 외 2018(레버리지 추정)</p>
+
+</section>
+</div></div><details class="v-note"><summary>22장 설명 노트</summary><div>18번에서 예고한 질문의 답입니다. 버핏은 빚을 싫어했지만 남의 돈을 쓰지 않은 것은 아닙니다. 연구자들은 버크셔의 레버리지를 평균 1.7배로 추정했습니다.
+
+차이는 돈의 성격입니다. 플로트는 언젠가 보험금으로 나가지만, 새 보험료가 계속 들어와 전체 규모는 유지되거나 늘어납니다. 보험 영업에서 손해만 보지 않으면 공짜로, 때로는 돈을 받으면서 빌린 것과 같습니다.
+
+위험이 없는 것은 아닙니다. 대형 재해가 겹치면 큰돈이 한꺼번에 나갑니다. 버크셔가 현금을 수천억 달러 쌓아 두는 까닭 중 하나입니다.
+
+개인에게 주는 결론은 "나도 레버리지를 쓰자"가 아니라 "내게는 이런 돈이 없다"입니다. 25번 슬라이드로 이어집니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="alpha" lang="ko" data-transition="fade">
+<p class="kick">5부 · 검증</p>
+<h2>논문이 분해한 버핏의 수익</h2>
+<div style="display:grid;grid-template-columns:620px 1fr;gap:72px"><div style="position:relative;width:620px;height:460px"><div style="position:absolute;left:90px;top:90px;width:170px;height:310px;background:#17603F"></div><p class="lab24 g" style="left:30px;top:50px;width:290px;text-align:center;font-size:28px">0.79</p><p class="lab24" style="left:30px;top:412px;width:290px;text-align:center">버크셔</p><div style="position:absolute;left:370px;top:208px;width:170px;height:192px;background:#A9B6A8"></div><p class="lab24 b" style="left:310px;top:168px;width:290px;text-align:center;font-size:28px">0.49</p><p class="lab24" style="left:310px;top:412px;width:290px;text-align:center">미국 주식시장</p><div style="position:absolute;left:0;top:400px;width:620px;height:2px;background:#14251D"></div><p class="lab24 b" style="left:0;top:-8px">샤프 지수, 1976–2017</p></div><div><p class="lead" style="margin-bottom:26px">연구진은 성과의 상당 부분이 세 가지 성질의 주식에 레버리지를 더한 결과라고 설명했습니다.</p><div class="three" style="gap:20px"><div class="card"><h3>싸다</h3><p>가치에 비해 낮은 값</p></div><div class="card"><h3>안전하다</h3><p>덜 출렁이는 주식</p></div><div class="card"><h3>질이 좋다</h3><p>꾸준히 버는 회사</p></div></div><p style="margin-top:28px">여기에 평균 <b>1.7배</b> 레버리지가 더해졌습니다. 논문의 결론은 운도 마법도 아니라는 것입니다.</p></div></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">싸고 튼튼한 주식을, 안정적으로 빌린 돈으로, 아주 오래 들고 있었습니다.</p></div>
+<p class="src">출처: Frazzini·Kabiller·Pedersen, Buffett’s Alpha, Financial Analysts Journal 74(4), 2018</p>
+
+</section>
+</div></div><details class="v-note"><summary>23장 설명 노트</summary><div>Frazzini, Kabiller, Pedersen의 "Buffett's Alpha"(Financial Analysts Journal, 2018)입니다. 기간은 1976년부터 2017년까지로, 무위험 수익을 넘는 초과수익이 연 18.6%, 변동성이 23.5%였습니다. 18.6 ÷ 23.5 = 0.79입니다. 시장은 0.49입니다.
+
+숫자를 읽는 법: 샤프 지수 0.79는 40년 이상 거래된 미국 주식과 펀드 가운데 가장 높은 수준입니다. 그런데 "놀라울 만큼 높은" 숫자는 아닙니다. 버크셔도 시장보다 더 출렁였고, 그만큼 견뎌야 했습니다.
+
+알파의 뜻이 어려우면 이렇게 설명하세요. "남들도 따라 할 수 있는 규칙으로 설명되지 않고 남는 실력"입니다. 이 논문은 저위험과 우량 요인을 넣으면 그 남는 부분이 통계적으로 뚜렷하지 않다고 했습니다.
+
+균형 잡힌 해석: 규칙이 논문으로 정리되기 수십 년 전에 버핏은 이미 그렇게 투자했고, 큰 하락에서도 그만두지 않았습니다. 규칙을 아는 것과 40년 동안 지키는 것은 다른 능력입니다. 저자들은 이런 요인에 투자하는 운용사 AQR 소속이거나 관련이 있다는 점도 알려 주세요.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="bet" lang="ko" data-transition="fade">
+<p class="kick">5부 · 검증</p>
+<h2>10년 내기, 지수펀드 대 헤지펀드</h2>
+<div style="display:grid;grid-template-columns:1120px 1fr;gap:48px"><div style="position:relative;width:1120px;height:440px"><p class="lab24 b" style="left:0;top:12px;width:240px">S&amp;P 500 지수펀드</p><div style="position:absolute;left:260px;top:0px;width:629px;height:52px;background:#17603F"></div><p class="lab24 g" style="left:903px;top:12px">+125.8% (연 8.5%)</p><p class="lab24 b" style="left:0;top:82px;width:240px">재간접펀드 C</p><div style="position:absolute;left:260px;top:70px;width:438px;height:52px;background:#A9B6A8"></div><p class="lab24 b" style="left:712px;top:82px">+87.7% (연 6.5%)</p><p class="lab24 b" style="left:0;top:152px;width:240px">재간접펀드 B</p><div style="position:absolute;left:260px;top:140px;width:212px;height:52px;background:#A9B6A8"></div><p class="lab24 b" style="left:486px;top:152px">+42.3% (연 3.6%)</p><p class="lab24 b" style="left:0;top:222px;width:240px">재간접펀드 E</p><div style="position:absolute;left:260px;top:210px;width:135px;height:52px;background:#A9B6A8"></div><p class="lab24 b" style="left:409px;top:222px">+27.0% (연 2.4%)</p><p class="lab24 b" style="left:0;top:292px;width:240px">재간접펀드 A</p><div style="position:absolute;left:260px;top:280px;width:108px;height:52px;background:#A9B6A8"></div><p class="lab24 b" style="left:382px;top:292px">+21.7% (연 2.0%)</p><p class="lab24 b" style="left:0;top:362px;width:240px">재간접펀드 D</p><div style="position:absolute;left:260px;top:350px;width:14px;height:52px;background:#A9B6A8"></div><p class="lab24 b" style="left:288px;top:362px">+2.8% (연 0.3%)</p></div><div><p class="lead" style="margin-bottom:22px">2008년부터 10년, 버핏은 수수료가 싼 지수펀드에 걸었습니다.</p><p>상대는 헤지펀드 수백 개에 나눠 투자하는 펀드 다섯 개였습니다. 첫해만 이기고, 그 뒤 아홉 해는 지수펀드에 뒤졌습니다.</p></div></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">버핏은 대부분의 사람에게 종목을 고르는 대신 싼 지수펀드를 권했습니다.</p></div>
+<p class="src">출처: 버크셔 2017년 서한. 2008–2017년 누적 수익률과 연평균. D는 2017년 청산</p>
+
+</section>
+</div></div><details class="v-note"><summary>24장 설명 노트</summary><div>상대는 자산운용사 프로테제파트너스가 고른 재간접펀드 다섯 개입니다. 수치는 2017년 서한의 최종 표에서 가져왔고 2008–2017년 누적입니다. D 펀드는 2017년에 청산되어 9년 성적입니다.
+
+2008년 금융위기에는 지수펀드가 37.0% 떨어지고 헤지펀드 쪽은 16.5–30.1% 떨어져 버핏이 졌습니다. 이 해에 포기했다면 내기에서 진 셈입니다.
+
+버핏의 해석은 수수료였습니다. 성과는 왔다 가지만 수수료는 빠지지 않는다는 말을 남겼습니다. 재간접펀드는 헤지펀드 수수료 위에 자기 수수료를 또 받습니다.
+
+공정하게 볼 점도 있습니다. 헤지펀드는 보통 주식에 100% 투자하지 않으므로, 주식이 크게 오른 10년에는 불리합니다. 위험을 고려하지 않은 비교라는 비판이 있습니다. 그래도 일반 투자자에게 주는 교훈은 분명합니다.
+
+트레이딩 노트 6강의 체결 비용과 같은 이야기입니다. 비용은 확실하고 우위는 불확실합니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="limits" lang="ko" data-transition="fade">
+<p class="kick">5부 · 한계</p>
+<h2>그대로 따라 할 수 없는 것</h2>
+<table><tr><th style="width:29%">버핏에게 있던 것</th><th style="width:34%">개인에게는</th><th style="width:37%">대신 할 수 있는 것</th></tr><tr><td>1,785억 달러의 플로트</td><td>없다. 빌리면 이자와 강제 매도가 따라온다</td><td>빚 없이, 떨어져도 버틸 만큼만 투자한다</td></tr><tr><td>회사를 통째로 사고 특별한 조건을 받는 힘</td><td>없다</td><td>작은 회사도 살 수 있고, 언제든 쉽게 팔 수 있다</td></tr><tr><td>환매 요구가 없는 자본</td><td>전세금, 병원비로 갑자기 꺼내야 한다</td><td>비상금을 따로 두고 남는 돈으로 투자한다</td></tr><tr><td>11세부터 96세까지의 시간</td><td>보통 20–40년</td><td>일찍 시작하고 비용과 세금을 줄인다</td></tr><tr><td>하루 종일 읽는 직업</td><td>본업이 있다</td><td>분석할 시간이 없으면 지수펀드를 기본으로 둔다</td></tr></table>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">버핏의 종목보다 태도를 따라 하세요. 조건이 다르면 같은 종목도 다른 투자가 됩니다.</p></div>
+<p class="src">강의용으로 정리한 비교. 플로트: 2026년 9월 말. 행운에 관한 언급: 2025년 추수감사절 편지</p>
+
+</section>
+</div></div><details class="v-note"><summary>25장 설명 노트</summary><div>버핏 강의에서 빠지기 쉬운 부분입니다. 이 슬라이드가 없으면 수강생은 "좋은 주식을 오래 들고 있으면 나도 19.7%"라고 오해합니다.
+
+살아남은 사람만 보이는 문제도 말해 주세요. 비슷한 방식으로 집중 투자했다가 실패한 사람은 강의 주제가 되지 않습니다. 버핏의 성공이 방법의 힘인지, 뛰어난 개인의 힘인지, 운이 얼마나 섞였는지는 한 사람의 기록만으로 완전히 나눌 수 없습니다. 2025년 추수감사절 편지에서 버핏 자신도 행운의 몫이 컸다고 썼습니다.
+
+그리고 9번 슬라이드를 다시 떠올리게 하세요. 최근 21년은 지수와 거의 같았습니다.
+
+작은 투자자의 장점도 있습니다. 버핏은 굴리는 돈이 작다면 훨씬 높은 수익률을 낼 수 있다고 여러 번 말했습니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="korea" lang="ko" data-transition="fade">
+<p class="kick">6부 · 한국과 유산</p>
+<h2>한국과 버핏</h2>
+<div><div class="row"><p class="yr">2002–03</p><p>주가가 이익의 3–4배이던 때, 개인 계좌 대부분을 한국 주식 20여 개로 채움</p></div><div class="row"><p class="yr">2006</p><p>이스라엘 절삭공구 회사 IMC의 지분 80%를 50억 달러에 인수. 대구텍이 버크셔의 손자회사가 됨</p></div><div class="row"><p class="yr">2007</p><p>포스코 지분 4.0% 공개(한때 5.2%). 10월에 대구텍을 찾아 처음 방한</p></div><div class="row"><p class="yr">2011</p><p>대구텍 제2공장 기공식 참석. 한복을 입고 기자회견</p></div><div class="row"><p class="yr">2018</p><p>삼성전자를 100만 원쯤일 때 사서 4–5억 달러를 벌었다고 공개</p></div></div><p style="margin-top:28px">지금 버크셔가 지분을 가진 것으로 공식 확인되는 한국 회사는 비상장사인 <b>대구텍</b>뿐입니다.</p>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">모르는 시장에서는 아주 싼 회사를 여러 개로 나눠 사고, 잘 아는 회사는 통째로 샀습니다.</p></div>
+<p class="src">출처: 이투데이, 영남일보, 세계일보, 머니투데이(서플), 스페셜타임스, 뉴시안 2026-12-01~03</p>
+
+</section>
+</div></div><details class="v-note"><summary>26장 설명 노트</summary><div>한국 수강생이 가장 관심을 보이는 부분입니다. 3분 정도가 적당합니다.
+
+2002–2003년 이야기는 3부의 원칙을 그대로 보여 줍니다. 버핏은 한국 상장사 안내서를 넘기며 이익에 비해 아주 싼 회사 20여 개를 골라 나눠 샀다고 했습니다. 잘 모르는 나라에서는 한두 개에 집중하지 않고 여러 개로 나눈 점이 눈에 띕니다.
+
+2006년에는 외환위기 때 한국 주식을 왜 사지 않았는지 후회한다는 말도 남겼습니다.
+
+삼성전자 매수가 100만 원은 2018년 50대 1 액면분할 전 가격이므로, 지금 기준으로는 약 2만 원입니다.
+
+주의: "버핏이 산 한국 주식"이라며 돌아다니는 목록에는 확인되지 않은 것이 많습니다. 별세 당시 개인 계좌에 한국 주식이 남아 있었는지는 알려지지 않았습니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="legacy" lang="ko" data-transition="fade">
+<p class="kick">6부 · 한국과 유산</p>
+<h2>승계와 기부, 마지막 편지</h2>
+<div class="three"><div class="card" style="min-height:440px"><p class="tag">승계</p><p class="num mid" style="margin-bottom:14px">27년</p><p>에이블이 버핏과 함께 일한 시간입니다. 오래 준비한 승계였습니다.</p><p style="margin-top:16px">에이블은 해마다 세후 연봉 전부로 버크셔 주식을 사겠다고 했습니다.</p></div><div class="card" style="min-height:440px"><p class="tag">기부</p><p class="num mid" style="margin-bottom:14px">약 1,530억 달러</p><p>별세 당시 가지고 있던 버크셔 주식의 가치입니다. 모두 자녀들이 이끄는 가족 재단 네 곳으로 갑니다.</p><p style="margin-top:16px">기한은 2034년 12월 31일입니다.</p></div><div class="card" style="min-height:440px"><p class="tag">마지막 편지</p><p class="num mid" style="margin-bottom:14px">친절의 복리</p><p>2026년 11월, 그는 대가를 바라지 않는 친절이 자신과 멍거의 어떤 투자보다 높은 이율로 불어난다고 썼습니다.</p><p style="margin-top:16px">스승들에게 받은 도움을 떠올린 글이었습니다.</p></div></div>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">돈을 어떻게 불렸는지만큼, 어떻게 돌려주었는지도 그의 기록입니다.</p></div>
+<p class="src">출처: 버크셔 추모사, WealthManagement 2026-12-24, Fortune 2026-12-01, Motley Fool 2026-12-23, GuruFocus</p>
+
+</section>
+</div></div><details class="v-note"><summary>27장 설명 노트</summary><div>5분 안에 마무리합니다. 투자 강의이지만 이 부분을 빼면 버핏의 절반만 다룬 셈입니다.
+
+숫자 확인: 별세 당시 보유분은 A주 182,140주와 B주 1,162주, 약 1,530억 달러로 보도되었습니다. 2006년부터 해마다 주식을 기부해 왔고, 2026년 7월에는 게이츠재단이 처음으로 기부 대상에서 빠졌습니다.
+
+추모사에서 에이블은 버핏이 스승으로 기억되기를 바랐다고 전했습니다. 강의 첫머리의 "주주서한"이 왜 중요한 자료인지와 이어집니다.
+
+토론 질문: "여러분에게 도움을 준 사람 가운데 아직 고맙다고 말하지 못한 사람이 있나요?" 마지막 편지에서 버핏이 독자에게 권한 행동입니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="trader" lang="ko" data-transition="fade">
+<p class="kick">적용</p>
+<h2>버핏의 원칙과 트레이딩 노트</h2>
+<table><tr><th style="width:27%">버핏의 원칙</th><th style="width:23%">트레이딩 노트</th><th style="width:50%">어떻게 만나는가</th></tr><tr><td>빚으로 무너지지 않는다</td><td>3강 드로다운</td><td><b>같다.</b> 50% 잃으면 100%를 벌어야 본전이다</td></tr><tr><td>확률과 크기를 함께 본다</td><td>4강 기대값</td><td><b>같다.</b> 자주 맞히는 것보다 맞았을 때의 크기가 중요하다</td></tr><tr><td>비용은 확실히 나간다</td><td>6강 체결 비용</td><td><b>같다.</b> 많이 사고팔수록 우위가 깎인다</td></tr><tr><td>실수를 적는다</td><td>8강 매매일지</td><td><b>같다.</b> 결과와 과정을 나눠 적는다</td></tr><tr><td>아는 것에 집중한다</td><td>5강 포트폴리오</td><td><b><span style="color:#B4470F">다르다.</span></b> 트레이더는 한 번에 거는 위험부터 제한한다</td></tr><tr><td>값이 내리면 더 살 수 있다</td><td>1·2강 수량과 손절</td><td><b><span style="color:#B4470F">다르다.</span></b> 트레이더에게는 가격이 근거이므로 손절한다</td></tr></table>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">단타로 샀다가 떨어지면 “장기투자”라고 부르는 것이 가장 위험합니다. 산 이유와 파는 이유를 맞추세요.</p></div>
+<p class="src">트레이딩 노트의 강의 번호 기준. 비교는 강의용으로 정리한 해석</p>
+
+</section>
+</div></div><details class="v-note"><summary>28장 설명 노트</summary><div>트레이더 수강생에게 가장 실용적인 슬라이드입니다. 5분을 쓰세요.
+
+가장 위험한 것은 둘을 섞는 일입니다. 가격을 보고 단기 매매로 샀다가 떨어지자 "좋은 회사니까 장기투자"라고 이름을 바꾸는 경우입니다. 살 때의 근거와 팔 때의 근거가 같은 종류여야 합니다. 차트를 보고 샀으면 차트로 팔고, 사업을 보고 샀으면 사업이 나빠졌을 때 팝니다.
+
+두 방식의 공통점은 "언제 내가 틀렸다고 인정할지"를 미리 정한다는 점입니다. 트레이더는 손절가로, 버핏은 "사업의 우위가 사라졌는가"로 정합니다.
+
+실습: 지금 가진 종목마다 "이것이 보이면 판다"를 한 문장으로 적게 하세요. 못 적는 종목이 있다면 그것이 오늘의 숙제입니다.
+
+이 내용은 트레이딩 노트의 10강에도 같은 표로 들어 있습니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="checklist" lang="ko" data-transition="fade">
+<p class="kick">적용 · 활동지</p>
+<h2>사기 전에 답할 열 가지</h2>
+<div class="two" style="gap:72px"><ol class="big"><li>이 회사가 무엇으로 돈을 버는지 두 문장으로 쓸 수 있다</li><li>10년 뒤에도 고객이 찾을 이유를 댈 수 있다</li><li>경쟁자가 쉽게 못 빼앗는 우위가 있다</li><li>이익이 실제 현금으로 들어오는지 확인했다</li><li>빚이 많지 않고, 나쁜 해를 버틸 수 있다</li></ol><ol start="6" class="big"><li>내가 계산한 가치와 지금 값을 비교했다</li><li>계산이 20% 틀려도 괜찮은 값이다</li><li>반토막이 나도 팔지 않아도 되는 돈이다</li><li>무엇이 보이면 틀렸다고 인정할지 적었다</li><li>지수펀드보다 나은 이유를 댈 수 있다</li></ol></div><div class="card" style="margin-top:40px"><p style="font-size:30px;color:#14251D"><b>쓰는 법</b>　하나라도 답이 막히면 사지 않고 “더 알아볼 것”에 적습니다. 사지 않은 이유도 기록으로 남깁니다.</p></div>
+<p class="src">이 강의의 원칙을 질문으로 바꾼 것. 버핏이 만든 목록이 아님</p>
+
+</section>
+</div></div><details class="v-note"><summary>29장 설명 노트</summary><div>나눠 주는 활동지로 써도 됩니다. 버핏이 만든 점검표가 아니라, 이 강의의 원칙을 질문으로 바꾼 것입니다.
+
+진행: 각자 관심 종목 하나를 정하고 7분 동안 답을 적습니다. 그다음 둘씩 짝지어 1번과 9번만 서로 읽어 줍니다. 1번이 막히면 능력 범위 밖이고, 9번이 막히면 언제 팔지 모르는 상태입니다.
+
+10번이 가장 어렵습니다. 대부분의 사람에게 정직한 답은 "없다"일 수 있고, 그것도 좋은 결론입니다.
+
+7번의 20%는 13번 슬라이드의 예시와 맞춘 숫자이지 정해진 기준이 아닙니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="discuss" lang="ko" data-transition="fade">
+<p class="kick">적용</p>
+<h2>확인 문제와 토론</h2>
+<div class="two" style="grid-template-columns:1fr 1fr;gap:72px"><div><h3 style="margin-bottom:18px">확인 문제</h3><ol class="big"><li>연 19.7%와 10.5%, 61년 뒤 차이는 약 몇 배인가?</li><li>가치를 100으로 봤는데 실제로는 75였다. 60에 샀다면 수익률은?</li><li>48.9% 떨어진 주식이 본전이 되려면 몇 % 올라야 하나?</li><li>내 돈만큼 빌려 산 주식이 40% 떨어지면 내 돈은 얼마나 남나?</li><li>시즈캔디와 항공사의 결정적 차이는?</li></ol></div><div><h3 style="margin-bottom:18px">토론</h3><ul class="big"><li>2005년 이후 버크셔는 지수와 비슷했다. 그래도 살 이유가 있을까?</li><li>버핏의 성공에서 실력, 구조, 운의 몫은 각각 얼마일까?</li><li>버핏이 한국에서 2026년에 시작한다면 무엇을 다르게 할까?</li></ul></div></div>
+<p class="src">정답과 풀이는 발표자 노트에 있습니다</p>
+
+</section>
+</div></div><details class="v-note"><summary>30장 설명 노트</summary><div>정답
+1. 약 132배입니다. 공식 누적 수익률로 6,099,394 ÷ 46,161 = 132입니다.
+2. 75 ÷ 60 − 1 = 25% 이익입니다. 가치 계산이 25% 틀렸어도 이익이 났습니다.
+3. 0.489 ÷ 0.511 = 95.7%, 약 96%입니다.
+4. 내 돈 100, 빌린 돈 100으로 200을 샀다면 120이 남고 빚 100을 갚으면 20입니다. 80%를 잃은 것입니다.
+5. 더 자라는 데 필요한 돈입니다. 시즈캔디는 35년 동안 3,200만 달러만 더 넣었지만, 항공사는 자랄수록 계속 큰돈이 필요했습니다.
+
+토론에는 정해진 답이 없습니다.
+첫 번째 질문에서는 덜 출렁이는 정도, 현금 비중, 세금, 하락장 방어 같은 기준이 나오면 좋습니다. 2022년에 S&P 500이 18.1% 내릴 때 버크셔는 4.0% 올랐습니다.
+두 번째 질문에서는 23번 논문과 25번 한계를 근거로 쓰게 하세요.
+세 번째 질문은 자유롭게 진행합니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="letters" lang="ko" data-transition="fade">
+<p class="kick">자료 목록</p>
+<h2>주제로 찾는 주주서한</h2>
+<div class="two" style="gap:56px"><table><tr><th style="width:66%">주제</th><th style="width:34%">연도</th></tr><tr><td>주주이익 계산</td><td>1986 부록</td></tr><tr><td>미스터 마켓</td><td>1987</td></tr><tr><td>첫 25년의 실수</td><td>1989</td></tr><tr><td>가치와 성장의 관계</td><td>1992</td></tr><tr><td>능력 범위, 지수펀드</td><td>1996</td></tr><tr><td>훌륭한·괜찮은·끔찍한 사업</td><td>2007</td></tr></table><table><tr><th style="width:66%">주제</th><th style="width:34%">연도</th></tr><tr><td>금융위기와 값·가치</td><td>2008</td></tr><tr><td>농장과 상가로 배우는 투자</td><td>2013</td></tr><tr><td>버크셔 50년 회고</td><td>2014</td></tr><tr><td>헤지펀드 내기, 급락과 빚</td><td>2017</td></tr><tr><td>코카콜라·아멕스의 배당</td><td>2022</td></tr><tr><td>실수를 다루는 태도</td><td>2024</td></tr></table></div><p style="margin-top:32px">처음 읽는다면 <b>2013 → 1989 → 2007 → 2017 → 2022</b> 순서를 권합니다. 짧고 예시가 많은 해부터 시작하는 순서입니다.</p>
+<div class="easy"><p class="lab">쉽게 말하면</p><p class="say">한 해만 읽는다면 1989년입니다. 성공담보다 실수담이 더 많이 가르쳐 줍니다.</p></div>
+<p class="src">원문: <a href="https://www.berkshirehathaway.com/letters/letters.html">berkshirehathaway.com/letters</a></p>
+
+</section>
+</div></div><details class="v-note"><summary>31장 설명 노트</summary><div>1977년부터 2024년까지 48년 치 서한이 버크셔 홈페이지에 무료로 공개되어 있습니다. 모두 읽을 필요는 없습니다. 이 표에서 관심 있는 주제 하나를 고르는 것으로 충분합니다.
+
+2025년 연차보고서의 서한은 버핏이 아니라 에이블이 썼습니다.
+
+읽는 요령: 서한 앞부분의 보험, 철도, 에너지 실적 설명은 건너뛰어도 됩니다. 투자 이야기와 실수 이야기를 찾아 읽으세요.
+
+영어가 부담스러우면 번역기로 읽되, 숫자의 단위(million은 백만, billion은 10억)를 꼭 확인하세요.
+
+이번 강의를 만들며 1989, 2007, 2017, 2022, 2024년 서한은 원문 페이지에서 내용을 확인했습니다. 나머지 연도는 널리 알려진 내용을 기준으로 분류했으니, 인용하려면 원문을 먼저 보세요.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="lib1" lang="ko" data-transition="fade">
+<p class="kick">자료 목록</p>
+<h2>버핏이 직접 남긴 자료</h2>
+<table><tr><th style="width:21%">자료</th><th style="width:17%">범위</th><th style="width:36%">볼 만한 이유</th><th style="width:26%">찾는 곳</th></tr><tr><td>주주서한</td><td>1977–2024</td><td>투자 철학의 원본. 무료</td><td><a href="https://www.berkshirehathaway.com/letters/letters.html">버크셔 홈페이지</a></td></tr><tr><td>투자조합 서한</td><td>1957–1970</td><td>작은 돈을 굴리던 시절의 방법</td><td><a href="https://www.gurufocus.com/warren-buffett">GuruFocus 모음</a></td></tr><tr><td>주주 안내서</td><td>1996년 첫 발행</td><td>버크셔를 운영하는 원칙</td><td><a href="https://www.berkshirehathaway.com/2000ar/ownersmanual.html">버크셔 홈페이지</a></td></tr><tr><td>주주총회 영상과 대본</td><td>1994년부터</td><td>질문에 바로 답하는 버핏과 멍거. 검색 가능</td><td><a href="https://buffett.cnbc.com">CNBC 버핏 아카이브</a></td></tr><tr><td>추수감사절 편지</td><td>2025, 2026</td><td>은퇴 인사와 마지막 편지</td><td><a href="https://www.gurufocus.com/warren-buffett/letters/2026-thanksgiving">GuruFocus 해설</a></td></tr><tr><td>별세 발표와 추모사</td><td>2026-12-01</td><td>에이블이 정리한 생애</td><td><a href="https://www.berkshirehathaway.com/dec0126.pdf">버크셔 PDF</a></td></tr></table>
+<p class="src">링크를 누르면 원문으로 이동합니다. 확인일 2026-12-25</p>
+
+</section>
+</div></div><details class="v-note"><summary>32장 설명 노트</summary><div>1차 자료, 즉 본인이 직접 쓰거나 말한 자료입니다. 인터넷에 떠도는 "버핏 명언" 가운데 출처가 없는 것이 많으므로, 인용하기 전에 여기에서 찾아보는 습관을 권하세요.
+
+CNBC 아카이브는 2019년 소개 기준으로 영상 130시간과 대본 약 2,800쪽이고 그 뒤 해마다 추가되었습니다. 주제어로 검색해 해당 대목으로 바로 갈 수 있어 수업 준비에 특히 좋습니다.
+
+주주서한과 투자조합 서한은 저작권이 있는 글입니다. 수업에서는 링크를 나눠 주고, 전문을 복사해 배포하지 마세요.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="lib2" lang="ko" data-transition="fade">
+<p class="kick">자료 목록</p>
+<h2>남이 정리하고 검증한 자료</h2>
+<table><tr><th style="width:16%">종류</th><th style="width:46%">자료</th><th style="width:38%">이런 사람에게</th></tr><tr><td>책 · 입문</td><td>『워런 버핏의 주주 서한』, 로렌스 커닝햄 엮음</td><td>서한을 주제별로 읽고 싶을 때</td></tr><tr><td>책 · 뿌리</td><td>『현명한 투자자』, 벤저민 그레이엄</td><td>안전마진과 미스터 마켓의 원전이 궁금할 때</td></tr><tr><td>책 · 뿌리</td><td>『위대한 기업에 투자하라』, 필립 피셔</td><td>회사의 질을 조사하는 법을 배우고 싶을 때</td></tr><tr><td>책 · 전기</td><td>『스노볼』, 앨리스 슈뢰더</td><td>성공 뒤의 약점과 가족사까지 보고 싶을 때</td></tr><tr><td>책 · 동업자</td><td>『가난한 찰리의 연감』, 찰리 멍거</td><td>생각하는 방법 자체에 관심이 있을 때</td></tr><tr><td>논문</td><td>Buffett’s Alpha (2018)</td><td>수익의 원천을 데이터로 보고 싶을 때</td></tr><tr><td>다큐멘터리</td><td>Becoming Warren Buffett (HBO, 2017)</td><td>90분 안에 인물을 알고 싶을 때</td></tr><tr><td>한국 보도</td><td>이투데이, 영남일보, 세계일보 (2026년 12월)</td><td>한국 투자와 방한 기록이 필요할 때</td></tr></table>
+<p class="src">논문: <a href="https://rpc.cfainstitute.org/en/research/financial-analysts-journal/2018/faj-v74-n4-3">CFA Institute</a> · 한국 보도: <a href="https://www.etoday.co.kr/news/view/2655874">이투데이</a> · 책과 다큐 정보는 구입 전에 판본 확인</p>
+
+</section>
+</div></div><details class="v-note"><summary>33장 설명 노트</summary><div>2차 자료입니다. 한 권만 권한다면 입문자는 커닝햄이 엮은 주주 서한, 트레이더는 『현명한 투자자』의 8장(미스터 마켓)과 20장(안전마진)입니다.
+
+『스노볼』은 버핏이 직접 협조한 전기이지만, 출간 뒤 저자와 사이가 멀어졌다고 알려져 있습니다. 좋은 점만 적은 책이 아니라는 뜻이기도 합니다.
+
+책과 다큐멘터리 정보는 이번에 온라인 서점이나 제작사 페이지로 다시 확인하지 않았습니다. 번역본의 판본과 절판 여부는 구입 전에 확인하세요.
+
+논문은 초록과 본문 일부를 확인했습니다.</div></details>
+<div class="v-wrap"><div class="v-in"><section id="sources" lang="ko" data-transition="fade">
+<p class="kick">자료 목록</p>
+<h2>출처와 확인하지 못한 것</h2>
+<div class="two" style="gap:64px"><div><h3 style="margin-bottom:14px">핵심 숫자의 출처</h3><ul style="font-size:26px"><li><a href="https://www.berkshirehathaway.com/letters/2024ltr.pdf">버크셔 2024년 서한</a>: 1965–2024년 연도별 수익률</li><li><a href="https://fourweekmba.com/ai-warren-buffett-dies-at-96-berkshire-compounded-19-7-a-year/">2025년 서한 인용 기사</a>: 연 19.7%, 6,099,294%</li><li><a href="https://www.berkshirehathaway.com/letters/2017ltr.pdf">2017년 서한</a>: 내기 결과, 급락 네 번</li><li><a href="https://www.berkshirehathaway.com/letters/2007ltr.pdf">2007년</a>·<a href="https://www.berkshirehathaway.com/letters/2022ltr.pdf">2022년</a>·<a href="https://www.berkshirehathaway.com/letters/1989.html">1989년 서한</a>: 시즈캔디, 코카콜라, 실수</li><li><a href="https://www.cnbc.com/2026/11/07/berkshire-hathaway-q3-2026-earnings-buybacks.html">CNBC 2026-11-07</a>: 2026년 3분기 실적</li><li><a href="https://acquirersmultiple.com/2026/05/greg-abels-berkshire-hathaway-portfolio-biggest-buys-sells-and-top-holdings-revealed/">The Acquirer’s Multiple</a>: 2026년 9월 말 보유 종목</li></ul></div><div><h3 style="margin-bottom:14px">확인하지 못했거나 조심할 점</h3><ul style="font-size:26px"><li>2025년 서한과 13F는 원문을 직접 열어 보지 않고, 인용한 기사로 확인했습니다</li><li>10년 단위 수익률은 반올림된 연도별 수치로 계산해 약간의 오차가 있습니다</li><li>1986·1987·1992·1996·2008·2013·2014년 서한은 널리 알려진 내용으로 소개했습니다</li><li>첫 주식과 첫 세금 신고 나이는 자료마다 한두 살 다릅니다</li><li>버핏에 관한 자료를 모두 담은 것은 아닙니다</li></ul></div></div>
+<p class="src">조사일 2026-12-25. 학습용 자료이며 투자 자문이 아닙니다</p>
+
+</section>
+</div></div><details class="v-note"><summary>34장 설명 노트</summary><div>질문이 나오면 이 슬라이드로 돌아옵니다.
+
+숫자를 다시 쓸 때의 원칙: 버크셔가 낸 문서가 있으면 그것을 인용하고, 기사는 문서를 찾는 단서로 쓰세요.
+
+강의 직전에 새로 확인할 숫자는 버크셔의 현금, 플로트, 보유 종목입니다. 2026년 4분기 실적과 13F는 2027년 2월에 나올 예정입니다.
+
+이 자료는 학습용이며 특정 종목이나 매매를 권하지 않습니다. 저작권이 있는 서한과 논문은 요약하고 링크만 실었습니다.</div></details>
+<script>function f(){document.querySelectorAll('.v-wrap').forEach(function(w){w.firstElementChild.style.transform='scale('+w.clientWidth/1920+')'})}addEventListener('resize',f);f()</script></body></html>

@@ -1,0 +1,32 @@
+:root{
+  --ink:#14223B; --soft:#46536A; --paper:#F4F5F0; --card:#FCFCF9; --line:#CFD4D6;
+  --up:#1D5FC4; --down:#C94F12; --night:#101C33; --night2:#1B2B4B; --pale:#C9D6EA;
+  --upn:#86B6FF; --downn:#FF9F66; --upbg:#E1EBFA; --downbg:#FBE7DA;
+}
+body{font-family:'IBM Plex Sans KR',Arial,sans-serif;color:#14223B}
+section{background:var(--paper);padding:112px 128px 128px;color:var(--ink)}
+h1{font-family:'Hahmlet',Georgia,serif;font-weight:800;font-size:128px;line-height:1.1}
+h2{font-family:'Hahmlet',Georgia,serif;font-weight:700;font-size:56px;line-height:1.2;color:var(--ink)}
+h3{font-family:'IBM Plex Sans KR',Arial,sans-serif;font-weight:700;font-size:36px;line-height:1.3;color:var(--ink)}
+p{font-size:28px;line-height:1.5;color:var(--soft)}
+ul,ol{font-size:28px;line-height:1.5;color:var(--soft)}
+table{font-size:26px;line-height:1.4;color:var(--ink)}
+.lead{font-size:32px;line-height:1.45;color:var(--soft);margin-top:16px}
+.src{position:absolute;left:128px;bottom:56px;width:1664px;font-size:24px;line-height:1.3;color:#5D6980}
+.night{background:var(--night);color:#F3F6FB}
+.night h1,.night h2,.night h3{color:#F3F6FB}
+.night p,.night ul,.night ol{color:var(--pale)}
+.night .src{color:#A9B8D0}
+.row{display:flex;gap:32px;margin-top:40px}
+.col{display:flex;flex-direction:column;gap:12px;flex:1;background:var(--card);border-radius:16px;padding:32px;box-sizing:border-box}
+.night .col{background:var(--night2)}
+.tag{align-self:flex-start;font-size:24px;line-height:1.3;font-weight:700;border-radius:8px;padding:6px 14px;color:var(--up);background:var(--upbg)}
+.tag.o{color:#A03B08;background:var(--downbg)}
+.lab{position:absolute;margin:0;white-space:nowrap;text-align:center;font-weight:700;line-height:1.2;font-size:26px}
+.lab.u{color:var(--up)} .lab.d{color:var(--down)} .lab.s{color:var(--soft);font-weight:400;font-size:24px}
+.night .lab.u{color:var(--upn)} .night .lab.d{color:var(--downn)} .night .lab.s{color:var(--pale)}
+.big{font-family:'Hahmlet',Georgia,serif;font-weight:700;font-size:88px;line-height:1.1;color:var(--ink)}
+.night .big{color:#F3F6FB}
+.note{background:var(--upbg);border-radius:12px;padding:20px 28px;color:var(--ink);font-size:28px;line-height:1.45}
+.note.o{background:var(--downbg)}
+.night .note{background:var(--night2);color:#F3F6FB}
