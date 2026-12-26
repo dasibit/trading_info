@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>X 포스팅 강의 자료</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style>html{background:#e4e8f8}body{margin:0;max-width:none;word-break:keep-all;hyphens:none;padding:22px 22px 40px 132px;font:400 17px/1.75 "IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#2a2f4d;background:#e4e8f8;overflow-wrap:anywhere}.w{background:#fff;border-radius:22px;max-width:980px;margin:0 auto;padding:34px clamp(18px,6vw,76px) 56px}@media(max-width:900px){body{padding:0 0 76px}.w{border-radius:0;padding-top:24px}}[data-theme=dark],[data-theme=dark] body{background:#12162a}[data-theme=dark] .w{background:#20253a;color:#e6e9f8}[data-theme=dark] a{color:#9db4ff}[data-theme=dark] img{background:#fff;border-radius:8px}[data-theme=dark] th,[data-theme=dark] pre{background:#2a3150}[data-theme=dark] td,[data-theme=dark] th,[data-theme=dark] h2{border-color:#3c4466}[data-theme=dark] blockquote{color:#a5adcd}
+h1{font-size:1.8em;line-height:1.35}h2{margin-top:2em;font-size:1.35em;border-bottom:1px solid #e1e5ea;padding-bottom:.25em}h3{margin-top:1.6em;font-size:1.12em}a{color:#1f5fbf}img{max-width:100%;height:auto!important}
+table{display:block;overflow-x:auto;border-collapse:collapse;font-size:.92em;line-height:1.55;overflow-wrap:normal;word-break:keep-all}td,th{border:1px solid #d9dde2;padding:7px 10px;vertical-align:top;min-width:4.5em}th{background:#f3f5f8;text-align:left}td p,th p{margin:0}
+pre{background:#f3f5f8;padding:12px 14px;overflow-x:auto;font-size:.86em;line-height:1.55}blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid #c5ccd5;color:#515a66}header{display:none}math[display=block]{overflow-x:auto;max-width:100%;padding:.7em 0}.r-rail,.r-rail *{box-sizing:border-box;margin:0;padding:0}.r-rail{position:fixed;z-index:99;left:22px;top:22px;width:88px;height:calc(100vh - 44px);max-height:836px;background:#3d5fce;border-radius:18px;padding:20px 8px;display:flex;flex-direction:column;gap:6px;overflow:auto;font:400 12px/1.3 "IBM Plex Sans KR",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.r-rail a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 7px;border-radius:12px;color:#fff;text-decoration:none;font-size:12px;text-align:center}.r-rail a:hover{background:#ffffff1c}.r-rail a.on{background:#ffffff3a;font-weight:600}.r-rail a.lg{font-size:17px;font-weight:700;line-height:1.15;margin-bottom:18px;display:block}.r-rail svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.r-rail a:focus-visible{outline:3px solid #f0a53a}
+@media(max-width:900px){.r-rail{inset:auto 0 0 0;width:auto;height:auto;flex-direction:row;gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}.r-rail a{flex:1;font-size:11px;padding:6px 0 5px}.r-rail a.lg{display:none}}@media print{.r-rail{display:none}}</style><script>try{var t=localStorage.getItem('ti_theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"></head>
+<body>
+<nav class="r-rail" aria-label="자료 분류"><a class="lg" href="../index.html">트레이딩<br>노트</a><a href="../index.html#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.500V20h-5.500v-5h-5v5H4Z"></path></svg>홈</a><a href="../index.html#all"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect></svg>전체</a><a href="../index.html#stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 14l3.5-4 3 2.500L20 7"></path></svg>종목</a><a href="../index.html#test"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v3M7 15v4M17 5v4M17 17v3"></path><rect x="4.5" y="7" width="5" height="8" rx="1"></rect><rect x="14.5" y="9" width="5" height="8" rx="1"></rect></svg>백테스트</a><a href="../index.html#study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500V5c-3-.5-6 0-8 1.500ZM12 6.500v13"></path></svg>공부</a><a href="../index.html#desk" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"></rect><path d="M12 8V4.500M9.5 13v1M14.5 13v1M2.5 12.500v3M21.5 12.500v3"></path></svg>AI 데스크</a><a href="../index.html#dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4.5 4L8 16M16 8l4.5 4L16 16M13.5 5.500l-3 13"></path></svg>개발</a></nav><div class="w">
+<blockquote>
+<p>슬라이드에 없고 채팅의 답변에만 있던 내용을 모았습니다. 수치는 채팅이 보고한 값입니다. 채팅: X 포스팅 강의 자료 · 마지막 업데이트 2026-12-24 13:30 (UTC)</p>
+</blockquote>
+<h2 id="실습-코드turtle-labzip의-범위와-한계">실습 코드(turtle-lab.zip)의 범위와 한계</h2>
+<ul>
+<li>옮기지 못한 <code>turtle-lab.zip</code>은 압축을 새로 풀어 실행까지 확인한 코드입니다. Alpaca 모의 계좌로 실제 전송하는 <code>approve.py --send</code>만 시험하지 못했습니다. 쓰기 전에 1주로 먼저 확인해야 합니다.</li>
+<li>실제 시세 수집, 추가 매수 주문, 청산 주문은 구현하지 않았습니다. 추가 매수와 청산 규칙은 슬라이드에 설명돼 있지만 이 코드가 주문으로 내 주지는 않습니다.</li>
+<li>실험 수치는 모두 합성 데이터에서 나왔습니다. 규칙의 성질을 보여 줄 뿐 실제 수익률과는 무관합니다.</li>
+<li>수강생은 파이썬을 읽을 수 있는 개발자로 가정했습니다.</li>
+</ul>
+</div>
+</body>
+</html>

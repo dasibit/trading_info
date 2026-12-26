@@ -171,7 +171,7 @@ pre{background:#f3f5f8;padding:12px 14px;overflow-x:auto;font-size:.86em;line-he
 <body>
 <nav class="r-rail" aria-label="자료 분류"><a class="lg" href="../index.html">트레이딩<br>노트</a><a href="../index.html#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.500V20h-5.500v-5h-5v5H4Z"></path></svg>홈</a><a href="../index.html#all"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect></svg>전체</a><a href="../index.html#stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 14l3.5-4 3 2.500L20 7"></path></svg>종목</a><a href="../index.html#test" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v3M7 15v4M17 5v4M17 17v3"></path><rect x="4.5" y="7" width="5" height="8" rx="1"></rect><rect x="14.5" y="9" width="5" height="8" rx="1"></rect></svg>백테스트</a><a href="../index.html#study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500V5c-3-.5-6 0-8 1.500ZM12 6.500v13"></path></svg>공부</a><a href="../index.html#desk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"></rect><path d="M12 8V4.500M9.5 13v1M14.5 13v1M2.5 12.500v3M21.5 12.500v3"></path></svg>AI 데스크</a><a href="../index.html#dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4.5 4L8 16M16 8l4.5 4L16 16M13.5 5.500l-3 13"></path></svg>개발</a></nav><div class="w">
 <blockquote>
-<p>이 채팅의 마지막 결론을 담은 <strong>Claude의 답변 본문</strong>입니다. 진행 중 안내 문장은 뺐고 나머지는 그대로입니다. 시세 파일은 너무 커서 옮기지 못했습니다. 채팅: 종가 배팅 후 익일 매도 분석 · 마지막 업데이트 2026-12-25 05:32 (UTC)</p>
+<p>마지막 결론을 앞에, 그 전에 한 세 단계 검증을 뒤에 둔 <strong>Claude의 답변 본문</strong>입니다. 진행 중 안내 문장은 뺐고 나머지는 그대로입니다. 시세 파일은 너무 커서 옮기지 못했습니다. 채팅: 종가 배팅 후 익일 매도 분석 · 마지막 업데이트 2026-12-25 05:32 (UTC)</p>
 </blockquote>
 <p><strong>지수 조건은 살아남았지만, 종목 조건은 대부분 새 종목에서 힘을 잃었습니다.</strong> 중간에 말씀드린 강한 양봉 규칙(+0.98%)은 처음 보는 200종목에서 +0.29%로 줄어, 미리 정한 기준을 통과하지 못했습니다(t=1.50, 기준 1.65). 대신 금요일·연휴 전날에 사는 조건이 새 종목에서도 가장 강했습니다.</p>
 <h2 id="시험-결과">시험 결과</h2>
@@ -239,6 +239,207 @@ pre{background:#f3f5f8;padding:12px 14px;overflow-x:auto;font-size:.86em;line-he
 <li><strong>상장폐지 종목이 빠져</strong> 실제보다 좋게 나왔을 수 있습니다.</li>
 </ul>
 <p>코드는 지난번에 보낸 <code>index.csv</code>와 함께 <code>python breakout_overnight.py prices.csv.gz index.csv</code>로 실행하면 됩니다. 저는 투자자문사가 아니며, 과거 통계가 앞으로의 수익을 보장하지는 않습니다.</p>
+<hr />
+<h2 id="앞선-검증-과정">앞선 검증 과정</h2>
+<p>위 결론은 네 단계 검증의 마지막입니다. 앞의 세 단계는 다음과 같습니다.</p>
+<h3 id="1단계-조건-없이-종가에-사서-아침에-팔기">1단계: 조건 없이 종가에 사서 아침에 팔기</h3>
+<p>토스증권 화면의 일별 시세로 ETF 2개와 대형주 35개의 약 3년치(2024.01~2026.12)를 계산했습니다. <strong>아무 종목이나 사는 방식은 개별주에서는 비용을 빼면 남는 게 없었습니다.</strong> 밤사이 오르는 경향은 있지만 하루 평균 0.07~0.24%라서, 왕복 비용 0.23%와 비슷하거나 그보다 작습니다.</p>
+<p><strong>지수 ETF (비용 0.03% 차감)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>KODEX 200</th>
+<th>KODEX 코스닥150</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>종가→다음날 시가 누적</td>
+<td>+115%</td>
+<td>+58%</td>
+</tr>
+<tr class="even">
+<td>계속 보유</td>
+<td>+155%</td>
+<td>-9%</td>
+</tr>
+<tr class="odd">
+<td>종가→시가 최대 낙폭</td>
+<td>-27%</td>
+<td>-30%</td>
+</tr>
+<tr class="even">
+<td>가장 좋았던 10일을 빼면</td>
+<td>+9%</td>
+<td>-6%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>소수의 날에 의존:</strong> 708번 중 10번이 수익 대부분을 만들었습니다.</li>
+<li><strong>해마다 다름:</strong> KODEX 200은 2024년 +0.1%, 2025년 +34%, 2026년 +61%였습니다.</li>
+<li><strong>비용에 민감:</strong> 왕복 비용이 0.15%만 돼도 KODEX 200은 -8%가 됩니다.</li>
+<li>플러스이지만 우연이 아니라고 확신할 수준은 아닙니다.</li>
+</ul>
+<p><strong>개별주 35개, 조건별 1회 평균 수익 (비용 0.23% 차감)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>당일 조건</th>
+<th>2024.01~2025.02</th>
+<th>2025.03~2026.12</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>조건 없음</td>
+<td>-0.16%</td>
+<td>+0.01%</td>
+</tr>
+<tr class="even">
+<td>+5% 이상 급등</td>
+<td>+0.01%</td>
+<td>-0.18%</td>
+</tr>
+<tr class="odd">
+<td>당일 고가 근처 마감</td>
+<td>-0.24%</td>
+<td>-0.36%</td>
+</tr>
+<tr class="even">
+<td>+3% 이상, 거래량 2배</td>
+<td>+0.20%</td>
+<td>+0.11%</td>
+</tr>
+<tr class="odd">
+<td>-5% 이하 급락</td>
+<td>+0.16%</td>
+<td>+0.33%</td>
+</tr>
+</tbody>
+</table>
+<p>마지막 두 조건은 이때 후보로 꼽았지만 <strong>2단계에서 후보에서 뺐습니다.</strong> 급락 매수는 하룻밤에 -30%를 맞은 사례도 있습니다.</p>
+<p>비용은 매도 때 내는 세금 0.20%와 토스 기본 수수료(KRX 0.015%)를 매수·매도에 적용한 값입니다. ETF에는 증권거래세가 붙지 않습니다.</p>
+<h3 id="토스-차트의-시가는-그대로-믿으면-안-됩니다">토스 차트의 &quot;시가&quot;는 그대로 믿으면 안 됩니다</h3>
+<p>2025년 3월 이후 개별주 시가는 9시 정규장이 아니라 넥스트레이드(NXT) 8시 첫 체결가로 보입니다. 8월 6일 SK하이닉스 일봉은 -30%에서 시작하는데, 프리마켓에서 단 11주가 하한가에 체결된 결과입니다. 1단계에서는 이런 이상치 37건을 제외했지만, 표의 오른쪽 열은 실제로 팔 수 있는 가격과 다를 수 있습니다. 2025년 3월 이후 거래량과 고가에는 장 마감 후 거래도 섞여 있습니다.</p>
+<h3 id="2단계-전고점-돌파--거래량-급증-149종목">2단계: 전고점 돌파 + 거래량 급증 (149종목)</h3>
+<p><strong>이 규칙만으로는 수익이 나지 않았습니다.</strong> 782번 매매해서 비용을 빼면 1회 평균 0.00%, 자금 기준으로는 2년 10개월 동안 -3%였습니다. 같은 기간 KODEX 200을 그냥 보유했다면 +125%입니다.</p>
+<ul>
+<li><strong>매수:</strong> 종가가 직전 60일 고가를 넘고, 거래량이 20일 평균의 2배 이상이며, 거래대금이 50억원 이상이면 종가에 삽니다. 상한가 부근은 뺍니다.</li>
+<li><strong>매도:</strong> 다음날 9시 시가에 팝니다.</li>
+<li><strong>자금:</strong> 5등분해서 하루 최대 5종목을 삽니다.</li>
+<li><strong>표본:</strong> 토스 시총 1,500위 안에서 10위 간격으로 뽑은 149개 종목입니다.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>비용 0.23% 차감</th>
+<th>2024.03~2025.06</th>
+<th>2025.07~2026.12</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>매매 횟수</td>
+<td>328</td>
+<td>454</td>
+</tr>
+<tr class="even">
+<td>승률</td>
+<td>39%</td>
+<td>42%</td>
+</tr>
+<tr class="odd">
+<td>1회 평균</td>
+<td>-0.13%</td>
+<td>+0.10%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>돌파 신호의 효과가 없었습니다.</strong> 비용 전 수익이 신호 종목은 0.23%, 같은 날 무작위로 고른 종목은 0.22%였습니다.</li>
+<li><strong>조건을 바꿔도 마찬가지였습니다.</strong> 495개 조합 중 앞 기간 상위 10개는 평균 +0.45%였지만, 뒤 기간에는 -0.09%였습니다.</li>
+<li><strong>소수의 대박에 의존합니다.</strong> 상위 2%인 15건을 빼면 1회 평균이 -0.26%입니다.</li>
+<li><strong>호가 차이에 약합니다.</strong> 0.2%만 더 잃어도 누적 -29%입니다.</li>
+<li><strong>늦게 팔수록 나빴습니다.</strong> 다음날 시가부터 종가까지 평균 0.87% 더 떨어졌습니다.</li>
+<li><strong>목표가 매도도 전부 손실이었습니다.</strong> 1~15% 목표가에 지정가로 걸고 안 닿으면 종가에 파는 방식입니다. 1% 목표는 승률이 71%인데도 손실이었습니다.</li>
+</ul>
+<p><strong>1단계 정정:</strong> &quot;+3%·거래량 2배&quot;와 &quot;-5% 급락&quot;은 이 표본에서 둘 다 앞 기간이 손실이었습니다(-0.25%, -0.14%). 이 표본의 시세는 왜곡된 8시 가격이 아닌 9시 시가로 나와 더 믿을 만합니다.</p>
+<p><strong>한계:</strong> 전체 2,482개 중 149개만 봤고 상장폐지 종목은 빠져 있습니다. 1회 평균 수익의 95% 오차 범위는 -0.24~+0.25%입니다. 일봉만 써서 9시~10시 사이의 매도 시점은 검증하지 못했습니다.</p>
+<h3 id="3단계-코스피코스닥-상태를-함께-보기-299종목-2020년-3월-이후">3단계: 코스피·코스닥 상태를 함께 보기 (299종목, 2020년 3월 이후)</h3>
+<p><strong>두 지수가 모두 20일선 위인 날에만 사면 과거에는 수익이 났습니다.</strong> 2단계와 결론이 달라진 것은 지수 조건을 넣고 표본과 기간을 넓혔기 때문입니다.</p>
+<table>
+<thead>
+<tr class="header">
+<th>매수일 지수 (20일선 기준)</th>
+<th>매매</th>
+<th>1회 평균 (비용 후)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>둘 다 위</strong></td>
+<td>1,587번</td>
+<td><strong>+0.27%</strong></td>
+</tr>
+<tr class="even">
+<td>코스피만 위</td>
+<td>220번</td>
+<td>-0.23%</td>
+</tr>
+<tr class="odd">
+<td>코스닥만 위</td>
+<td>211번</td>
+<td>+0.08%</td>
+</tr>
+<tr class="even">
+<td>둘 다 아래</td>
+<td>439번</td>
+<td>-0.11%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>수익과 낙폭:</strong> &quot;둘 다 위&quot;일 때만 자금을 5등분해 굴리면 6년 9개월간 +124%, 최대 낙폭 -16%입니다. 코스피를 계속 보유했다면 +205%였지만 낙폭이 -48%였습니다.</li>
+<li><strong>다음날 아침 지수가 결과를 크게 가릅니다.</strong> 지수가 1% 넘게 하락 출발하면 평균 -1.48%, 1% 넘게 상승 출발하면 +1.41%였습니다. 살 때는 알 수 없는 위험입니다.</li>
+<li><strong>거래량은 5배 이상이 나았습니다.</strong> &quot;둘 다 위&quot;에서 5배 이상은 +0.45%(777번), 2~5배는 약 +0.1%입니다. 다만 5배는 결과를 보고 고른 기준입니다.</li>
+</ul>
+<p><strong>새 종목 시험:</strong> 첫 149종목에서 조건을 찾아 규칙을 고정한 뒤, 처음 보는 150종목의 2020~2023년으로 시험했습니다. 688번 평균 +0.31%로 미리 정한 기준을 통과했습니다. 반면 &quot;하나라도 아래면 손실&quot;은 새 종목에서 +0.08%로 확인되지 않아, 지수 조건의 효과가 얼마나 큰지는 불확실합니다.</p>
+<p><strong>약점</strong></p>
+<ul>
+<li><strong>비용:</strong> 호가 차이로 1회 0.2%만 더 들어도 누적 수익이 +124%에서 +23%로 줄어듭니다.</li>
+<li><strong>소수의 대박에 의존:</strong> 상위 2%인 31번을 빼면 1회 평균이 -0.05%입니다.</li>
+<li><strong>손실 연도:</strong> 2022년과 2024년은 1회 평균이 마이너스였습니다.</li>
+<li><strong>데이터:</strong> 상장폐지 종목이 빠져 실제보다 좋게 나왔을 수 있습니다. 새 종목 중 NXT 거래 종목은 8시 가격이 섞여 2025년 3월 이후 매매를 뺐습니다.</li>
+</ul>
+<h3 id="단계별로-쓴-코드">단계별로 쓴 코드</h3>
+<table>
+<thead>
+<tr class="header">
+<th>파일</th>
+<th>쓰임</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>analyze.py</code></td>
+<td>2단계. 기본 규칙, 요소 분해, 조합 비교</td>
+</tr>
+<tr class="even">
+<td><code>index_analysis.py</code></td>
+<td>3단계. 결과를 보기 전에 정한 지수 가설 6개(H1~H6) 비교</td>
+</tr>
+<tr class="odd">
+<td><code>validate.py</code></td>
+<td>3단계. 새 150종목 시험. 날짜 단위 t가 1.65를 넘으면 통과</td>
+</tr>
+<tr class="even">
+<td><code>breakout_overnight.py</code></td>
+<td>마지막 판본. 시세와 지수 파일 두 개를 받아 실행</td>
+</tr>
+</tbody>
+</table>
 </div>
 </body>
 </html>

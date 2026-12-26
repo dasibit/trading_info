@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Kronos 업비트 분석</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style>html{background:#e4e8f8}body{margin:0;max-width:none;word-break:keep-all;hyphens:none;padding:22px 22px 40px 132px;font:400 17px/1.75 "IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#2a2f4d;background:#e4e8f8;overflow-wrap:anywhere}.w{background:#fff;border-radius:22px;max-width:980px;margin:0 auto;padding:34px clamp(18px,6vw,76px) 56px}@media(max-width:900px){body{padding:0 0 76px}.w{border-radius:0;padding-top:24px}}[data-theme=dark],[data-theme=dark] body{background:#12162a}[data-theme=dark] .w{background:#20253a;color:#e6e9f8}[data-theme=dark] a{color:#9db4ff}[data-theme=dark] img{background:#fff;border-radius:8px}[data-theme=dark] th,[data-theme=dark] pre{background:#2a3150}[data-theme=dark] td,[data-theme=dark] th,[data-theme=dark] h2{border-color:#3c4466}[data-theme=dark] blockquote{color:#a5adcd}
+h1{font-size:1.8em;line-height:1.35}h2{margin-top:2em;font-size:1.35em;border-bottom:1px solid #e1e5ea;padding-bottom:.25em}h3{margin-top:1.6em;font-size:1.12em}a{color:#1f5fbf}img{max-width:100%;height:auto!important}
+table{display:block;overflow-x:auto;border-collapse:collapse;font-size:.92em;line-height:1.55;overflow-wrap:normal;word-break:keep-all}td,th{border:1px solid #d9dde2;padding:7px 10px;vertical-align:top;min-width:4.5em}th{background:#f3f5f8;text-align:left}td p,th p{margin:0}
+pre{background:#f3f5f8;padding:12px 14px;overflow-x:auto;font-size:.86em;line-height:1.55}blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid #c5ccd5;color:#515a66}header{display:none}math[display=block]{overflow-x:auto;max-width:100%;padding:.7em 0}.r-rail,.r-rail *{box-sizing:border-box;margin:0;padding:0}.r-rail{position:fixed;z-index:99;left:22px;top:22px;width:88px;height:calc(100vh - 44px);max-height:836px;background:#3d5fce;border-radius:18px;padding:20px 8px;display:flex;flex-direction:column;gap:6px;overflow:auto;font:400 12px/1.3 "IBM Plex Sans KR",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.r-rail a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 7px;border-radius:12px;color:#fff;text-decoration:none;font-size:12px;text-align:center}.r-rail a:hover{background:#ffffff1c}.r-rail a.on{background:#ffffff3a;font-weight:600}.r-rail a.lg{font-size:17px;font-weight:700;line-height:1.15;margin-bottom:18px;display:block}.r-rail svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.r-rail a:focus-visible{outline:3px solid #f0a53a}
+@media(max-width:900px){.r-rail{inset:auto 0 0 0;width:auto;height:auto;flex-direction:row;gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}.r-rail a{flex:1;font-size:11px;padding:6px 0 5px}.r-rail a.lg{display:none}}@media print{.r-rail{display:none}}</style><script>try{var t=localStorage.getItem('ti_theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"></head>
+<body>
+<nav class="r-rail" aria-label="자료 분류"><a class="lg" href="../index.html">트레이딩<br>노트</a><a href="../index.html#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.500V20h-5.500v-5h-5v5H4Z"></path></svg>홈</a><a href="../index.html#all"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect></svg>전체</a><a href="../index.html#stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 14l3.5-4 3 2.500L20 7"></path></svg>종목</a><a href="../index.html#test" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v3M7 15v4M17 5v4M17 17v3"></path><rect x="4.5" y="7" width="5" height="8" rx="1"></rect><rect x="14.5" y="9" width="5" height="8" rx="1"></rect></svg>백테스트</a><a href="../index.html#study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500V5c-3-.5-6 0-8 1.500ZM12 6.500v13"></path></svg>공부</a><a href="../index.html#desk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"></rect><path d="M12 8V4.500M9.5 13v1M14.5 13v1M2.5 12.500v3M21.5 12.500v3"></path></svg>AI 데스크</a><a href="../index.html#dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4.5 4L8 16M16 8l4.5 4L16 16M13.5 5.500l-3 13"></path></svg>개발</a></nav><div class="w">
+<blockquote>
+<p>채팅에서 Claude가 한 답변 가운데 README_UPBIT.md 에 없는 내용을 모았습니다. 수치는 채팅이 보고한 값입니다. 채팅: Kronos 업비트 분석 · 마지막 업데이트 2026-12-24 01:29 (UTC)</p>
+</blockquote>
+<h1 id="1-kronos-저장소와-논문-검증">1. Kronos 저장소와 논문 검증</h1>
+<p><strong>결론:</strong> Kronos는 실제로 작동하는 연구용 모델이고 AAAI 2026에 채택됐습니다. 하지만 <strong>가격이나 방향을 맞히는 매매 신호로 쓸 근거는 부족합니다.</strong> 확인한 자료에서는 &quot;마지막 가격이 그대로 유지된다&quot;는 단순 예측(naive)보다 오차가 컸습니다. 변동성 예측이나 합성 데이터 생성, 파인튜닝 연구용으로는 검토할 만합니다.</p>
+<p><strong>검증 범위:</strong> 커밋 <code>67b630e</code>(2026-04-13) 기준입니다. 작업 환경에서 HuggingFace가 차단되어 <strong>사전학습 가중치는 직접 실행하지 못했습니다.</strong> 대신 저장소에 커밋된 모델 출력을 재분석하고, 임의 가중치로 코드 경로를 테스트하고, 논문과 외부 평가를 대조했습니다.</p>
+<h2 id="구조">구조</h2>
+<ul>
+<li>OHLCV 캔들 1개를 20비트 토큰(상위 10 + 하위 10비트)으로 양자화한 뒤, 디코더 Transformer가 다음 토큰을 생성합니다.</li>
+<li>파라미터 수는 직접 만들어 세어 보니 small 24.74M, base 102.31M으로 README와 일치합니다.</li>
+<li>499M짜리 large는 공개되지 않았습니다.</li>
+</ul>
+<h2 id="논문-주장-검증">논문 주장 검증</h2>
+<table>
+<thead>
+<tr class="header">
+<th>주장</th>
+<th>확인 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RankIC 93% 향상</td>
+<td>상대값입니다. 절대값으로는 0.0138에서 0.0267로 오른 것이며, 비공개 large 모델의 수치입니다.</td>
+</tr>
+<tr class="even">
+<td>가격 예측력</td>
+<td>종목 간 순위가 아니라 시계열 하나 안에서 시간축으로 잰 상관입니다. 퀀트에서 흔히 쓰는 횡단면 RankIC와 다릅니다.</td>
+</tr>
+<tr class="odd">
+<td>기준선 비교</td>
+<td>읽은 범위에는 랜덤워크나 naive 기준선이 없었습니다.</td>
+</tr>
+<tr class="even">
+<td>변동성 MAE 9% 개선</td>
+<td>계산이 맞습니다. large 0.0370, GARCH 0.0405로, 개선 폭은 크지 않습니다.</td>
+</tr>
+<tr class="odd">
+<td>백테스트 IR 1.65</td>
+<td>기간이 2024년 7월~2025년 6월로 약 1년입니다. 직접 계산한 t값이 약 1.6이라 5% 유의수준에 못 미칩니다.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="naive와-비교한-결과">naive와 비교한 결과</h2>
+<ul>
+<li><strong>저장소의 회귀 테스트(4개 구간):</strong> 테스트에 적힌 Kronos-small의 MSE는 컨텍스트 512에서 0.00898, naive는 0.00139입니다. 256에서는 0.00374 대 0.00308입니다. 표본이 작고 greedy 설정이라는 한계가 있습니다.</li>
+<li><strong><code>webui/prediction_results</code>(9개 구간):</strong> 평균 오차가 Kronos 119bp, naive 66bp였고, Kronos가 이긴 구간은 2개입니다. 오차가 22%까지 튄 실행 1건은 뺀 값이며, 어떤 모델 크기를 썼는지는 기록되어 있지 않습니다.</li>
+<li><strong>외부 평가 1(부정적):</strong> 나스닥·S&amp;P 선물을 다룬 2026년 11월 단독 저자 논문입니다. Kronos-small의 MAE가 &quot;변화 없음&quot; 예측의 약 1.7배였습니다.</li>
+<li><strong>외부 평가 2(긍정적):</strong> zero-shot 모델 중 분위수 오차가 가장 낮았고, 따로 학습한 ANN과 비슷했습니다. 다만 여기에도 랜덤워크 비교는 없습니다.</li>
+</ul>
+<h2 id="코드에서-찾은-문제">코드에서 찾은 문제</h2>
+<ol type="1">
+<li><strong>학습과 추론의 위치 인코딩이 다릅니다</strong> (<code>module.py</code>, <code>decode_s2</code>). 추론 때는 쿼리 길이가 1이라 RoPE가 모든 키에 위치 0을 적용합니다. 위치를 바로잡으면 학습 경로와의 차이가 1e-2에서 1e-6으로 사라집니다. 실제 가중치로 포팅한 개발자도 최대 0.57의 차이를 봤지만 최종 선택 토큰은 같았다고 합니다. 예측 성능에 주는 영향은 확인하지 못했습니다.</li>
+<li><strong>파인튜닝 검증 손실에 미래 정보가 섞입니다.</strong> <code>eval()</code> 모드에서 cross-attention의 causal 마스크가 꺼집니다. 마지막 토큰만 바꿔도 이전 위치의 s2 logits가 변했습니다. 이 손실로 best 체크포인트를 고르므로 선택이 왜곡될 수 있습니다.</li>
+<li><strong>정규화 누수가 일부 남아 있습니다.</strong> <code>finetune/</code>은 2026년 4월에 고쳤지만, <code>finetune_csv/finetune_base_model.py</code> 125행은 아직 미래 구간까지 포함해 평균과 표준편차를 계산합니다.</li>
+<li><strong><code>padding_mask</code>를 넘기면 RuntimeError가 납니다.</strong></li>
+<li><strong>캔들 제약이 보장되지 않습니다.</strong> 커밋된 예측에서 평균 31%의 봉이 고가 &lt; max(시가, 종가) 또는 저가 &gt; min(시가, 종가)였습니다.</li>
+<li><strong>예제 일부는 믿으면 안 됩니다.</strong> <code>examples/yuce/historical_backtest.py</code>의 예측은 Kronos가 아니라 난수입니다. <code>prediction_new.py</code>는 데이터 수집에 실패하면 가짜 시세를 만듭니다.</li>
+<li><strong>웹 UI는 외부에 노출하면 안 됩니다.</strong> <code>debug=True</code>와 <code>0.0.0.0</code>으로 실행되고, 요청에 담긴 파일 경로를 그대로 읽습니다.</li>
+</ol>
+<p>1~3번은 이 폴더의 <code>kronos_fixes.patch</code>가 고칩니다. 4~7번은 고치지 않았습니다.</p>
+<p>KV 캐시도 없습니다. 2코어 CPU에서 small이 스텝당 117~155ms라, 120스텝 경로 하나에 약 14~19초가 걸립니다.</p>
+<h2 id="용도별-판단">용도별 판단</h2>
+<table>
+<thead>
+<tr class="header">
+<th>용도</th>
+<th>판단</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>zero-shot 매매 신호</td>
+<td>비추천</td>
+</tr>
+<tr class="even">
+<td>변동성 예측</td>
+<td>GARCH와 직접 비교한 뒤 결정</td>
+</tr>
+<tr class="odd">
+<td>합성 캔들 생성</td>
+<td>검토 가능, OHLC 후처리 필요</td>
+</tr>
+<tr class="even">
+<td>파인튜닝 연구</td>
+<td>가능, 위 1~3번을 먼저 수정</td>
+</tr>
+</tbody>
+</table>
+<p>비교는 <strong>2024년 7월 이후 데이터</strong>로 해야 합니다. 사전학습 데이터가 2024년 6월까지라서, 그 이전 구간은 이미 학습에 쓰였을 수 있습니다.</p>
+<h1 id="2-패치와-벤치마크를-만들며-확인한-것">2. 패치와 벤치마크를 만들며 확인한 것</h1>
+<table>
+<thead>
+<tr class="header">
+<th>항목</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>학습·추론 위치 불일치</td>
+<td>차이 1e-2 → 1e-6</td>
+</tr>
+<tr class="even">
+<td>검증 손실의 미래 정보 누수</td>
+<td>0.049 → 0</td>
+</tr>
+<tr class="odd">
+<td>CSV 정규화 누수</td>
+<td>미래 종가를 바꿨을 때 과거 입력 변화 1.76 → 0</td>
+</tr>
+<tr class="even">
+<td>빠른 추론 코드(KV 캐시)</td>
+<td>저장소의 원래 추론과 logits 일치(차이 2e-6)</td>
+</tr>
+<tr class="odd">
+<td>통계 판정</td>
+<td>가상 데이터에서 잡음은 탈락, 심어둔 신호는 통과</td>
+</tr>
+<tr class="even">
+<td>수집부터 리포트까지</td>
+<td>업비트 모의 서버와 임의 가중치로 정상 동작</td>
+</tr>
+</tbody>
+</table>
+<h2 id="봉별로-알아둘-점">봉별로 알아둘 점</h2>
+<ul>
+<li><strong>4시간봉:</strong> 논문의 최종 사전학습 주기 표에는 1·5·15·30분, 1시간, 일, 주봉만 있습니다. 셋 중 가장 불리할 수 있습니다.</li>
+<li><strong>일봉:</strong> 비교 시점이 약 75개뿐이라 작은 차이는 가려내지 못합니다.</li>
+<li><strong>15분봉:</strong> 체결이 없으면 봉이 아예 생성되지 않아, 빈 봉은 직전 종가로 채웁니다.</li>
+</ul>
+<h1 id="3-다종목-백테스트를-만들며-확인한-것">3. 다종목 백테스트를 만들며 확인한 것</h1>
+<ul>
+<li>업비트의 실제 일봉 응답 1건을 확인했고, 필드 이름이 스크립트와 일치했습니다.</li>
+<li>예측 횟수는 1d·4h가 약 7,500건, 15m이 약 10,800건입니다.</li>
+<li>비교 대상은 BTC 보유, 균등 보유, 모멘텀, 반전, 무작위 포트폴리오 2,000개입니다.</li>
+<li>미래 데이터를 전부 바꿔도 그 전까지의 매매 결정 396건은 그대로였습니다.</li>
+<li>수수료 계산은 별도로 만든 현금·수량 장부와 일치했습니다.</li>
+<li>자정 시각의 저장 형식이 달라 15분봉 이어하기가 깨지는 버그를 찾아 고쳤고, 자체 테스트에도 넣었습니다.</li>
+<li><strong>학습되지 않은 난수 모델이 2주짜리 15분봉 테스트를 통과한 적이 있습니다.</strong> 그래서 리밸런싱 60회 이상과 더 엄격한 p값 보정을 통과 기준에 넣었고, 같은 모델은 이제 불통과합니다. 짧은 기간의 좋은 수익률은 믿으면 안 된다는 뜻이기도 합니다.</li>
+<li>코인별 표에서 잘 나온 코인만 골라 쓰면 과최적화입니다.</li>
+</ul>
+<h1 id="4-아직-확인하지-못한-것">4. 아직 확인하지 못한 것</h1>
+<ul>
+<li><strong>실제 수익률 결과는 없습니다.</strong> 작업 환경에서 업비트와 HuggingFace 접속이 막혀, 실제 시세와 실제 가중치로는 돌리지 못했습니다. 모의 시세와 난수 모델로 규모를 줄인 시험만 끝까지 통과했습니다.</li>
+<li>macOS와 Apple GPU(MPS)에서는 실행해 보지 못했습니다.</li>
+<li>설치, 패치, 시세 수집, 세 봉의 백테스트를 한 번에 돌리는 <code>run_all.sh</code>도 만들었지만, 옮기지 못한 <code>kronos_upbit.zip</code> 안에만 있습니다. 직접 돌리려면 README_UPBIT.md의 명령을 차례로 실행하세요.</li>
+</ul>
+</div>
+</body>
+</html>

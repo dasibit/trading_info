@@ -1,6 +1,6 @@
 # AI 퀀트 리서치 데스크 해설서
 
-2026년 12월 24일 · @Jimmy
+2026년 12월 24일
 
 ## 한눈에 보기
 
@@ -216,28 +216,30 @@ IC가 높아도 회전율이 크면 비용이 수익을 모두 가져갈 수 있
 
 원문의 가장 실용적인 제안입니다. t 이후 데이터를 일부러 망가뜨려도 t까지의 결과가 그대로라면 미래를 보지 않은 것입니다. 아래 코드는 Python 3.13, pandas 3.0, NumPy 2.5에서 실행을 확인했습니다.
 
-import numpy as np  
-import pandas as pd  
-  
-def zscore_ok(x):  
-"""날짜 t의 횡단면만 사용"""  
-return x.sub(x.mean(axis=1), axis=0).div(x.std(axis=1), axis=0)  
-  
-def zscore_leaky(x):  
-"""전체 기간 평균과 표준편차 사용: 미래가 섞임"""  
-return (x - x.mean()) / x.std()  
-  
-def is_point_in_time(func, x, t):  
-"""t 이후를 망가뜨려도 t까지의 값이 그대로인지 확인"""  
-if not 0 \<= t \< len(x) - 1:  
-raise ValueError("t 뒤에 최소 한 행이 있어야 합니다")  
-mutated = x.copy()  
-mutated.iloc\[t + 1:\] = 1e6 \* np.random.default_rng(1).normal(size=mutated.iloc\[t + 1:\].shape)  
-return np.allclose(func(x).iloc\[:t + 1\], func(mutated).iloc\[:t + 1\], equal_nan=True)  
-  
-x = pd.DataFrame(np.random.default_rng(0).normal(size=(250, 50)))  
-print("횡단면 z점수:", is_point_in_time(zscore_ok, x, 200)) \# True  
-print("전체 기간 z점수:", is_point_in_time(zscore_leaky, x, 200)) \# False
+```python
+import numpy as np
+import pandas as pd
+
+def zscore_ok(x):
+    """날짜 t의 횡단면만 사용"""
+    return x.sub(x.mean(axis=1), axis=0).div(x.std(axis=1), axis=0)
+
+def zscore_leaky(x):
+    """전체 기간 평균과 표준편차 사용: 미래가 섞임"""
+    return (x - x.mean()) / x.std()
+
+def is_point_in_time(func, x, t):
+    """t 이후를 망가뜨려도 t까지의 값이 그대로인지 확인"""
+    if not 0 <= t < len(x) - 1:
+        raise ValueError("t 뒤에 최소 한 행이 있어야 합니다")
+    mutated = x.copy()
+    mutated.iloc[t + 1:] = 1e6 * np.random.default_rng(1).normal(size=mutated.iloc[t + 1:].shape)
+    return np.allclose(func(x).iloc[:t + 1], func(mutated).iloc[:t + 1], equal_nan=True)
+
+x = pd.DataFrame(np.random.default_rng(0).normal(size=(250, 50)))
+print("횡단면 z점수:", is_point_in_time(zscore_ok, x, 200))        # True
+print("전체 기간 z점수:", is_point_in_time(zscore_leaky, x, 200))  # False
+```
 
 ### 규칙
 
@@ -355,34 +357,36 @@ CPCV(조합적 퍼지 교차검증)는 여러 구간을 돌아가며 검증용�
 
 [디플레이티드 샤프 비율(DSR)](https://papers.ssrn.com/abstract=2460551)은 관측된 샤프가 ‘N번 시도에서 우연히 나올 최고치’보다 정말 큰지를 0과 1 사이 확률로 나타냅니다. 수익률의 비대칭과 두꺼운 꼬리도 함께 보정합니다.
 
-import numpy as np  
-from scipy.stats import norm, skew, kurtosis  
-  
-def expected_max_sr(n_trials, sr_std):  
-"""우연만으로 N번 중 최고가 도달하는 샤프의 기댓값(일 단위)"""  
-if n_trials \< 2:  
-return 0.0  
-g = 0.5772156649  
-return sr_std \* ((1 - g) \* norm.ppf(1 - 1 / n_trials)  
-+ g \* norm.ppf(1 - 1 / (n_trials \* np.e)))  
-  
-def deflated_sharpe(r, n_trials, sr_std):  
-"""DSR: 진짜 샤프가 '우연의 최고치'보다 클 확률(0~1)"""  
-r = np.asarray(r, dtype=float)  
-if r.size \< 30 or r.std(ddof=1) == 0:  
-raise ValueError("수익률이 너무 짧거나 변동이 없습니다")  
-sr = r.mean() / r.std(ddof=1)  
-sr0 = expected_max_sr(n_trials, sr_std)  
-adj = 1 - skew(r) \* sr + (kurtosis(r, fisher=False) - 1) / 4 \* sr\*\*2  
-return norm.cdf((sr - sr0) \* np.sqrt(r.size - 1) / np.sqrt(adj))  
-  
-rng = np.random.default_rng(42)  
-trials = rng.normal(0, 0.01, size=(100, 252)) \# 무작위 전략 100개, 1년  
-sr = trials.mean(1) / trials.std(1, ddof=1)  
-best = sr.argmax()  
-print("최고 연율 샤프:", round(sr\[best\] \* 252\*\*0.5, 2)) \# 2.47  
-print("1번만 시도했다고 볼 때:", round(deflated_sharpe(trials\[best\], 1, sr.std(ddof=1)), 3)) \# 0.993  
-print("100번 시도를 반영하면:", round(deflated_sharpe(trials\[best\], 100, sr.std(ddof=1)), 3)) \# 0.334
+```python
+import numpy as np
+from scipy.stats import norm, skew, kurtosis
+
+def expected_max_sr(n_trials, sr_std):
+    """우연만으로 N번 중 최고가 도달하는 샤프의 기댓값(일 단위)"""
+    if n_trials < 2:
+        return 0.0
+    g = 0.5772156649
+    return sr_std * ((1 - g) * norm.ppf(1 - 1 / n_trials)
+                     + g * norm.ppf(1 - 1 / (n_trials * np.e)))
+
+def deflated_sharpe(r, n_trials, sr_std):
+    """DSR: 진짜 샤프가 '우연의 최고치'보다 클 확률(0~1)"""
+    r = np.asarray(r, dtype=float)
+    if r.size < 30 or r.std(ddof=1) == 0:
+        raise ValueError("수익률이 너무 짧거나 변동이 없습니다")
+    sr = r.mean() / r.std(ddof=1)
+    sr0 = expected_max_sr(n_trials, sr_std)
+    adj = 1 - skew(r) * sr + (kurtosis(r, fisher=False) - 1) / 4 * sr**2
+    return norm.cdf((sr - sr0) * np.sqrt(r.size - 1) / np.sqrt(adj))
+
+rng = np.random.default_rng(42)
+trials = rng.normal(0, 0.01, size=(100, 252))      # 무작위 전략 100개, 1년
+sr = trials.mean(1) / trials.std(1, ddof=1)
+best = sr.argmax()
+print("최고 연율 샤프:", round(sr[best] * 252**0.5, 2))                                   # 2.47
+print("1번만 시도했다고 볼 때:", round(deflated_sharpe(trials[best], 1, sr.std(ddof=1)), 3))   # 0.993
+print("100번 시도를 반영하면:", round(deflated_sharpe(trials[best], 100, sr.std(ddof=1)), 3))  # 0.334
+```
 
 SciPy 1.18에서 실행한 결과입니다. 실력이 전혀 없는 전략이 시도 횟수를 숨기면 99.3%, 정직하게 밝히면 33.4%로 평가됩니다. trials.csv를 지우면 안 되는 이유가 이 두 숫자에 있습니다.
 
@@ -425,11 +429,13 @@ AST는 코드를 문법 구조로 풀어 놓은 트리입니다. 글자 검색�
 
 ### 미래 참조 버그의 예
 
-\# 잘못된 코드: 내일 수익률이 오늘의 신호에 들어감  
-signal = returns.shift(-1).rolling(5).mean()  
-  
-\# 올바른 코드: 어제까지의 수익률만 사용  
+```python
+# 잘못된 코드: 내일 수익률이 오늘의 신호에 들어감
+signal = returns.shift(-1).rolling(5).mean()
+
+# 올바른 코드: 어제까지의 수익률만 사용
 signal = returns.shift(1).rolling(5).mean()
+```
 
 부호 하나 차이지만 첫 번째 코드는 백테스트에서 놀라운 성과를 냅니다. 원문은 이런 버그를 일부러 심은 가짜 전략을 만들어, 검증 에이전트가 실제로 잡아내는지 먼저 시험하라고 합니다.
 
@@ -495,37 +501,39 @@ Ledoit-Wolf 방법은 잡음이 많은 표본 공분산을 단순하고 안정�
 
 CVXPY 1.10, scikit-learn 1.9에서 가상 종목 100개로 실행을 확인했습니다. 원문 식에 총노출과 변동성 한도를 제약으로 더했습니다.
 
-import cvxpy as cp  
-import numpy as np  
-from sklearn.covariance import LedoitWolf  
-  
-def solve_book(alpha, returns, beta, sector, w_prev, lam=5.0, gamma=0.001,  
-name_cap=0.03, sector_cap=0.15, gross_cap=1.0, vol_target=0.10):  
-n = len(alpha)  
-sigma = LedoitWolf().fit(returns).covariance\_ \* 252 \# 연율 공분산  
-root = np.linalg.cholesky(sigma + 1e-10 \* np.eye(n))  
-w = cp.Variable(n)  
-risk = cp.sum_squares(root.T @ w)  
-goal = cp.Maximize(alpha @ w - lam \* risk - gamma \* cp.norm1(w - w_prev))  
-cons = \[cp.sum(w) == 0, cp.abs(beta @ w) \<= 0.02, \# 달러·베타 중립  
-cp.abs(w) \<= name_cap, cp.norm1(w) \<= gross_cap,  
-cp.norm(root.T @ w) \<= vol_target\] \# 변동성도 제약으로  
-for s in np.unique(sector):  
-cons.append(cp.norm1(w\[sector == s\]) \<= sector_cap)  
-prob = cp.Problem(goal, cons)  
-prob.solve()  
-if prob.status != cp.OPTIMAL:  
-raise RuntimeError(f"해를 구하지 못했습니다: {prob.status}")  
-return w.value, float(np.sqrt(w.value @ sigma @ w.value))  
-  
-rng = np.random.default_rng(7)  
-n, days = 100, 500  
-beta, sector = rng.normal(1, 0.2, n), np.arange(n) % 10  
-returns = rng.normal(0, 0.01, (days, 1)) \* beta + rng.normal(0, 0.015, (days, n))  
-alpha = rng.normal(0, 0.05, n) \# 연율 기대수익 예시  
-w, vol = solve_book(alpha, returns, beta, sector, np.zeros(n))  
-print(f"최대 비중 {np.abs(w).max():.3f}, 변동성 {vol:.3f}") \# 0.030, 0.037  
-print(f"10%로 확대하면 최대 비중 {np.abs(w).max() \* 0.10 / vol:.3f}") \# 0.082
+```python
+import cvxpy as cp
+import numpy as np
+from sklearn.covariance import LedoitWolf
+
+def solve_book(alpha, returns, beta, sector, w_prev, lam=5.0, gamma=0.001,
+               name_cap=0.03, sector_cap=0.15, gross_cap=1.0, vol_target=0.10):
+    n = len(alpha)
+    sigma = LedoitWolf().fit(returns).covariance_ * 252          # 연율 공분산
+    root = np.linalg.cholesky(sigma + 1e-10 * np.eye(n))
+    w = cp.Variable(n)
+    risk = cp.sum_squares(root.T @ w)
+    goal = cp.Maximize(alpha @ w - lam * risk - gamma * cp.norm1(w - w_prev))
+    cons = [cp.sum(w) == 0, cp.abs(beta @ w) <= 0.02,            # 달러·베타 중립
+            cp.abs(w) <= name_cap, cp.norm1(w) <= gross_cap,
+            cp.norm(root.T @ w) <= vol_target]                   # 변동성도 제약으로
+    for s in np.unique(sector):
+        cons.append(cp.norm1(w[sector == s]) <= sector_cap)
+    prob = cp.Problem(goal, cons)
+    prob.solve()
+    if prob.status != cp.OPTIMAL:
+        raise RuntimeError(f"해를 구하지 못했습니다: {prob.status}")
+    return w.value, float(np.sqrt(w.value @ sigma @ w.value))
+
+rng = np.random.default_rng(7)
+n, days = 100, 500
+beta, sector = rng.normal(1, 0.2, n), np.arange(n) % 10
+returns = rng.normal(0, 0.01, (days, 1)) * beta + rng.normal(0, 0.015, (days, n))
+alpha = rng.normal(0, 0.05, n)                                   # 연율 기대수익 예시
+w, vol = solve_book(alpha, returns, beta, sector, np.zeros(n))
+print(f"최대 비중 {np.abs(w).max():.3f}, 변동성 {vol:.3f}")        # 0.030, 0.037
+print(f"10%로 확대하면 최대 비중 {np.abs(w).max() * 0.10 / vol:.3f}")  # 0.082
+```
 
 마지막 줄이 중요합니다. 최적화가 끝난 뒤 변동성 목표에 맞춰 비중을 일괄 확대하면, 3% 한도를 지킨 종목이 8.2%가 됩니다. **확대한 뒤에 한도를 다시 검사하거나, 변동성을 처음부터 제약으로 넣어야 합니다.**
 
