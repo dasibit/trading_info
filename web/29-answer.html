@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>코인 초단타 매매 지표 조합</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style>html{background:#e4e8f8}body{margin:0;max-width:none;word-break:keep-all;hyphens:none;padding:22px 22px 40px 132px;font:400 17px/1.75 "IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#2a2f4d;background:#e4e8f8;overflow-wrap:anywhere}.w{background:#fff;border-radius:22px;max-width:980px;margin:0 auto;padding:34px clamp(18px,6vw,76px) 56px}@media(max-width:900px){body{padding:0 0 76px}.w{border-radius:0;padding-top:24px}}[data-theme=dark],[data-theme=dark] body{background:#12162a}[data-theme=dark] .w{background:#20253a;color:#e6e9f8}[data-theme=dark] a{color:#9db4ff}[data-theme=dark] img{background:#fff;border-radius:8px}[data-theme=dark] th,[data-theme=dark] pre{background:#2a3150}[data-theme=dark] td,[data-theme=dark] th,[data-theme=dark] h2{border-color:#3c4466}[data-theme=dark] blockquote{color:#a5adcd}
+h1{font-size:1.8em;line-height:1.35}h2{margin-top:2em;font-size:1.35em;border-bottom:1px solid #e1e5ea;padding-bottom:.25em}h3{margin-top:1.6em;font-size:1.12em}a{color:#1f5fbf}img{max-width:100%;height:auto!important}
+table{display:block;overflow-x:auto;border-collapse:collapse;font-size:.92em;line-height:1.55;overflow-wrap:normal;word-break:keep-all}td,th{border:1px solid #d9dde2;padding:7px 10px;vertical-align:top;min-width:4.5em}th{background:#f3f5f8;text-align:left}td p,th p{margin:0}
+pre{background:#f3f5f8;padding:12px 14px;overflow-x:auto;font-size:.86em;line-height:1.55}blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid #c5ccd5;color:#515a66}header{display:none}math[display=block]{overflow-x:auto;max-width:100%;padding:.7em 0}.r-rail,.r-rail *{box-sizing:border-box;margin:0;padding:0}.r-rail{position:fixed;z-index:99;left:22px;top:22px;width:88px;height:calc(100vh - 44px);max-height:836px;background:#3d5fce;border-radius:18px;padding:20px 8px;display:flex;flex-direction:column;gap:6px;overflow:auto;font:400 12px/1.3 "IBM Plex Sans KR",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.r-rail a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 7px;border-radius:12px;color:#fff;text-decoration:none;font-size:12px;text-align:center}.r-rail a:hover{background:#ffffff1c}.r-rail a.on{background:#ffffff3a;font-weight:600}.r-rail a.lg{font-size:17px;font-weight:700;line-height:1.15;margin-bottom:18px;display:block}.r-rail svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.r-rail a:focus-visible{outline:3px solid #f0a53a}
+@media(max-width:900px){.r-rail{inset:auto 0 0 0;width:auto;height:auto;flex-direction:row;gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}.r-rail a{flex:1;font-size:11px;padding:6px 0 5px}.r-rail a.lg{display:none}}@media print{.r-rail{display:none}}</style><script>try{var t=localStorage.getItem('ti_theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"></head>
+<body>
+<nav class="r-rail" aria-label="자료 분류"><a class="lg" href="../index.html">트레이딩<br>노트</a><a href="../index.html#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.500V20h-5.500v-5h-5v5H4Z"></path></svg>홈</a><a href="../index.html#all"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect></svg>전체</a><a href="../index.html#stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 14l3.5-4 3 2.500L20 7"></path></svg>종목</a><a href="../index.html#test"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v3M7 15v4M17 5v4M17 17v3"></path><rect x="4.5" y="7" width="5" height="8" rx="1"></rect><rect x="14.5" y="9" width="5" height="8" rx="1"></rect></svg>백테스트</a><a href="../index.html#study" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500V5c-3-.5-6 0-8 1.500ZM12 6.500v13"></path></svg>공부</a><a href="../index.html#desk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"></rect><path d="M12 8V4.500M9.5 13v1M14.5 13v1M2.5 12.500v3M21.5 12.500v3"></path></svg>AI 데스크</a><a href="../index.html#dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4.5 4L8 16M16 8l4.5 4L16 16M13.5 5.500l-3 13"></path></svg>개발</a></nav><div class="w">
+<blockquote>
+<p>이 채팅에서 만든 <strong>지표 조합 가이드와 1분봉 분석 프롬프트</strong>입니다. Claude의 답변 본문을 그대로 옮겼고, 되묻는 문장만 뺐습니다. 백테스트로 확인한 규칙은 아닙니다. 채팅: 코인 초단타 매매 지표 조합 · 마지막 업데이트 2026-06-02 02:39 (UTC)</p>
+</blockquote>
+<p>단일 &quot;정답 조합&quot;은 없고, <strong>추세 필터 + 모멘텀/오실레이터 + 거래량(또는 호가) 확인</strong> 3단 구조가 초단타에서 가장 무난합니다. 다만 코인 초단타에서 수익을 결정하는 건 지표보다 <strong>수수료·슬리피지·체결 속도·손절 규율</strong>이라는 점을 먼저 짚고 가야 합니다. 1분봉에서 지표 신호 정확도가 아무리 좋아도 왕복 수수료가 크면 누적 손실로 갑니다.</p>
+<h2 id="추천-조합-15분봉-기준">추천 조합 (1~5분봉 기준)</h2>
+<p><strong>1) 추세추종형 (브레이크아웃)</strong></p>
+<ul>
+<li>EMA 9 / EMA 21 (또는 VWAP): 방향 필터</li>
+<li>거래량 급증 + CVD(누적 거래량 델타): 진입 확인</li>
+<li>ATR: 손절폭/포지션 사이징</li>
+</ul>
+<p>EMA 정배열이고 거래량 터지는 방향으로만 진입. 횡보장에서 자주 손절당하는 게 단점.</p>
+<p><strong>2) 평균회귀형 (역추세)</strong></p>
+<ul>
+<li>VWAP: 기준선</li>
+<li>Bollinger Band (20, 2): 밴드 이탈 → 회귀 노림</li>
+<li>RSI(7~9, 짧게) 또는 Stochastic: 과매수/과매도</li>
+</ul>
+<p>VWAP·밴드 하단에서 매수, 상단에서 매도. 강한 추세장에서 밴드 타고 가버리면 크게 물림(역추세의 고질적 위험).</p>
+<p><strong>3) 호가/오더플로우 기반 (진짜 스캘핑에 가까움)</strong></p>
+<ul>
+<li>오더북 임밸런스(매수/매도 벽)</li>
+<li>CVD / 체결 테이프</li>
+<li>보조로 VWAP</li>
+</ul>
+<p>1분봉 지표보다 반응이 빠르지만, 데이터·인프라 요구가 높고 구현 난이도가 큽니다.</p>
+<h2 id="트레이드오프-정리">트레이드오프 정리</h2>
+<table>
+<thead>
+<tr class="header">
+<th>구성</th>
+<th>장점</th>
+<th>약점</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EMA+거래량+ATR</td>
+<td>명확한 방향, 구현 쉬움</td>
+<td>횡보장 휩쏘</td>
+</tr>
+<tr class="even">
+<td>VWAP+BB+RSI</td>
+<td>진입 가격 우위</td>
+<td>추세장에서 큰 손실</td>
+</tr>
+<tr class="odd">
+<td>오더플로우</td>
+<td>반응 빠름, 선행성</td>
+<td>구현·데이터 비용 높음</td>
+</tr>
+</tbody>
+</table>
+<h2 id="솔직하게-짚는-점">솔직하게 짚는 점</h2>
+<ul>
+<li><strong>지표끼리 같은 정보를 보면 의미 없음</strong>: 예를 들어 RSI + Stochastic + MACD를 다 쓰면 셋 다 &quot;가격 모멘텀&quot;이라 신호가 중복됩니다. 서로 다른 차원(추세 / 모멘텀 / 거래량·호가)에서 하나씩 뽑는 게 핵심.</li>
+<li><strong>짧은 타임프레임일수록 MA·MACD 같은 지연 지표는 신호가 늦습니다.</strong> 그래서 초단타에선 VWAP과 거래량/오더플로우 비중이 높아집니다.</li>
+<li>백테스트할 때 <strong>수수료·슬리피지를 반드시 반영</strong>하세요. 이걸 빼면 거의 모든 스캘핑 전략이 가짜로 흑자처럼 보입니다.</li>
+</ul>
+<h2 id="1분봉-신호-분석-프롬프트">1분봉 신호 분석 프롬프트</h2>
+<p>1분봉이면 지연 지표(MACD 등)는 거의 빼고 <strong>VWAP + EMA + 거래량/CVD + ATR</strong> 중심으로 가는 게 맞습니다. 아래는 AI에게 매매 신호 분석을 시킬 때 쓰는 프롬프트이고, 봇 로직으로도 쓸 수 있게 규칙을 명시했습니다. 같은 내용이 <code>1분봉_신호_프롬프트.txt</code>에 있습니다.</p>
+<pre class="text"><code># 역할
+너는 코인 1분봉 초단타(스캘핑) 신호 분석가다. 아래 규칙에 따라서만 판단하고,
+규칙에 없는 추측은 하지 마라. 신호가 애매하면 반드시 &quot;NO_TRADE&quot;를 반환하라.
+
+# 입력 데이터 (내가 제공)
+- 심볼, 거래소, 현물/무기한선물 여부, 왕복 수수료율(%)
+- 최근 N개(최소 60개) 1분봉 OHLCV
+- 가능하면: VWAP, CVD(누적 거래량 델타), 오더북 상위 호가 임밸런스
+
+# 사용할 지표 (서로 다른 차원에서 하나씩)
+1. 방향 필터: VWAP, EMA9, EMA21
+2. 모멘텀: RSI(7)  ← 1분봉이라 짧게
+3. 거래량 확인: 직전 20봉 평균 대비 현재봉 거래량 배수, CVD 방향
+4. 변동성/리스크: ATR(14)
+
+# 매수(LONG) 조건  — 아래를 모두 만족
+- 종가 &gt; VWAP 그리고 EMA9 &gt; EMA21 (정배열)
+- RSI(7)가 50을 상향 돌파 (과매수 80↑이면 진입 금지)
+- 현재봉 거래량 ≥ 20봉 평균의 1.5배 이고 CVD 상승
+- 직전 스윙고점/저항선 돌파 직후 (브레이크아웃)
+
+# 매도(SHORT) 조건 — LONG의 정반대 (선물일 때만)
+
+# 청산 규칙
+- 손절: 진입가 ± (1.0 ~ 1.5) × ATR
+- 익절: 손절폭의 1.0~1.5배 (R:R 최소 1:1, 권장 1:1.5)
+- 추세 약화(EMA9가 EMA21 하향 교차, 또는 CVD 역전) 시 즉시 청산
+- 5~10분 내 미진입 시 신호 무효
+
+# 필수 필터 (이거 위반이면 무조건 NO_TRADE)
+- 1분봉 변동폭이 왕복 수수료의 3배 미만이면 진입 금지 (수수료에 먹힘)
+- 직전 3봉이 횡보(VWAP에 가격이 들러붙음)면 진입 금지 (휩쏘 위험)
+- 주요 경제지표/펀딩 정산 직전 등 이벤트 변동성 구간 회피
+
+# 출력 형식 (JSON만, 다른 말 금지)
+{
+  &quot;signal&quot;: &quot;LONG | SHORT | NO_TRADE&quot;,
+  &quot;entry&quot;: 숫자 또는 null,
+  &quot;stop_loss&quot;: 숫자 또는 null,
+  &quot;take_profit&quot;: 숫자 또는 null,
+  &quot;confidence&quot;: 0~100,
+  &quot;reason&quot;: &quot;어떤 조건이 충족/미충족됐는지 근거&quot;,
+  &quot;warnings&quot;: [&quot;수수료, 변동성, 횡보 등 위험 요인&quot;]
+}
+
+# 금지
+- 규칙에 없는 지표나 직감으로 신호 내지 말 것
+- 조건 일부만 맞아도 LONG/SHORT 내지 말 것 (전부 충족 아니면 NO_TRADE)
+- 확신 없는데 confidence를 높게 주지 말 것</code></pre>
+<h2 id="짚어둘-점-트레이드오프">짚어둘 점 (트레이드오프)</h2>
+<ul>
+<li><strong>이 프롬프트의 한계</strong>: AI가 1분봉 숫자를 텍스트로 받아 판단하는 방식은 실시간성이 떨어지고, RSI·ATR·VWAP 값을 직접 계산하라고 하면 오차가 납니다. <strong>지표 값은 외부에서 계산해 입력으로 넣어주는 게</strong> 훨씬 정확합니다. AI에게 산수를 맡기지 마세요.</li>
+<li><strong>브레이크아웃형이라 추세장에 강하고 횡보장에 약합니다.</strong> 코인은 횡보 시간이 길어서, &quot;수수료 3배 미만 진입 금지&quot; 필터가 사실상 손익을 가르는 부분입니다.</li>
+<li><code>confidence</code>는 LLM이 임의로 매기는 값이라 신뢰도가 낮습니다. 실제로는 조건 충족 개수 같은 룰 기반 점수로 대체하는 게 정확합니다.</li>
+<li>진짜로 1분봉 스캘핑을 운용할 거라면 <strong>이 프롬프트 방식보다 ccxt + pandas로 지표를 직접 계산해 룰대로 신호를 내는 코드</strong>가 정확도·속도 면에서 비교가 안 됩니다.</li>
+</ul>
+<p>기술적 분석 관점의 설명이며 투자 자문은 아닙니다.</p>
+</div>
+</body>
+</html>
