@@ -22,7 +22,7 @@ button{font:600 15px/1 inherit;font-family:inherit;color:inherit;background:none
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .lead{background:var(--field);color:var(--onf);padding:clamp(28px,4vw,56px) clamp(20px,3vw,48px) clamp(28px,4vw,52px) max(16px,5vw,calc((100vw - 1240px)/2))}
 .lead h1{font-size:clamp(30px,3.5vw,46px);line-height:1.18;margin:10px 0 28px;text-wrap:pretty}
-.lead p{margin:0}.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 10px;margin-bottom:10px!important}.price .fig{font-size:clamp(60px,8vw,104px);line-height:.95;letter-spacing:-.05em}.price span{font-size:24px;font-weight:700}.price i{font-style:normal;font-weight:600;font-size:18px}
+.lead p{margin:0;text-wrap:balance}.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 10px;margin-bottom:10px!important}.price .fig{font-size:clamp(60px,8vw,104px);line-height:.95;letter-spacing:-.05em}.price span{font-size:24px;font-weight:700}.price i{font-style:normal;font-weight:600;font-size:18px}
 .lead dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:28px;padding-top:20px;border-top:2px solid currentColor}
 .lead dt{font-size:13px}.lead dd{font-weight:700;font-size:18px;line-height:1.35}
 .plot{padding:clamp(24px,3vw,44px) max(16px,5vw,calc((100vw - 1240px)/2)) 24px clamp(16px,3vw,44px);display:flex;flex-direction:column}
