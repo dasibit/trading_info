@@ -1,0 +1,107 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-30T10:25:37Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "서태준의 매매일지 강의자료 — 잃는 돈부터 정하는 매매",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "summary",
+  "agenda",
+  "five-habits",
+  "recovery",
+  "expectancy",
+  "breakeven",
+  "late-entry",
+  "order-of-questions",
+  "trend",
+  "zone",
+  "volume",
+  "box",
+  "breakout",
+  "three-lines",
+  "trendline",
+  "safety-line",
+  "three-rows",
+  "five-lines",
+  "sizing",
+  "risk-depth",
+  "shrink",
+  "one-chart",
+  "hourly",
+  "journal",
+  "cherry",
+  "loss-cause",
+  "statement",
+  "drawdown",
+  "tail",
+  "claims",
+  "kr-setup",
+  "kr-score",
+  "kr-entry",
+  "kr-volume",
+  "kr-payoff",
+  "kr-gap",
+  "kr-verdict",
+  "homework",
+  "sources"
+ ],
+ "sections": {
+  "s0": {
+   "description": "강의의 결론과 75분 진행 순서를 먼저 보여 줍니다.",
+   "start": "cover"
+  },
+  "s1": {
+   "description": "계좌가 무너지는 습관과 큰 손실이 비싼 이유를 설명합니다.",
+   "start": "five-habits"
+  },
+  "s2": {
+   "description": "승률이 아니라 승률과 손익비의 조합으로 매매를 평가합니다.",
+   "start": "expectancy"
+  },
+  "s3": {
+   "description": "흐름, 자리, 거래량, 돌파, 추세선을 읽는 기준을 차트로 익힙니다.",
+   "start": "order-of-questions"
+  },
+  "s4": {
+   "description": "잃을 돈을 먼저 정하고 수량을 거꾸로 계산합니다.",
+   "start": "five-lines"
+  },
+  "s5": {
+   "description": "조합을 줄이고 100번 기록해 전략을 검증합니다.",
+   "start": "one-chart"
+  },
+  "s6": {
+   "description": "채널의 성과표를 직접 읽으며 확인된 것과 아닌 것을 나눕니다.",
+   "start": "statement"
+  },
+  "s7": {
+   "description": "배운 규칙을 코스피·코스닥 일봉에 옮겨 직접 백테스트합니다.",
+   "start": "kr-setup"
+  },
+  "s8": {
+   "description": "내일부터 할 일과 출처 영상 목록입니다.",
+   "start": "homework"
+  }
+ },
+ "faces": {
+  "hahmlet": {
+   "family": "Hahmlet",
+   "href": "https://fonts.googleapis.com/css2?family=Hahmlet:wght@500..800&display=swap"
+  },
+  "ibm-plex-sans-kr": {
+   "family": "IBM Plex Sans KR",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

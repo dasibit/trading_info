@@ -1,0 +1,26 @@
+{
+ "v": 5,
+ "createdOnFiles": {"v": 1, "at": "2026-12-30T11:21:27Z"},
+ "lists": "css",
+ "format": {"v": 1, "shared": ["project/deck.css"]},
+ "title": "로디의 투자TV 강의자료 — 예측하지 않고 따라가는 매매",
+ "cover": "cover",
+ "order": ["cover", "summary", "agenda", "win30", "tail", "stop-mind", "close-break", "align", "three-conditions", "entry-c", "pullback3", "bigcandle", "oneday", "trailing", "eight-exits", "loose", "position", "diversify", "pyramid", "averaging", "leaders", "bottom", "stable-zone", "sample", "claims", "re-bigcandle", "re-exits", "re-tail", "re-entries", "re-dca", "re-pyramid", "re-leaders", "re-verdict", "homework", "sources"],
+ "sections": {
+  "s0": {"description": "강의의 결론과 진행 순서를 먼저 보여 줍니다.", "start": "cover"},
+  "s1": {"description": "승률 30%로도 남는 구조와 손절을 받아들이는 법을 설명합니다.", "start": "win30"},
+  "s2": {"description": "종가, 이동평균, 세 가지 조건으로 추세를 읽습니다.", "start": "close-break"},
+  "s3": {"description": "돌파와 눌림목에서 어디에 들어가는지 네 가지 규칙으로 정리합니다.", "start": "entry-c"},
+  "s4": {"description": "트레일링 스톱을 중심으로 파는 법을 정합니다.", "start": "trailing"},
+  "s5": {"description": "얼마를 사고, 몇 종목에 나누고, 언제 더 사는지 정합니다.", "start": "position"},
+  "s6": {"description": "주도주를 고르는 순서와 바닥을 확인하는 법을 봅니다.", "start": "leaders"},
+  "s7": {"description": "백테스트 숫자를 고르고 읽는 법을 정리합니다.", "start": "stable-zone"},
+  "s8": {"description": "채널의 규칙과 숫자를 국내 전 종목으로 다시 계산합니다.", "start": "re-bigcandle"},
+  "s9": {"description": "내일부터 할 일과 출처 영상 목록입니다.", "start": "homework"}
+ },
+ "faces": {
+  "hahmlet": {"family": "Hahmlet", "href": "https://fonts.googleapis.com/css2?family=Hahmlet:wght@500..800&display=swap"},
+  "ibm-plex-sans-kr": {"family": "IBM Plex Sans KR", "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"}
+ },
+ "designSystems": []
+}
