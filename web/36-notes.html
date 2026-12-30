@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>차트 읽기 강의: 출처와 검증</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style>html{background:#e4e8f8}body{margin:0;max-width:none;word-break:keep-all;hyphens:none;padding:22px 22px 40px 132px;font:400 17px/1.75 "IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#2a2f4d;background:#e4e8f8;overflow-wrap:anywhere}.w{background:#fff;border-radius:22px;max-width:980px;margin:0 auto;padding:34px clamp(18px,6vw,76px) 56px}@media(max-width:900px){body{padding:0 0 76px}.w{border-radius:0;padding-top:24px}}[data-theme=dark],[data-theme=dark] body{background:#12162a}[data-theme=dark] .w{background:#20253a;color:#e6e9f8}[data-theme=dark] a{color:#9db4ff}[data-theme=dark] img{background:#fff;border-radius:8px}[data-theme=dark] th,[data-theme=dark] pre{background:#2a3150}[data-theme=dark] td,[data-theme=dark] th,[data-theme=dark] h2{border-color:#3c4466}[data-theme=dark] blockquote{color:#a5adcd}
+h1{font-size:1.8em;line-height:1.35}h2{margin-top:2em;font-size:1.35em;border-bottom:1px solid #e1e5ea;padding-bottom:.25em}h3{margin-top:1.6em;font-size:1.12em}a{color:#1f5fbf}img{max-width:100%;height:auto!important}
+table{display:block;overflow-x:auto;border-collapse:collapse;font-size:.92em;line-height:1.55;overflow-wrap:normal;word-break:keep-all}td,th{border:1px solid #d9dde2;padding:7px 10px;vertical-align:top;min-width:4.5em}th{background:#f3f5f8;text-align:left}td p,th p{margin:0}
+pre{background:#f3f5f8;padding:12px 14px;overflow-x:auto;font-size:.86em;line-height:1.55}blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid #c5ccd5;color:#515a66}header{display:none}math[display=block]{overflow-x:auto;max-width:100%;padding:.7em 0}.r-rail,.r-rail *{box-sizing:border-box;margin:0;padding:0}.r-rail{position:fixed;z-index:99;left:22px;top:22px;width:88px;height:calc(100vh - 44px);max-height:836px;background:#3d5fce;border-radius:18px;padding:20px 8px;display:flex;flex-direction:column;gap:6px;overflow:auto;font:400 12px/1.3 "IBM Plex Sans KR",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.r-rail a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 7px;border-radius:12px;color:#fff;text-decoration:none;font-size:12px;text-align:center}.r-rail a:hover{background:#ffffff1c}.r-rail a.on{background:#ffffff3a;font-weight:600}.r-rail a.lg{font-size:17px;font-weight:700;line-height:1.15;margin-bottom:18px;display:block}.r-rail svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.r-rail a:focus-visible{outline:3px solid #f0a53a}
+@media(max-width:900px){.r-rail{inset:auto 0 0 0;width:auto;height:auto;flex-direction:row;gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}.r-rail a{flex:1;font-size:11px;padding:6px 0 5px}.r-rail a.lg{display:none}}@media print{.r-rail{display:none}}</style><script>try{var t=localStorage.getItem('ti_theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"><style>td,th{min-width:3.6em}th:nth-child(2),td:nth-child(2){min-width:5em}@media(min-width:901px){.w{max-width:1180px}}</style>
+</head>
+<body>
+<nav class="r-rail" aria-label="자료 분류"><a class="lg" href="../index.html">트레이딩<br>노트</a><a href="../index.html#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.500V20h-5.500v-5h-5v5H4Z"></path></svg>홈</a><a href="../index.html#all"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect></svg>전체</a><a href="../index.html#stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 14l3.5-4 3 2.500L20 7"></path></svg>종목</a><a href="../index.html#test"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v3M7 15v4M17 5v4M17 17v3"></path><rect x="4.5" y="7" width="5" height="8" rx="1"></rect><rect x="14.5" y="9" width="5" height="8" rx="1"></rect></svg>백테스트</a><a href="../index.html#study" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500V5c-3-.5-6 0-8 1.500ZM12 6.500v13"></path></svg>공부</a><a href="../index.html#desk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"></rect><path d="M12 8V4.500M9.5 13v1M14.5 13v1M2.5 12.500v3M21.5 12.500v3"></path></svg>AI 데스크</a><a href="../index.html#dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4.5 4L8 16M16 8l4.5 4L16 16M13.5 5.500l-3 13"></path></svg>개발</a></nav><div class="w">
+<h1 id="차트-읽기-강의-출처와-검증">차트 읽기 강의: 출처와 검증</h1>
+<ul>
+<li><strong>슬라이드:</strong> <a href="36-slides.html">웹에서 보기</a>
+(50⁠장, 장마다 설명 노트)</li>
+<li><strong>기준:</strong> 2026⁠년 12⁠월 30⁠일에 만들었고 시세는 12⁠월
+29⁠일까지입니다.</li>
+<li><strong>주의:</strong> 공부용 자료입니다. 특정 종목을 사거나 팔라는
+뜻이 아닙니다.</li>
+</ul>
+<h2 id="결론">결론</h2>
+<ol type="1">
+<li><strong>평균을 뚜렷이 이긴 신호는 38⁠개 가운데 하나도
+없었습니다.</strong> 12⁠개는 평균보다 뚜렷이 나빴고 26⁠개는 우연과
+구별되지 않았습니다.</li>
+<li><strong>방향보다 변동폭이 훨씬 잘 이어집니다.</strong> 가장 많이
+출렁인 5⁠분의 1⁠이 다음 20⁠일에도 그 안에 남은 비율은 57%, 가장 많이 오른
+5⁠분의 1⁠은 23%⁠입니다. 우연이면 20%⁠입니다.</li>
+<li><strong>그래서 차트는 살 때를 맞히는 데보다 나올 가격과 살 양을
+정하는 데 씁니다.</strong></li>
+</ol>
+<h2 id="신호-38개의-성적">신호 38⁠개의 성적</h2>
+<p>신호가 나온 다음 날 시가에 사서 20⁠거래일 뒤 종가에 팔았을 때, 같은 날
+모든 대상 종목의 평균과의 차이(%⁠포인트)⁠입니다. 굵은 글씨는 t값이 −3⁠보다
+낮은 12⁠개입니다. t값이 3⁠을 넘은 신호는 없습니다.</p>
+<table>
+<thead>
+<tr class="header">
+<th>신호</th>
+<th>정의</th>
+<th style="text-align: right;">횟수</th>
+<th style="text-align: right;">20⁠일 뒤 차이</th>
+<th style="text-align: right;">t값</th>
+<th style="text-align: right;">오른 비율 / 같은 날 전체(%)</th>
+<th style="text-align: right;">60⁠일 뒤 차이</th>
+<th style="text-align: right;">당일 종가에 샀다면 20⁠일 뒤(t값)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RSI 30 아래</td>
+<td>14⁠일 RSI가 30 아래로 내려간 날</td>
+<td style="text-align: right;">45,389</td>
+<td style="text-align: right;">+0.86</td>
+<td style="text-align: right;">+1.7</td>
+<td style="text-align: right;">54 / 49</td>
+<td style="text-align: right;">+1.12</td>
+<td style="text-align: right;">+0.61 (+0.7)</td>
+</tr>
+<tr class="even">
+<td>이격도 80 이하</td>
+<td>종가가 20⁠일선보다 20% 이상 낮음(10⁠거래일 안에서 처음)</td>
+<td style="text-align: right;">9,365</td>
+<td style="text-align: right;">+0.62</td>
+<td style="text-align: right;">−2.2</td>
+<td style="text-align: right;">59 / 58</td>
+<td style="text-align: right;">+0.15</td>
+<td style="text-align: right;">+0.12 (−3.4)</td>
+</tr>
+<tr class="odd">
+<td>52⁠주 신고가</td>
+<td>종가가 앞선 250⁠거래일의 최고가를 넘음(60⁠거래일 안에서 처음)</td>
+<td style="text-align: right;">9,802</td>
+<td style="text-align: right;">+0.51</td>
+<td style="text-align: right;">+0.3</td>
+<td style="text-align: right;">41 / 44</td>
+<td style="text-align: right;">+0.49</td>
+<td style="text-align: right;">+1.70 (+2.5)</td>
+</tr>
+<tr class="even">
+<td>52⁠주 신저가</td>
+<td>종가가 앞선 250⁠거래일의 최저가 아래로 내려감(60⁠거래일 안에서
+처음)</td>
+<td style="text-align: right;">9,041</td>
+<td style="text-align: right;">+0.40</td>
+<td style="text-align: right;">−2.6</td>
+<td style="text-align: right;">56 / 53</td>
+<td style="text-align: right;">+0.70</td>
+<td style="text-align: right;">+0.06 (−3.7)</td>
+</tr>
+<tr class="odd">
+<td>볼린저 아래 이탈</td>
+<td>종가가 볼린저밴드(20⁠일, 2⁠배) 아래로 나간 날</td>
+<td style="text-align: right;">98,038</td>
+<td style="text-align: right;">+0.34</td>
+<td style="text-align: right;">+0.7</td>
+<td style="text-align: right;">50 / 48</td>
+<td style="text-align: right;">+0.65</td>
+<td style="text-align: right;">+0.19 (−0.5)</td>
+</tr>
+<tr class="even">
+<td>52⁠주 신고가+거래량 3⁠배</td>
+<td>52⁠주 신고가이면서 거래량이 앞선 20⁠일 평균의 3⁠배 이상</td>
+<td style="text-align: right;">6,569</td>
+<td style="text-align: right;">+0.34</td>
+<td style="text-align: right;">−0.1</td>
+<td style="text-align: right;">39 / 44</td>
+<td style="text-align: right;">−0.18</td>
+<td style="text-align: right;">+1.72 (+1.7)</td>
+</tr>
+<tr class="odd">
+<td>정배열 완성</td>
+<td>5, 20, 60, 120⁠일선이 위에서부터 차례로 놓인 첫날(20⁠거래일 안에서
+처음)</td>
+<td style="text-align: right;">23,339</td>
+<td style="text-align: right;">+0.17</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">42 / 44</td>
+<td style="text-align: right;">−0.07</td>
+<td style="text-align: right;">+0.29 (+0.4)</td>
+</tr>
+<tr class="even">
+<td>역머리어깨 돌파</td>
+<td>가운데 바닥이 양옆보다 3% 이상 낮고 양옆의 차이 6% 이하, 길이
+20~180⁠일. 종가가 넥라인을 넘은 첫날</td>
+<td style="text-align: right;">1,470</td>
+<td style="text-align: right;">+0.14</td>
+<td style="text-align: right;">+0.1</td>
+<td style="text-align: right;">42 / 43</td>
+<td style="text-align: right;">−0.40</td>
+<td style="text-align: right;">+0.50 (+0.8)</td>
+</tr>
+<tr class="odd">
+<td>역배열 완성</td>
+<td>네 선이 거꾸로 놓인 첫날(20⁠거래일 안에서 처음)</td>
+<td style="text-align: right;">22,530</td>
+<td style="text-align: right;">+0.06</td>
+<td style="text-align: right;">+0.5</td>
+<td style="text-align: right;">47 / 45</td>
+<td style="text-align: right;">−0.12</td>
+<td style="text-align: right;">0.00 (+0.2)</td>
+</tr>
+<tr class="even">
+<td>좁은 박스 돌파</td>
+<td>앞선 60⁠일의 고가와 저가 차이가 20% 이하인 종목이 그 고가를 종가로
+넘음</td>
+<td style="text-align: right;">5,226</td>
+<td style="text-align: right;">+0.05</td>
+<td style="text-align: right;">−1.3</td>
+<td style="text-align: right;">43 / 42</td>
+<td style="text-align: right;">−0.10</td>
+<td style="text-align: right;">+0.28 (−0.4)</td>
+</tr>
+<tr class="odd">
+<td>200⁠일선 이탈</td>
+<td>20⁠거래일 넘게 200⁠일선 위에 있다가 종가가 아래로 내려간 날</td>
+<td style="text-align: right;">17,394</td>
+<td style="text-align: right;">+0.02</td>
+<td style="text-align: right;">−1.8</td>
+<td style="text-align: right;">48 / 48</td>
+<td style="text-align: right;">+0.32</td>
+<td style="text-align: right;">−0.07 (−2.3)</td>
+</tr>
+<tr class="even">
+<td>MACD 상향 교차</td>
+<td>MACD(12·26)⁠가 신호선(9)⁠을 위로 넘은 날</td>
+<td style="text-align: right;">138,520</td>
+<td style="text-align: right;">+0.01</td>
+<td style="text-align: right;">−0.5</td>
+<td style="text-align: right;">45 / 45</td>
+<td style="text-align: right;">−0.03</td>
+<td style="text-align: right;">+0.17 (+1.9)</td>
+</tr>
+<tr class="odd">
+<td>MACD 하향 교차</td>
+<td>MACD가 신호선을 아래로 넘은 날</td>
+<td style="text-align: right;">147,056</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">−1.1</td>
+<td style="text-align: right;">44 / 44</td>
+<td style="text-align: right;">+0.06</td>
+<td style="text-align: right;">−0.06 (−2.1)</td>
+</tr>
+<tr class="even">
+<td>머리어깨 이탈</td>
+<td>가운데 꼭지가 양옆보다 3% 이상 높고 양옆의 차이 6% 이하, 길이
+20~180⁠일. 종가가 넥라인을 깬 첫날</td>
+<td style="text-align: right;">1,306</td>
+<td style="text-align: right;">−0.03</td>
+<td style="text-align: right;">+0.6</td>
+<td style="text-align: right;">48 / 47</td>
+<td style="text-align: right;">+0.72</td>
+<td style="text-align: right;">−0.08 (+0.6)</td>
+</tr>
+<tr class="odd">
+<td>석별형</td>
+<td>앞 흐름이 상승. 3% 넘는 양봉, 그 위의 작은 봉(1% 이하), 첫 봉 몸통의
+절반을 깨는 음봉</td>
+<td style="text-align: right;">1,684</td>
+<td style="text-align: right;">−0.05</td>
+<td style="text-align: right;">−0.1</td>
+<td style="text-align: right;">44 / 45</td>
+<td style="text-align: right;">−0.21</td>
+<td style="text-align: right;">−0.23 (−0.4)</td>
+</tr>
+<tr class="even">
+<td>흑삼병</td>
+<td>몸통 1.5% 이상인 음봉 셋이 이어지고 종가가 날마다 낮아짐</td>
+<td style="text-align: right;">52,111</td>
+<td style="text-align: right;">−0.05</td>
+<td style="text-align: right;">−0.7</td>
+<td style="text-align: right;">45 / 46</td>
+<td style="text-align: right;">−0.42</td>
+<td style="text-align: right;">−0.08 (−0.9)</td>
+</tr>
+<tr class="odd">
+<td>적삼병</td>
+<td>몸통 1.5% 이상인 양봉 셋이 이어지고 종가가 날마다 높아짐</td>
+<td style="text-align: right;">32,882</td>
+<td style="text-align: right;">−0.07</td>
+<td style="text-align: right;">+0.1</td>
+<td style="text-align: right;">44 / 46</td>
+<td style="text-align: right;">−0.62</td>
+<td style="text-align: right;">+0.14 (+1.2)</td>
+</tr>
+<tr class="even">
+<td>골든크로스 5·20</td>
+<td>5⁠일선이 20⁠일선을 위로 넘은 날</td>
+<td style="text-align: right;">110,308</td>
+<td style="text-align: right;">−0.10</td>
+<td style="text-align: right;">−2.1</td>
+<td style="text-align: right;">44 / 45</td>
+<td style="text-align: right;">−0.30</td>
+<td style="text-align: right;">+0.05 (−0.2)</td>
+</tr>
+<tr class="odd">
+<td>이중천장 이탈</td>
+<td>두 꼭지의 차이 4% 이하, 높이 8% 이상, 간격 10~120⁠일. 종가가 가운데
+바닥을 깬 첫날</td>
+<td style="text-align: right;">4,262</td>
+<td style="text-align: right;">−0.13</td>
+<td style="text-align: right;">−1.4</td>
+<td style="text-align: right;">47 / 46</td>
+<td style="text-align: right;">+0.52</td>
+<td style="text-align: right;">−0.15 (−1.5)</td>
+</tr>
+<tr class="even">
+<td>골든크로스 20·60</td>
+<td>20⁠일선이 60⁠일선을 위로 넘은 날</td>
+<td style="text-align: right;">38,939</td>
+<td style="text-align: right;">−0.17</td>
+<td style="text-align: right;">−2.0</td>
+<td style="text-align: right;">41 / 43</td>
+<td style="text-align: right;">−0.52</td>
+<td style="text-align: right;">−0.04 (−1.3)</td>
+</tr>
+<tr class="odd">
+<td>하락장악형</td>
+<td>앞 흐름이 상승. 전날의 양봉 몸통(1% 이상)⁠을 오늘 음봉 몸통이
+덮음</td>
+<td style="text-align: right;">22,651</td>
+<td style="text-align: right;">−0.30</td>
+<td style="text-align: right;">−2.0</td>
+<td style="text-align: right;">42 / 45</td>
+<td style="text-align: right;">−1.24</td>
+<td style="text-align: right;">−0.35 (−2.1)</td>
+</tr>
+<tr class="even">
+<td><strong>데드크로스 20·60</strong></td>
+<td>20⁠일선이 60⁠일선을 아래로 넘은 날</td>
+<td style="text-align: right;">37,877</td>
+<td style="text-align: right;">−0.37</td>
+<td style="text-align: right;">−3.3</td>
+<td style="text-align: right;">45 / 45</td>
+<td style="text-align: right;">−0.17</td>
+<td style="text-align: right;">−0.40 (−3.5)</td>
+</tr>
+<tr class="odd">
+<td>도지(하락 뒤)</td>
+<td>앞 흐름이 하락. 몸통이 하루 폭의 10% 이하, 하루 폭 3% 이상</td>
+<td style="text-align: right;">36,206</td>
+<td style="text-align: right;">−0.37</td>
+<td style="text-align: right;">−2.2</td>
+<td style="text-align: right;">46 / 47</td>
+<td style="text-align: right;">−0.75</td>
+<td style="text-align: right;">−0.34 (−2.1)</td>
+</tr>
+<tr class="even">
+<td>망치형</td>
+<td>앞 흐름이 하락. 아래꼬리가 몸통의 2⁠배 이상, 하루 폭의 60% 이상.
+위꼬리는 10% 이하. 하루 폭 3% 이상</td>
+<td style="text-align: right;">8,514</td>
+<td style="text-align: right;">−0.41</td>
+<td style="text-align: right;">−2.1</td>
+<td style="text-align: right;">45 / 46</td>
+<td style="text-align: right;">−0.45</td>
+<td style="text-align: right;">−0.56 (−2.6)</td>
+</tr>
+<tr class="odd">
+<td><strong>RSI 70 위</strong></td>
+<td>14⁠일 RSI가 70 위로 올라간 날</td>
+<td style="text-align: right;">63,211</td>
+<td style="text-align: right;">−0.45</td>
+<td style="text-align: right;">−3.7</td>
+<td style="text-align: right;">39 / 43</td>
+<td style="text-align: right;">−0.93</td>
+<td style="text-align: right;">+0.11 (−1.4)</td>
+</tr>
+<tr class="even">
+<td><strong>도지(상승 뒤)</strong></td>
+<td>앞 흐름이 상승. 몸통이 하루 폭의 10% 이하, 하루 폭 3% 이상</td>
+<td style="text-align: right;">53,984</td>
+<td style="text-align: right;">−0.48</td>
+<td style="text-align: right;">−3.3</td>
+<td style="text-align: right;">41 / 45</td>
+<td style="text-align: right;">−1.44</td>
+<td style="text-align: right;">−0.39 (−2.8)</td>
+</tr>
+<tr class="odd">
+<td>상승장악형</td>
+<td>앞 흐름이 하락. 전날의 음봉 몸통(1% 이상)⁠을 오늘 양봉 몸통이
+덮음</td>
+<td style="text-align: right;">16,869</td>
+<td style="text-align: right;">−0.51</td>
+<td style="text-align: right;">−2.8</td>
+<td style="text-align: right;">44 / 45</td>
+<td style="text-align: right;">−1.28</td>
+<td style="text-align: right;">−0.46 (−2.4)</td>
+</tr>
+<tr class="even">
+<td><strong>볼린저 위 돌파</strong></td>
+<td>종가가 볼린저밴드 위로 나간 날</td>
+<td style="text-align: right;">119,566</td>
+<td style="text-align: right;">−0.56</td>
+<td style="text-align: right;">−4.8</td>
+<td style="text-align: right;">40 / 43</td>
+<td style="text-align: right;">−0.87</td>
+<td style="text-align: right;">−0.14 (−2.1)</td>
+</tr>
+<tr class="odd">
+<td>샛별형</td>
+<td>앞 흐름이 하락. 3% 넘는 음봉, 그 아래의 작은 봉(1% 이하), 첫 봉
+몸통의 절반을 넘는 양봉</td>
+<td style="text-align: right;">1,230</td>
+<td style="text-align: right;">−0.57</td>
+<td style="text-align: right;">−0.6</td>
+<td style="text-align: right;">48 / 49</td>
+<td style="text-align: right;">−2.47</td>
+<td style="text-align: right;">−0.46 (−0.2)</td>
+</tr>
+<tr class="even">
+<td>이중바닥 돌파</td>
+<td>두 바닥의 차이 4% 이하, 높이 8% 이상, 간격 10~120⁠일. 종가가 가운데
+꼭지를 넘은 첫날</td>
+<td style="text-align: right;">5,441</td>
+<td style="text-align: right;">−0.60</td>
+<td style="text-align: right;">−2.2</td>
+<td style="text-align: right;">40 / 43</td>
+<td style="text-align: right;">+0.03</td>
+<td style="text-align: right;">−0.25 (−1.2)</td>
+</tr>
+<tr class="odd">
+<td><strong>장대음봉</strong></td>
+<td>몸통이 7% 이상인 음봉. 아래꼬리는 몸통의 25% 이하</td>
+<td style="text-align: right;">56,780</td>
+<td style="text-align: right;">−0.64</td>
+<td style="text-align: right;">−3.8</td>
+<td style="text-align: right;">46 / 50</td>
+<td style="text-align: right;">−1.98</td>
+<td style="text-align: right;">−0.73 (−4.1)</td>
+</tr>
+<tr class="even">
+<td><strong>20⁠일 신고가</strong></td>
+<td>종가가 앞선 20⁠일의 최고가를 넘음(20⁠거래일 안에서 처음)</td>
+<td style="text-align: right;">50,004</td>
+<td style="text-align: right;">−0.68</td>
+<td style="text-align: right;">−4.9</td>
+<td style="text-align: right;">41 / 44</td>
+<td style="text-align: right;">−0.95</td>
+<td style="text-align: right;">−0.16 (−1.4)</td>
+</tr>
+<tr class="odd">
+<td><strong>유성형</strong></td>
+<td>앞 흐름이 상승. 위꼬리가 몸통의 2⁠배 이상, 하루 폭의 60% 이상.
+아래꼬리는 10% 이하. 하루 폭 3% 이상</td>
+<td style="text-align: right;">20,396</td>
+<td style="text-align: right;">−0.69</td>
+<td style="text-align: right;">−3.2</td>
+<td style="text-align: right;">39 / 44</td>
+<td style="text-align: right;">−2.09</td>
+<td style="text-align: right;">−0.50 (−2.3)</td>
+</tr>
+<tr class="even">
+<td><strong>장대양봉</strong></td>
+<td>몸통(시가와 종가의 차이)⁠이 시가의 7% 이상인 양봉. 위꼬리는 몸통의
+25% 이하</td>
+<td style="text-align: right;">56,715</td>
+<td style="text-align: right;">−1.11</td>
+<td style="text-align: right;">−5.0</td>
+<td style="text-align: right;">42 / 47</td>
+<td style="text-align: right;">−2.60</td>
+<td style="text-align: right;">−0.23 (−1.0)</td>
+</tr>
+<tr class="odd">
+<td><strong>거래량 5⁠배 하락</strong></td>
+<td>거래량이 앞선 20⁠일 평균의 5⁠배 이상, 5% 이상 하락</td>
+<td style="text-align: right;">7,603</td>
+<td style="text-align: right;">−1.16</td>
+<td style="text-align: right;">−3.6</td>
+<td style="text-align: right;">39 / 46</td>
+<td style="text-align: right;">−1.90</td>
+<td style="text-align: right;">−1.17 (−3.6)</td>
+</tr>
+<tr class="even">
+<td><strong>거래량 5⁠배 상승</strong></td>
+<td>거래량이 앞선 20⁠일 평균의 5⁠배 이상, 5% 이상 상승</td>
+<td style="text-align: right;">60,008</td>
+<td style="text-align: right;">−1.50</td>
+<td style="text-align: right;">−5.8</td>
+<td style="text-align: right;">36 / 44</td>
+<td style="text-align: right;">−2.80</td>
+<td style="text-align: right;">−0.84 (−3.2)</td>
+</tr>
+<tr class="odd">
+<td><strong>200⁠일선 회복</strong></td>
+<td>20⁠거래일 넘게 200⁠일선 아래에 있다가 종가가 위로 올라온 날</td>
+<td style="text-align: right;">18,152</td>
+<td style="text-align: right;">−1.53</td>
+<td style="text-align: right;">−6.8</td>
+<td style="text-align: right;">37 / 43</td>
+<td style="text-align: right;">−2.24</td>
+<td style="text-align: right;">−0.96 (−4.1)</td>
+</tr>
+<tr class="even">
+<td><strong>이격도 120 이상</strong></td>
+<td>종가가 20⁠일선보다 20% 이상 높음(10⁠거래일 안에서 처음)</td>
+<td style="text-align: right;">21,632</td>
+<td style="text-align: right;">−1.66</td>
+<td style="text-align: right;">−5.4</td>
+<td style="text-align: right;">37 / 45</td>
+<td style="text-align: right;">−3.23</td>
+<td style="text-align: right;">−0.22 (−1.4)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>앞 흐름이 하락:</strong> 전날 종가가 20⁠일선 아래이고,
+전날까지 10⁠거래일 동안 10% 이상 내림. 앞 흐름이 상승은 그
+반대입니다.</li>
+<li><strong>이중바닥과 머리어깨:</strong> 종가가 7% 넘게 되돌리면 앞의
+꼭지나 바닥을 확정하는 방식으로 찾았습니다. 확정된 날에야 알 수 있다고
+보고 계산했습니다.</li>
+<li><strong>평균은 플러스인데 t값이 마이너스인 신호:</strong> 52⁠주
+신저가와 이격도 80 이하입니다. 폭락 뒤 반등한 몇 달에 신호가 몰려
+있어서, 가장 좋았던 석 달을 빼면 각각 −0.02, −0.19⁠가 됩니다.</li>
+</ul>
+<h2 id="다른-시험의-결과">다른 시험의 결과</h2>
+<h3 id="이전-저점과-고점은-특별히-잘-버티나-21쪽">이전 저점과 고점은
+특별히 잘 버티나 (21⁠쪽)</h3>
+<p>내려오던 주가가 어떤 가격에 처음 닿았을 때, 5% 더 빠지기 전에 5% 튀어
+오른 비율(%)⁠입니다. 이전 저점에서 조금씩 떨어진 가격에도 똑같이 해
+봤습니다. 고점은 위아래를 뒤집은 것입니다.</p>
+<table>
+<thead>
+<tr class="header">
+<th>이전 가격에서 떨어진 거리</th>
+<th style="text-align: right;">−8%</th>
+<th style="text-align: right;">−4%</th>
+<th style="text-align: right;">−2%</th>
+<th style="text-align: right;">그 자리</th>
+<th style="text-align: right;">+2%</th>
+<th style="text-align: right;">+4%</th>
+<th style="text-align: right;">+8%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>저점에서 튄 비율</td>
+<td style="text-align: right;">45.8</td>
+<td style="text-align: right;">45.5</td>
+<td style="text-align: right;">44.5</td>
+<td style="text-align: right;">44.1</td>
+<td style="text-align: right;">45.8</td>
+<td style="text-align: right;">47.5</td>
+<td style="text-align: right;">48.3</td>
+</tr>
+<tr class="even">
+<td>고점에서 밀린 비율</td>
+<td style="text-align: right;">42.1</td>
+<td style="text-align: right;">42.1</td>
+<td style="text-align: right;">42.0</td>
+<td style="text-align: right;">41.7</td>
+<td style="text-align: right;">43.1</td>
+<td style="text-align: right;">44.9</td>
+<td style="text-align: right;">45.5</td>
+</tr>
+</tbody>
+</table>
+<p>폭을 3%⁠와 10%⁠로 바꾸거나, 큰 바닥만 보거나, 시가총액 상위 200⁠종목만
+보거나, 두 번 이상 멈춘 가격만 봐도 그 자리의 비율이 가장 낮거나 가장
+낮은 축이었습니다.</p>
+<h3 id="모양의-목표가에-먼저-닿은-비율-28쪽">모양의 목표가에 먼저 닿은
+비율 (28⁠쪽)</h3>
+<p>완성된 다음 날 시가에 들어가 60⁠일 안에 목표가와 무효 가격 가운데
+목표가에 먼저 닿은 비율(%)⁠입니다. 비교 값은 같은 날 아무 종목에 같은
+폭을 댄 것입니다. 다음 날 시가가 이미 목표가나 무효 가격을 지난 경우와
+60⁠일이 지나지 않은 최근 신호는 뺐기 때문에 위 표보다 횟수가
+적습니다.</p>
+<table>
+<thead>
+<tr class="header">
+<th>모양</th>
+<th style="text-align: right;">횟수</th>
+<th style="text-align: right;">모양이 나온 종목</th>
+<th style="text-align: right;">아무 종목</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>이중바닥 돌파</td>
+<td style="text-align: right;">5,027</td>
+<td style="text-align: right;">56.5</td>
+<td style="text-align: right;">57.2</td>
+</tr>
+<tr class="even">
+<td>역머리어깨 돌파</td>
+<td style="text-align: right;">1,406</td>
+<td style="text-align: right;">46.1</td>
+<td style="text-align: right;">43.3</td>
+</tr>
+<tr class="odd">
+<td>이중천장 이탈</td>
+<td style="text-align: right;">4,235</td>
+<td style="text-align: right;">44.0</td>
+<td style="text-align: right;">45.0</td>
+</tr>
+<tr class="even">
+<td>머리어깨 이탈</td>
+<td style="text-align: right;">1,299</td>
+<td style="text-align: right;">23.9</td>
+<td style="text-align: right;">25.3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="되돌림과-갭-23-24쪽">되돌림과 갭 (23, 24⁠쪽)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>지난 날</th>
+<th style="text-align: right;">1⁠일</th>
+<th style="text-align: right;">3⁠일</th>
+<th style="text-align: right;">5⁠일</th>
+<th style="text-align: right;">10⁠일</th>
+<th style="text-align: right;">20⁠일</th>
+<th style="text-align: right;">횟수</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>20⁠일 고점 돌파 뒤 그 가격 아래로 마감</td>
+<td style="text-align: right;">25.0</td>
+<td style="text-align: right;">45.1</td>
+<td style="text-align: right;">54.3</td>
+<td style="text-align: right;">65.3</td>
+<td style="text-align: right;">75.1</td>
+<td style="text-align: right;">50,018</td>
+</tr>
+<tr class="even">
+<td>52⁠주 신고가 뒤 그 가격 아래로 마감</td>
+<td style="text-align: right;">22.8</td>
+<td style="text-align: right;">41.9</td>
+<td style="text-align: right;">50.8</td>
+<td style="text-align: right;">62.2</td>
+<td style="text-align: right;">72.4</td>
+<td style="text-align: right;">9,822</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>3% 넘는 갭이 메워진 비율</th>
+<th style="text-align: right;">그날</th>
+<th style="text-align: right;">5⁠일</th>
+<th style="text-align: right;">20⁠일</th>
+<th style="text-align: right;">60⁠일</th>
+<th style="text-align: right;">횟수</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>위로 뜬 갭</td>
+<td style="text-align: right;">49.0</td>
+<td style="text-align: right;">71.5</td>
+<td style="text-align: right;">83.7</td>
+<td style="text-align: right;">90.2</td>
+<td style="text-align: right;">42,159</td>
+</tr>
+<tr class="even">
+<td>아래로 뜬 갭</td>
+<td style="text-align: right;">42.4</td>
+<td style="text-align: right;">68.4</td>
+<td style="text-align: right;">83.4</td>
+<td style="text-align: right;">90.2</td>
+<td style="text-align: right;">26,438</td>
+</tr>
+</tbody>
+</table>
+<h3 id="변동폭과-손절-34-35쪽">변동폭과 손절 (34, 35⁠쪽)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>지난 20⁠일 변동폭</th>
+<th style="text-align: right;">가장 조용</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">가장 출렁</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>60⁠일 안에 20% 넘게 빠진 적이 있는 비율</td>
+<td style="text-align: right;">17.1</td>
+<td style="text-align: right;">27.7</td>
+<td style="text-align: right;">34.8</td>
+<td style="text-align: right;">42.3</td>
+<td style="text-align: right;">56.1</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>10⁠일 안에 손절선에 닿은 비율</th>
+<th style="text-align: right;">ATR 0.5⁠배</th>
+<th style="text-align: right;">1⁠배</th>
+<th style="text-align: right;">1.5⁠배</th>
+<th style="text-align: right;">2⁠배</th>
+<th style="text-align: right;">3⁠배</th>
+<th style="text-align: right;">3%</th>
+<th style="text-align: right;">5%</th>
+<th style="text-align: right;">7%</th>
+<th style="text-align: right;">10%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>아무 날에나 산 경우</td>
+<td style="text-align: right;">79.0</td>
+<td style="text-align: right;">59.0</td>
+<td style="text-align: right;">41.7</td>
+<td style="text-align: right;">28.4</td>
+<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">71.8</td>
+<td style="text-align: right;">55.6</td>
+<td style="text-align: right;">41.8</td>
+<td style="text-align: right;">26.4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="자리-시장-회사-크기로-나눈-결과-36-37쪽">자리, 시장, 회사 크기로
+나눈 결과 (36, 37⁠쪽)</h3>
+<p>20⁠일 뒤 같은 날 평균과의 차이(%⁠포인트)⁠입니다.</p>
+<table>
+<thead>
+<tr class="header">
+<th>신호</th>
+<th style="text-align: right;">1⁠년 범위 아래 3⁠분의 1</th>
+<th style="text-align: right;">가운데</th>
+<th style="text-align: right;">위 3⁠분의 1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>장대양봉</td>
+<td style="text-align: right;">−0.73 (t −2.8)</td>
+<td style="text-align: right;">−2.90 (t −11.9)</td>
+<td style="text-align: right;">−0.22 (t −1.6)</td>
+</tr>
+<tr class="even">
+<td>거래량 5⁠배 상승</td>
+<td style="text-align: right;">−2.25 (t −7.1)</td>
+<td style="text-align: right;">−2.43 (t −8.4)</td>
+<td style="text-align: right;">−0.15 (t −1.0)</td>
+</tr>
+<tr class="odd">
+<td>20⁠일 신고가</td>
+<td style="text-align: right;">−1.32 (t −5.7)</td>
+<td style="text-align: right;">−1.04 (t −5.5)</td>
+<td style="text-align: right;">+0.26 (t −0.4)</td>
+</tr>
+<tr class="even">
+<td>망치형</td>
+<td style="text-align: right;">−0.18 (t −2.4)</td>
+<td style="text-align: right;">−0.70 (t −0.7)</td>
+<td style="text-align: right;">−0.58 (t −1.0)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>신호</th>
+<th style="text-align: right;">시장 지수가 60⁠일선 위</th>
+<th style="text-align: right;">60⁠일선 아래</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>20⁠일 신고가</td>
+<td style="text-align: right;">−0.34 (t −2.9)</td>
+<td style="text-align: right;">−1.35 (t −4.5)</td>
+</tr>
+<tr class="even">
+<td>52⁠주 신고가</td>
+<td style="text-align: right;">+0.87 (t +0.9)</td>
+<td style="text-align: right;">−0.64 (t −0.7)</td>
+</tr>
+<tr class="odd">
+<td>골든크로스 20·60</td>
+<td style="text-align: right;">+0.11 (t −0.7)</td>
+<td style="text-align: right;">−0.73 (t −2.4)</td>
+</tr>
+<tr class="even">
+<td>이중바닥 돌파</td>
+<td style="text-align: right;">−0.54 (t −1.3)</td>
+<td style="text-align: right;">−0.73 (t −1.3)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>신호</th>
+<th style="text-align: right;">시가총액 상위 200</th>
+<th style="text-align: right;">나머지</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>거래량 5⁠배 상승</td>
+<td style="text-align: right;">−0.42 (t −1.1)</td>
+<td style="text-align: right;">−1.54 (t −5.8)</td>
+</tr>
+<tr class="even">
+<td>장대양봉</td>
+<td style="text-align: right;">−0.92 (t −1.0)</td>
+<td style="text-align: right;">−1.13 (t −5.2)</td>
+</tr>
+<tr class="odd">
+<td>20⁠일 신고가</td>
+<td style="text-align: right;">−0.09 (t −0.5)</td>
+<td style="text-align: right;">−0.80 (t −5.0)</td>
+</tr>
+<tr class="even">
+<td>52⁠주 신고가</td>
+<td style="text-align: right;">+0.33 (t −0.8)</td>
+<td style="text-align: right;">+0.54 (t +0.2)</td>
+</tr>
+</tbody>
+</table>
+<p>코스피가 200⁠일선 위에 있을 때와 아래에 있을 때의 연 변동성은 23.3%⁠와
+30.7%, 하루 3% 넘게 움직인 날은 5.1%⁠와 10.3%⁠입니다(1995⁠년 5⁠월부터).
+연평균 등락은 +15.3%⁠와 +1.7%⁠지만 차이의 t값이 1.4⁠쯤이라 우연일 수
+있습니다.</p>
+<h2 id="센-방법">센 방법</h2>
+<ul>
+<li><strong>대상:</strong> 2015⁠년 1⁠월부터 2026⁠년 12⁠월 29⁠일까지 코스피와
+코스닥 보통주. 그사이 상장폐지된 종목도 넣었습니다.</li>
+<li><strong>뺀 것:</strong> 상장 250⁠거래일 미만, 최근 20⁠일 안에
+거래정지가 있던 종목, 20⁠일 평균 거래대금 5⁠억원 미만, 주가 1,000⁠원 미만,
+스팩, 우선주, 리츠.</li>
+<li><strong>수정주가:</strong> 거래소가 발표한 기준가격 대비 등락을 이어
+붙였습니다. 액면분할과 무상증자, 권리락은 반영되고 현금배당은 반영되지
+않습니다.</li>
+<li><strong>t값:</strong> 신호를 월별로 평균 낸 뒤 그 평균들로
+구했습니다. 한 달 안의 신호들은 서로 닮아 있어 횟수를 그대로 쓰면 t값이
+부풀려집니다.</li>
+<li><strong>기준을 3⁠으로 잡은 까닭:</strong> 38⁠개를 한꺼번에 시험하면 두
+개쯤은 우연히 2⁠를 넘기 때문입니다.</li>
+</ul>
+<h2 id="조심해서-읽을-점">조심해서 읽을 점</h2>
+<ul>
+<li><strong>비용을 빼지 않았습니다.</strong> 수수료와 세금, 호가 차이를
+넣으면 모두 더 나빠집니다.</li>
+<li><strong>사는 때에 따라 달라집니다.</strong> 신호가 나온 날 종가에 살
+수 있었다면 돌파와 장대양봉의 성적이 나아집니다. 가장 나은 52⁠주 신고가가
++1.70%⁠포인트(t 2.5)⁠입니다.</li>
+<li><strong>정의를 바꾸면 숫자도 달라집니다.</strong> 책마다 정의가
+달라서 이 강의는 위 표의 정의 하나로 고정했습니다.</li>
+<li><strong>그림의 종목은 골라 낸 것입니다.</strong> 잘된 예와 안된 예를
+나란히 보이려고 골랐고 대표값이 아닙니다.</li>
+<li><strong>책의 신호를 그대로 따라 했을 때의 결과입니다.</strong> 어떤
+방법으로도 평균을 이길 수 없다는 뜻이 아닙니다.</li>
+</ul>
+<h2 id="확인한-것">확인한 것</h2>
+<ul>
+<li>신호 9⁠가지를 다른 방식으로 짠 프로그램으로 150⁠종목에서 다시
+셌습니다. 8⁠가지는 모두 같았고, 하락장악형은 1,839⁠번 가운데 2⁠번이
+달랐습니다. 20⁠일 수익률의 차이는 가장 큰 것이 0.0000004⁠였습니다.</li>
+<li>원자료부터 결과표와 슬라이드 50⁠장까지 처음부터 다시 만들어 똑같이
+나오는 것을 확인했습니다.</li>
+<li>수정주가는 삼성전자 2018⁠년 액면분할과 에코프로비엠 2022⁠년
+무상증자에서 끊기지 않는 것을 확인했습니다.</li>
+</ul>
+<h2 id="그림에-쓴-종목">그림에 쓴 종목</h2>
+<table>
+<thead>
+<tr class="header">
+<th>쪽</th>
+<th>종목과 때</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1, 36</td>
+<td>코스피 2019~2026⁠년, 2017~2026⁠년</td>
+</tr>
+<tr class="even">
+<td>4, 38</td>
+<td>삼성전자 2026⁠년 하반기, 12⁠월 29⁠일</td>
+</tr>
+<tr class="odd">
+<td>6, 30</td>
+<td>현대차 2026⁠년, 2024⁠년 2~8⁠월</td>
+</tr>
+<tr class="even">
+<td>7, 14, 32</td>
+<td>에코프로 2020~2026⁠년, 2023⁠년 7⁠월 26⁠일, 2022⁠년 12⁠월~2023⁠년 8⁠월</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>에코프로비엠 2022⁠년 4~9⁠월</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>한미약품 2026⁠년 12⁠월 30⁠일 종가와 저녁 가격</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>카카오뱅크 2022⁠년 10⁠월 12⁠일, 하이브 2022⁠년 5⁠월 20⁠일</td>
+</tr>
+<tr class="even">
+<td>15, 19, 20</td>
+<td>NAVER 2023~2024⁠년, 2023⁠년 4⁠월~2025⁠년 4⁠월, 2023⁠년~2025⁠년 7⁠월</td>
+</tr>
+<tr class="odd">
+<td>16</td>
+<td>SK하이닉스 2025⁠년 4⁠월~2026⁠년 12⁠월</td>
+</tr>
+<tr class="even">
+<td>17</td>
+<td>카카오 2018~2025⁠년 주봉</td>
+</tr>
+<tr class="odd">
+<td>18, 22</td>
+<td>한화에어로스페이스 2024⁠년 11⁠월~2025⁠년 6⁠월, 2023⁠년 12⁠월~2025⁠년
+1⁠월</td>
+</tr>
+<tr class="even">
+<td>23</td>
+<td>LG전자 2020⁠년 12⁠월 23⁠일, LG 2020⁠년 2⁠월 12⁠일</td>
+</tr>
+<tr class="odd">
+<td>24</td>
+<td>삼양식품 2024⁠년 5⁠월 17⁠일</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>삼성SDI 2020⁠년 1⁠월 10⁠일, LG생활건강 2018⁠년 10⁠월 1⁠일</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>오리온 2018⁠년 8⁠월 3⁠일, SKC 2024⁠년 5⁠월 17⁠일</td>
+</tr>
+<tr class="even">
+<td>33</td>
+<td>두산에너빌리티 2024⁠년 10⁠월~2025⁠년 7⁠월</td>
+</tr>
+<tr class="odd">
+<td>39~44</td>
+<td>HD현대일렉트릭 2024⁠년 1⁠월 8⁠일, LG 2020⁠년 2⁠월 12⁠일, LG생활건강 2021⁠년
+12⁠월 30⁠일</td>
+</tr>
+</tbody>
+</table>
+<h2 id="출처">출처</h2>
+<p>차트는 모두 시세로 직접 그렸고 책이나 다른 사이트의 그림은 옮기지
+않았습니다.</p>
+<h3 id="시세">시세</h3>
+<ul>
+<li><a
+href="https://github.com/FinanceData/marcap">FinanceData/marcap</a>:
+1995⁠년부터 종목별 일별 시세</li>
+<li><a
+href="https://github.com/FinanceData/fdr_krx_data_cache">FinanceData/fdr_krx_data_cache</a>:
+12⁠월 마지막 며칠과 지수</li>
+</ul>
+<h3 id="교육자료">교육자료</h3>
+<ul>
+<li><a
+href="https://www.kcie.or.kr/guide/2/13/web_view?content_idx=1317">전국투자자교육협의회
+투자 가이드</a>(2021.7): 캔들 색, 이동평균선, 거래량, 지지와 저항,
+보조지표는 한두 개만</li>
+<li><a
+href="https://chartschool.stockcharts.com/table-of-contents/overview/john-murphys-ten-laws-of-technical-trading">StockCharts
+ChartSchool, 존 머피의 열 가지 규칙</a>: 추세선은 세 번 닿아야 쓸 만함,
+지지와 저항의 역할 바뀜</li>
+<li><a
+href="https://traderlion.com/trading-strategies/stage-analysis/">TraderLion,
+스탠 와인스타인의 단계 분석</a>: 네 국면과 30⁠주선</li>
+<li><a href="https://www.thepatternsite.com/TradingQuiz.html">토머스
+불코스키, ThePatternSite</a>: 이중바닥의 실패율은 기준에 따라 12%⁠에서
+절반까지</li>
+</ul>
+<h3 id="연구">연구</h3>
+<ul>
+<li>Lo, Mamaysky, Wang(2000), <a
+href="https://www.nber.org/papers/w7613">Foundations of Technical
+Analysis</a></li>
+<li>Gervais, Kaniel, Mingelgrin(2001), <a
+href="https://econpapers.repec.org/RePEc:bla:jfinan:v:56:y:2001:i:3:p:877-919">The
+High-Volume Return Premium</a></li>
+<li>Osler(2000), <a
+href="https://www.newyorkfed.org/research/epr/00v06n2/0007osle.html">Support
+for Resistance</a>, Osler(2001), <a
+href="https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr125.pdf">Currency
+Orders and Exchange-Rate Dynamics</a></li>
+<li>George, Hwang(2004), <a
+href="https://doi.org/10.1111/j.1540-6261.2004.00695.x">The 52-Week High
+and Momentum Investing</a></li>
+<li>Marshall, Young, Rose(2006), <a
+href="https://mro.massey.ac.nz/handle/10179/1604">다우 종목의 캔들 신호
+연구</a></li>
+<li>Park, Irwin(2007), <a
+href="https://econpapers.repec.org/RePEc:bla:jecsur:v:21:y:2007:i:4:p:786-826">What
+Do We Know About the Profitability of Technical Analysis?</a></li>
+<li>Hasanhodzic, Lo, Viola(2010), <a
+href="https://arxiv.org/pdf/1002.4592">Is It Real, or Is It
+Randomized?</a></li>
+<li>이명철, 이수건(2011), <a
+href="https://koreascience.kr/article/JAKO201103750648241.pdf">과거의
+주가수준과 주식수익률을 이용한 투자전략의 성과</a></li>
+<li>황성우, 김영진(2014), <a
+href="https://s-space.snu.ac.kr/handle/10371/162941">변동성이 큰
+종목군과 이동평균 전략</a></li>
+<li>Jiang, Kelly, Xiu(2023), <a
+href="https://papers.ssrn.com/abstract=3756587">(Re-)Imag(in)ing Price
+Trends</a></li>
+</ul>
+<h3 id="제도와-보도">제도와 보도</h3>
+<ul>
+<li>저녁 거래(9⁠쪽): <a
+href="https://news.bizwatch.co.kr/article/market/2026/09/09/0039">비즈니스워치</a>,
+<a
+href="https://www.news2day.co.kr/article/20260909500339">뉴스투데이</a>,
+<a
+href="https://www.smarttoday.co.kr/ko-kr/articles/111580">스마트투데이</a>,
+<a
+href="https://www.kukinews.com/article/view/kuk202612230140">쿠키뉴스</a></li>
+<li>수정주가(8⁠쪽): <a
+href="https://economist.co.kr/article/view/ecn202303170045">이코노미스트</a></li>
+<li>하이브 2022⁠년 6⁠월 15⁠일(11⁠쪽): <a
+href="https://www.dailian.co.kr/news/view/1124176/">데일리안</a>, <a
+href="https://www.fnnews.com/news/202206151716205623">파이낸셜뉴스</a></li>
+<li>삼양식품 2024⁠년 5⁠월(24⁠쪽): <a
+href="https://news.mtn.co.kr/news-detail/2024052110271094902">머니투데이방송</a></li>
+<li>LG생활건강 2022⁠년 1⁠월 10⁠일(44⁠쪽): <a
+href="https://economist.co.kr/article/view/ecn202201170082">이코노미스트</a>,
+<a href="https://www.dailian.co.kr/news/view/1074006/">데일리안</a></li>
+</ul>
+<h2 id="이어서-볼-자료">이어서 볼 자료</h2>
+<ul>
+<li><a href="19-page.html">19⁠번 스윙 트레이딩 차트 20⁠장</a></li>
+<li><a href="30-page.html">30⁠번 단타 정석 바이블</a>과 <a
+href="31-page.html">31⁠번 종가베팅 정석 바이블</a></li>
+<li><a href="15-page.html">15⁠번 차트 핸들러 매매법 36⁠가지
+백테스트</a></li>
+<li><a href="25-slides.html">25⁠번 엘리엇 파동 2.0 강의</a></li>
+<li><a href="33-page.html">33⁠번 이정윤 세무사 트레이딩 강의서</a></li>
+</ul>
+</div>
+</body>
+</html>
