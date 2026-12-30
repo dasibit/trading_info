@@ -1,0 +1,25 @@
+{
+ "v": 5,
+ "createdOnFiles": {"v": 1, "at": "2026-12-30T11:10:39Z"},
+ "lists": "css",
+ "format": {"v": 1, "shared": ["project/deck.css"]},
+ "title": "퀀트 박대리 강의자료 — 이긴 것 말고 전부 세는 매매",
+ "cover": "cover",
+ "order": ["cover", "summary", "agenda", "same-nine", "best-day", "fifty-wins", "arrived", "breakeven", "winrate", "cost", "three-questions", "discarded", "scoreboard", "depth", "market-first", "newface", "sell-first", "disposition", "dip-trial", "dca-90", "split-buy", "leverage", "pros-dip", "overfit", "sample", "aging", "re-match", "re-steps", "re-crowd", "re-account", "re-years", "re-limit", "re-verdict", "homework", "sources"],
+ "sections": {
+  "s0": {"description": "강의의 결론과 진행 순서를 먼저 보여 줍니다.", "start": "cover"},
+  "s1": {"description": "잘된 장면만 보여 주면 어떤 매매법도 좋아 보이는 까닭을 확인합니다.", "start": "same-nine"},
+  "s2": {"description": "본전 승률, 비용, 세 가지 질문으로 숫자를 읽습니다.", "start": "breakeven"},
+  "s3": {"description": "유명한 매매법을 전부 샀다면 어땠는지 성적표로 봅니다.", "start": "scoreboard"},
+  "s4": {"description": "사기 전에 파는 조건을 정하는 까닭을 설명합니다.", "start": "sell-first"},
+  "s5": {"description": "눌림매매와 분할매수가 어디서 무너지는지 봅니다.", "start": "dip-trial"},
+  "s6": {"description": "백테스트가 거짓말을 하는 경우를 정리합니다.", "start": "overfit"},
+  "s7": {"description": "채널의 숫자를 다른 자료로 다시 계산하고 11년으로 넓혀 봅니다.", "start": "re-match"},
+  "s8": {"description": "내일부터 할 일과 출처 영상 목록입니다.", "start": "homework"}
+ },
+ "faces": {
+  "hahmlet": {"family": "Hahmlet", "href": "https://fonts.googleapis.com/css2?family=Hahmlet:wght@500..800&display=swap"},
+  "ibm-plex-sans-kr": {"family": "IBM Plex Sans KR", "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"}
+ },
+ "designSystems": []
+}
